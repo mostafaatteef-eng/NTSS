@@ -3,6 +3,20 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"business:3:0:1",lesson:"Data Storage & Organization",section:"Reading — Data organization and regulatory compliance",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>[["redundant","unnecessarily duplicated"],["compliance","following laws and rules"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
+   {lessonKey:"business:3:0:3",lesson:"Data-Driven Decisions",section:"Warm-up 1.1 — Steps for solving problems",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>[["insight","useful conclusion from information"],["evaluate","judge evidence and results"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
+   {lessonKey:"business:3:0:3",lesson:"Data-Driven Decisions",section:"Writing 3.1 — Proposal Structure",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>[["forecast","prediction from available evidence"],["proposal","structured recommendation"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
+   {lessonKey:"social:2:0:0",lesson:"موقع مصر وأهميته",section:"الموقع الجغرافي لمصر والحدود السياسية، ص 8–10",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>[["شبه جزيرة سيناء","جسر بري يصل قارة إفريقيا بقارة آسيا"],["الحدود السياسية","خطوط تحدد نطاق سيادة الدولة"],["البحر المتوسط","المسطح المائي الذي يحد مصر من الشمال"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"social:2:0:1",lesson:"سطح مصر",section:"تعلم واستكشف — الصحراء الشرقية وخريطة تضاريسها",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>[["الصحراء الشرقية","تقع بين نهر النيل والبحر الأحمر"],["جبال البحر الأحمر","سلاسل جبلية بارزة في الصحراء الشرقية"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"social:2:0:2",lesson:"مناخ مصر والأقاليم المناخية",section:"الفرق بين الطقس والمناخ، ص 25",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>[["المناخ","متوسط أحوال الطقس خلال مدة طويلة"],["الطقس","حالة الجو خلال فترة قصيرة"],["الحرارة","أحد عناصر المناخ"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"social:2:1:1",lesson:"عصور ما قبل التاريخ في مصر",section:"العصر الحجري القديم واستقرار المصري القديم، ص 45–46",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>[["العصور الحجرية","مراحل مبكرة استخدم فيها الإنسان الأدوات الحجرية"],["الصيد","وسيلة رئيسية للحصول على الغذاء في المراحل الأولى"],["جمع الثمار","نشاط مارسه الإنسان قبل استقرار الزراعة"],["الزراعة المبكرة","ساعدت الإنسان على الاستقرار"],["الكهوف","من الملاجئ التي لجأ إليها الإنسان القديم"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
    {lessonKey:"business:3:0:0",lesson:"Introduction to Data Management",section:"Warm-up 1.1 — Match the key terms to their definitions",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
      matches:q=>[["backup","copy stored in case original is lost"],["access control","rules governing who can use data"],["data lifecycle","stages from creation to disposal"],["data integrity","accuracy and completeness of data"],["metadata","information describing other data"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
    {lessonKey:"business:3:0:1",lesson:"Data Storage & Organization",section:"Warm-up 1.1 — Storage types",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
