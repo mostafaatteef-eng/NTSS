@@ -315,9 +315,10 @@ window.NTSS_BANK_AUDIT=(function(){
      const stem=String(q.question??q.prompt??q.stem??"").trim(),answer=q.answer??q.value;
      const prompt=[stem,q.clue].filter(Boolean).join(" ");
      const supplied=subject==="business"&&g===3&&u===0&&Number.isInteger(q.sourceQuestion)&&q.sourceQuestion>=1&&q.sourceQuestion<=85&&q.sourceUrl==="https://drive.google.com/file/d/1FboN2xabnaakjU4b_ZcAXs7oLAjHIjvj/view";
-     const reference=supplied?{lesson:"Data Management",section:"Supplied question bank · Q"+q.sourceQuestion,url:q.sourceUrl}:curriculumReference(subject,g,u,i,q);
+     const economicsSupplied=subject==="economics"&&g===3&&Number.isInteger(q.sourceQuestion)&&Number.isInteger(q.sourcePage)&&q.sourcePage>=3&&q.sourcePage<=43&&q.sourceUrl==="https://drive.google.com/file/d/1xzx5zkte7k0WH0xjfJJopD2oqvjWG9IG/view";
+     const reference=economicsSupplied?{lesson:"Economics · Unit "+(u+1)+" · Lesson "+(i+1),section:"Supplied question bank · p. "+q.sourcePage+" · Q"+q.sourceQuestion,url:q.sourceUrl}:supplied?{lesson:"Data Management",section:"Supplied question bank · Q"+q.sourceQuestion,url:q.sourceUrl}:curriculumReference(subject,g,u,i,q);
      const sourceStatus=reference
-       ? (supplied?(q.sourceAdapted?"Adapted supplied question with original answer key · ":"Original supplied question and answer key · "):"Concept verified against the supplied curriculum · ")+reference.lesson+" · "+reference.section+" · "+reference.url
+       ? ((supplied||economicsSupplied)?(q.sourceAdapted?"Adapted supplied question with original answer key · ":"Original supplied question and answer key · "):"Concept verified against the supplied curriculum · ")+reference.lesson+" · "+reference.section+" · "+reference.url
        : "Curriculum match not yet verified"+(q.sourceStatus?" · "+String(q.sourceStatus).slice(0,280):"");
      const issues=[];
      if(!prompt||prompt.length<12)issues.push("Question text missing or unusually short");
