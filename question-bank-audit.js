@@ -3,6 +3,10 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"physics:3:0:0",lesson:"Meaning of Magnetic Field",section:"Magnetic flux through a perpendicular surface",url:"https://drive.google.com/file/d/13pjjk5bVx0iwxhB99KGYRV73gCmX-LJq/view",
+     matches:q=>q.topic==="magnetic"&&typeof q.value==="number"},
+   {lessonKey:"physics:3:3:4",lesson:"Logic Gates",section:"AND gate and its truth table",url:"https://drive.google.com/file/d/1u3wV3jZsN8f8t_0IiUouQa9lDNeZp64f/view",
+     matches:q=>q.topic==="logic"&&typeof q.value==="number"},
    {lessonKey:"physics:3:0:1",lesson:"Magnetic Field Around a Straight Conductor",section:"Field due to current in a long straight conductor · Unit 1, Lesson 2",url:"https://drive.google.com/file/d/13pjjk5bVx0iwxhB99KGYRV73gCmX-LJq/view",
      matches:q=>q.topic==="wire"&&typeof q.value==="number"},
    {lessonKey:"physics:3:1:4",lesson:"Electric Transformer",section:"Ideal transformer voltage and turns ratio · Unit 2, Lesson 5, p. 28",url:"https://drive.google.com/file/d/13pjjk5bVx0iwxhB99KGYRV73gCmX-LJq/view",
