@@ -3,6 +3,16 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"physics:1:0:0",lesson:"Measurements in Physics",section:"Physical quantities and SI units · pp. 4–6",url:"https://drive.google.com/file/d/1fgJfbqRzgyyWRy18-hOCUSGzKdFKA-vW/view",
+     matches:q=>q.guideAligned===true},
+   {lessonKey:"physics:1:0:2",lesson:"Length and Time Measurement",section:"Length and time measurement · pp. 9–12",url:"https://drive.google.com/file/d/1fgJfbqRzgyyWRy18-hOCUSGzKdFKA-vW/view",
+     matches:q=>q.guideAligned===true&&q.family!=="instrument-choice"},
+   {lessonKey:"physics:1:3:3",lesson:"Light",section:"Light and wave speed · pp. 25–26",url:"https://drive.google.com/file/d/18jESt5rVCEehpw0Fhk_FTg_ydHNVNgJm/view",
+     matches:q=>q.guideAligned===true},
+   {lessonKey:"physics:1:3:4",lesson:"Reflection and Refraction of Light",section:"Reflection and refraction · pp. 29–31",url:"https://drive.google.com/file/d/18jESt5rVCEehpw0Fhk_FTg_ydHNVNgJm/view",
+     matches:q=>q.guideAligned===true},
+   {lessonKey:"physics:1:3:5",lesson:"Total Internal Reflection",section:"Critical angle and total internal reflection · pp. 32–34",url:"https://drive.google.com/file/d/18jESt5rVCEehpw0Fhk_FTg_ydHNVNgJm/view",
+     matches:q=>q.guideAligned===true},
    {lessonKey:"business:3:0:1",lesson:"Data Storage & Organization",section:"Reading — Data organization and regulatory compliance",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
      matches:q=>[["redundant","unnecessarily duplicated"],["compliance","following laws and rules"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
    {lessonKey:"business:3:0:3",lesson:"Data-Driven Decisions",section:"Warm-up 1.1 — Steps for solving problems",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
