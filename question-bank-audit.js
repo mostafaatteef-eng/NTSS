@@ -3,6 +3,14 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"social:2:1:0",lesson:"نشأة الحضارة المصرية القديمة",section:"نشأة الحضارة المصرية القديمة · ص 36 وما بعدها",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>[["نهر النيل","ساعد على استقرار السكان وقيام الزراعة"],["الزراعة","نشاط ساهم في استقرار المصري القديم"],["الاستقرار","ساهم في نشأة القرى والمجتمعات"],["الموارد الطبيعية","مواد وإمكانات وفرتها البيئة للإنسان"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"social:2:1:2",lesson:"العصور التاريخية في مصر",section:"العصور التاريخية في مصر · ص 53 وما بعدها",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>[["ظهور الكتابة","علامة أساسية للانتقال إلى العصور التاريخية"],["الدولة المصرية","تنظيم سياسي وإداري تطور عبر التاريخ"],["الحضارة المصرية القديمة","مرت بمراحل وعصور تاريخية متعددة"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"social:3:0:2",lesson:"الفوسفات والمنجنيز",section:"الوحدة الخامسة · الفوسفات والمنجنيز",url:"https://drive.google.com/file/d/1L8tFSy70bou91mwLsOm0WA_Wc5TdjT0u/view",
+     matches:q=>[["الفوسفات","خام معدني يستخدم في صناعة الأسمدة"],["المنجنيز","خام له استخدامات في الصناعة المعدنية"],["التعدين","نشاط اقتصادي مرتبط باستخراج الفوسفات والمنجنيز"],["التصدير","بيع المنتجات والخامات إلى الخارج"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"social:3:0:3",lesson:"الجبس وملح الطعام",section:"الوحدة الخامسة · الجبس وملح الطعام",url:"https://drive.google.com/file/d/1L8tFSy70bou91mwLsOm0WA_Wc5TdjT0u/view",
+     matches:q=>[["الجبس","خام يستخدم في أعمال البناء وبعض الصناعات"],["ملح الطعام","مادة يمكن استخراجها من المياه المالحة والملاحات"],["الملاحات","أماكن إنتاج الملح"],["التبخر","عملية تساعد على استخراج الأملاح من المحاليل"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
    {lessonKey:"economics:3:0:3",lesson:"النظام الاشتراكي",section:"بنك أسئلة الاقتصاد · الوحدة 1 · الدرس 4",url:"https://drive.google.com/file/d/1xzx5zkte7k0WH0xjfJJopD2oqvjWG9IG/view",
      matches:q=>[["التخطيط الاقتصادي","تحديد الأهداف وتخصيص الموارد من خلال خطة مركزية"],["دور الدولة","يكون واسعًا في النشاط الاقتصادي بالنظام الاشتراكي"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
    {lessonKey:"economics:3:1:0",lesson:"الهيكل التنظيمي (المبادئ)",section:"بنك أسئلة الاقتصاد · الوحدة 2 · الدرس 1",url:"https://drive.google.com/file/d/1xzx5zkte7k0WH0xjfJJopD2oqvjWG9IG/view",
