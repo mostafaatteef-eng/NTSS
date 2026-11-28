@@ -3,6 +3,10 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"physics:3:0:1",lesson:"Magnetic Field Around a Straight Conductor",section:"Field due to current in a long straight conductor · Unit 1, Lesson 2",url:"https://drive.google.com/file/d/13pjjk5bVx0iwxhB99KGYRV73gCmX-LJq/view",
+     matches:q=>q.topic==="wire"&&typeof q.value==="number"},
+   {lessonKey:"physics:3:1:4",lesson:"Electric Transformer",section:"Ideal transformer voltage and turns ratio · Unit 2, Lesson 5, p. 28",url:"https://drive.google.com/file/d/13pjjk5bVx0iwxhB99KGYRV73gCmX-LJq/view",
+     matches:q=>q.topic==="transformer"&&typeof q.value==="number"},
    {lessonKey:"physics:2:0:1",lesson:"Gravitational Force",section:"Newton's law of gravitation · p. 6",url:"https://drive.google.com/file/d/1cWb_qCxUr6c0wesauWz3EOVPXrqxa08z/view",
      matches:q=>q.topic==="gravity"&&typeof q.value==="number"},
    {lessonKey:"physics:2:0:2",lesson:"Centripetal Force",section:"Centripetal acceleration · p. 8",url:"https://drive.google.com/file/d/1cWb_qCxUr6c0wesauWz3EOVPXrqxa08z/view",
