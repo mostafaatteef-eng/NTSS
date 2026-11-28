@@ -3,6 +3,12 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"economics:3:0:3",lesson:"النظام الاشتراكي",section:"بنك أسئلة الاقتصاد · الوحدة 1 · الدرس 4",url:"https://drive.google.com/file/d/1xzx5zkte7k0WH0xjfJJopD2oqvjWG9IG/view",
+     matches:q=>[["التخطيط الاقتصادي","تحديد الأهداف وتخصيص الموارد من خلال خطة مركزية"],["دور الدولة","يكون واسعًا في النشاط الاقتصادي بالنظام الاشتراكي"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"economics:3:1:0",lesson:"الهيكل التنظيمي (المبادئ)",section:"بنك أسئلة الاقتصاد · الوحدة 2 · الدرس 1",url:"https://drive.google.com/file/d/1xzx5zkte7k0WH0xjfJJopD2oqvjWG9IG/view",
+     matches:q=>[["الهيكل التنظيمي","توزيع الأدوار والعلاقات والمسؤوليات داخل المؤسسة"],["تقسيم العمل","تجزئة المهام بين العاملين"],["وحدة الهدف","اتجاه الجهود لتحقيق غاية مشتركة"],["وحدة الرئاسة","وضوح جهة إصدار التعليمات لكل موظف"],["توازن السلطة والمسؤولية","تناسق صلاحيات الوظيفة مع مسؤولياتها"],["المرونة","قابلية التكيف مع التغيرات"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"economics:3:0:2",lesson:"النظام الرأسمالي",section:"بنك أسئلة الاقتصاد · الوحدة 1 · الدرس 3",url:"https://drive.google.com/file/d/1xzx5zkte7k0WH0xjfJJopD2oqvjWG9IG/view",
+     matches:q=>[["الحرية الاقتصادية","حرية الأفراد في اتخاذ قرارات الإنتاج والاستهلاك"],["المنافسة","تنافس المنتجين على جذب المستهلكين"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
    {lessonKey:"economics:3:2:1",lesson:"دراسة الجدوى التفصيلية واستراتيجيات التسويق",section:"بنك أسئلة الاقتصاد · الوحدة 3 · الدرس 2",url:"https://drive.google.com/file/d/1xzx5zkte7k0WH0xjfJJopD2oqvjWG9IG/view",
      matches:q=>[["الجدوى الفنية","دراسة احتياجات الإنتاج والتجهيزات"],["الجدوى المالية","دراسة تكاليف المشروع والتمويل والعوائد"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
    {lessonKey:"economics:3:2:2",lesson:"خطوات دراسة الجدوى التسويقية ودراسة الجدوى الفنية للمشروع",section:"بنك أسئلة الاقتصاد · الوحدة 3 · الدرس 3",url:"https://drive.google.com/file/d/1xzx5zkte7k0WH0xjfJJopD2oqvjWG9IG/view",
