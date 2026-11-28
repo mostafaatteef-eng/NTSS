@@ -3,6 +3,16 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"business:3:0:0",lesson:"Introduction to Data Management",section:"Warm-up 1.1 — Match the key terms to their definitions",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>[["backup","copy stored in case original is lost"],["access control","rules governing who can use data"],["data lifecycle","stages from creation to disposal"],["data integrity","accuracy and completeness of data"],["metadata","information describing other data"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
+   {lessonKey:"business:3:0:1",lesson:"Data Storage & Organization",section:"Warm-up 1.1 — Storage types",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>[["cloud storage","data held on remote servers"],["on-premise","stored on organization premises"],["hybrid storage","combining local and cloud systems"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
+   {lessonKey:"business:3:0:2",lesson:"Visualizing Data",section:"Data visuals — Comparing chart types and identifying trends",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>[["trend","overall pattern of change"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
+   {lessonKey:"business:3:0:4",lesson:"Data Management Ethics",section:"Reading — Paragraph B: consent, transparency and privacy",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>[["consent","permission to use information"],["transparency","openness about processes"],["privacy","control over personal information"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
+   {lessonKey:"social:2:0:0",lesson:"موقع مصر وأهميته",section:"مفاهيم أتذكرها — الموقع الجغرافي",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>q.clue==="موقع المكان بالنسبة لليابس والماء والدول المجاورة"||q.clue==="الموقع الجغرافي"},
    {lessonKey:"social:2:0:0",lesson:"موقع مصر وأهميته",section:"الموقع الفلكي لمصر وأهميته",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
      matches:q=>q.clue==="موقع المكان بالنسبة لخطوط الطول ودوائر العرض"||q.clue==="الموقع الفلكي"},
    {lessonKey:"business:3:0:2",lesson:"Visualizing Data",section:"Complete the following sentences using the names of data visuals",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
