@@ -50,7 +50,10 @@ try{
  await page.getByRole("button",{name:/View session index/i}).first().click();
  await page.getByRole("button",{name:/HANDS-ON LAB/i}).first().click();
  const fillGate=async()=>{if(await page.locator("#ebda-lesson-student-name").count()){await page.locator("#ebda-lesson-student-name").fill("QA Student");await page.getByRole("button",{name:/Start lesson/i}).click();}};
+ const lessonStages=page.locator(".lesson-steps .lesson-step");
+ await page.locator("#ebda-lesson-student-name").or(lessonStages.first()).first().waitFor({state:"visible"});
  await fillGate();
+ await lessonStages.first().waitFor({state:"visible"});
  if(await page.locator(".lab-module").count())throw Error("Old multi-accordion layout remains");
  if(await page.locator(".lesson-steps .lesson-step").count()!==5)throw Error("Five learning stages missing");
  if(!await page.locator(".side-list button").count())throw Error("Lesson sidebar missing");
