@@ -306,9 +306,10 @@ window.NTSS_BANK_AUDIT=(function(){
    const items=list.map((q,index)=>{
      const stem=String(q.question??q.prompt??q.stem??"").trim(),answer=q.answer??q.value;
      const prompt=[stem,q.clue].filter(Boolean).join(" ");
-     const reference=curriculumReference(subject,g,u,i,q);
+     const supplied=subject==="business"&&g===3&&u===0&&Number.isInteger(q.sourceQuestion)&&q.sourceQuestion>=1&&q.sourceQuestion<=50&&q.sourceUrl==="https://drive.google.com/file/d/1FboN2xabnaakjU4b_ZcAXs7oLAjHIjvj/view";
+     const reference=supplied?{lesson:"Data Management",section:"Supplied question bank · Q"+q.sourceQuestion,url:q.sourceUrl}:curriculumReference(subject,g,u,i,q);
      const sourceStatus=reference
-       ? "Concept verified against the supplied curriculum · "+reference.lesson+" · "+reference.section+" · "+reference.url
+       ? (supplied?"Original supplied question and answer key · ":"Concept verified against the supplied curriculum · ")+reference.lesson+" · "+reference.section+" · "+reference.url
        : "Curriculum match not yet verified"+(q.sourceStatus?" · "+String(q.sourceStatus).slice(0,280):"");
      const issues=[];
      if(!prompt||prompt.length<12)issues.push("Question text missing or unusually short");
