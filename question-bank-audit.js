@@ -3,6 +3,12 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"math:1:0:0",lesson:"Ratio and Proportion and Their Properties",section:"Unit 1 · Lesson 1 · worked examples and exercises",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>q.lesson==="ratio"&&q.id?.startsWith("ratio-v1-1-0-0-")},
+   {lessonKey:"math:1:0:1",lesson:"Direct Proportion (Variation)",section:"Unit 1 · Lesson 2 · worked examples and exercises",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>q.lesson==="direct"&&q.id?.startsWith("ratio-v1-1-0-1-")},
+   {lessonKey:"math:1:0:2",lesson:"Inverse Proportion (Variation)",section:"Unit 1 · Lesson 3 · worked examples and exercises",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>q.lesson==="inverse"&&q.id?.startsWith("ratio-v1-1-0-2-")},
    {lessonKey:"physics:1:0:0",lesson:"Measurements in Physics",section:"Physical quantities and SI units · pp. 4–6",url:"https://drive.google.com/file/d/1fgJfbqRzgyyWRy18-hOCUSGzKdFKA-vW/view",
      matches:q=>q.guideAligned===true},
    {lessonKey:"physics:1:0:2",lesson:"Length and Time Measurement",section:"Length and time measurement · pp. 9–12",url:"https://drive.google.com/file/d/1fgJfbqRzgyyWRy18-hOCUSGzKdFKA-vW/view",
