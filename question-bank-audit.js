@@ -3,6 +3,20 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"physics:2:0:1",lesson:"Gravitational Force",section:"Newton's law of gravitation · p. 6",url:"https://drive.google.com/file/d/1cWb_qCxUr6c0wesauWz3EOVPXrqxa08z/view",
+     matches:q=>q.topic==="gravity"&&typeof q.value==="number"},
+   {lessonKey:"physics:2:0:2",lesson:"Centripetal Force",section:"Centripetal acceleration · p. 8",url:"https://drive.google.com/file/d/1cWb_qCxUr6c0wesauWz3EOVPXrqxa08z/view",
+     matches:q=>q.topic==="centripetal"&&typeof q.value==="number"},
+   {lessonKey:"physics:2:2:1",lesson:"Coulomb's Law",section:"Coulomb's law · p. 8",url:"https://drive.google.com/file/d/1si1DiG64P3V4tHdj63MX83wMyvjT02Yt/view",
+     matches:q=>q.topic==="coulomb"&&typeof q.value==="number"},
+   {lessonKey:"physics:2:2:3",lesson:"Electric Field",section:"Electric field intensity · p. 12",url:"https://drive.google.com/file/d/1si1DiG64P3V4tHdj63MX83wMyvjT02Yt/view",
+     matches:q=>q.topic==="field"&&typeof q.value==="number"},
+   {lessonKey:"physics:2:3:0",lesson:"Some Concepts of Dynamic Electricity",section:"Electric current intensity and charge · Lesson 1",url:"https://drive.google.com/file/d/1si1DiG64P3V4tHdj63MX83wMyvjT02Yt/view",
+     matches:q=>q.topic==="current"&&typeof q.value==="number"},
+   {lessonKey:"physics:2:3:1",lesson:"Ohm's Law",section:"Ohm's law · p. 21",url:"https://drive.google.com/file/d/1si1DiG64P3V4tHdj63MX83wMyvjT02Yt/view",
+     matches:q=>q.topic==="ohm"&&typeof q.value==="number"},
+   {lessonKey:"physics:2:3:4",lesson:"Connection of Resistors",section:"Resistors in series · p. 25",url:"https://drive.google.com/file/d/1si1DiG64P3V4tHdj63MX83wMyvjT02Yt/view",
+     matches:q=>q.topic==="resistors"&&typeof q.value==="number"},
    {lessonKey:"math:3:0:2",lesson:"Local Maximum and Local Minimum",section:"Unit 9 · Lesson 3",url:"https://drive.google.com/file/d/1SWwpe6ekqmhndyMl0gDWNOS3zXy6OFAp/view",
      matches:q=>q.mode==="number"&&q.question?.startsWith('For f(x)=−(x−')},
    {lessonKey:"math:3:0:3",lesson:"Absolute Maximum and Absolute Minimum",section:"Unit 9 · Lesson 4",url:"https://drive.google.com/file/d/1SWwpe6ekqmhndyMl0gDWNOS3zXy6OFAp/view",
