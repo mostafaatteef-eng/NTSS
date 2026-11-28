@@ -3,6 +3,12 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"business:3:0:2",lesson:"Visualizing Data",section:"Warm-up 1.1–1.2 — chart types and trends",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>[["line graph","chart showing patterns of change over time"],["pie chart","chart showing proportions of a whole"],["visualization","visual representation of data"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
+   {lessonKey:"business:3:0:3",lesson:"Data-Driven Decisions",section:"Warm-up 1.2 — measuring decision effectiveness",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>[["performance metrics","measures used to track the effectiveness of a decision"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
+   {lessonKey:"business:3:0:4",lesson:"Data Management Ethics",section:"Warm-up 1.1 and Reading paragraphs B–C",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>[["cyberattacks","attempts to steal or damage data online"],["data manipulation","dishonest alteration or use of data"]].some(([term,definition])=>q.term===term&&q.definition===definition)},
    {lessonKey:"social:2:0:0",lesson:"موقع مصر وأهميته",section:"أهمية الموقع الجغرافي وقناة السويس، ص 8–11",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
      matches:q=>[["قناة السويس","ممر ملاحي يصل البحر الأحمر بالبحر المتوسط"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
    {lessonKey:"social:2:0:1",lesson:"سطح مصر",section:"وادي النيل والدلتا ومنخفض الفيوم، ص 14–16",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
