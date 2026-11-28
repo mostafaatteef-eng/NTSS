@@ -3,6 +3,22 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"math:1:0:3",lesson:"Similarity of Polygons",section:"Corresponding sides of similar polygons",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>typeof q.answer==="number"&&q.question?.startsWith("Two similar shapes")},
+   {lessonKey:"math:1:0:4",lesson:"Similarity of Triangles",section:"Corresponding sides of similar triangles",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>typeof q.answer==="number"&&q.question?.startsWith("Two similar shapes")},
+   {lessonKey:"math:1:1:1",lesson:"Degree Measure and Radian Measure of an Angle",section:"Conversion between degree and radian measure",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>typeof q.answer==="number"&&q.question?.startsWith("Convert ")},
+   {lessonKey:"math:1:1:2",lesson:"Circular Sector and Circular Segment",section:"Area of the circular sector, pp. 19–20",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>typeof q.answer==="number"&&q.question?.startsWith("A sector has radius")},
+   {lessonKey:"math:1:2:0",lesson:"Complex Numbers",section:"Identifying the real and imaginary parts",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>typeof q.answer==="number"&&q.question?.startsWith("For z=")},
+   {lessonKey:"math:1:2:1",lesson:"Addition and Subtraction of Complex Numbers",section:"Adding and subtracting corresponding components",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>typeof q.answer==="number"&&q.question?.startsWith("Find the ")},
+   {lessonKey:"math:1:2:2",lesson:"Multiplication of Complex Numbers and Conjugates",section:"Multiplication of complex numbers",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>typeof q.answer==="number"&&q.question?.startsWith("Find the real part of ")},
+   {lessonKey:"math:1:2:3",lesson:"Determining the Types of Roots of a Quadratic Equation",section:"Using the discriminant Δ",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
+     matches:q=>typeof q.answer==="number"&&q.question?.startsWith("Find the discriminant")},
    {lessonKey:"math:1:0:0",lesson:"Ratio and Proportion and Their Properties",section:"Unit 1 · Lesson 1 · worked examples and exercises",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
      matches:q=>q.lesson==="ratio"&&q.id?.startsWith("ratio-v1-1-0-0-")},
    {lessonKey:"math:1:0:1",lesson:"Direct Proportion (Variation)",section:"Unit 1 · Lesson 2 · worked examples and exercises",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
