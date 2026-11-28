@@ -3,6 +3,16 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"math:2:1:1",lesson:"Solving Trigonometric Equations",section:"Unit 6 · Lesson 2",url:"https://drive.google.com/file/d/1qK-cvY6GrsYtEg8CuBxoUIqi_Y4-oFey/view",
+     matches:q=>q.question?.startsWith('For 0° ≤ θ < 360°,')},
+   {lessonKey:"math:2:1:2",lesson:"The Sine Law and the Cosine Law",section:"Unit 6 · Lesson 3",url:"https://drive.google.com/file/d/1qK-cvY6GrsYtEg8CuBxoUIqi_Y4-oFey/view",
+     matches:q=>q.id?.startsWith('sinelaw-v1-')&&q.question?.startsWith('In triangle ABC,')},
+   {lessonKey:"math:2:2:2",lesson:"Derivative of the Product of Two Functions",section:"Unit 7 · Lesson 3",url:"https://drive.google.com/file/d/1xD8Tj6mwE_BxGEk1yjRwNeRQAbHqy3VW/view",
+     matches:q=>q.id?.startsWith('productrule-v1-')&&q.question?.startsWith('For f(x)=')},
+   {lessonKey:"math:2:2:3",lesson:"Derivative of the Quotient of Two Functions",section:"Unit 7 · Lesson 4",url:"https://drive.google.com/file/d/1xD8Tj6mwE_BxGEk1yjRwNeRQAbHqy3VW/view",
+     matches:q=>q.id?.startsWith('quotientrule-v1-')&&q.question?.startsWith('For f(x)=')},
+   {lessonKey:"math:2:2:4",lesson:"The Chain Rule",section:"Unit 7 · Lesson 5",url:"https://drive.google.com/file/d/1xD8Tj6mwE_BxGEk1yjRwNeRQAbHqy3VW/view",
+     matches:q=>q.id?.startsWith('chainrule-v1-')&&q.question?.startsWith('For f(x)=')},
    {lessonKey:"math:1:0:3",lesson:"Similarity of Polygons",section:"Corresponding sides of similar polygons",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
      matches:q=>typeof q.answer==="number"&&q.question?.startsWith("Two similar shapes")},
    {lessonKey:"math:1:0:4",lesson:"Similarity of Triangles",section:"Corresponding sides of similar triangles",url:"https://drive.google.com/file/d/1kIKKc1dMfywClKl_Ov2nm6SyxZk8ghHM/view",
