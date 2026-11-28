@@ -3,6 +3,14 @@
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
  const curriculumReferences=[
+   {lessonKey:"social:2:0:0",lesson:"موقع مصر وأهميته",section:"أهمية الموقع الجغرافي وقناة السويس، ص 8–11",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>[["قناة السويس","ممر ملاحي يصل البحر الأحمر بالبحر المتوسط"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"social:2:0:1",lesson:"سطح مصر",section:"وادي النيل والدلتا ومنخفض الفيوم، ص 14–16",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>[["وادي النيل والدلتا","وحدة تضاريسية تتركز فيها الأراضي الخصبة"],["منخفض الفيوم","يتصل بنهر النيل عبر بحر يوسف"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"social:2:0:1",lesson:"سطح مصر",section:"النطاقات التضاريسية لشبه جزيرة سيناء، ص 20–22",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>[["شبه جزيرة سيناء","تتميز بسهول شمالية وهضاب وسطى وجبال جنوبية"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
+   {lessonKey:"social:2:0:2",lesson:"مناخ مصر والأقاليم المناخية",section:"مفهوم الإقليم المناخي، ص 28–29",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>[["الإقليم المناخي","مساحة تتشابه في خصائصها المناخية"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
    {lessonKey:"social:2:1:0",lesson:"نشأة الحضارة المصرية القديمة",section:"نشأة الحضارة المصرية القديمة · ص 36 وما بعدها",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
      matches:q=>[["نهر النيل","ساعد على استقرار السكان وقيام الزراعة"],["الزراعة","نشاط ساهم في استقرار المصري القديم"],["الاستقرار","ساهم في نشأة القرى والمجتمعات"],["الموارد الطبيعية","مواد وإمكانات وفرتها البيئة للإنسان"]].some(([term,definition])=>q.clue===term||q.clue===definition)},
    {lessonKey:"social:2:1:2",lesson:"العصور التاريخية في مصر",section:"العصور التاريخية في مصر · ص 53 وما بعدها",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
