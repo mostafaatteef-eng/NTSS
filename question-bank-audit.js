@@ -2,6 +2,19 @@
    Teacher feedback is local until explicitly exported and reviewed in GitHub. */
 window.NTSS_BANK_AUDIT=(function(){
  const engines={da:"EBDAA_DATA_ANALYSIS_PRACTICE",ai:"EBDAA_QUESTION_FACTORY",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",business:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
+ const curriculumReferences=[
+   {lessonKey:"social:2:0:0",lesson:"موقع مصر وأهميته",section:"الموقع الفلكي لمصر وأهميته",url:"https://drive.google.com/file/d/1hW6KE5FaVBjYKhSXVoJ4DXzsl6xSuCOu/view",
+     matches:q=>q.clue==="موقع المكان بالنسبة لخطوط الطول ودوائر العرض"||q.clue==="الموقع الفلكي"},
+   {lessonKey:"business:3:0:2",lesson:"Visualizing Data",section:"Complete the following sentences using the names of data visuals",url:"https://drive.google.com/file/d/1mvuX_BX66unJSPq6Ehc4NHfD0eHtmQTg/view",
+     matches:q=>q.term==="bar chart"&&q.definition==="chart comparing categories"},
+   {lessonKey:"economics:3:1:3",lesson:"العلاقة بين العرض والطلب والثمن",section:"تحديد سعر التوازن من خلال سعر السوق الحر",url:"https://drive.google.com/file/d/1cXPSBdrS41RLJN0wC0YTyLJ2-0Vn60mI/view",
+     matches:q=>q.clue==="عند سعر 25 جنيهًا الكمية المطلوبة والمعروضة كل منهما 80 وحدة. ما الكمية التوازنية؟"&&q.answer==="80"}
+ ];
+ function curriculumReference(subject,g,u,i,q){
+   const key=[subject,g,u,i].join(":");
+   const match=curriculumReferences.find(ref=>ref.lessonKey===key&&ref.matches(q));
+   return match?{lesson:match.lesson,section:match.section,url:match.url}:null;
+ }
  const notes=new Map();
  const escape=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const norm=x=>String(x??"").normalize("NFKC").toLowerCase().replace(/\s+/g," ").trim();
@@ -15,7 +28,12 @@ window.NTSS_BANK_AUDIT=(function(){
  function audit(subject,g,u,i){
    const list=questions(subject,g,u,i),seen=new Map();
    const items=list.map((q,index)=>{
-     const prompt=String(q.question??q.prompt??q.stem??"").trim(),answer=q.answer??q.value;
+     const stem=String(q.question??q.prompt??q.stem??"").trim(),answer=q.answer??q.value;
+     const prompt=[stem,q.clue].filter(Boolean).join(" ");
+     const reference=curriculumReference(subject,g,u,i,q);
+     const sourceStatus=reference
+       ? "Concept verified against the supplied curriculum · "+reference.lesson+" · "+reference.section+" · "+reference.url
+       : "Curriculum match not yet verified"+(q.sourceStatus?" · "+String(q.sourceStatus).slice(0,280):"");
      const issues=[];
      if(!prompt||prompt.length<12)issues.push("Question text missing or unusually short");
      if(answer===undefined||answer===null||String(answer).trim()==="")issues.push("Missing answer key");
@@ -26,7 +44,7 @@ window.NTSS_BANK_AUDIT=(function(){
      if(seen.has(signature))issues.push("Similar question template (#"+(seen.get(signature)+1)+")");
      else seen.set(signature,index);
      const key=[subject,g,u,i,index].join(":");
-     return {index,prompt,answer,options:choices||[],explanation:String(q.explanation??q.explain??"").slice(0,1000),sourceStatus:String(q.sourceStatus??"").slice(0,280),issues,review:notes.get(key)||{status:"unreviewed",comment:""}};
+     return {index,prompt,answer,options:choices||[],explanation:String(q.explanation??q.explain??"").slice(0,1000),sourceStatus,reference,issues,review:notes.get(key)||{status:"unreviewed",comment:""}};
    });
    return {subject,grade:g,unit:u,lesson:i,count:list.length,issues:items.reduce((n,q)=>n+q.issues.length,0),items,status:"Automatic structural screening only; academic accuracy and curriculum alignment require a subject teacher."};
  }
