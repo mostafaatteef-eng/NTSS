@@ -106,6 +106,7 @@ function create(cfg){
  function showHint(){hintFlags[cursor]=true;scheduleSave();refresh()}
  // On-device checkpoint resume (7 days, this browser only).
  function saved(){try{const raw=localStorage.getItem(storeKey);if(!raw)return null;const v=JSON.parse(raw);if(v?.version!==1||Date.now()-v.savedAt>TTL||Date.now()<v.savedAt||!Array.isArray(v.order)||v.order.length!==50){localStorage.removeItem(storeKey);return null}return v}catch(_){return null}}
+ function checkpointSummary(){const v=saved();if(!v)return null;return {session:v.session,name:String(v.identity?.name||""),answered:Object.values(v.answers||{}).filter(a=>a&&a.checked).length,savedAt:v.savedAt}}
  let saveDelay=null;
  function scheduleSave(){if(saveDelay)clearTimeout(saveDelay);saveDelay=setTimeout(()=>{saveDelay=null;saveCheckpoint()},450)}
  function saveCheckpoint(){
@@ -213,7 +214,7 @@ function create(cfg){
  function progress(){return {position:done?50:cursor+1,answered:answered(),total:50,finished:done}}
  const api={
   start,render,restart,answer,writeExact,choose:answer,respond:answer,select:answer,write,setInput:write,gameChoose,check,next,prev,previous:prev,move,submitOrNext,showHint,
-  saveCheckpoint,clearCheckpoint,resumeCheckpoint,hasCheckpoint:()=>!!saved(),progress,currentQuestion:current,continueStage,
+  saveCheckpoint,clearCheckpoint,resumeCheckpoint,hasCheckpoint:()=>!!saved(),checkpointSummary,progress,currentQuestion:current,continueStage,
   mistakeAdvance,mistakeType,mistakeChoose,mistakeCheck,
   build:(gg,uu,ii)=>cfg.buildItems(gg,uu,ii),
   _state:()=>({g,u,i,cursor,answers,done,items}),_refresh:refresh,_markDone:()=>{done=true;window.EBDA_PROGRESS?.mark(cfg.progressKey||scope,g,u,i,Math.round(100*correctCount()/Math.max(1,items.length)));refresh()},_esc:esc,_S:S

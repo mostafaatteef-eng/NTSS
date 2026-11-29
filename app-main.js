@@ -251,9 +251,28 @@ function registerNamedLesson(subject,g,u,i,title,lessonMode){
  namedLessonContext={subject,grade:g,unit:u,index:i,title:String(title?.title||title||"Lesson"),mode:lessonMode};
 }
 function namedLessonKey(d){return [d.subject,d.grade,d.unit,d.index].join(":")}
+const PRACTICE_ENGINES={ai:"EBDAA_PRACTICE",da:"EBDAA_DATA_ANALYSIS_PRACTICE",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",be:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
+function practiceEngineFor(subject){return window[PRACTICE_ENGINES[subject]]||null}
+function savedLessonAttempt(d){if(!d)return null;const engine=practiceEngineFor(d.subject);const attempt=engine?.checkpointSummary?.();return attempt&&attempt.session===[d.grade,d.unit,d.index].join("-")?{engine,attempt}:null}
+function resumeNamedLesson(){
+ const d=namedLessonContext;if(!d||d.mode!==mode)return;
+ const savedAttempt=savedLessonAttempt(d);
+ if(savedAttempt&&savedAttempt.engine.resumeCheckpoint()){window.EBDA_COMPLETION.open(namedLessonKey(d));return}
+ render();
+}
+function discardSavedLesson(){
+ const d=namedLessonContext;if(!d)return;
+ practiceEngineFor(d.subject)?.clearCheckpoint?.();
+ render();
+}
 function namedLessonGate(d){
  const ar=window.EBDA_I18N?window.EBDA_I18N.current()==="ar":["ar","social","civics","economics"].includes(d.subject);
  const exitTarget=d.mode==="learn"?"subject":"unitPreview";
+ const savedAttempt=savedLessonAttempt(d);
+ if(savedAttempt){
+  const savedName=savedAttempt.attempt.name,savedAnswered=savedAttempt.attempt.answered;
+  return ("<section class=\"practice-focus\" aria-label=\"Saved lesson attempt\" dir=\""+(ar?"rtl":"ltr")+"\"><header class=\"practice-focus__header\"><button class=\"practice-focus__exit\" "+window.NTSS_EVENTS.bind("click",function(event){nav((exitTarget))},"nav")+">"+(ar?"العودة للدروس":"← Back to lessons")+"</button></header><div class=\"practice-focus__content\"><div class=\"ebda-name-gate\"><div class=\"ebda-name-gate__symbol\">✦</div><h1>"+(ar?"مرحبًا بعودتك":"Welcome back")+"</h1><p class=\"ebda-name-gate__lesson\">"+(esc(d.title))+"</p><p>"+(ar?"لديك محاولة محفوظة في هذا الدرس على هذا الجهاز":"You have a saved attempt for this lesson on this device")+(savedName?(ar?" باسم «"+esc(savedName)+"»":" under the name \""+esc(savedName)+"\""):"")+(savedAnswered>0?(ar?"، وأُجيب على "+savedAnswered+" من 50 سؤالًا.":" with "+savedAnswered+" of 50 questions answered."):".")+"</p><div class=\"actions\"><button class=\"btn teal\" "+window.NTSS_EVENTS.bind("click",function(event){resumeNamedLesson()},"resumeNamedLesson")+">"+(ar?"استئناف المحاولة المحفوظة":"Resume saved attempt")+"</button> <button class=\"btn light\" "+window.NTSS_EVENTS.bind("click",function(event){discardSavedLesson()},"discardSavedLesson")+">"+(ar?"بدء محاولة جديدة":"Start a new attempt")+"</button></div><p class=\"ebda-name-gate__privacy\">"+(ar?"الاستئناف يعيد اسمك وتقدمك المحفوظين في هذا الدرس. بدء محاولة جديدة يمسح التقدم المحفوظ في هذا الدرس. يبقى كل شيء على جهازك فقط.":"Resuming restores your saved name and progress for this lesson. Starting a new attempt erases the saved progress for this lesson. Everything stays on this device only.")+"</p></div></div></section>");
+ }
  return ("<section class=\"practice-focus\" aria-label=\"Student name before lesson\" dir=\""+(ar?"rtl":"ltr")+"\"><header class=\"practice-focus__header\"><button class=\"practice-focus__exit\" "+window.NTSS_EVENTS.bind("click",function(event){nav((exitTarget))},"nav")+">"+(ar?"العودة للدروس":"← Back to lessons")+"</button></header><div class=\"practice-focus__content\"><div class=\"ebda-name-gate\"><div class=\"ebda-name-gate__symbol\">✦</div><h1>"+(ar?"أهلًا بك في الدرس":"Welcome to your lesson")+"</h1><p class=\"ebda-name-gate__lesson\">"+(esc(d.title))+"</p><p>"+(ar?"اكتب اسمك كما تريد ظهوره على شهادة إتمام الدرس.":"Enter your name as you want it printed on your certificate.")+"</p><form "+window.NTSS_EVENTS.bind("submit",function(event){submitNamedLesson();return false},"submitNamedLesson")+"><label for=\"ebda-lesson-student-name\">"+(ar?"اسم الطالب بالكامل":"Student full name")+"</label><input id=\"ebda-lesson-student-name\" type=\"text\" dir=\"auto\" minlength=\"3\" maxlength=\"80\" autocomplete=\"off\" required placeholder=\""+(ar?"اسم الطالب":"Your full name")+"\" aria-describedby=\"ebda-name-error ebda-name-privacy\"><p id=\"ebda-name-error\" class=\"ebda-name-gate__error\" role=\"alert\"></p><button class=\"btn teal\" type=\"submit\">"+(ar?"ابدأ الدرس":"Start lesson →")+"</button></form><p id=\"ebda-name-privacy\" class=\"ebda-name-gate__privacy\">"+(ar?"الاسم والتقدم يُحفظان على هذا الجهاز فقط لمدة تصل إلى 7 أيام للاستكمال، دون إرسالهما إلى خادم. الاستئناف يعيد الاسم الأصلي للمحاولة.":"Name and progress are saved only on this device for up to 7 days. Resuming restores the original name. Nothing is sent to a server.")+"</p></div></div></section>");
 }
 function submitNamedLesson(){
