@@ -50,8 +50,13 @@ jobs:
         run: |
           mkdir -p site-dist
           cp index.html *.js *.css ntss-logo.png site-dist/
-          cp -R fonts vendor site-dist/
+          cp -R fonts vendor design visual-engine visual-lessons assets site-dist/
           touch site-dist/.nojekyll
+      - name: Verify published entry points
+        run: |
+          for f in index.html visual-lessons/visual-lessons.html visual-engine/core.js design/tokens.css assets/diagrams/manifest.json; do
+            test -f "site-dist/$f" || { echo "Missing from the published site: $f"; exit 1; }
+          done
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
       - name: Upload tested static site

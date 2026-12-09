@@ -37,18 +37,25 @@
     ? "المشهد " + (ORD[i] || i + 1) + " من " + (CNT[total - 1] || total)
     : "Scene " + i + " of " + total;
   const footer = '<footer class="vl-lesson" style="padding-top:0"><p class="vl-note">' +
-    t({ en: "EBDA Learning · visual learning system preview. Five reference lessons; nothing here is published on the live site until the merge is approved.",
-        ar: "EBDA Learning · معاينة نظام التعلّم البصري. خمسة دروس مرجعية، ومفيش حاجة هنا منشورة على الموقع الحي قبل اعتماد الدمج." }) +
+    t({ en: "EBDA Learning · visual learning system.",
+        ar: "EBDA Learning · نظام التعلّم البصري." }) +
     "</p></footer>";
 
   /* ---------- gallery ---------- */
   function renderGallery() {
     const app = $("#app");
+    /* The count is read from the lesson data, never typed by hand, so the title
+       stays right as lessons are added. Arabic counts 3-10 with a plural and
+       11+ with a singular, and writes the number in Arabic-Indic digits. */
+    const total = D.lessons.length;
+    const arTotal = total.toLocaleString("ar-EG");
+    const titleEn = total + " reference lessons, one visual language";
+    const titleAr = (total <= 10 ? arTotal + " دروس مرجعية بلغة بصرية واحدة" : arTotal + " درس مرجعي بلغة بصرية واحدة");
     app.innerHTML =
       '<header class="vl-lesson__head"><div><span class="vl-eyebrow" data-lang="en">Visual learning system · reference lessons</span>' +
       '<span class="vl-eyebrow" data-lang="ar">نظام التعلّم البصري · دروس مرجعية</span>' +
-      '<h1 class="vl-title" data-lang="en">Five reference lessons, one visual language</h1>' +
-      '<h1 class="vl-title" data-lang="ar">خمسة دروس مرجعية بلغة بصرية واحدة</h1>' +
+      '<h1 class="vl-title" data-lang="en">' + titleEn + '</h1>' +
+      '<h1 class="vl-title" data-lang="ar">' + titleAr + '</h1>' +
       '<p class="vl-subtitle" data-lang="en">Each lesson explains one idea per scene: a large correct visual, a short explanation, one interaction, then the next scene.</p>' +
       '<p class="vl-subtitle" data-lang="ar">كل درس بيشرح فكرة واحدة في كل مشهد: رسم كبير صحيح، شرح قصير، تفاعل واحد، وبعدها المشهد اللي بعده.</p></div></header>' +
       '<div class="vl-gallery">' +
