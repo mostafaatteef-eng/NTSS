@@ -9,10 +9,119 @@
  */
 window.NTSS_EXPLAIN_PANEL=(function(){
  "use strict";
- /* English interface mode. "summary" shows the English summary blocks and keeps the
-  * think question in Arabic (the source content has no English version of it).
-  * Change to "arabic" to show the Arabic explanation under both interface languages. */
- const EN_MODE="summary";
+ /* English interface mode. "full" shows the complete English explanation (idea, flow,
+  * how it works, worked example, key point and the think question in English) whenever
+  * the lesson has one in the content source, and falls back to the short English
+  * summary blocks when it does not. "summary" forces the summary blocks. "arabic"
+  * shows the Arabic explanation under both interface languages. */
+ const EN_MODE="full";
+
+ /* Visual explanation renderer: draws the concept figure and the worked-example
+  * table and chart from data in ai-explain.js. Inline here so the lesson page needs
+  * no extra file and no extra network request. */
+ const VZ=(function(){
+ 
+ const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const langOf=()=>{try{return window.EBDA_I18N?.current?.()||"en"}catch(_){return "en"}};
+ const pick=(value,lang)=>value?(value[lang]??value.en??""):"";
+ const num=(value,lang)=>lang==="ar"?String(value).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(value);
+
+ function flow(cfg,lang){
+  const items=(cfg.items||[]).map((item,i)=>{
+   const arrow=i?'<span class="vz-arrow" aria-hidden="true">'+(lang==="ar"?"←":"→")+'</span>':"";
+   const sub=item.sub?'<small>'+esc(pick(item.sub,lang))+'</small>':"";
+   return arrow+'<div class="vz-step"><span class="vz-num">'+num(i+1,lang)+'</span><b>'+esc(pick(item,lang))+'</b>'+sub+'</div>';
+  }).join("");
+  return '<div class="vz-flow">'+items+'</div>';
+ }
+
+ function compare(cfg,lang){
+  const items=(cfg.items||[]).map(item=>'<div class="vz-option"><b>'+esc(pick(item,lang))+'</b>'+
+   (item.sub?'<small>'+esc(pick(item.sub,lang))+'</small>':'')+'</div>').join("");
+  return '<div class="vz-compare">'+items+'</div>';
+ }
+
+ function layers(cfg,lang){
+  const items=(cfg.items||[]).slice().reverse().map((item,i)=>'<div class="vz-layer"><b>'+esc(pick(item,lang))+'</b>'+
+   (item.sub?'<small>'+esc(pick(item.sub,lang))+'</small>':'')+'</div>').join("");
+  return '<div class="vz-layers">'+items+'</div>';
+ }
+
+ function concept(cfg,lang){
+  if(!cfg)return "";
+  const body=cfg.kind==="compare"?compare(cfg,lang):cfg.kind==="layers"?layers(cfg,lang):flow(cfg,lang);
+  const title=cfg.title?'<p class="vz-figure-title">'+esc(pick(cfg.title,lang))+'</p>':"";
+  const caption=cfg.caption?'<figcaption>'+esc(pick(cfg.caption,lang))+'</figcaption>':"";
+  return '<figure class="vz vz-concept">'+title+body+caption+'</figure>';
+ }
+
+ function table(cfg,lang){
+  if(!cfg)return "";
+  const head=(cfg.headers?(cfg.headers[lang]||cfg.headers.en||[]):[]).map(h=>'<th scope="col">'+esc(h)+'</th>').join("");
+  const rows=(cfg.rows||[]).map(row=>'<tr>'+row.map((cell,i)=>i===0?'<th scope="row">'+esc(pick(cell,lang))+'</th>':'<td>'+esc(pick(cell,lang))+'</td>').join("")+'</tr>').join("");
+  return '<div class="vz-table-wrap"><table class="vz-table"><thead><tr>'+head+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+ }
+
+ /* Bar or line chart. Geometry is computed here so the same numbers that appear in
+  * the table are the ones drawn, and the highlight line names what to look at. */
+ function chart(cfg,lang){
+  if(!cfg||!Array.isArray(cfg.values)||!cfg.values.length)return "";
+  const hasHighlightLabel=!!(cfg.highlight&&cfg.highlight.label);
+  const W=320,padL=30,padR=hasHighlightLabel?82:10,padT=20,padB=30;
+  const H=cfg.kind==="line"?148:152;
+  const values=cfg.values.map(Number);
+  const max=Number(cfg.max)||Math.ceil((Math.max(...values)*1.15)/10)*10||10;
+  const plotW=W-padL-padR,plotH=H-padT-padB;
+  const y=value=>padT+plotH-(Number(value)/max)*plotH;
+  const step=plotW/values.length;
+  const grid=[0,0.5,1].map(f=>{
+   const value=max*f,py=y(value);
+   return '<line x1="'+padL+'" y1="'+py+'" x2="'+(W-padR)+'" y2="'+py+'" class="vz-grid"/>'+
+    '<text x="'+(padL-6)+'" y="'+(py+4)+'" class="vz-axis" text-anchor="end">'+esc(num(Math.round(value),lang))+'</text>';
+  }).join("");
+  let marks="";
+  if(cfg.kind==="line"){
+   const points=values.map((v,i)=>[padL+step*(i+0.5),y(v)]);
+   marks='<polyline class="vz-line" points="'+points.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")+'"/>'+
+    points.map((p,i)=>'<circle class="vz-dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5"/>').join("");
+  }else{
+   const bw=Math.min(step*0.6,34);
+   /* Value labels sit above their bar and never on the reference line. A bar that
+    * reaches the line puts its label above the line; a bar just below it puts the
+    * label under the line, inside the bar, so the number stays next to its own bar. */
+   const lineY=(cfg.highlight&&cfg.highlight.value!==undefined)?y(cfg.highlight.value):null;
+   marks=values.map((v,i)=>{
+    const x=padL+step*(i+0.5)-bw/2,top=y(v);
+    let labelY=top-7;
+    if(lineY!==null&&Math.abs(labelY-lineY)<11)labelY=top<=lineY+1?Math.min(lineY-9,top-7):lineY+12;
+    return '<rect class="vz-bar" x="'+x.toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(padT+plotH-top).toFixed(1)+'" rx="4"/>'+
+     '<text x="'+(x+bw/2).toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="vz-value" text-anchor="middle">'+esc(num(v,lang))+'</text>';
+   }).join("");
+  }
+  const labels=(cfg.labels||[]).map((label,i)=>'<text x="'+(padL+step*(i+0.5)).toFixed(1)+'" y="'+(H-10)+'" class="vz-axis" text-anchor="middle">'+esc(pick(label,lang))+'</text>').join("");
+  let highlight="";
+  if(cfg.highlight&&cfg.highlight.value!==undefined){
+   const py=y(cfg.highlight.value);
+   const text=pick(cfg.highlight.label,lang);
+   highlight='<line x1="'+padL+'" y1="'+py.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+py.toFixed(1)+'" class="vz-highlight"/>'+
+    (text?'<text x="'+(W-4)+'" y="'+(py+3.5).toFixed(1)+'" class="vz-highlight-label" text-anchor="end">'+esc(text)+'</text>':'');
+  }
+  const axisLabel=cfg.axisLabel?'<text x="'+padL+'" y="11" class="vz-axis-title">'+esc(pick(cfg.axisLabel,lang))+'</text>':"";
+  return '<figure class="vz vz-chart"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(pick(cfg.axisLabel||{en:"Chart of the worked example"},lang))+'">'+
+   axisLabel+grid+highlight+marks+labels+'</svg></figure>';
+ }
+
+ function example(cfg,lang){
+  if(!cfg)return "";
+  const note=cfg.note?'<p class="vz-note">'+esc(pick(cfg.note,lang))+'</p>':"";
+  return '<div class="vz-example">'+table(cfg.table,lang)+chart(cfg.chart,lang)+note+'</div>';
+ }
+
+ return {concept,example,chart,table,lang:langOf};
+
+ return {concept,example,chart,table};
+ })();
+
  const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const lang=()=>{try{return window.EBDA_I18N?.current?.()||"ar"}catch(_){return "ar"}};
  const str={
@@ -99,8 +208,40 @@ window.NTSS_EXPLAIN_PANEL=(function(){
    '<p class="explain-soon-title">'+esc(s.videoSoon)+'</p><p class="explain-soon-note">'+esc(s.videoSoonNote)+'</p></section>';
  }
 
+ function exampleBlock(example){
+  if(Array.isArray(example))return '<div class="explain-steps" dir="ltr">'+example.map(line=>'<p>'+esc(line)+'</p>').join("")+'</div>';
+  return '<div dir="ltr">'+esc(example)+'</div>';
+ }
+
+ function visuals(record,lang){
+  if(!record||!record.visual)return {concept:"",example:""};
+  const cfg=record.visual;
+  /* A lesson carries one or more concept figures: the second one exists when the
+   * lesson has a second core idea (chart types, storage layers, and so on). */
+  const figures=Array.isArray(cfg.figures)?cfg.figures:(cfg.concept?[cfg.concept]:[]);
+  return {concept:figures.map(figure=>VZ.concept(figure,lang)).join(""),example:VZ.example(cfg.example,lang)};
+ }
+
+ function fullEnCard(record){
+  const s=str.en,f=record.en.full;
+  const vz=visuals(record,"en");
+  /* The concept figure already draws the flow, so a chip row would repeat it. */
+  const flow=(f.flow||[]).length&&!vz.concept?('<div class="explain-flow" dir="ltr">'+f.flow.map((chip,i)=>(i?'<span class="explain-arrow" aria-hidden="true">→</span>':'')+'<span class="explain-chip">'+esc(chip)+'</span>').join("")+'</div>'):'';
+  const how=Array.isArray(f.how)
+   ?'<ul class="explain-points" dir="ltr">'+f.how.map(line=>'<li>'+esc(line)+'</li>').join("")+'</ul>'
+   :'<p class="explain-how" dir="ltr">'+esc(f.how)+'</p>';
+  return '<section class="explain-card" dir="ltr"><div class="eyebrow">'+esc(s.eyebrow)+'</div><h2>'+esc(s.title)+'</h2>'+
+   '<p class="explain-lead" dir="ltr">'+esc(f.idea)+'</p>'+flow+vz.concept+
+   '<h3 dir="ltr">'+esc(s.how)+'</h3>'+how+
+   '<div class="explain-example"><small>'+esc(s.example)+'</small>'+exampleBlock(f.example)+vz.example+'</div>'+
+   (f.remember?'<p class="explain-key" dir="ltr">'+esc(f.remember)+'</p>':'')+
+   (f.think?'<details class="explain-think" dir="ltr"><summary>'+esc(s.think)+': '+esc(f.think)+'</summary><p class="explain-think-answer" dir="ltr">'+esc(f.thinkAnswer)+'</p></details>':'')+
+   '</section>';
+ }
+
  function body(record){
   const s=text(),ar=record.ar||{},en=record.en||{};
+  if(lang()==="en"&&EN_MODE!=="arabic"&&en.full)return fullEnCard(record);
   if(lang()==="en"&&EN_MODE==="summary"){
    const rows=[];
    if(en.summary)rows.push('<p class="explain-lead" dir="ltr">'+esc(en.summary)+'</p>');
@@ -110,11 +251,13 @@ window.NTSS_EXPLAIN_PANEL=(function(){
    if(ar.think)rows.push('<details class="explain-think" dir="ltr"><summary>'+esc(s.think)+'</summary><div dir="rtl"><p>'+esc(ar.think)+'</p><p class="explain-think-answer">'+esc(ar.thinkAnswer)+'</p></div><small>'+esc(s.arabicNote)+'</small></details>');
    return '<section class="explain-card" dir="ltr"><div class="eyebrow">'+esc(s.eyebrow)+'</div><h2>'+esc(s.title)+'</h2>'+rows.join("")+'</section>';
   }
-  const flow=(ar.flow||[]).length?('<div class="explain-flow" dir="ltr">'+ar.flow.map((chip,i)=>(i?'<span class="explain-arrow" aria-hidden="true">→</span>':'')+'<span class="explain-chip">'+esc(chip)+'</span>').join("")+'</div>'):'';
+  const vz=visuals(record,"ar");
+  /* The concept figure already draws the flow, so a chip row would repeat it. */
+  const flow=(ar.flow||[]).length&&!vz.concept?('<div class="explain-flow" dir="ltr">'+ar.flow.map((chip,i)=>(i?'<span class="explain-arrow" aria-hidden="true">→</span>':'')+'<span class="explain-chip">'+esc(chip)+'</span>').join("")+'</div>'):'';
   return '<section class="explain-card" dir="rtl"><div class="eyebrow">'+esc(s.eyebrow)+'</div><h2>'+esc(s.title)+'</h2>'+
-   '<p class="explain-lead">'+esc(ar.idea)+'</p>'+flow+
+   '<p class="explain-lead">'+esc(ar.idea)+'</p>'+flow+vz.concept+
    '<h3>'+esc(s.how)+'</h3><p class="explain-how">'+esc(ar.how)+'</p>'+
-   '<div class="explain-example"><small>'+esc(s.example)+'</small><div dir="auto">'+esc(ar.example)+'</div></div>'+
+   '<div class="explain-example"><small>'+esc(s.example)+'</small><div dir="auto">'+esc(ar.example)+'</div>'+vz.example+'</div>'+
    (ar.think?'<details class="explain-think"><summary>'+esc(s.think)+': '+esc(ar.think)+'</summary><p>'+esc(ar.thinkAnswer)+'</p></details>':'')+
    '</section>';
  }
@@ -131,7 +274,9 @@ window.NTSS_EXPLAIN_PANEL=(function(){
  function render(g,u0,i0){
   const record=get(g,u0,i0);
   if(!record)return soonNotice();
-  const parts=[videoCard(record),body(record)];
+  /* The explanation comes first, the video card right after it: a student reads
+   * the idea before choosing to watch, and the lesson actions sit below both. */
+  const parts=[body(record),videoCard(record)];
   return parts.join("");
  }
 

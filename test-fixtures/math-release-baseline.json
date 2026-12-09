@@ -9,7 +9,7 @@
     "english-curriculum.js": "ca9b9b9f5eba7080876675b076236b6acd2258a6b503bd9a9d1fcc9f825b6f42",
     "physics-visual-lab.js": "ceedc1cb54ba75230722d52974cc1a26bcb757ee2a078ae86cd2cab3c099c856",
     "progress-map.js": "9b20adb2902c4382dffda6ce0c475eea64b3211ec2af36a4862a0ecf368054d5",
-    "app-main.js": "e9d02d3cc71f26c48631b455049e2a5caffc0beb85f6c2cd2e9b09f53b07069a",
+    "app-main.js": "dbaafccf7ece4491da5594ec2ee03074017095df6b92f3410fb2ec84b46275ee",
     "german-curriculum.js": "4c6c97eacd4b25074b8e62cee43ffafc4f5fb5bf9fb1eb1fafb9dae70d898c88",
     "math-curriculum.js": "abe01a4f6bc948aa5b96734545a2503515a6247400e73ab545f63a3963f185ad",
     "german-practice.js": "202500f32291fe19241e3498933249605d01347d78fa92ce5ab0cc3e3083a998",
@@ -26,7 +26,7 @@
     "economics-practice.js": "cfffb7c2e732711c153a5468ac6e65d1fad9b3a3f5d8fd6a57a873586f5c94e7",
     "arabic-curriculum.js": "a1b05e40b4335989d1e5751846f89636427a0b782e8cf89b3ad6def8c26a8ff5",
     "english-grammar-extensions.js": "0d97b694b94f395f44593f4e731b64eec435211ddddc37f001b5da7a1a7d8aca",
-    "i18n.js": "05f31ef43990040e10e5e57d1dc62c8e77423a60a3ebe2c6688b5d110ecf061d",
+    "i18n.js": "f9c9a7a3450b6831edcddf4a8b4dd389ce4ed4c69c4e0d7ec81f10e011fd6ad1",
     "unified-practice.js": "16f1fe67a6891ceb79214a46ec1ba39c3225d37e2e994de101eec5aa5f68335d",
     "physics-special-sims.js": "07de901201681d0f20272222bc75da8b38020e87057842b054ffd023a07c35ae",
     "gamified-questions.js": "df3c98a70578e8d768f3f7ff57f77d03ad0bb5fe4aaf3541fb823f6dfc4e936d",
@@ -78,7 +78,7 @@
     "theory-studio.js": "68705d9d7c1632d09e47f63655d05f47409069fbf56458771389b163bca23600",
     "missions-data.js": "e10218e77af4ce14f7dd148efddb1e0cbc812226481f3192ed9ced6ebf71ef3a",
     "performance-map.js": "491a202a22b6deb0209f6ec2106764bd8e05bf5b5bce595d8791f79dcc5f45b3",
-    "lesson-explain.js": "55bf7f4b2f573044d6a670c9b7a7acd9b638d05bcf2212a6095223deb45b77f7"
+    "lesson-explain.js": "4968ce32822034b945fb4305d32a29c2601f4f34732ea3a98ff83c61b4502690"
   },
   "baseMathSha256": "d4c6c6ac8f62283c8d948face8e324588c2fb3f0e2abf3f05b07465dc7862206"
 }
