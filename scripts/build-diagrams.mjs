@@ -42,17 +42,51 @@ const figures = [];
 const fig = (id, title, titleEn, domain, body, w = 640, h = 400) => figures.push({ id, title, titleEn, domain, w, h, body });
 
 /* ---------------- 1. computer systems ---------------- */
-fig("computer-systems", "مراحل تشغيل الحاسب", "How a computer runs a task", "fundamentals", defs(["t"]) + `
-${box(40, 40, 150, 70, "إدخال", "Input", { fill: C.cream })}
-${box(245, 40, 150, 70, "معالجة", "Processing", { fill: C.tur100 })}
-${box(450, 40, 150, 70, "تخزين", "Storage", { fill: C.white })}
-${box(245, 200, 150, 70, "إخراج", "Output", { fill: C.cream })}
-${ARROW(190, 75, 243, 75, { id: "t" })}${ARROW(395, 75, 448, 75, { id: "t" })}
-${ARROW(525, 110, 525, 235, { id: "t", bow: .12 })}${ARROW(395, 235, 200, 235, { id: "t" })}
-${ARROW(320, 200, 320, 112, { id: "t" })}
-${T(320, 150, "CPU + RAM", { a: "middle", c: C.ink3, mono: true, s: 11 })}
-${BI(320, 330, "كل مرحلة بتاخد وقت، والبيانات بتتنقل بينها", "Every stage takes time, and data moves between them", { c: C.ink3, s: 12 })}
+fig("computer-systems", "مراحل تشغيل الحاسب", "How a computer runs a task", "fundamentals", defs(["t", "k"]) + `
+${box(30, 150, 130, 70, "إدخال", "Input", { fill: C.cream })}
+${box(235, 140, 170, 90, "معالجة", "Processing", { fill: C.tur100 })}
+${box(450, 45, 160, 70, "تخزين", "Storage", { fill: C.white })}
+${box(450, 235, 160, 70, "إخراج", "Output", { fill: C.cream })}
+${R(250, 258, 140, 40, { fill: C.white, stroke: C.ink3, dash: "5 4", rx: 8 })}
+${T(320, 283, "CPU + RAM", { a: "middle", c: C.ink3, mono: true, s: 11 })}
+${LINE(320, 230, 320, 258, { stroke: C.ink3, sw: 1.4, dash: "4 4" })}
+${ARROW(160, 185, 233, 185, { id: "t" })}
+${ARROW(405, 160, 446, 95, { id: "t", bow: .06 })}
+${ARROW(405, 210, 446, 258, { id: "t", bow: -.06 })}
+${ARROW(450, 120, 412, 158, { id: "k", bow: .1 })}
+${BI(430, 138, "قراءة", "read", { s: 10, c: C.ink3, a: "start" })}
+${BI(430, 165, "كتابة", "write", { s: 10, c: C.ink3, a: "start" })}
+${BI(430, 205, "نتيجة", "result", { s: 10, c: C.ink3, a: "start" })}
+${BI(320, 352, "البيانات بتمشي في اتجاه واحد: إدخال ← معالجة ← تخزين ← إخراج", "Data moves one way: input → processing → storage → output", { c: C.ink3, s: 11.5 })}
+${BI(320, 374, "الرام مساحة شغل بتفضى لما الكهربا تقطع، والتخزين بيفضل", "RAM is a workspace that clears on power off; storage keeps what must survive", { c: C.ink3, s: 11.5 })}
 `);
+
+/* ---------------- 1b. derivative and tangent ---------------- */
+{
+  const px = (x) => 60 + (x + 1) * 67.5;
+  const py = (y) => 330 - y * 29;
+  const f = (x) => (x * x) / 4;
+  const df = (x) => x / 2;
+  const x0 = 3, y0 = f(x0), m = df(x0);
+  let pts = [];
+  for (let x = -1; x <= 6.001; x += 0.1) pts.push(`${px(x).toFixed(1)},${py(f(x)).toFixed(1)}`);
+  const tx1 = 1.5, tx2 = 4.5;
+  fig("derivative-tangent", "المشتقة والمماس", "The derivative as a tangent slope", "math", defs(["t", "g"]) + `
+${LINE(60, 330, 600, 330, { stroke: C.line })}
+${LINE(60, 330, 60, 60, { stroke: C.line })}
+<path d="M${pts.join(" L")}" fill="none" stroke="${C.tur}" stroke-width="3"/>
+<line x1="${px(tx1)}" y1="${py(y0 + m * (tx1 - x0))}" x2="${px(tx2)}" y2="${py(y0 + m * (tx2 - x0))}" stroke="${C.gold600}" stroke-width="3"/>
+${CIRC(px(x0), py(y0), 6, { fill: C.gold600, stroke: C.white, sw: 2 })}
+${LINE(px(x0), py(y0), px(x0 + 1), py(y0), { stroke: C.ink3, sw: 1.4, dash: "4 3" })}
+${LINE(px(x0 + 1), py(y0), px(x0 + 1), py(y0 + m), { stroke: C.ink3, sw: 1.4, dash: "4 3" })}
+${T(px(x0 + 1) + 6, py(y0) + 4, "run 1", { s: 10, c: C.ink3, mono: true })}
+${T(px(x0 + 1) + 6, py(y0 + m / 2) + 4, "rise 1.5", { s: 10, c: C.ink3, mono: true })}
+${T(px(x0) - 8, py(y0) - 12, "x = 3", { s: 11, c: C.ink, a: "end", mono: true })}
+${T(px(x0) + 12, py(y0) + 20, "slope f'(3) = 1.5", { s: 11.5, c: C.gold600, w: 800, mono: true })}
+${T(70, 78, "f(x) = x² / 4", { s: 12, c: C.teal, mono: true })}
+${BI(330, 372, "المماس بيلمس المنحنى عند نقطة واحدة، وميله هو المشتقة عند النقطة دي", "The tangent touches the curve at one point, and its slope is the derivative there", { c: C.ink3, s: 11.5 })}
+`);
+}
 
 /* ---------------- 2. cpu and memory ---------------- */
 fig("cpu-memory", "المعالج والذاكرة", "CPU and memory", "fundamentals", defs(["t"]) + `

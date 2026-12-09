@@ -13,7 +13,7 @@ database lessons, which is the repetition the master prompt asks to remove.
 ## What this branch adds
 
 - 19 distinct proposed visuals instead of one template.
-- 22 bilingual diagrams and 10 interactive engines, with 5 reference lessons built end to end
+- 23 bilingual diagrams and 10 interactive engines, with 5 reference lessons built end to end
   (16 lessons already have a matching sample; the rest are planned for stage 4).
 
 | Proposed visual | Lessons it would cover | Sample built? |

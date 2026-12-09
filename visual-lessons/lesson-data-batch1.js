@@ -323,15 +323,15 @@
       scenes: [
         {
           id: "slope",
-          diagram: "math-operations",
-          title: { en: "Rate of change at a point", ar: "معدل التغيّر عند نقطة" },
+          diagram: "derivative-tangent",
+          title: { en: "The tangent gives the slope at one point", ar: "المماس بيدي الميل عند نقطة" },
           caption: {
-            en: "f'(x) is the slope of the tangent at x: positive means the function rises as x grows.",
-            ar: "f'(x) هو ميل المماس عند x: موجب معناه إن الدالة بتزيد لما x يزيد.",
+            en: "At x = 3 the curve f(x) = x²/4 has slope 1.5: one step right, 1.5 steps up.",
+            ar: "عند x = 3 المنحنى f(x) = x²/4 ميله 1.5: خطوة لليمين تقابلها 1.5 خطوة لفوق.",
           },
           body: [
-            { en: "The derivative turns a curve into a number at each point, which is what a program can act on.", ar: "المشتقة بتحوّل المنحنى لرقم عند كل نقطة، وده اللي البرنامج يقدر يتصرف عليه." },
-            { en: "A function that is not smooth has no derivative at the kink; that is why loss functions are chosen smooth.", ar: "الدالة اللي مش ناعمة مفيهاش مشتقة عند الكسر، وعشان كده دوال الخطأ بتتختار ناعمة." },
+            { en: "The tangent touches the curve at exactly one point, so its slope is the rate of change right there — not an average over an interval.", ar: "المماس بيلمس المنحنى في نقطة واحدة بس، فميله هو معدل التغيّر عند النقطة دي، مش متوسط على فترة." },
+            { en: "The same slope can be read from the triangle: rise ÷ run = 1.5 ÷ 1 = 1.5, which matches f'(x) = x/2 at x = 3.", ar: "نفس الميل بيتقرأ من المثلث: الطلوع ÷ المسافة = 1.5 ÷ 1 = 1.5، وده نفس f'(x) = x/2 عند x = 3." },
           ],
           keyline: { en: "The sign of the slope says which way to move; the size says how far it is worth moving.", ar: "إشارة الميل بتقول تتحرك فين، وحجمه بيقول يستاهل تتحرك قد إيه." },
           source: "OpenStax <i>Calculus Volume 1</i>, §3.1 (Defining the derivative)",

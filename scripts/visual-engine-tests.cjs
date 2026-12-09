@@ -109,7 +109,8 @@ ok("full load is blamed on load, not memory", M.monitorModel({ load: 1, leakMinu
 
 /* ---------- diagram library ---------- */
 const MAN = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "assets", "diagrams", "manifest.json"), "utf8"));
-ok("manifest lists 22 diagrams", MAN.count === 22, MAN.count);
+ok("manifest lists 23 diagrams", MAN.count === 23, MAN.count);
+ok("every manifest figure file exists", MAN.diagrams.every((d) => fs.existsSync(path.join("assets/diagrams", d.id + ".svg"))), MAN.diagrams.length);
 let badSvg = 0, noLang = 0, big = 0;
 for (const d of MAN.diagrams) {
   const file = path.join(__dirname, "..", d.file);

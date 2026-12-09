@@ -12,7 +12,7 @@ visual-engine/svg.js         dependency-free SVG builders
 visual-engine/core.js        scene runtime: register / mount / pause / destroy, reduced motion
 visual-engine/narration.js   browser speech with real word-boundary highlighting
 visual-engine/sims/*.js      ten interactive engines
-assets/diagrams/*.svg        22 bilingual concept diagrams + manifest.json
+assets/diagrams/*.svg        23 bilingual concept diagrams + manifest.json
 visual-lessons/              the five reference lessons (data, shell, page)
 scripts/build-diagrams.mjs   regenerates the diagram library
 scripts/visual-engine-tests.cjs   52 accuracy and asset checks
@@ -72,7 +72,7 @@ Nothing is a framework: 5 scripts, ~1,400 lines total, no runtime dependency, no
 
 ## Diagram library
 
-`assets/diagrams/manifest.json` lists 22 figures with a stable id, title in both languages, domain and
+`assets/diagrams/manifest.json` lists 23 figures with a stable id, title in both languages, domain and
 viewBox. Each SVG carries bilingual `<text data-lang="ar|en">` nodes, so the page switches language
 with CSS instead of shipping two files. The SVGs are inlined by `fetch` + `DOMParser` (no `<img>`, so
 the labels stay selectable and screen-readable) and total 152 KB for all 22.

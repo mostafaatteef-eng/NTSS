@@ -34,7 +34,7 @@
   const ORD = ["الأول", "التاني", "التالت", "الرابع", "الخامس", "السادس", "السابع", "الثامن"];
   const CNT = ["واحد", "اتنين", "تلاتة", "أربعة", "خمسة", "ستة", "سبعة", "تمانية"];
   const sceneLabel = (i, total) => state.lang === "ar"
-    ? "المشهد " + (ORD[i] || i + 1) + " من " + (CNT[total - 1] || total)
+    ? "المشهد " + (ORD[i - 1] || i) + " من " + (CNT[total - 1] || total)
     : "Scene " + i + " of " + total;
   const footer = '<footer class="vl-lesson" style="padding-top:0"><p class="vl-note">' +
     t({ en: "EBDA Learning · visual learning system preview. Built in batches; nothing here is published on the live site until the merge is approved.",
