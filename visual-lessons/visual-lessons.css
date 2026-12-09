@@ -23,7 +23,9 @@ body.vl{background:var(--c-surface-2)}
 .vl-stage__canvas > div{width:100%}
 @media (max-width:720px){
   .vl-stage{min-height:0}
-  .vl-stage__canvas{padding:var(--sp-3)}
+  /* A 340px floor on a phone left the diagram floating in dead space;
+     the canvas now hugs whatever the scene draws. */
+  .vl-stage__canvas{padding:var(--sp-3);min-height:0}
   .vl-title{font-size:clamp(1.7rem,7vw,2.2rem)}
   .vl-nav{position:sticky;bottom:0;background:var(--c-surface-2);padding-bottom:var(--sp-3)}
 }

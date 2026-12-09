@@ -197,7 +197,10 @@ body.vl{
 .vl-code__badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:var(--fs-2xs);font-weight:var(--fw-black);letter-spacing:.08em;text-transform:uppercase;color:var(--c-caution);background:var(--c-caution-100);border-radius:var(--r-xs);padding:3px 8px}
 
 /* ---------- Readouts (variables, counters, metrics) ---------- */
-.vl-readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:var(--sp-2);width:100%;max-width:620px;margin-inline:auto}
+/* Grid and flex children default to their min-content width, which let four
+   readout cards force the whole sim wider than a phone screen. */
+.vl-sim>*{min-width:0}
+.vl-readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(104px,100%),1fr));gap:var(--sp-2);width:100%;max-width:620px;min-width:0;margin-inline:auto}
 .vl-readout{
   display:flex;flex-direction:column;gap:2px;min-width:0;
   padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);
