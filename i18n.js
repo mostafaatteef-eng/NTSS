@@ -1,4 +1,5 @@
-/* EBDA Learning interface language: Arabic by default for students, English on demand.
+/* EBDA Learning interface language: English by default for students, Arabic on demand
+ * through the header switch (the Arabic explanation and Arabic interface stay available).
  * The choice is stored only in this browser (localStorage); nothing leaves the device. */
 window.EBDA_I18N=(function(){
  "use strict";
@@ -250,7 +251,7 @@ window.EBDA_I18N=(function(){
   if(lang)return lang;
   let stored=null;
   try{stored=localStorage.getItem(KEY)}catch(e){}
-  lang=stored==="en"?"en":"ar";
+  lang=stored==="ar"?"ar":"en";
   return lang;
  }
  function t(key){

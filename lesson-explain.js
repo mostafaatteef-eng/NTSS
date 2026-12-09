@@ -154,7 +154,9 @@ window.NTSS_EXPLAIN_PANEL=(function(){
  function render(g,u0,i0){
   const record=get(g,u0,i0);
   if(!record)return soonNotice();
-  const parts=[videoCard(record),body(record)];
+  /* The explanation comes first, the video card right after it: a student reads
+   * the idea before choosing to watch, and the lesson actions sit below both. */
+  const parts=[body(record),videoCard(record)];
   return parts.join("");
  }
 
