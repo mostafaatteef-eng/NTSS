@@ -271,14 +271,42 @@ window.NTSS_EXPLAIN_PANEL=(function(){
 
  /* Render the explanation block for a lesson. Always returns markup: covered lessons
   * get the content, the rest get the "under preparation" notice. */
+ const scenes=new Map();
+ let loadPromise=null,utterance=null;
+ function stopAudio(){if(utterance){window.speechSynthesis?.cancel();utterance=null}}
+ function loadScience(){if(window.NTSS_SCIENCE_VISUAL)return Promise.resolve();if(!loadPromise)loadPromise=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="science-visuals.js?v=20261210-visual2";script.onload=resolve;script.onerror=()=>{loadPromise=null;script.remove();reject(Error("Visual load failed"))};document.head.append(script)});return loadPromise}
  function render(g,u0,i0){
-  const record=get(g,u0,i0);
-  if(!record)return soonNotice();
-  /* The explanation comes first, the video card right after it: a student reads
-   * the idea before choosing to watch, and the lesson actions sit below both. */
-  const parts=[body(record),videoCard(record)];
-  return parts.join("");
+  const record=get(g,u0,i0);if(!record)return soonNotice();
+  const key=g+":"+u0+":"+i0;
+  return '<section class="ntss-visual-studio" data-studio-key="'+esc(key)+'" dir="'+(lang()==="ar"?"rtl":"ltr")+'"></section>';
  }
+ function studio(host){
+  if(host.dataset.ready)return;host.dataset.ready="1";
+  const key=host.dataset.studioKey,r=window.NTSS_EXPLAIN[key];if(!r)return;
+  const ar=lang()==="ar",tr=(a,e)=>ar?a:e,locale=ar?"ar":"en",f=ar?r.ar:(r.en.full||r.en);
+  const v=visuals(r,locale),list=[tr("الفكرة","Idea"),tr("كيف يعمل؟","How it works"),tr("مثال","Example"),tr("استكشف","Explore"),tr("تذكّر","Remember")];
+  let scene=Math.max(0,Math.min(4,scenes.get(key)||0));
+  const arr=x=>Array.isArray(x)?x:[x||""];
+  function show(){
+   stopAudio();scenes.set(key,scene);
+   const lines=[arr(f.idea||f.summary),arr(f.how||f.concept),arr(f.example),[tr("غيّر المدخلات أو تتبع الشكل، ثم انتقل إلى التطبيق.","Change the inputs or trace the diagram, then continue to practice.")],arr(f.remember||f.key||f.thinkAnswer)][scene];
+   const figure=scene===2?v.example:v.concept;
+   host.innerHTML='<header class="nvs-header"><span class="eyebrow">'+tr("التعلّم البصري","VISUAL LEARNING")+'</span><span class="nvs-count">'+(scene+1)+' / 5</span></header><nav class="nvs-steps" aria-label="'+tr("مشاهد الشرح","Explanation scenes")+'">'+list.map((x,i)=>'<button type="button" data-scene="'+i+'" '+(i===scene?'aria-current="step"':'')+'>'+esc(x)+'</button>').join("")+'</nav><div class="nvs-grid"><div class="nvs-visual">'+figure+'</div><div class="nvs-copy"><h2>'+esc(list[scene])+'</h2>'+lines.map(x=>'<p dir="auto">'+esc(x)+'</p>').join("")+'<button type="button" class="btn light nvs-audio">'+tr("استمع للشرح","Listen")+'</button></div></div><footer class="nvs-footer"><button type="button" class="btn light nvs-prev" '+(scene===0?'disabled':'')+'>'+tr("السابق","Previous")+'</button><button type="button" class="btn teal nvs-next" '+(scene===4?'disabled':'')+'>'+tr("التالي","Next")+'</button></footer><details class="nvs-resources"><summary>'+tr("الشرح الكامل والمراجع","Full explanation and resources")+'</summary></details>';
+   const visual=host.querySelector(".nvs-visual"),sceneAtLoad=scene;
+   if(scene===0||scene===1||scene===3)loadScience().then(()=>{if(!host.isConnected||scene!==sceneAtLoad||!visual.isConnected)return;const target=document.createElement("div");if(window.NTSS_SCIENCE_VISUAL?.mount(key,target,locale))visual.replaceChildren(target)}).catch(()=>{});
+   host.querySelectorAll("[data-scene]").forEach(b=>b.onclick=()=>{scene=Number(b.dataset.scene);show()});
+   host.querySelector(".nvs-prev").onclick=()=>{if(scene>0){scene--;show()}};
+   host.querySelector(".nvs-next").onclick=()=>{if(scene<4){scene++;show()}};
+   const audio=host.querySelector(".nvs-audio");if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)audio.disabled=true;
+   audio.onclick=()=>{if(utterance){stopAudio();audio.textContent=tr("استمع للشرح","Listen");return}const u=new SpeechSynthesisUtterance(lines.join(" "));utterance=u;u.lang=ar?"ar-EG":"en-US";u.onend=u.onerror=()=>{if(utterance===u){utterance=null;audio.textContent=tr("استمع للشرح","Listen")}};audio.textContent=tr("إيقاف","Stop");window.speechSynthesis.speak(u)};
+   const extra=host.querySelector(".nvs-resources");extra.ontoggle=()=>{if(extra.open&&!extra.dataset.loaded){extra.dataset.loaded="1";extra.insertAdjacentHTML("beforeend",body(r)+(r.video?.youtubeId?videoCard(r):""));window.NTSS_EVENTS?.mount(extra)}};
+  }
+  show();
+ }
+ window.addEventListener("pagehide",stopAudio);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAudio()});
+ const observer=new MutationObserver(()=>{if(utterance&&!document.querySelector(".ntss-visual-studio"))stopAudio();document.querySelectorAll(".ntss-visual-studio:not([data-ready])").forEach(studio)});
+ observer.observe(document.documentElement,{childList:true,subtree:true});
 
  function mount(root){
   const nodes=root?root.querySelectorAll("[data-video-id]"):[];
