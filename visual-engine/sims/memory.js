@@ -22,7 +22,7 @@
   ];
 
   E.register("memory", function (host, api) {
-    const W = 760, H = 300;
+    const W = 760;
     let step = 1;
 
     const root = document.createElement("div");
@@ -43,6 +43,10 @@
 
     function draw() {
       const st = STATES[step];
+      /* The figure is only as tall as the rows it draws. A fixed 300-unit box
+         left the bottom third of the stage empty on a phone. */
+      const rows = Math.max(Object.keys(st.names).length, st.objects.length, 1);
+      const H = 80 + (rows - 1) * 70 + 46;
       /* the line the trace is currently on: 0 before the program starts */
       const active = step === 0 ? -1 : step - 1;
       code.innerHTML = LINES.map((ln, i) =>
