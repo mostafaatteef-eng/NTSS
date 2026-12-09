@@ -9,10 +9,12 @@
  */
 window.NTSS_EXPLAIN_PANEL=(function(){
  "use strict";
- /* English interface mode. "summary" shows the English summary blocks and keeps the
-  * think question in Arabic (the source content has no English version of it).
-  * Change to "arabic" to show the Arabic explanation under both interface languages. */
- const EN_MODE="summary";
+ /* English interface mode. "full" shows the complete English explanation (idea, flow,
+  * how it works, worked example, key point and the think question in English) whenever
+  * the lesson has one in the content source, and falls back to the short English
+  * summary blocks when it does not. "summary" forces the summary blocks. "arabic"
+  * shows the Arabic explanation under both interface languages. */
+ const EN_MODE="full";
  const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const lang=()=>{try{return window.EBDA_I18N?.current?.()||"ar"}catch(_){return "ar"}};
  const str={
@@ -99,8 +101,21 @@ window.NTSS_EXPLAIN_PANEL=(function(){
    '<p class="explain-soon-title">'+esc(s.videoSoon)+'</p><p class="explain-soon-note">'+esc(s.videoSoonNote)+'</p></section>';
  }
 
+ function fullEnCard(record){
+  const s=str.en,f=record.en.full;
+  const flow=(f.flow||[]).length?('<div class="explain-flow" dir="ltr">'+f.flow.map((chip,i)=>(i?'<span class="explain-arrow" aria-hidden="true">→</span>':'')+'<span class="explain-chip">'+esc(chip)+'</span>').join("")+'</div>'):'';
+  return '<section class="explain-card" dir="ltr"><div class="eyebrow">'+esc(s.eyebrow)+'</div><h2>'+esc(s.title)+'</h2>'+
+   '<p class="explain-lead" dir="ltr">'+esc(f.idea)+'</p>'+flow+
+   '<h3 dir="ltr">'+esc(s.how)+'</h3><p class="explain-how" dir="ltr">'+esc(f.how)+'</p>'+
+   '<div class="explain-example"><small>'+esc(s.example)+'</small><div dir="ltr">'+esc(f.example)+'</div></div>'+
+   (f.remember?'<p class="explain-key" dir="ltr">'+esc(f.remember)+'</p>':'')+
+   (f.think?'<details class="explain-think" dir="ltr"><summary>'+esc(s.think)+': '+esc(f.think)+'</summary><p class="explain-think-answer" dir="ltr">'+esc(f.thinkAnswer)+'</p></details>':'')+
+   '</section>';
+ }
+
  function body(record){
   const s=text(),ar=record.ar||{},en=record.en||{};
+  if(lang()==="en"&&EN_MODE!=="arabic"&&en.full)return fullEnCard(record);
   if(lang()==="en"&&EN_MODE==="summary"){
    const rows=[];
    if(en.summary)rows.push('<p class="explain-lead" dir="ltr">'+esc(en.summary)+'</p>');
