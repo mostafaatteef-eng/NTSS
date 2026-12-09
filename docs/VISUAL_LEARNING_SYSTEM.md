@@ -129,3 +129,18 @@ no voice for the language, the button reports that instead of pretending to play
   `ai-explain.js` to scene specs and keeps the current figures as a fallback per lesson.
 - No video layer and no scene-level audio files; narration is device speech.
 - Normalisation is a table scene, not a step-by-step migration of rows.
+
+## Generalisation batches
+
+The user approved the five reference lessons on 10 Dec 2026, and generalisation runs in batches of
+ten lessons. Each batch closes with a desktop and a mobile screenshot per changed lesson and a short
+report.
+
+| Batch | Lessons | Scenes | Files |
+|---|---|---|---|
+| 1 | 10 (`1:0:0`, `1:0:4`, `1:0:6`, `1:0:7`, `1:1:2`, `1:1:3`, `1:1:4`, `2:0:1`, `2:0:5`, `3:0:0`) | 21 | `visual-lessons/lesson-data-batch1.js` |
+
+Batch 1 is diagram-led: every scene uses a figure whose own labels and numbers carry the idea, so the
+scene text can name what is on screen without repeating a number the figure already computed. Lessons
+that need an interaction the current ten engines do not cover wait for batch 2, where the engine is
+built for them rather than reused from another domain.

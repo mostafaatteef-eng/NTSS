@@ -105,6 +105,11 @@ body.vl{
   align-content:center;
 }
 .vl-stage__canvas--plain{background:var(--c-surface)}
+/* A static figure is as tall as it is: no reserved dead space around it. */
+.vl-stage__canvas--figure{
+  min-height:0;padding:clamp(var(--sp-3),1.6vw,var(--sp-4));align-content:center;
+}
+.vl-stage__canvas--figure svg{max-height:min(58vh,520px)}
 .vl-stage__foot{
   display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
   padding:var(--sp-3) var(--sp-4);border-top:1px solid var(--c-line);background:var(--c-surface);

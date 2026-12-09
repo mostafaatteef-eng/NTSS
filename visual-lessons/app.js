@@ -37,8 +37,8 @@
     ? "المشهد " + (ORD[i] || i + 1) + " من " + (CNT[total - 1] || total)
     : "Scene " + i + " of " + total;
   const footer = '<footer class="vl-lesson" style="padding-top:0"><p class="vl-note">' +
-    t({ en: "EBDA Learning · visual learning system preview. Five reference lessons; nothing here is published on the live site until the merge is approved.",
-        ar: "EBDA Learning · معاينة نظام التعلّم البصري. خمسة دروس مرجعية، ومفيش حاجة هنا منشورة على الموقع الحي قبل اعتماد الدمج." }) +
+    t({ en: "EBDA Learning · visual learning system preview. Built in batches; nothing here is published on the live site until the merge is approved.",
+        ar: "EBDA Learning · معاينة نظام التعلّم البصري. بيتبني على دفعات، ومفيش حاجة هنا منشورة على الموقع الحي قبل اعتماد الدمج." }) +
     "</p></footer>";
 
   /* ---------- gallery ---------- */
@@ -47,8 +47,8 @@
     app.innerHTML =
       '<header class="vl-lesson__head"><div><span class="vl-eyebrow" data-lang="en">Visual learning system · reference lessons</span>' +
       '<span class="vl-eyebrow" data-lang="ar">نظام التعلّم البصري · دروس مرجعية</span>' +
-      '<h1 class="vl-title" data-lang="en">Five reference lessons, one visual language</h1>' +
-      '<h1 class="vl-title" data-lang="ar">خمسة دروس مرجعية بلغة بصرية واحدة</h1>' +
+      '<h1 class="vl-title" data-lang="en">' + D.lessons.length + ' lessons, one visual language</h1>' +
+      '<h1 class="vl-title" data-lang="ar">' + D.lessons.length + ' درس بلغة بصرية واحدة</h1>' +
       '<p class="vl-subtitle" data-lang="en">Each lesson explains one idea per scene: a large correct visual, a short explanation, one interaction, then the next scene.</p>' +
       '<p class="vl-subtitle" data-lang="ar">كل درس بيشرح فكرة واحدة في كل مشهد: رسم كبير صحيح، شرح قصير، تفاعل واحد، وبعدها المشهد اللي بعده.</p></div></header>' +
       '<div class="vl-gallery">' +
@@ -120,7 +120,7 @@
             '<div class="vl-explain" id="scene-body">' + scene.body.map((p) => "<p>" + t(p) + "</p>").join("") + "</div>" +
             (scene.keyline ? '<div class="vl-keyline" style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg><span>' + t(scene.keyline) + "</span></div>" : "") +
           "</div>" +
-          (scene.source ? '<div class="vl-card vl-card--flat"><span class="vl-card__label">' + t({ en: "Source", ar: "المصدر" }) + '</span><p class="vl-note">' + scene.source + "</p></div>" : "") +
+          (scene.source ? '<div class="vl-card vl-card--flat"><span class="vl-card__label">' + t({ en: "Source", ar: "المصدر" }) + '</span><p class="vl-note" dir="ltr" style="text-align:start">' + scene.source + "</p></div>" : "") +
         "</aside>" +
       "</div>" +
       '<nav class="vl-nav">' +
@@ -175,17 +175,17 @@
     stepsEl.innerHTML = "";
 
     if (scene.custom && window.VL_CUSTOM && window.VL_CUSTOM[scene.custom]) {
-      canvas.classList.add("vl-stage__canvas--plain");
+      canvas.classList.add("vl-stage__canvas--plain", "vl-stage__canvas--figure");
       canvas.innerHTML = window.VL_CUSTOM[scene.custom](state.lang);
       applyLang();
       return;
     }
     if (scene.diagram && !scene.sim) {
-      canvas.classList.add("vl-stage__canvas--plain");
+      canvas.classList.add("vl-stage__canvas--plain", "vl-stage__canvas--figure");
       loadDiagram(canvas, scene.diagram);
       return;
     }
-    canvas.classList.remove("vl-stage__canvas--plain");
+    canvas.classList.remove("vl-stage__canvas--plain", "vl-stage__canvas--figure");
     const host = document.createElement("div");
     host.style.cssText = "width:100%;display:grid;place-items:center";
     canvas.innerHTML = "";
