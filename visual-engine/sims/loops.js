@@ -13,6 +13,7 @@
   TRACE.push({ i: null, total, phase: "done" });
 
   E.register("loops", function (host, api) {
+    const L = (ar, en) => (api.lang === "ar" ? ar : en);
     const W = 720, H = 352;
     let k = 0;
 
@@ -74,8 +75,8 @@
       /* exit condition */
       const exit = st.phase === "done";
       svg.appendChild(S.rect(440, 210, 230, 92, { rx: 16, fill: exit ? "var(--c-positive-100)" : "var(--c-surface)", stroke: exit ? "var(--c-positive)" : "var(--c-line-strong)", "stroke-width": exit ? 2 : 1.5 }));
-      svg.appendChild(S.biText("في عنصر تالي في range(1,5)؟", "another item in range(1,5)?", { x: 460, y: 240, "font-size": 11, "font-weight": 700, fill: "var(--c-ink-3)" }));
-      svg.appendChild(S.text(exit ? "no → exit" : "yes → next", { x: 460, y: 276, "font-size": 18, "font-weight": 900, fill: exit ? "var(--c-positive)" : "var(--c-ink)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.biText("فيه عنصر تالي؟", "another item in range(1,5)?", { x: 460, y: 240, "font-size": 11, "font-weight": 700, fill: "var(--c-ink-3)" }));
+      svg.appendChild(S.text(exit ? L("لأ → اخرج", "no → exit") : L("أيوه → كمّل", "yes → next"), { x: 460, y: 276, "font-size": 18, "font-weight": 900, fill: exit ? "var(--c-positive)" : "var(--c-ink)", "font-family": "var(--font-mono)" }));
 
       svg.appendChild(S.arrow(440, 254, cx + 40, cy + 40, { stroke: "var(--c-ink-3)", dash: "5 5", bow: -0.12 }));
 
@@ -90,10 +91,10 @@
         d.innerHTML = "<small>" + l + "</small><b>" + v + "</b>";
         readouts.appendChild(d);
       };
-      add("iteration", st.phase === "init" ? "0" : st.phase === "done" ? String(VALUES.length) : String(k));
+      add(L("الدورة", "iteration"), st.phase === "init" ? "0" : st.phase === "done" ? String(VALUES.length) : String(k));
       add("i", st.i === null ? "—" : st.i);
       add("total", st.total, exit ? "ok" : "");
-      add("finished", exit ? "True" : "False");
+      add(L("خلصت", "finished"), exit ? "True" : "False");
 
       const ar = st.phase === "init" ? "قبل الحلقة: total = 0. مفيش أي دورة لسه."
         : st.phase === "done" ? "خلص الـ range بعد ٤ دورات، فالحلقة قفلت وtotal = 10."

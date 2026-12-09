@@ -33,13 +33,15 @@
 
   /* Bilingual label: one text node per language, shown by [data-lang] on <html>. */
   function text(str, attrs) {
-    const a = Object.assign({ "font-size": 14, "font-weight": 600, fill: "currentColor" }, attrs || {});
+    const a = Object.assign({ "font-size": 14, "font-weight": 600, fill: "currentColor", direction: "ltr" }, attrs || {});
     const node = el("text", a, [document.createTextNode(str)]);
     return node;
   }
   function biText(ar, en, attrs) {
     const g = el("g", null);
-    g.appendChild(text(ar, Object.assign({ "data-lang": "ar", direction: "rtl" }, attrs || {})));
+    /* direction stays ltr so a label always grows rightwards from x in both languages;
+       bidi still shapes and orders the Arabic run correctly inside the element. */
+    g.appendChild(text(ar, Object.assign({ "data-lang": "ar", direction: "ltr" }, attrs || {})));
     g.appendChild(text(en, Object.assign({ "data-lang": "en", direction: "ltr" }, attrs || {})));
     return g;
   }

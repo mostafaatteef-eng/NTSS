@@ -22,7 +22,7 @@
       '<div class="vl-field"><div class="vl-field__top"><label for="fx-load">' + L("حمل الطلبات (load)", "request load") + '</label><output id="fx-lo">45%</output></div><input class="vl-range" id="fx-load" type="range" min="0" max="100" step="1" value="45"></div>' +
       '<div class="vl-field"><label>' + L("ذاكرة بتتسرب", "memory leak") + '</label><div class="vl-chips" id="fx-leak"><button class="vl-chip" data-leak="0" aria-pressed="true">' + L("مفيش", "none") + '</button><button class="vl-chip" data-leak="20" aria-pressed="false">' + L("٢٠ دقيقة", "20 minutes") + '</button></div></div>';
     const note = document.createElement("p");
-    note.className = "vl-note";
+    note.className = "vl-formula";
     note.textContent = L(
       "نموذج تعليمي بافتراضات مكتوبة: CPU = 25 + 55×load، الذاكرة = 35 + 20×load + 2.2×دقائق التسريب، زمن الاستجابة = 80 + 260×load² + 11×دقائق التسريب مللي ثانية، ونسبة الأخطاء بتبدأ لما الذاكرة تعدّي 85%.",
       "Teaching model with stated assumptions: CPU = 25 + 55×load, memory = 35 + 20×load + 2.2×leak minutes, latency = 80 + 260×load² + 11×leak minutes ms, and the error rate starts once memory passes 85%."
@@ -93,11 +93,15 @@
       const causeAr = { none: "مفيش مشكلة", memory: "السبب الجذري: تسريب ذاكرة", cpu: "السبب الجذري: ضغط على المعالج", load: "السبب الجذري: حمل عالي" }[m.cause];
       const causeEn = { none: "no fault", memory: "root cause: memory leak", cpu: "root cause: CPU saturation", load: "root cause: high load" }[m.cause];
       const boxY = 236;
-      svg.appendChild(S.rect(486, boxY, 240, 74, { rx: 12, fill: m.cause === "none" ? "var(--c-positive-100)" : "var(--c-caution-100)", stroke: m.cause === "none" ? "var(--c-positive)" : "var(--c-caution)" }));
+      svg.appendChild(S.rect(486, boxY, 240, 86, { rx: 12, fill: m.cause === "none" ? "var(--c-positive-100)" : "var(--c-caution-100)", stroke: m.cause === "none" ? "var(--c-positive)" : "var(--c-caution)" }));
       svg.appendChild(S.biText("العَرَض", "symptom", { x: 500, y: boxY + 22, "font-size": 9.5, "font-weight": 900, fill: "var(--c-ink-3)", "letter-spacing": .5 }));
       svg.appendChild(S.text("latency " + m.latency + " ms", { x: 500, y: boxY + 40, "font-size": 11, "font-weight": 800, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
-      svg.appendChild(S.biText("السبب", "cause", { x: 500, y: boxY + 58, "font-size": 9.5, "font-weight": 900, fill: "var(--c-ink-3)", "letter-spacing": .5 }));
-      svg.appendChild(S.text(m.cause === "none" ? "—" : m.cause, { x: 560, y: boxY + 58, "font-size": 11, "font-weight": 800, fill: m.cause === "none" ? "var(--c-positive)" : "var(--c-caution)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.biText("السبب", "cause", { x: 500, y: boxY + 60, "font-size": 9.5, "font-weight": 900, fill: "var(--c-ink-3)", "letter-spacing": .5 }));
+      const causeShort = L(
+        { none: "مفيش عطل", memory: "تسريب ذاكرة", cpu: "المعالج مشغول", load: "حمل عالي" }[m.cause],
+        { none: "no fault", memory: "memory leak", cpu: "CPU saturation", load: "high load" }[m.cause]
+      );
+      svg.appendChild(S.text(causeShort, { x: 500, y: boxY + 76, "font-size": 11, "font-weight": 800, fill: m.cause === "none" ? "var(--c-positive)" : "var(--c-caution)", "font-family": "var(--font-mono)" }));
 
       /* pipeline of the AI system */
       const steps = ["sensor", "collect", "model", "alert"];

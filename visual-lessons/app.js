@@ -28,6 +28,18 @@
     document.querySelectorAll("[data-lang-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.langBtn === state.lang)));
   }
   const t = (obj) => (obj && (obj[state.lang] || obj.en || obj.ar)) || "";
+  /* Arabic copy next to Latin digits reorders in bidi; isolate every number. */
+  /* Arabic scene counter is written in words: mixed Arabic+digits reorders in bidi
+     (the "٤ من ١" bug), words have no direction ambiguity at all. */
+  const ORD = ["الأول", "التاني", "التالت", "الرابع", "الخامس", "السادس", "السابع", "الثامن"];
+  const CNT = ["واحد", "اتنين", "تلاتة", "أربعة", "خمسة", "ستة", "سبعة", "تمانية"];
+  const sceneLabel = (i, total) => state.lang === "ar"
+    ? "المشهد " + (ORD[i] || i + 1) + " من " + (CNT[total - 1] || total)
+    : "Scene " + i + " of " + total;
+  const footer = '<footer class="vl-lesson" style="padding-top:0"><p class="vl-note">' +
+    t({ en: "EBDA Learning · visual learning system preview. Five reference lessons; nothing here is published on the live site until the merge is approved.",
+        ar: "EBDA Learning · معاينة نظام التعلّم البصري. خمسة دروس مرجعية، ومفيش حاجة هنا منشورة على الموقع الحي قبل اعتماد الدمج." }) +
+    "</p></footer>";
 
   /* ---------- gallery ---------- */
   function renderGallery() {
@@ -44,10 +56,10 @@
         '<a class="vl-tile" href="?lesson=' + encodeURIComponent(l.id) + "&lang=" + state.lang + '">' +
           '<div class="vl-tile__art"><b>' + (l.mark || "∑") + "</b></div>" +
           "<div><h3>" + t(l.title) + "</h3><p>" + t(l.subtitle) + "</p></div>" +
-          '<div class="vl-tile__meta"><span class="vl-tag">' + l.scenes.length + (state.lang === "ar" ? " مشاهد" : " scenes") + "</span>" +
+          '<div class="vl-tile__meta"><span class="vl-tag" dir="ltr">' + l.scenes.length + (state.lang === "ar" ? " مشاهد" : " scenes") + "</span>" +
           '<span class="vl-tag">' + t(l.domain) + "</span></div></a>"
       ).join("") +
-      "</div>";
+      "</div>" + footer;
     applyLang();
   }
 
@@ -95,7 +107,7 @@
         "</section>" +
         '<aside class="vl-rail">' +
           '<div class="vl-card vl-card--tint">' +
-            '<span class="vl-card__label">' + t({ en: "Scene " + (state.sceneIndex + 1) + " of " + lesson.scenes.length, ar: "المشهد " + (state.sceneIndex + 1) + " من " + lesson.scenes.length }) + "</span>" +
+            '<span class="vl-card__label">' + sceneLabel(state.sceneIndex + 1, lesson.scenes.length) + "</span>" +
             '<h2 class="vl-scene-title" id="scene-title">' + t(scene.title) + "</h2>" +
             '<p class="vl-explain" id="scene-caption">' + t(scene.caption || scene.lead) + "</p>" +
             '<div class="vl-listen" style="margin-top:12px">' +
@@ -113,11 +125,12 @@
       "</div>" +
       '<nav class="vl-nav">' +
         '<button class="vl-btn" id="prev-scene" type="button">' + t({ en: "Back", ar: "رجوع" }) + "</button>" +
-        '<span class="vl-nav__pos">' + (state.sceneIndex + 1) + " / " + lesson.scenes.length + "</span>" +
+        '<span class="vl-nav__pos" dir="ltr">' + (state.sceneIndex + 1) + " / " + lesson.scenes.length + "</span>" +
         '<span class="vl-nav__spacer"></span>' +
         '<a class="vl-btn vl-btn--ghost" href="?lang=' + state.lang + '">' + t({ en: "All lessons", ar: "كل الدروس" }) + "</a>" +
         '<button class="vl-btn vl-btn--primary" id="next-scene" type="button">' + t({ en: "Next scene", ar: "المشهد التالي" }) + "</button>" +
       "</nav>" +
+      footer +
       '<div class="vl-source"><span>' + t({ en: "Lesson", ar: "الدرس" }) + ": " + t(lesson.title) + " · " + t(lesson.grade) + "</span>" +
       "<span>" + t({ en: "Curriculum reference", ar: "المرجع في المنهج" }) + ": " + t(lesson.curriculum) + "</span>" +
       "<span>" + t({ en: "Visuals in this lesson", ar: "الرسومات في الدرس" }) + ": " + lesson.scenes.filter((s) => s.sim || s.diagram).length + "</span></div>";
