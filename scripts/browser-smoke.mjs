@@ -17,12 +17,20 @@ await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
 const address=server.address(),url="http://127.0.0.1:"+address.port+"/";
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 {
- // Arabic RTL is the default student UI; assert it before forcing English for the copy checks below.
- const arPage=await browser.newPage({viewport:{width:1440,height:900}});
+ // English is the default student UI, and Arabic stays available behind the header
+ // language switch: both are asserted here before the English copy checks below.
+ const defaultPage=await browser.newPage({viewport:{width:1440,height:900}});
+ await defaultPage.goto(url,{waitUntil:"load"});await defaultPage.waitForSelector("#app");
+ if(await defaultPage.evaluate(()=>document.documentElement.dir)!=="ltr")throw Error("English LTR is not the default student UI");
+ if(!await defaultPage.evaluate(()=>document.documentElement.lang==="en"))throw Error("English document language missing");
+ await defaultPage.close();
+ const arContext=await browser.newContext({viewport:{width:1440,height:900}});
+ await arContext.addInitScript(()=>{try{localStorage.setItem("ebda-lang","ar")}catch(_){}});
+ const arPage=await arContext.newPage();
  await arPage.goto(url,{waitUntil:"load"});await arPage.waitForSelector("#app");
- if(await arPage.evaluate(()=>document.documentElement.dir)!=="rtl")throw Error("Arabic RTL is not the default student UI");
+ if(await arPage.evaluate(()=>document.documentElement.dir)!=="rtl")throw Error("Arabic RTL is not available behind the language switch");
  if(!await arPage.evaluate(()=>document.documentElement.lang==="ar"))throw Error("Arabic document language missing");
- await arPage.close();
+ await arPage.close();await arContext.close();
 }
 const enContext=await browser.newContext({viewport:{width:1440,height:900}});
 await enContext.addInitScript(()=>{try{localStorage.setItem("ebda-lang","en")}catch(_){}});
