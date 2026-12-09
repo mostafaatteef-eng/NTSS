@@ -77,8 +77,6 @@
         svg.appendChild(S.rect(400, y - 24, 180, 48, { rx: 12, fill: isNew ? "var(--c-gold-100)" : "var(--c-turquoise-100)", stroke: isNew ? "var(--c-gold-600)" : "var(--c-turquoise)" }));
         svg.appendChild(S.text(String(v), { x: 490, y: y + 8, "text-anchor": "middle", "font-size": 22, "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
         svg.appendChild(S.text("int", { x: 660, y: y + 5, "font-size": 11, "font-weight": 700, fill: "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
-        const arrow = S.arrow(400, y, 220, y, { stroke: "var(--c-teal)", width: 2 });
-        svg.appendChild(arrow);
       });
 
       /* name → object arrows */

@@ -196,9 +196,9 @@ body.vl{
 .vl-code__badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:var(--fs-2xs);font-weight:var(--fw-black);letter-spacing:.08em;text-transform:uppercase;color:var(--c-caution);background:var(--c-caution-100);border-radius:var(--r-xs);padding:3px 8px}
 
 /* ---------- Readouts (variables, counters, metrics) ---------- */
-.vl-readouts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.vl-readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:var(--sp-2);width:100%;max-width:620px;margin-inline:auto}
 .vl-readout{
-  display:flex;flex-direction:column;gap:2px;min-width:96px;
+  display:flex;flex-direction:column;gap:2px;min-width:0;
   padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);
   background:var(--c-surface-3);border:1px solid var(--c-line);
 }
@@ -253,6 +253,14 @@ body.vl{
 }
 [dir="rtl"] .vl-flip{transform:scaleX(-1)}
 
+@media (max-width:640px){
+  .vl-brand small{display:none}
+  .vl-brand b{font-size:.95rem}
+  .vl-brand img{height:28px}
+  .vl-brand__badge{display:none}
+  .vl-top{gap:var(--sp-2)}
+  .vl-top .vl-seg button{padding:0 var(--sp-2)}
+}
 @media (prefers-reduced-motion:reduce){
   .vl *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
