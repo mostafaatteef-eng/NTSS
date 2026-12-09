@@ -19,8 +19,12 @@ test('JavaScript modules and extracted application entrypoint parse',()=>{
 test('CSP restricts plugins, framing and forms without breaking current inline UI',()=>{
  const page=read('index.html');
  assert.match(page,/<meta http-equiv="Content-Security-Policy"/);
- for(const directive of ["object-src 'none'","frame-src 'none'","base-uri 'none'","form-action 'none'","worker-src 'self'"])
+ for(const directive of ["object-src 'none'","base-uri 'none'","form-action 'none'","worker-src 'self'"])
   assert.ok(page.includes(directive),directive);
+ // The only frame allowed is the lesson video, from the privacy-preserving YouTube host.
+ assert.ok(page.includes("frame-src https://www.youtube-nocookie.com"),"frame-src must pin the lesson video host");
+ assert.doesNotMatch(page,/frame-src[^;]*[*]/,"frame-src must not use a wildcard");
+ assert.ok(page.includes("img-src 'self' data: https://i.ytimg.com;"),"img-src may only add the video thumbnail host");
  assert.match(page,/src="coding-labs\.js\?v=20261122-round2"/);
 });
 

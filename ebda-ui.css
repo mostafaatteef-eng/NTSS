@@ -771,3 +771,41 @@ html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"
 .practice-language-bar .btn{min-height:44px;padding:8px 18px}
 .practice-focus__counter bdi,.ntss-quest-position{unicode-bidi:isolate;direction:ltr}
 .practice-focus .practice-question[dir=auto],.practice-focus .choice span[dir=auto]{unicode-bidi:plaintext;text-align:start}
+
+/* Lesson explanation — the merged EBDA AI Academy content now opens every lesson,
+   before the experiment and the 50 questions. Lessons still in production show the
+   same block with an "under preparation" notice instead of an empty box. */
+.explain-card,.explain-video{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  padding:clamp(16px,3vw,26px);margin:0 0 16px;box-shadow:var(--shadow);
+}
+.explain-card h2{font-size:clamp(19px,2.4vw,24px);margin:6px 0 10px}
+.explain-card h3{font-size:16px;margin:18px 0 6px;color:var(--teald)}
+.explain-lead{font-size:17px;line-height:1.95;margin:0 0 14px}
+.explain-how{color:#33474f;line-height:1.9;margin:0}
+.explain-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 8px}
+.explain-chip{background:var(--cream);border:1px solid #f0e2bd;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:650;color:#6b5a20}
+.explain-arrow{color:var(--muted);font-size:13px}
+.explain-example{margin:16px 0 0;border-inline-start:3px solid var(--teal);background:#f4fbfa;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8}
+.explain-example small{display:block;color:var(--teald);font-weight:700;letter-spacing:.6px;font-size:11px;margin-bottom:4px;text-transform:uppercase}
+.explain-think{margin:14px 0 0;border:1px dashed #cfdcd8;border-radius:12px;padding:10px 14px}
+.explain-think summary{cursor:pointer;font-weight:650}
+.explain-think p{margin:8px 0 0;color:#33474f;line-height:1.8}
+.explain-video .eyebrow{margin-bottom:8px}
+.explain-poster{position:relative;display:block;width:100%;border:0;padding:0;background:#0e2a28;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:16/9}
+.explain-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.explain-play{position:absolute;inset:0}
+.explain-play::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgb(255 255 255 / 88%);box-shadow:0 6px 18px rgb(0 0 0 / 22%)}
+.explain-play::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-44%,-50%);border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #116962}
+.explain-duration{position:absolute;inset-inline-end:10px;bottom:10px;background:rgb(0 0 0 / 72%);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:650}
+.explain-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block}
+.explain-video.is-soon,.explain-card--soon{border-style:dashed;background:#fbfdfc}
+.explain-soon-title{margin:0 0 4px;font-weight:700;color:#6b5a20}
+.explain-soon-note{margin:0;color:var(--muted);font-size:14px;line-height:1.85}
+@media (max-width:600px){
+  .explain-lead{font-size:16px}
+  .explain-play::before{width:52px;height:52px}
+  .explain-play::after{border-width:9px 0 9px 15px}
+}
+.explain-think-answer{color:#33474f}
+.explain-think small{display:block;margin-top:6px;color:var(--muted);font-size:12px}

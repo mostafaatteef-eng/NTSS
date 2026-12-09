@@ -78,7 +78,7 @@ function session(g,u,i,n=0){
  '<b>Learning outcomes:</b><ul>'+p.outcomes.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
  '<b>Performance indicators:</b><ul>'+p.kpis.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
  '<p class="muted">This is a proposed session alignment to unit indicators, not a certified official assessment.</p></details>';
- const discover=window.EBDA_THEORY.advanced(g,u,i,guide,p,name);
+ const discover=(window.NTSS_EXPLAIN_PANEL?window.NTSS_EXPLAIN_PANEL.render(g,u,i):"")+window.EBDA_THEORY.advanced(g,u,i,guide,p,name);
  const extraCode=window.EBDA_CODE_TESTS.panel(g,u,i);
  const experiment=(p.engine==="python"||p.engine==="sql"?program(d):calculated(d))+
  '<details class="lab-support"><summary>Check the result with a calculation</summary><div class="lab-support__body">'+evidence+'</div></details>'+
@@ -98,7 +98,7 @@ function session(g,u,i,n=0){
  return '<div class="eyebrow">YEAR '+g+' · UNIT '+(u+1)+' · SESSION '+(i+1)+'</div>'+
  (selected===0?'':'<h2 class="advanced-lesson-title">'+esc(name)+'</h2>')+
  '<p class="advanced-lesson-intro">'+esc([
- "Start with one clear idea. Predict what you will observe.",
+ "Read the explanation first, then predict what you will observe.",
  "Try the experiment. Run code or change values and compare the results.",
  "Solve three quick puzzles, then explore the visual explanation.",
  "Check your understanding with one short question.",
