@@ -1,0 +1,260 @@
+/* EBDA Visual Lessons — scene shell.
+ *
+ * One scene is on screen at a time. The shell owns: language, scene navigation,
+ * the narration button, the step controls of the active visual, and the diagram
+ * loader. The visual itself is owned by a registered sim or by a static SVG.
+ */
+(function () {
+  "use strict";
+  const D = window.VL_LESSONS;
+  const params = new URLSearchParams(location.search);
+  const state = {
+    lessonId: params.get("lesson") || "",
+    sceneIndex: Number(params.get("scene") || 1) - 1,
+    lang: params.get("lang") || D.defaultLang || "en",
+    sim: null,
+    clock: null,
+  };
+  const $ = (s, r) => (r || document).querySelector(s);
+
+  /* ---------- language ---------- */
+  function applyLang() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    document.body.classList.toggle("is-ar", state.lang === "ar");
+    document.querySelectorAll("[data-lang]").forEach((n) => {
+      n.style.display = n.dataset.lang === state.lang ? "" : "none";
+    });
+    document.querySelectorAll("[data-lang-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.langBtn === state.lang)));
+  }
+  const t = (obj) => (obj && (obj[state.lang] || obj.en || obj.ar)) || "";
+
+  /* ---------- gallery ---------- */
+  function renderGallery() {
+    const app = $("#app");
+    app.innerHTML =
+      '<header class="vl-lesson__head"><div><span class="vl-eyebrow" data-lang="en">Visual learning system · reference lessons</span>' +
+      '<span class="vl-eyebrow" data-lang="ar">نظام التعلّم البصري · دروس مرجعية</span>' +
+      '<h1 class="vl-title" data-lang="en">Five reference lessons, one visual language</h1>' +
+      '<h1 class="vl-title" data-lang="ar">خمسة دروس مرجعية بلغة بصرية واحدة</h1>' +
+      '<p class="vl-subtitle" data-lang="en">Each lesson explains one idea per scene: a large correct visual, a short explanation, one interaction, then the next scene.</p>' +
+      '<p class="vl-subtitle" data-lang="ar">كل درس بيشرح فكرة واحدة في كل مشهد: رسم كبير صحيح، شرح قصير، تفاعل واحد، وبعدها المشهد اللي بعده.</p></div></header>' +
+      '<div class="vl-gallery">' +
+      D.lessons.map((l) =>
+        '<a class="vl-tile" href="?lesson=' + encodeURIComponent(l.id) + "&lang=" + state.lang + '">' +
+          '<div class="vl-tile__art"><b>' + (l.mark || "∑") + "</b></div>" +
+          "<div><h3>" + t(l.title) + "</h3><p>" + t(l.subtitle) + "</p></div>" +
+          '<div class="vl-tile__meta"><span class="vl-tag">' + l.scenes.length + (state.lang === "ar" ? " مشاهد" : " scenes") + "</span>" +
+          '<span class="vl-tag">' + t(l.domain) + "</span></div></a>"
+      ).join("") +
+      "</div>";
+    applyLang();
+  }
+
+  /* ---------- diagrams ---------- */
+  async function loadDiagram(host, id) {
+    try {
+      const res = await fetch("../assets/diagrams/" + id + ".svg");
+      if (!res.ok) throw new Error(res.status);
+      const text = await res.text();
+      const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+      const svg = doc.documentElement;
+      svg.removeAttribute("width");
+      svg.removeAttribute("height");
+      svg.classList.add("vl-figure");
+      host.innerHTML = "";
+      host.appendChild(document.importNode(svg, true));
+      applyLang();
+    } catch (e) {
+      host.innerHTML = '<p class="vl-empty">Diagram unavailable: ' + id + "</p>";
+    }
+  }
+
+  /* ---------- lesson ---------- */
+  function renderLesson() {
+    const lesson = D.lessons.find((l) => l.id === state.lessonId);
+    if (!lesson) { renderGallery(); return; }
+    const scene = lesson.scenes[state.sceneIndex];
+    if (!scene) { state.sceneIndex = 0; renderLesson(); return; }
+
+    const app = $("#app");
+    app.innerHTML =
+      '<div class="vl-progress" role="progressbar" aria-label="' + t({ en: "Lesson progress", ar: "تقدم الدرس" }) + '" aria-valuemin="1" aria-valuemax="' + lesson.scenes.length + '" aria-valuenow="' + (state.sceneIndex + 1) + '">' +
+      lesson.scenes.map((_, i) => '<span class="vl-progress__seg" data-state="' + (i < state.sceneIndex ? "done" : i === state.sceneIndex ? "on" : "") + '"></span>').join("") +
+      "</div>" +
+      '<header class="vl-lesson__head">' +
+        '<div style="min-width:0"><span class="vl-eyebrow">' + t(lesson.domain) + " · " + t(lesson.grade) + "</span>" +
+        '<h1 class="vl-title">' + t(lesson.title) + "</h1></div>" +
+      "</header>" +
+      '<div class="vl-body">' +
+        '<section class="vl-stage" aria-live="polite">' +
+          '<div class="vl-stage__bar"><span class="vl-stage__label">' + t(scene.stageLabel || { en: "Visual", ar: "الرسم" }) + "</span>" +
+            '<span class="vl-steps" id="scene-steps"></span></div>' +
+          '<div class="vl-stage__canvas" id="scene-canvas"></div>' +
+          '<div class="vl-stage__foot" id="scene-foot"></div>' +
+        "</section>" +
+        '<aside class="vl-rail">' +
+          '<div class="vl-card vl-card--tint">' +
+            '<span class="vl-card__label">' + t({ en: "Scene " + (state.sceneIndex + 1) + " of " + lesson.scenes.length, ar: "المشهد " + (state.sceneIndex + 1) + " من " + lesson.scenes.length }) + "</span>" +
+            '<h2 class="vl-scene-title" id="scene-title">' + t(scene.title) + "</h2>" +
+            '<p class="vl-explain" id="scene-caption">' + t(scene.caption || scene.lead) + "</p>" +
+            '<div class="vl-listen" style="margin-top:12px">' +
+              '<button class="vl-btn vl-btn--sm" id="listen" type="button"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>' + t({ en: "Listen", ar: "استماع" }) + "</button>" +
+              '<span class="vl-listen__note" id="listen-note">' + t({ en: "Browser voice, word highlight follows the speech.", ar: "صوت المتصفح، والتظليل بيتحرك مع النطق." }) + "</span>" +
+            "</div>" +
+          "</div>" +
+          '<div class="vl-card">' +
+            '<span class="vl-card__label">' + t({ en: "What to notice", ar: "خد بالك من إيه" }) + "</span>" +
+            '<div class="vl-explain" id="scene-body">' + scene.body.map((p) => "<p>" + t(p) + "</p>").join("") + "</div>" +
+            (scene.keyline ? '<div class="vl-keyline" style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg><span>' + t(scene.keyline) + "</span></div>" : "") +
+          "</div>" +
+          (scene.source ? '<div class="vl-card vl-card--flat"><span class="vl-card__label">' + t({ en: "Source", ar: "المصدر" }) + '</span><p class="vl-note">' + scene.source + "</p></div>" : "") +
+        "</aside>" +
+      "</div>" +
+      '<nav class="vl-nav">' +
+        '<button class="vl-btn" id="prev-scene" type="button">' + t({ en: "Back", ar: "رجوع" }) + "</button>" +
+        '<span class="vl-nav__pos">' + (state.sceneIndex + 1) + " / " + lesson.scenes.length + "</span>" +
+        '<span class="vl-nav__spacer"></span>' +
+        '<a class="vl-btn vl-btn--ghost" href="?lang=' + state.lang + '">' + t({ en: "All lessons", ar: "كل الدروس" }) + "</a>" +
+        '<button class="vl-btn vl-btn--primary" id="next-scene" type="button">' + t({ en: "Next scene", ar: "المشهد التالي" }) + "</button>" +
+      "</nav>" +
+      '<div class="vl-source"><span>' + t({ en: "Lesson", ar: "الدرس" }) + ": " + t(lesson.title) + " · " + t(lesson.grade) + "</span>" +
+      "<span>" + t({ en: "Curriculum reference", ar: "المرجع في المنهج" }) + ": " + t(lesson.curriculum) + "</span>" +
+      "<span>" + t({ en: "Visuals in this lesson", ar: "الرسومات في الدرس" }) + ": " + lesson.scenes.filter((s) => s.sim || s.diagram).length + "</span></div>";
+
+    applyLang();
+    mountScene(lesson, scene);
+
+    $("#prev-scene").onclick = () => go(state.sceneIndex - 1);
+    $("#next-scene").onclick = () => go(state.sceneIndex + 1);
+    $("#listen").onclick = () => listen(scene);
+    document.onkeydown = (e) => {
+      if (e.target.matches("input, select, textarea")) return;
+      if (e.key === "ArrowRight" && state.lang === "en") go(state.sceneIndex + 1);
+      if (e.key === "ArrowLeft" && state.lang === "en") go(state.sceneIndex - 1);
+    };
+    const url = new URL(location.href);
+    url.searchParams.set("lesson", lesson.id);
+    url.searchParams.set("scene", String(state.sceneIndex + 1));
+    url.searchParams.set("lang", state.lang);
+    history.replaceState(null, "", url);
+  }
+
+  function go(i) {
+    const lesson = D.lessons.find((l) => l.id === state.lessonId);
+    if (!lesson) return;
+    if (i < 0 || i >= lesson.scenes.length) return;
+    stopClock();
+    window.VL.engine.unmount();
+    window.VL.narration.stop();
+    state.sceneIndex = i;
+    renderLesson();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function stopClock() { if (state.clock) { state.clock.pause(); state.clock = null; } }
+
+  function mountScene(lesson, scene) {
+    const canvas = $("#scene-canvas");
+    const foot = $("#scene-foot");
+    const stepsEl = $("#scene-steps");
+    foot.innerHTML = "";
+    stepsEl.innerHTML = "";
+
+    if (scene.custom && window.VL_CUSTOM && window.VL_CUSTOM[scene.custom]) {
+      canvas.classList.add("vl-stage__canvas--plain");
+      canvas.innerHTML = window.VL_CUSTOM[scene.custom](state.lang);
+      applyLang();
+      return;
+    }
+    if (scene.diagram && !scene.sim) {
+      canvas.classList.add("vl-stage__canvas--plain");
+      loadDiagram(canvas, scene.diagram);
+      return;
+    }
+    canvas.classList.remove("vl-stage__canvas--plain");
+    const host = document.createElement("div");
+    host.style.cssText = "width:100%;display:grid;place-items:center";
+    canvas.innerHTML = "";
+    canvas.appendChild(host);
+
+    state.sim = window.VL.engine.mount(host, { sim: scene.sim }, {
+      lang: state.lang,
+      onCaption: (ar, en) => {
+        const el = $("#scene-caption");
+        if (el) el.textContent = state.lang === "ar" ? ar : en;
+      },
+      onAnnounce: () => {},
+    });
+
+    if (!state.sim) return;
+    const canStep = typeof state.sim.step === "function";
+    if (!canStep) return;
+
+    foot.innerHTML =
+      '<button class="vl-btn vl-btn--sm" id="sim-back" type="button">' + t({ en: "Step back", ar: "خطوة للخلف" }) + "</button>" +
+      '<button class="vl-btn vl-btn--sm vl-btn--primary" id="sim-step" type="button">' + t({ en: "Step", ar: "خطوة" }) + "</button>" +
+      '<button class="vl-btn vl-btn--sm" id="sim-play" type="button">' + t({ en: "Play", ar: "تشغيل" }) + "</button>" +
+      '<button class="vl-btn vl-btn--sm vl-btn--ghost" id="sim-reset" type="button">' + t({ en: "Reset", ar: "إعادة" }) + "</button>";
+
+    const sync = () => {
+      const b = $("#sim-back"), s = $("#sim-step");
+      if (b) b.disabled = state.sim.canBack === false;
+      if (s) s.disabled = state.sim.canStep === false;
+    };
+    $("#sim-back").onclick = () => { stopClock(); state.sim.back && state.sim.back(); sync(); };
+    $("#sim-step").onclick = () => { stopClock(); state.sim.step(); sync(); };
+    $("#sim-reset").onclick = () => { stopClock(); state.sim.reset && state.sim.reset(); sync(); };
+    $("#sim-play").onclick = (e) => {
+      if (state.clock && state.clock.running) { stopClock(); e.target.textContent = t({ en: "Play", ar: "تشغيل" }); return; }
+      e.target.textContent = t({ en: "Pause", ar: "إيقاف" });
+      state.clock = window.VL.engine.createClock(() => {
+        if (!state.sim || state.sim.canStep === false) { stopClock(); const b = $("#sim-play"); if (b) b.textContent = t({ en: "Play", ar: "تشغيل" }); return; }
+        state.sim.step(); sync();
+      }, 900);
+      state.clock.start();
+    };
+    sync();
+  }
+
+  /* ---------- narration ---------- */
+  function listen(scene) {
+    const btn = $("#listen");
+    const note = $("#listen-note");
+    if (window.VL.narration.speaking) { window.VL.narration.stop(); btn.setAttribute("aria-pressed", "false"); return; }
+    if (!window.VL.narration.supported()) { note.textContent = t({ en: "This browser has no speech voice.", ar: "المتصفح ده مفيش فيه صوت نطق." }); return; }
+    const text = t(scene.caption || scene.lead) + " " + scene.body.map((p) => t(p)).join(" ");
+    const el = $("#scene-caption");
+    const words = text.split(/\s+/).filter(Boolean);
+    el.innerHTML = words.map((w) => '<span class="w">' + w.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + "</span>").join(" ");
+    const spans = el.querySelectorAll(".w");
+    btn.setAttribute("aria-pressed", "true");
+    window.VL.narration.speak(text, {
+      lang: state.lang,
+      onWord: (i) => {
+        spans.forEach((s, k) => { s.dataset.speak = k === i ? "1" : "0"; });
+      },
+      onEnd: () => {
+        btn.setAttribute("aria-pressed", "false");
+        spans.forEach((s) => { s.dataset.speak = "0"; });
+        el.textContent = t(scene.caption || scene.lead);
+      },
+    });
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    document.querySelectorAll("[data-lang-btn]").forEach((b) => {
+      b.onclick = () => {
+        state.lang = b.dataset.langBtn;
+        window.VL.narration.stop();
+        window.VL.engine.unmount();
+        if (state.lessonId) renderLesson(); else renderGallery();
+      };
+    });
+    if (state.lessonId) renderLesson(); else renderGallery();
+    applyLang();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

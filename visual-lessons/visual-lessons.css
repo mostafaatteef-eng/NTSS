@@ -1,0 +1,29 @@
+/* EBDA Visual Lessons — page-level styles (tokens + components do the rest). */
+@font-face{font-family:"Cairo";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/cairo-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/cairo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
+body.vl{background:var(--c-surface-2)}
+.vl-lesson{padding-top:clamp(var(--sp-5),2vw,var(--sp-7))}
+.vl-brand__badge{font-size:var(--fs-2xs);font-weight:var(--fw-black);letter-spacing:var(--ls-eyebrow);color:var(--c-teal);background:var(--c-turquoise-100);border-radius:var(--r-pill);padding:4px 10px}
+
+/* gallery hero */
+.vl-hero{padding:clamp(var(--sp-6),4vw,var(--sp-10)) 0 var(--sp-6)}
+.vl-hero h1{max-width:22ch}
+.vl-hero p{max-width:64ch;color:var(--c-ink-3);margin-top:var(--sp-3);font-size:var(--fs-body-lg)}
+.vl-hero__meta{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-4)}
+
+/* diagram inside a stage */
+.vl-stage__canvas .diagram{width:100%;height:auto;max-height:min(60vh,520px)}
+.vl-stage__canvas .diagram text{font-family:var(--font-ui)}
+
+/* tile art crops the diagram to its top-left region for a thumbnail */
+
+
+/* custom scenes fill the stage */
+.vl-stage__canvas > div{width:100%}
+@media (max-width:720px){
+  .vl-stage{min-height:0}
+  .vl-stage__canvas{padding:var(--sp-3)}
+  .vl-title{font-size:clamp(1.7rem,7vw,2.2rem)}
+  .vl-nav{position:sticky;bottom:0;background:var(--c-surface-2);padding-bottom:var(--sp-3)}
+}

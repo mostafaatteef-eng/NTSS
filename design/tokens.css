@@ -1,0 +1,120 @@
+/* EBDA Learning — Visual Learning Design Tokens
+ * Single source of truth for colour, type, space, radius, elevation and motion.
+ * No component may hard-code a raw value; use a token.
+ * School identity palette is fixed by the school brand; the scale steps are derived.
+ */
+:root{
+  /* ---- Brand palette (official) ---- */
+  --c-turquoise:#1CA29A;
+  --c-teal:#116B65;
+  --c-gold:#FFD700;
+  --c-cream:#FFEAAF;
+  --c-beige:#CBC0A3;
+  --c-white:#FFFFFF;
+  --c-ink:#172E2C;
+  --c-paper:#F5F8F7;
+
+  /* ---- Derived neutrals (from ink, for surfaces and text) ---- */
+  --c-ink-2:#2A4744;      /* secondary text on light */
+  --c-ink-3:#4C6864;      /* muted text, captions (contrast-checked on tint) */
+  --c-line:#DDE7E3;       /* hairlines, dividers */
+  --c-line-strong:#BCCEC9;/* control borders */
+  --c-surface:#FFFFFF;
+  --c-surface-2:#F5F8F7;  /* app background */
+  --c-surface-3:#EDF4F2;  /* inset panels, table headers */
+  --c-overlay:#0C2B29;    /* scrim behind modal scenes */
+
+  /* ---- Derived brand steps (contrast-checked on white) ---- */
+  --c-turquoise-600:#178C85;  /* hover / pressed */
+  --c-turquoise-100:#DFF3F1;  /* tint fill */
+  --c-teal-900:#0B4A46;       /* deep headings on tint */
+  --c-gold-600:#D9B800;       /* gold on white text-safe for icons only */
+  --c-gold-100:#FFF6CC;
+  --c-cream-200:#FFF3D1;
+
+  /* ---- Semantic / scientific accents (never colour-only; always paired) ---- */
+  --c-positive:#1B8A5A;   /* correct, converged, pass */
+  --c-positive-100:#E4F5EC;
+  --c-caution:#B7791F;    /* warning, boundary */
+  --c-caution-100:#FDF3E3;
+  --c-critical:#B4372F;   /* error, rejected, diverged */
+  --c-critical-100:#FBEAE8;
+  --c-focus:#116B65;
+  --c-code-bg:#12211F;
+  --c-code-ink:#EAF6F3;
+
+  /* ---- Data-viz series (categorical, colour-blind safe order) ---- */
+  --v-1:#1CA29A;  /* series A — primary */
+  --v-2:#2F5F9E;  /* series B — blue */
+  --v-3:#B7791F;  /* series C — amber */
+  --v-4:#7A4B8E;  /* series D — violet */
+  --v-5:#4C7A57;  /* series E — green */
+  --v-6:#A5432F;  /* series F — clay */
+  --v-grid:#E3ECE9;
+  --v-axis:#8CA5A1;
+
+  /* ---- Type ---- */
+  --font-ui:"Cairo","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --fs-display:clamp(2.1rem,4.4vw,3.4rem);   /* lesson title */
+  --fs-h1:clamp(1.6rem,2.9vw,2.25rem);       /* scene title */
+  --fs-h2:clamp(1.25rem,1.9vw,1.5rem);
+  --fs-h3:1.0625rem;
+  --fs-body:1rem;
+  --fs-body-lg:1.0625rem;
+  --fs-sm:0.875rem;
+  --fs-xs:0.75rem;
+  --fs-2xs:0.6875rem;
+  --lh-tight:1.2;
+  --lh-title:1.32;
+  --lh-body:1.7;
+  --lh-code:1.65;
+  --fw-regular:400;
+  --fw-medium:600;
+  --fw-bold:700;
+  --fw-black:900;
+  --ls-title:-0.015em;
+  --ls-eyebrow:0.14em;
+
+  /* ---- Space (4px base, 8px rhythm) ---- */
+  --sp-1:0.25rem; --sp-2:0.5rem;  --sp-3:0.75rem; --sp-4:1rem;
+  --sp-5:1.25rem; --sp-6:1.5rem;  --sp-7:2rem;    --sp-8:2.5rem;
+  --sp-9:3rem;    --sp-10:4rem;   --sp-11:5rem;
+
+  /* ---- Radius ---- */
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
+
+  /* ---- Elevation (restrained: two levels only) ---- */
+  --e-1:0 1px 2px rgba(23,46,44,.06), 0 8px 24px rgba(23,46,44,.05);
+  --e-2:0 18px 48px rgba(23,46,44,.12);
+  --e-focus:0 0 0 3px rgba(28,162,154,.35);
+
+  /* ---- Motion ---- */
+  --d-fast:120ms; --d-base:200ms; --d-slow:420ms; --d-draw:900ms;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-inout:cubic-bezier(.4,0,.2,1);
+
+  /* ---- Layout ---- */
+  --lesson-max:1320px;
+  --visual-ratio:68%;      /* desktop: visual share of the lesson column */
+  --rail-w:264px;
+  --tap:44px;              /* minimum touch target */
+
+  /* ---- Z ---- */
+  --z-scene:1; --z-sticky:20; --z-overlay:60;
+}
+
+/* Dark surfaces inside scenes (industrial monitoring, code panels) */
+.on-dark{
+  --c-surface:#0E1F1D; --c-surface-2:#122926; --c-surface-3:#17332F;
+  --c-ink:#F1F7F5; --c-ink-2:#CFE0DC; --c-ink-3:#9DB5B1;
+  --c-line:#21403C; --c-line-strong:#2E534E;
+}
+
+@media (prefers-contrast:more){
+  :root{--c-ink-3:#3F5854;--c-line:#A9BFBA;--c-line-strong:#7E9A95}
+}
+
+@media (prefers-reduced-motion:reduce){
+  :root{--d-fast:0ms;--d-base:0ms;--d-slow:0ms;--d-draw:0ms}
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#116B65">
+<meta name="description" content="EBDA Learning visual lessons — five reference lessons in the visual learning system.">
+<title>EBDA Learning · Visual lessons</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23116B65'/%3E%3Ctext x='50' y='68' font-size='48' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EEB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../design/tokens.css">
+<link rel="stylesheet" href="../design/components.css">
+<link rel="stylesheet" href="visual-lessons.css">
+</head>
+<body class="vl">
+<header class="vl-top">
+  <a class="vl-brand" href="../index.html">
+    <img src="../ntss-logo.png" alt="National Technical Science Schools">
+    <span><b>EBDA Learning</b><small>VISUAL LESSONS</small></span>
+  </a>
+  <span class="vl-brand__badge">PREVIEW</span>
+  <span class="vl-top__spacer"></span>
+  <div class="vl-seg" role="group" aria-label="Language">
+    <button type="button" data-lang-btn="ar" aria-pressed="false">عربي</button>
+    <button type="button" data-lang-btn="en" aria-pressed="true">English</button>
+  </div>
+</header>
+<main class="vl-lesson" id="app"></main>
+<footer class="vl-lesson" style="padding-top:0">
+  <p class="vl-note">EBDA Learning · visual learning system preview. Five reference lessons; nothing here is published on the live site until the merge is approved.</p>
+</footer>
+
+<script defer src="../visual-engine/math.js"></script>
+<script defer src="../visual-engine/svg.js"></script>
+<script defer src="../visual-engine/core.js"></script>
+<script defer src="../visual-engine/narration.js"></script>
+<script defer src="../visual-engine/sims/memory.js"></script>
+<script defer src="../visual-engine/sims/flow.js"></script>
+<script defer src="../visual-engine/sims/loops.js"></script>
+<script defer src="../visual-engine/sims/stats.js"></script>
+<script defer src="../visual-engine/sims/er.js"></script>
+<script defer src="../visual-engine/sims/sql.js"></script>
+<script defer src="../visual-engine/sims/vectors.js"></script>
+<script defer src="../visual-engine/sims/gradient.js"></script>
+<script defer src="../visual-engine/sims/factory.js"></script>
+<script defer src="custom.js"></script>
+<script defer src="lesson-data.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+/* Sim: gradient descent on f(w) = (w - 3)^2.
+ * Every point is a real Euler step computed in visual-engine/math.js. The verdict
+ * (converging / oscillating / diverging) comes from the numbers, not from styling. */
+(function () {
+  "use strict";
+  const S = window.VL.svg, E = window.VL.engine, M = window.VL.math;
+
+  const RATES = [0.05, 0.1, 0.9, 1.0, 1.05];
+  E.register("gradient", function (host, api) {
+    const L = (ar, en) => (api.lang === "ar" ? ar : en);
+    const W = 720, H = 380;
+    let lr = 0.1, k = 0;
+    const run = () => M.gradientDescent({ w0: -2, target: 3, lr, steps: 24 });
+
+    const root = document.createElement("div");
+    root.style.cssText = "width:100%;display:grid;gap:12px";
+    const chips = document.createElement("div");
+    chips.className = "vl-chips"; chips.style.justifyContent = "center";
+    chips.innerHTML = RATES.map((r) => '<button class="vl-chip" data-lr="' + r + '" aria-pressed="' + (r === lr) + '">lr = ' + r + "</button>").join("");
+    const figWrap = document.createElement("div");
+    figWrap.style.cssText = "display:flex;justify-content:center";
+    const readouts = document.createElement("div");
+    readouts.className = "vl-readouts"; readouts.style.justifyContent = "center";
+    root.append(chips, figWrap, readouts);
+    host.appendChild(root);
+    chips.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-lr]"); if (!b) return;
+      lr = Number(b.dataset.lr); k = 0;
+      [...chips.querySelectorAll("[data-lr]")].forEach((x) => x.setAttribute("aria-pressed", String(Number(x.dataset.lr) === lr)));
+      draw();
+    });
+
+    function draw() {
+      const res = run();
+      const rows = res.rows;
+      const idx = Math.min(k, rows.length - 1);
+      const cur = rows[idx];
+      const wMin = -6, wMax = 12;
+      const X = (w) => 40 + ((M.clamp(w, wMin, wMax) - wMin) / (wMax - wMin)) * (W - 70);
+      const lossMax = Math.pow(9, 2);
+      const Y = (l) => H - 46 - (Math.min(l, lossMax) / lossMax) * (H - 100);
+
+      const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "loss curve with gradient descent steps" });
+      svg.classList.add("vl-figure");
+      /* axes */
+      svg.appendChild(S.line(40, H - 46, W - 30, H - 46, { stroke: "var(--v-axis)", "stroke-width": 1.5 }));
+      svg.appendChild(S.line(40, 24, 40, H - 46, { stroke: "var(--v-axis)", "stroke-width": 1.5 }));
+      for (let w = -6; w <= 12; w += 3) {
+        svg.appendChild(S.text(String(w), { x: X(w), y: H - 26, "text-anchor": "middle", "font-size": 10, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
+      }
+      svg.appendChild(S.biText("w", "w", { x: W - 26, y: H - 26, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--v-axis)" }));
+      svg.appendChild(S.biText("الخسارة f(w)", "loss f(w)", { x: 44, y: 18, "font-size": 11, "font-weight": 800, fill: "var(--v-axis)" }));
+
+      /* curve */
+      const pts = [];
+      for (let w = wMin; w <= wMax; w += 0.08) pts.push(`${X(w)},${Y(Math.pow(w - 3, 2))}`);
+      svg.appendChild(S.el("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--c-teal)", "stroke-width": 2.5 }));
+      svg.appendChild(S.circle(X(3), Y(0), 5, { fill: "var(--c-teal)" }));
+      svg.appendChild(S.biText("أقل خسارة", "minimum", { x: X(3) + 10, y: Y(0) - 8, "font-size": 10, "font-weight": 800, fill: "var(--c-teal)" }));
+
+      /* path so far */
+      const path = rows.slice(0, idx + 1).map((r) => `${X(r.w)},${Y(r.loss)}`).join(" ");
+      if (idx > 0) svg.appendChild(S.el("polyline", { points: path, fill: "none", stroke: "var(--c-gold-600)", "stroke-width": 2, "stroke-dasharray": "5 4" }));
+      rows.slice(0, idx + 1).forEach((r, i) => {
+        if (i === 0) return;
+        svg.appendChild(S.circle(X(r.w), Y(r.loss), 4, { fill: "var(--c-gold-600)", opacity: 0.55 }));
+      });
+      /* current point */
+      svg.appendChild(S.circle(X(cur.w), Y(cur.loss), 9, { fill: "var(--c-ink)", stroke: "#fff", "stroke-width": 2.5 }));
+
+      /* tangent slope indicator */
+      const slope = cur.grad;
+      const dx = 1.4;
+      svg.appendChild(S.line(X(cur.w - dx), Y(cur.loss - slope * dx), X(cur.w + dx), Y(cur.loss + slope * dx), { stroke: "var(--c-critical)", "stroke-width": 2, "stroke-linecap": "round" }));
+      svg.appendChild(S.text("slope = " + M.round(slope, 2), { x: X(cur.w) + 12, y: Y(cur.loss) + 20, "font-size": 10, "font-weight": 800, fill: "var(--c-critical)", "font-family": "var(--font-mono)" }));
+
+      figWrap.innerHTML = ""; figWrap.appendChild(svg);
+
+      readouts.innerHTML = "";
+      const add = (l, v, s) => { const d = document.createElement("div"); d.className = "vl-readout"; if (s) d.dataset.state = s; d.innerHTML = "<small>" + l + "</small><b>" + v + "</b>"; readouts.appendChild(d); };
+      add("step", String(cur.k));
+      add("w", M.round(cur.w, 4));
+      add("f(w)", M.round(cur.loss, 4));
+      add("f'(w)", M.round(cur.grad, 4));
+      add(L("السلوك", "verdict"), {
+        converging: L("تقارب", "converging"),
+        oscillating: L("تذبذب", "oscillating"),
+        diverging: L("تباعد", "diverging"),
+      }[res.verdict], res.verdict === "converging" ? "ok" : "bad");
+
+      const stateAr = { converging: "بيقرّب من الحل", oscillating: "بيتنطط حوالين الحل", diverging: "بيتباعد" }[res.verdict];
+      const stateEn = { converging: "moving toward the minimum", oscillating: "bouncing around the minimum", diverging: "moving away" }[res.verdict];
+      api.caption(
+        "بمعدل تعلّم " + lr + ": الخطوة " + cur.k + " عند w = " + M.round(cur.w, 3) + " وf(w) = " + M.round(cur.loss, 3) + "، والميل " + M.round(cur.grad, 2) + ". السلوك: " + stateAr + ".",
+        "At learning rate " + lr + ": step " + cur.k + " sits at w = " + M.round(cur.w, 3) + " with f(w) = " + M.round(cur.loss, 3) + " and slope " + M.round(cur.grad, 2) + ". Behaviour: " + stateEn + "."
+      );
+    }
+    draw();
+    return {
+      start() {}, pause() {},
+      step() { const n = run().rows.length; if (k < n - 1) { k++; draw(); } },
+      back() { if (k > 0) { k--; draw(); } },
+      reset() { k = 0; draw(); },
+      get canStep() { return k < run().rows.length - 1; },
+      get canBack() { return k > 0; },
+      destroy() { figWrap.innerHTML = ""; },
+    };
+  });
+})();
