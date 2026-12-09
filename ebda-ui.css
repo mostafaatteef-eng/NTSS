@@ -824,7 +824,7 @@ html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"
 .vz-chart svg{width:100%;height:auto;display:block;max-height:240px}
 .vz-grid{stroke:#e3eae7;stroke-width:1}
 .vz-axis{fill:#596a72;font-size:9.5px}
-.vz-value{fill:#116962;font-size:9.5px;font-weight:700}
+.vz-value{fill:#116962;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}
 .vz-bar{fill:#168b83;opacity:.92}
 .vz-line{fill:none;stroke:#168b83;stroke-width:2.4;stroke-linejoin:round}
 .vz-dot{fill:#fff;stroke:#168b83;stroke-width:2}

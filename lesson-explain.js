@@ -85,10 +85,15 @@ window.NTSS_EXPLAIN_PANEL=(function(){
     points.map((p,i)=>'<circle class="vz-dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5"/>').join("");
   }else{
    const bw=Math.min(step*0.6,34);
+   /* Value labels sit above their bar and never on the reference line: if the bar top
+    * is close to the highlight, the label moves above the line instead. */
+   const lineY=(cfg.highlight&&cfg.highlight.value!==undefined)?y(cfg.highlight.value):null;
    marks=values.map((v,i)=>{
     const x=padL+step*(i+0.5)-bw/2,top=y(v);
+    let labelY=top-7;
+    if(lineY!==null&&Math.abs(labelY-lineY)<11)labelY=Math.min(lineY-9,top-7);
     return '<rect class="vz-bar" x="'+x.toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(padT+plotH-top).toFixed(1)+'" rx="4"/>'+
-     '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(top-5).toFixed(1)+'" class="vz-value" text-anchor="middle">'+esc(num(v,lang))+'</text>';
+     '<text x="'+(x+bw/2).toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="vz-value" text-anchor="middle">'+esc(num(v,lang))+'</text>';
    }).join("");
   }
   const labels=(cfg.labels||[]).map((label,i)=>'<text x="'+(padL+step*(i+0.5)).toFixed(1)+'" y="'+(H-10)+'" class="vz-axis" text-anchor="middle">'+esc(pick(label,lang))+'</text>').join("");
