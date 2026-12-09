@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "count": 22,
+  "diagrams": [
+    {
+      "id": "computer-systems",
+      "file": "assets/diagrams/computer-systems.svg",
+      "titleAr": "مراحل تشغيل الحاسب",
+      "titleEn": "How a computer runs a task",
+      "domain": "fundamentals",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "cpu-memory",
+      "file": "assets/diagrams/cpu-memory.svg",
+      "titleAr": "المعالج والذاكرة",
+      "titleEn": "CPU and memory",
+      "domain": "fundamentals",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "data-flow",
+      "file": "assets/diagrams/data-flow.svg",
+      "titleAr": "رحلة البيانات",
+      "titleEn": "The data journey",
+      "domain": "data",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "binary-representation",
+      "file": "assets/diagrams/binary-representation.svg",
+      "titleAr": "تمثيل الأرقام بالبت",
+      "titleEn": "Binary representation",
+      "domain": "fundamentals",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "variables-memory",
+      "file": "assets/diagrams/variables-memory.svg",
+      "titleAr": "المتغيرات والذاكرة",
+      "titleEn": "Variables and memory",
+      "domain": "programming",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "functions",
+      "file": "assets/diagrams/functions.svg",
+      "titleAr": "الدالة كآلة",
+      "titleEn": "A function as a machine",
+      "domain": "programming",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "conditionals",
+      "file": "assets/diagrams/conditionals.svg",
+      "titleAr": "الشرط",
+      "titleEn": "A conditional",
+      "domain": "programming",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "loops",
+      "file": "assets/diagrams/loops.svg",
+      "titleAr": "الحلقة",
+      "titleEn": "A loop",
+      "domain": "programming",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "oop",
+      "file": "assets/diagrams/oop.svg",
+      "titleAr": "الكلاس والكائن",
+      "titleEn": "Class and object",
+      "domain": "programming",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "data-structures",
+      "file": "assets/diagrams/data-structures.svg",
+      "titleAr": "تركيب البيانات",
+      "titleEn": "Data structures",
+      "domain": "programming",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "math-operations",
+      "file": "assets/diagrams/math-operations.svg",
+      "titleAr": "العمليات والعلاقات",
+      "titleEn": "Operations and relations",
+      "domain": "math",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "probability",
+      "file": "assets/diagrams/probability.svg",
+      "titleAr": "الاحتمال",
+      "titleEn": "Probability",
+      "domain": "statistics",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "distributions",
+      "file": "assets/diagrams/distributions.svg",
+      "titleAr": "التوزيعات",
+      "titleEn": "Distributions",
+      "domain": "statistics",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "vectors-matrices",
+      "file": "assets/diagrams/vectors-matrices.svg",
+      "titleAr": "المتجهات والمصفوفات",
+      "titleEn": "Vectors and matrices",
+      "domain": "math",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "database-relationships",
+      "file": "assets/diagrams/database-relationships.svg",
+      "titleAr": "العلاقات بين الجداول",
+      "titleEn": "Table relationships",
+      "domain": "databases",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "data-pipelines",
+      "file": "assets/diagrams/data-pipelines.svg",
+      "titleAr": "خط أنابيب البيانات",
+      "titleEn": "A data pipeline",
+      "domain": "data",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "ai-models",
+      "file": "assets/diagrams/ai-models.svg",
+      "titleAr": "الموديل",
+      "titleEn": "A model",
+      "domain": "ai",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "data-annotation",
+      "file": "assets/diagrams/data-annotation.svg",
+      "titleAr": "وسم البيانات",
+      "titleEn": "Data annotation",
+      "domain": "ai",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "industrial-sensors",
+      "file": "assets/diagrams/industrial-sensors.svg",
+      "titleAr": "الحساسات في المصنع",
+      "titleEn": "Sensors on the line",
+      "domain": "ai",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "ai-monitoring",
+      "file": "assets/diagrams/ai-monitoring.svg",
+      "titleAr": "مراقبة نظام الذكاء الاصطناعي",
+      "titleEn": "Monitoring an AI system",
+      "domain": "ai",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "server-infrastructure",
+      "file": "assets/diagrams/server-infrastructure.svg",
+      "titleAr": "بنية الخدمة",
+      "titleEn": "Service architecture",
+      "domain": "ai",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "backup-recovery",
+      "file": "assets/diagrams/backup-recovery.svg",
+      "titleAr": "النسخ الاحتياطي والاسترجاع",
+      "titleEn": "Backup and recovery",
+      "domain": "data",
+      "viewBox": "0 0 640 400"
+    }
+  ]
+}

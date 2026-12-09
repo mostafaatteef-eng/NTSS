@@ -1,0 +1,122 @@
+/* Sim: python memory model — names point at objects.
+ * One fixed program, traced by hand into four states. It is a simulation of this
+ * example, not a Python runtime, and the panel says so. */
+(function () {
+  "use strict";
+  const S = window.VL.svg, E = window.VL.engine;
+
+  const PROGRAM = [
+    { code: "x = 5", ar: "الاسم x بقى يشاور على الكائن 5", en: "The name x now points at the object 5" },
+    { code: "y = x", ar: "y يشاور على نفس الكائن — مفيش نسخة جديدة", en: "y points at the same object — nothing was copied" },
+    { code: "x = x + 1", ar: "x + 1 بنى كائنًا جديدًا 6، وx بقى يشاور عليه", en: "x + 1 built a new object 6; x now points at it" },
+    { code: "print(y)", ar: "y لسه يشاور على 5 — عشان كده المخرجات 5", en: "y still points at 5 — so the output is 5" },
+  ];
+
+  /* state after each step: objects created, and where each name points */
+  const STATES = [
+    { names: {}, objects: [], out: "" },
+    { names: { x: 5 }, objects: [5], out: "" },
+    { names: { x: 5, y: 5 }, objects: [5], out: "" },
+    { names: { x: 6, y: 5 }, objects: [5, 6], out: "" },
+    { names: { x: 6, y: 5 }, objects: [5, 6], out: "5" },
+  ];
+
+  E.register("memory", function (host, api) {
+    const W = 760, H = 300;
+    let step = 1;
+
+    const root = document.createElement("div");
+    root.className = "vl-sim vl-sim--memory";
+    root.style.cssText = "width:100%;display:grid;gap:12px";
+    const code = document.createElement("div");
+    code.className = "vl-code";
+    code.style.maxHeight = "none";
+    const figWrap = document.createElement("div");
+    figWrap.style.cssText = "width:100%;display:flex;justify-content:center";
+    const readouts = document.createElement("div");
+    readouts.className = "vl-readouts";
+    readouts.style.justifyContent = "center";
+    root.append(code, figWrap, readouts);
+    host.appendChild(root);
+
+    const LINES = ["x = 5", "y = x", "x = x + 1", "print(y)"];
+
+    function draw() {
+      const st = STATES[step];
+      /* the line the trace is currently on: 0 before the program starts */
+      const active = step === 0 ? -1 : step - 1;
+      code.innerHTML = LINES.map((ln, i) =>
+        '<div class="vl-code__line"' + (i === active ? ' data-active="1"' : "") + '>' +
+        '<span class="vl-code__n">' + (i + 1) + '</span><span class="vl-code__t">' + ln + "</span></div>"
+      ).join("");
+      const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "Python names and objects" });
+      svg.classList.add("vl-figure");
+      svg.appendChild(S.defs({ ink: "var(--c-teal)", gold: "var(--c-gold)" }));
+
+      /* columns */
+      svg.appendChild(S.biText("الأسماء (namespace)", "Names (namespace)", { x: 130, y: 26, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "var(--c-ink-3)", "letter-spacing": 1 }));
+      svg.appendChild(S.biText("الكائنات (objects)", "Objects", { x: 540, y: 26, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "var(--c-ink-3)", "letter-spacing": 1 }));
+      svg.appendChild(S.line(300, 40, 300, H - 20, { stroke: "var(--c-line)", "stroke-width": 1, "stroke-dasharray": "4 6" }));
+
+      /* names */
+      const nameKeys = Object.keys(st.names);
+      const nameY = {};
+      if (!nameKeys.length) {
+        svg.appendChild(S.biText("فاضي", "empty", { x: 130, y: 90, "text-anchor": "middle", "font-size": 13, fill: "var(--c-ink-3)" }));
+      }
+      nameKeys.forEach((k, i) => {
+        const y = 80 + i * 70; nameY[k] = y;
+        svg.appendChild(S.rect(50, y - 22, 160, 44, { rx: 12, fill: "var(--c-surface-3)", stroke: "var(--c-line-strong)" }));
+        svg.appendChild(S.text(k, { x: 130, y: y + 7, "text-anchor": "middle", "font-size": 18, "font-weight": 800, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
+      });
+
+      /* objects */
+      st.objects.forEach((v, i) => {
+        const y = 80 + i * 70;
+        const isNew = step >= 3 && v === 6;
+        svg.appendChild(S.rect(400, y - 24, 180, 48, { rx: 12, fill: isNew ? "var(--c-gold-100)" : "var(--c-turquoise-100)", stroke: isNew ? "var(--c-gold-600)" : "var(--c-turquoise)" }));
+        svg.appendChild(S.text(String(v), { x: 490, y: y + 8, "text-anchor": "middle", "font-size": 22, "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
+        svg.appendChild(S.text("int", { x: 660, y: y + 5, "font-size": 11, "font-weight": 700, fill: "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
+      });
+
+      /* name → object arrows */
+      nameKeys.forEach((k) => {
+        const target = st.objects.indexOf(st.names[k]);
+        if (target < 0) return;
+        const y1 = nameY[k], y2 = 80 + target * 70;
+        svg.appendChild(S.arrow(215, y1, 396, y2, { stroke: "var(--c-teal)", width: 2.5, bow: 0.04 }));
+      });
+
+      figWrap.innerHTML = "";
+      figWrap.appendChild(svg);
+
+      readouts.innerHTML = "";
+      const add = (label, value, state) => {
+        const d = document.createElement("div");
+        d.className = "vl-readout";
+        if (state) d.dataset.state = state;
+        d.innerHTML = "<small>" + label + "</small><b>" + value + "</b>";
+        readouts.appendChild(d);
+      };
+      add("x", nameKeys.includes("x") ? st.names.x : "—");
+      add("y", nameKeys.includes("y") ? st.names.y : "—");
+      add("x is y", nameKeys.includes("y") ? (st.names.x === st.names.y && st.names.x !== undefined ? "True" : "False") : "—", step === 2 ? "ok" : "");
+      add("output", st.out || "—");
+
+      api.caption(step === 0 ? "الاسم مش صندوق — الاسم لافتة بتشاور على كائن." : PROGRAM[step - 1].ar,
+                  step === 0 ? "A name is not a box — it is a label that points at an object." : PROGRAM[step - 1].en);
+    }
+
+    function stepForward() { if (step < STATES.length - 1) { step++; draw(); } }
+    function stepBack() { if (step > 0) { step--; draw(); } }
+    draw();
+
+    return {
+      start() {}, pause() {}, reset() { step = 1; draw(); },
+      step: stepForward, back: stepBack,
+      get canBack() { return step > 0; },
+      get canStep() { return step < STATES.length - 1; },
+      destroy() { figWrap.innerHTML = ""; },
+    };
+  });
+})();

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Distributions" class="diagram diagram--distributions" data-concept="distributions">
+<title>التوزيعات · Distributions</title>
+<line x1="40" y1="200" x2="600" y2="200" stroke="#DDE7E3" stroke-width="1.5"/>
+<path d="M60,196 C140,196 150,70 220,70 C290,70 300,196 380,196" fill="none" stroke="#1CA29A" stroke-width="3"/>
+<path d="M60,196 L380,196" stroke="#1CA29A" stroke-width="3" opacity=".25"/>
+<path d="M400,196 L400,120 L560,120 L560,196 Z" fill="none" stroke="#2F5F9E" stroke-width="3" opacity=".75"/>
+<path d="M400,196 C440,196 450,80 480,80 C510,80 560,196 560,196" fill="none" stroke="#7A4B8E" stroke-width="3"/>
+<text x="220" y="56" font-size="10" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Normal</text>
+<text x="480" y="66" font-size="10" font-weight="700" fill="#7A4B8E" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Uniform / Skewed</text>
+<text data-lang="ar" direction="rtl" x="320" y="250" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الشكل هو اللي بيحدد أي إحصاء مناسب</text><text data-lang="en" direction="ltr" x="320" y="250" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">The shape decides which statistic is appropriate</text>
+<rect x="40" y="275" width="560" height="70" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<text data-lang="ar" direction="rtl" x="320" y="305" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المتوسط والانحراف المعياري بيوصفوا المركز والانتشار، مش كل شكل</text><text data-lang="en" direction="ltr" x="320" y="305" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Mean and SD describe centre and spread — not every shape</text>
+<text data-lang="ar" direction="rtl" x="320" y="326" font-size="11" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">التوزيع الطبيعي متماثل، والملتوي ليه ذيل طويل ناحية واحدة</text><text data-lang="en" direction="ltr" x="320" y="326" font-size="11" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">A normal curve is symmetric; a skewed one has a long tail on one side</text>
+</svg>
