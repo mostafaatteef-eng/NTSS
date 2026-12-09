@@ -783,6 +783,12 @@ html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"
 .explain-card h3{font-size:16px;margin:18px 0 6px;color:var(--teald)}
 .explain-lead{font-size:17px;line-height:1.95;margin:0 0 14px}
 .explain-how{color:#33474f;line-height:1.9;margin:0}
+.explain-steps{display:grid;gap:6px}
+.explain-steps p{margin:0;line-height:1.7}
+.explain-points{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.explain-points li{position:relative;padding-inline-start:22px;color:#33474f;line-height:1.75;font-size:16px}
+.explain-points li::before{content:"";position:absolute;inset-inline-start:6px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent,#0f7b6c)}
+@media (max-width:640px){.explain-points li{font-size:15.5px;line-height:1.7}}
 .explain-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 8px}
 .explain-chip{background:var(--cream);border:1px solid #f0e2bd;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:650;color:#6b5a20}
 .explain-arrow{color:var(--muted);font-size:13px}

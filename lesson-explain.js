@@ -101,13 +101,21 @@ window.NTSS_EXPLAIN_PANEL=(function(){
    '<p class="explain-soon-title">'+esc(s.videoSoon)+'</p><p class="explain-soon-note">'+esc(s.videoSoonNote)+'</p></section>';
  }
 
+ function exampleBlock(example){
+  if(Array.isArray(example))return '<div class="explain-steps" dir="ltr">'+example.map(line=>'<p>'+esc(line)+'</p>').join("")+'</div>';
+  return '<div dir="ltr">'+esc(example)+'</div>';
+ }
+
  function fullEnCard(record){
   const s=str.en,f=record.en.full;
   const flow=(f.flow||[]).length?('<div class="explain-flow" dir="ltr">'+f.flow.map((chip,i)=>(i?'<span class="explain-arrow" aria-hidden="true">→</span>':'')+'<span class="explain-chip">'+esc(chip)+'</span>').join("")+'</div>'):'';
+  const how=Array.isArray(f.how)
+   ?'<ul class="explain-points" dir="ltr">'+f.how.map(line=>'<li>'+esc(line)+'</li>').join("")+'</ul>'
+   :'<p class="explain-how" dir="ltr">'+esc(f.how)+'</p>';
   return '<section class="explain-card" dir="ltr"><div class="eyebrow">'+esc(s.eyebrow)+'</div><h2>'+esc(s.title)+'</h2>'+
    '<p class="explain-lead" dir="ltr">'+esc(f.idea)+'</p>'+flow+
-   '<h3 dir="ltr">'+esc(s.how)+'</h3><p class="explain-how" dir="ltr">'+esc(f.how)+'</p>'+
-   '<div class="explain-example"><small>'+esc(s.example)+'</small><div dir="ltr">'+esc(f.example)+'</div></div>'+
+   '<h3 dir="ltr">'+esc(s.how)+'</h3>'+how+
+   '<div class="explain-example"><small>'+esc(s.example)+'</small>'+exampleBlock(f.example)+'</div>'+
    (f.remember?'<p class="explain-key" dir="ltr">'+esc(f.remember)+'</p>':'')+
    (f.think?'<details class="explain-think" dir="ltr"><summary>'+esc(s.think)+': '+esc(f.think)+'</summary><p class="explain-think-answer" dir="ltr">'+esc(f.thinkAnswer)+'</p></details>':'')+
    '</section>';
