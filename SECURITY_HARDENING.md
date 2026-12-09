@@ -38,3 +38,12 @@
 - OWASP CSP: https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
 - SQLite security: https://www.sqlite.org/security.html
 - sql.js: https://sql.js.org/
+
+## Lesson video embedding — 9 December 2026
+
+Lessons now open with an explanation that may include a lesson video, so the content security policy allows exactly two external hosts and nothing else:
+
+- `img-src` adds `https://i.ytimg.com` for the video thumbnail on the poster.
+- `frame-src` replaces `none` with `https://www.youtube-nocookie.com`, the privacy-preserving YouTube embed host.
+
+Both are pinned origins with no wildcard. The embed is never loaded until the student clicks the poster, so no third-party frame runs on a lesson the student only reads. `object-src`, `base-uri`, `form-action`, `worker-src`, `connect-src` and `script-src` are unchanged, and `security-tests.cjs` now fails if the frame or image allowlist widens.

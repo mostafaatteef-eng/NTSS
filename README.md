@@ -2,6 +2,17 @@
 
 A free, browser-based interactive learning experience for EBDA National Technical Science Schools (Badr) — Year 1 AI and Data Engineering.
 
+## Lesson explanation first, then the questions — 9 December 2026
+
+Every AI-subject lesson now opens with an explanation before the experiment and the 50 questions: a lesson video (when one is published), the core idea, the concept flow, how it works, a worked example and a think-about-it question. This content is the EBDA AI Academy material, absorbed into this site so students use one platform.
+
+- **Source and coverage:** `ai-explain.js` is generated from the NTSS-AI repository (`scripts/build-ai-explain.mjs`). It carries the 54 lessons that are the first three units of each grade, mapped positionally to the sessions here, with the "Assessment" rows skipped. The other 54 sessions (units 4–6 of each grade) have no explanation yet.
+- **Under preparation:** a lesson whose explanation is not written yet, or whose video is not published, shows the same block with an "under preparation" notice instead of an empty box. Nothing is hidden from the student.
+- **Videos:** the player reads `youtubeId` from the generated file and embeds the video only after a click, from `youtube-nocookie.com`; the content security policy allows that one frame origin plus `i.ytimg.com` for the thumbnail (see SECURITY_HARDENING.md). With no id, the card states that the video is in production.
+- **Language:** the site is Arabic-first. Under the English interface the panel shows the English summary blocks and keeps the think question in Arabic; `EN_MODE` at the top of `lesson-explain.js` switches it to the Arabic explanation under both languages.
+- **Unchanged:** the five stages, the practice engine, progress badges, resume and the labs. Stage one is renamed "الشرح / Explain"; its short prediction question now follows the explanation as a quick check.
+- **Re-sync:** edit the lesson in NTSS-AI, then run `node scripts/build-ai-explain.mjs ../ntss-ai` and commit the regenerated file.
+
 ## Visible in-lesson games and factory puzzles — 15 November 2026
 
 Interactive activities are no longer confined to a hidden optional panel or the separate 50-question Focus Practice screen. **Play** (the third learning stage) in all 116 lessons now starts with a directly playable **three-round mini-game**, choosing the computed game family from the unit's teaching engine:
