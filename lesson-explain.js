@@ -50,8 +50,9 @@ window.NTSS_EXPLAIN_PANEL=(function(){
  function concept(cfg,lang){
   if(!cfg)return "";
   const body=cfg.kind==="compare"?compare(cfg,lang):cfg.kind==="layers"?layers(cfg,lang):flow(cfg,lang);
+  const title=cfg.title?'<p class="vz-figure-title">'+esc(pick(cfg.title,lang))+'</p>':"";
   const caption=cfg.caption?'<figcaption>'+esc(pick(cfg.caption,lang))+'</figcaption>':"";
-  return '<figure class="vz vz-concept">'+body+caption+'</figure>';
+  return '<figure class="vz vz-concept">'+title+body+caption+'</figure>';
  }
 
  function table(cfg,lang){
@@ -85,13 +86,14 @@ window.NTSS_EXPLAIN_PANEL=(function(){
     points.map((p,i)=>'<circle class="vz-dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5"/>').join("");
   }else{
    const bw=Math.min(step*0.6,34);
-   /* Value labels sit above their bar and never on the reference line: if the bar top
-    * is close to the highlight, the label moves above the line instead. */
+   /* Value labels sit above their bar and never on the reference line. A bar that
+    * reaches the line puts its label above the line; a bar just below it puts the
+    * label under the line, inside the bar, so the number stays next to its own bar. */
    const lineY=(cfg.highlight&&cfg.highlight.value!==undefined)?y(cfg.highlight.value):null;
    marks=values.map((v,i)=>{
     const x=padL+step*(i+0.5)-bw/2,top=y(v);
     let labelY=top-7;
-    if(lineY!==null&&Math.abs(labelY-lineY)<11)labelY=Math.min(lineY-9,top-7);
+    if(lineY!==null&&Math.abs(labelY-lineY)<11)labelY=top<=lineY+1?Math.min(lineY-9,top-7):lineY+12;
     return '<rect class="vz-bar" x="'+x.toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(padT+plotH-top).toFixed(1)+'" rx="4"/>'+
      '<text x="'+(x+bw/2).toFixed(1)+'" y="'+labelY.toFixed(1)+'" class="vz-value" text-anchor="middle">'+esc(num(v,lang))+'</text>';
    }).join("");
@@ -214,16 +216,20 @@ window.NTSS_EXPLAIN_PANEL=(function(){
  function visuals(record,lang){
   if(!record||!record.visual)return {concept:"",example:""};
   const cfg=record.visual;
-  return {concept:VZ.concept(cfg.concept,lang),example:VZ.example(cfg.example,lang)};
+  /* A lesson carries one or more concept figures: the second one exists when the
+   * lesson has a second core idea (chart types, storage layers, and so on). */
+  const figures=Array.isArray(cfg.figures)?cfg.figures:(cfg.concept?[cfg.concept]:[]);
+  return {concept:figures.map(figure=>VZ.concept(figure,lang)).join(""),example:VZ.example(cfg.example,lang)};
  }
 
  function fullEnCard(record){
   const s=str.en,f=record.en.full;
-  const flow=(f.flow||[]).length?('<div class="explain-flow" dir="ltr">'+f.flow.map((chip,i)=>(i?'<span class="explain-arrow" aria-hidden="true">→</span>':'')+'<span class="explain-chip">'+esc(chip)+'</span>').join("")+'</div>'):'';
+  const vz=visuals(record,"en");
+  /* The concept figure already draws the flow, so a chip row would repeat it. */
+  const flow=(f.flow||[]).length&&!vz.concept?('<div class="explain-flow" dir="ltr">'+f.flow.map((chip,i)=>(i?'<span class="explain-arrow" aria-hidden="true">→</span>':'')+'<span class="explain-chip">'+esc(chip)+'</span>').join("")+'</div>'):'';
   const how=Array.isArray(f.how)
    ?'<ul class="explain-points" dir="ltr">'+f.how.map(line=>'<li>'+esc(line)+'</li>').join("")+'</ul>'
    :'<p class="explain-how" dir="ltr">'+esc(f.how)+'</p>';
-  const vz=visuals(record,"en");
   return '<section class="explain-card" dir="ltr"><div class="eyebrow">'+esc(s.eyebrow)+'</div><h2>'+esc(s.title)+'</h2>'+
    '<p class="explain-lead" dir="ltr">'+esc(f.idea)+'</p>'+flow+vz.concept+
    '<h3 dir="ltr">'+esc(s.how)+'</h3>'+how+
@@ -245,8 +251,9 @@ window.NTSS_EXPLAIN_PANEL=(function(){
    if(ar.think)rows.push('<details class="explain-think" dir="ltr"><summary>'+esc(s.think)+'</summary><div dir="rtl"><p>'+esc(ar.think)+'</p><p class="explain-think-answer">'+esc(ar.thinkAnswer)+'</p></div><small>'+esc(s.arabicNote)+'</small></details>');
    return '<section class="explain-card" dir="ltr"><div class="eyebrow">'+esc(s.eyebrow)+'</div><h2>'+esc(s.title)+'</h2>'+rows.join("")+'</section>';
   }
-  const flow=(ar.flow||[]).length?('<div class="explain-flow" dir="ltr">'+ar.flow.map((chip,i)=>(i?'<span class="explain-arrow" aria-hidden="true">→</span>':'')+'<span class="explain-chip">'+esc(chip)+'</span>').join("")+'</div>'):'';
   const vz=visuals(record,"ar");
+  /* The concept figure already draws the flow, so a chip row would repeat it. */
+  const flow=(ar.flow||[]).length&&!vz.concept?('<div class="explain-flow" dir="ltr">'+ar.flow.map((chip,i)=>(i?'<span class="explain-arrow" aria-hidden="true">→</span>':'')+'<span class="explain-chip">'+esc(chip)+'</span>').join("")+'</div>'):'';
   return '<section class="explain-card" dir="rtl"><div class="eyebrow">'+esc(s.eyebrow)+'</div><h2>'+esc(s.title)+'</h2>'+
    '<p class="explain-lead">'+esc(ar.idea)+'</p>'+flow+vz.concept+
    '<h3>'+esc(s.how)+'</h3><p class="explain-how">'+esc(ar.how)+'</p>'+

@@ -802,6 +802,7 @@ html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"
    data as HTML plus inline SVG, so labels stay sharp and wrap on a phone. */
 .vz{margin:14px 0 0;padding:0}
 .vz-concept{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fbfdfc}
+.vz-figure-title{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--teald)}
 .vz-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
 .vz-step{flex:1 1 128px;min-width:118px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:grid;gap:2px;box-shadow:0 2px 8px rgb(23 46 45 / 3%)}
 .vz-step b{font-size:14.5px;color:var(--teald)}
@@ -821,7 +822,7 @@ html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"
 .vz-table thead th{background:#eef6f4;color:var(--teald);font-size:12.5px;letter-spacing:.4px;text-transform:uppercase}
 .vz-table tbody th{font-weight:600;color:#33474f}
 .vz-table tbody tr:last-child th,.vz-table tbody tr:last-child td{border-bottom:0}
-.vz-chart svg{width:100%;height:auto;display:block;max-height:240px}
+.vz-chart svg{width:100%;height:auto;display:block;max-height:240px;direction:ltr}
 .vz-grid{stroke:#e3eae7;stroke-width:1}
 .vz-axis{fill:#596a72;font-size:9.5px}
 .vz-value{fill:#116962;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}
