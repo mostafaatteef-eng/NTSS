@@ -39,6 +39,15 @@ const BILINGUAL = vm.runInContext(
 
 // Full English explanations, when the source lesson has one. Optional file.
 const fullEnFile = path.join(academy, "english-explanations.js");
+// Professional concept and worked-example figures, when the lesson has them.
+const visualsFile = path.join(academy, "explanation-visuals.js");
+const VISUALS = fs.existsSync(visualsFile)
+  ? vm.runInContext(
+      read(visualsFile).replace(/^[\s\S]*?const EXPLANATION_VISUALS\s*=/, "(").replace(/;\s*$/, ")"),
+      ctx
+    )
+  : {};
+
 const FULL_EN = fs.existsSync(fullEnFile)
   ? vm.runInContext(
       read(fullEnFile).replace(/^[\s\S]*?const ENGLISH_EXPLANATIONS\s*=/, "(").replace(/;\s*$/, ")"),
@@ -125,6 +134,7 @@ for (const grade of [1, 2, 3]) {
         key: english[4] || "",
         full: FULL_EN[lesson.title] || null
       },
+      visual: VISUALS[lesson.title] || null,
       lab: detail.lab || "",
       video: {
         youtubeId,
