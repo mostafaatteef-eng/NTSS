@@ -154,6 +154,20 @@ def eyebrow(slide, txt, color=TEAL):
     return bar
 
 
+def ar_count(n, one, two, few, many, numeral=True):
+    """Arabic counted noun for a numeral: 1 takes the singular, 2 the dual,
+    3 to 10 the plural, 11 and up the singular accusative. A generated
+    sentence that says "2 مشاهد" reads as broken Arabic."""
+    if n == 1:
+        return one
+    if n == 2:
+        return two
+    prefix = str(n) + " " if numeral else ""
+    if 3 <= n <= 10:
+        return prefix + few
+    return prefix + many
+
+
 def pair_geometry(caption):
     """Read the before/after geometry straight out of the scene's own caption:
     two "W×H" image sizes, then four "a,b" pairs (position and size, before
@@ -194,7 +208,8 @@ def build(lesson, out):
     s = blank(prs)
     eyebrow(s, "خطوات الدرس")
     text(s, W - Inches(11.9), Inches(1.15), Inches(11.2), Inches(0.8),
-         ["الدرس في " + str(len(scenes)) + " مشاهد، كل مشهد فكرة واحدة"], size=30, color=INK, bold=True)
+         ["الدرس في " + ar_count(len(scenes), "مشهد واحد", "مشهدين", "مشاهد", "مشهدًا")
+          + "، كل مشهد فكرة واحدة"], size=30, color=INK, bold=True)
     y = Inches(2.3)
     for i, sc in enumerate(scenes, 1):
         card = rect(s, Inches(0.9), y, Inches(11.5), Inches(1.55),
@@ -294,7 +309,9 @@ def build(lesson, out):
     s = blank(prs)
     eyebrow(s, "المصدر")
     text(s, W - Inches(11.9), Inches(1.2), Inches(11.2), Inches(0.9),
-         ["مصادر المشاهد"], size=30, color=INK, bold=True)
+         ["مصادر " + ar_count(len(scenes), "المشهد", "المشهدين", "المشاهد", "المشاهد",
+                              numeral=False)],
+         size=30, color=INK, bold=True)
     # one card per distinct source, with the scenes it backs: the same URL
     # twice reads like filler
     by_source = {}
