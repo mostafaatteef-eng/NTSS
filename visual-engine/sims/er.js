@@ -80,7 +80,7 @@
       if (rows.some((r) => r.sid === sid && r.cid === cid && r.term === term)) {
         return { ok: false, reason: L("مرفوض: المفتاح (" + sid + ", " + cid + ", " + term + ") موجود بالفعل، والمفتاح الأساسي لازم يكون فريد.", "Rejected: the key (" + sid + ", " + cid + ", " + term + ") already exists, and a primary key has to be unique.") };
       }
-      return { ok: true, reason: L("اتقبل: الطالب " + sid + " والفصل " + cid + " موجودين، والمفتاح جديد. الصفوف " + rows.length + " → " + (rows.length + 1) + ".", "Accepted: student " + sid + " and class " + cid + " both exist and the key is new. Rows " + rows.length + " → " + (rows.length + 1) + ".") };
+      return { ok: true, reason: L("اتقبل: الطالب " + sid + " والفصل " + cid + " موجودين، والمفتاح جديد. الصفوف من " + rows.length + " لـ" + (rows.length + 1) + ".", "Accepted: student " + sid + " and class " + cid + " both exist and the key is new. Rows " + rows.length + " → " + (rows.length + 1) + ".") };
     }
 
     function drawPanel() {
