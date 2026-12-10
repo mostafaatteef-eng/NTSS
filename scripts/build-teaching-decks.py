@@ -3189,9 +3189,9 @@ SPECS["data-blocks"] = dict(
     ans=dict(
         bignum="20",
         headline="Twenty halvings take a million down to one.",
-        body=["1,000,000 \u00f7 2\u00b9\u2070 is 0.95, so 20 comparisons reach the "
-              "last item. The count is the number of halvings, not the number of "
-              "items.",
+        body=["Ten halvings leave 977 and twenty leave 0.95, so 20 comparisons "
+              "reach the last item. The count is the number of halvings, not the "
+              "number of items.",
               "And b = a adds a second name: appending through b appends to the same "
               "list, so a changes too. Nothing was copied."],
         fig={"k": "steps", "args": {
@@ -3225,6 +3225,159 @@ SPECS["data-blocks"] = dict(
         note="Sources: Python 3 Tutorial \u2014 Data structures "
              "(docs.python.org/3/tutorial/datastructures.html); Python 3 Library "
              "Reference \u2014 copy.",
+    ),
+)
+
+
+SPECS["oop-basics"] = dict(
+    objectives=[
+        ("Tell the description from the thing",
+         "The class is written once and holds no student data. Each object made from "
+         "it carries its own values."),
+        ("Change one object safely",
+         "Changing mona.grade leaves ali.grade untouched, because the value lives on "
+         "the object and not on the class."),
+        ("Put objects in a collection",
+         "A list of students gives order and lookup by position, while each object "
+         "still keeps its own state."),
+    ],
+    s1=dict(
+        body=["The class holds the attributes and the methods; it holds no student "
+              "data of its own.",
+              "Changing mona.grade leaves ali.grade untouched, because each object "
+              "owns its attribute values."],
+        chips=["one description", "many objects", "own values"],
+        chip_size=10, chip_w=1.36,
+        strip="Student() describes; mona and ali are two things",
+        note="If a value belongs to one student, it belongs on the object, not on the "
+             "class.",
+        panel="from one class to two objects",
+        fig={"k": "steps", "args": {
+            "steps": [("class Student", "written once"),
+                      ("mona = Student()", "one object"),
+                      ("ali = Student()", "a second object"),
+                      ("mona.grade", "ali.grade unchanged")],
+            "gate": 3,
+            "note_text": "The class never changes; only the objects carry values."}},
+    ),
+    ex1=dict(
+        title="The class and the object, side by side",
+        intro=["Read the two columns as two different jobs. The class says what a "
+               "student is; an object is one particular student."],
+        rows=[["", "the class", "an object"],
+              ["what it is", "a description", "one thing made from it"],
+              ["how many", "one", "as many as you make"],
+              ["what it holds", "fields and methods", "its own values"],
+              ["when it exists", "when you write it", "when you call it"]],
+        cols=_cols(1.5, 2.1, 2.1),
+        foot="The class is the same code for every student; the values are what "
+             "differ.",
+        panel="two jobs, one line of code",
+        fig={"k": "signals", "args": {
+            "rows": [("the class", "one", "no student data", "ink"),
+                     ("an object", "many", "own values", "ok")],
+            "note_text": "Every object reads the class's methods and keeps its own "
+                         "fields."}},
+    ),
+    mistake=dict(
+        title="A value put on the class by mistake",
+        body=["An attribute set on the class belongs to the class: every object reads "
+              "that one value until an object sets its own.",
+              "So a change meant for one student shows up in all of them, and the "
+              "line that looks guilty is the one that set the value, not the one that "
+              "read it."],
+        chips=[("set on the class", "caution"), ("set on the object", "ok")],
+        side=["Shared by all.", "Owned by one."],
+        panel="why one change hit every object",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["one object changed", "the others changed too"],
+            "cause": "The value was set on the class.",
+            "check": "the check: print the attribute on two objects",
+            "note_text": "A value on the class is one value shared by every object."}},
+    ),
+    s2=dict(
+        body=["The list gives order and lookup by position; the object gives meaning "
+              "to each field.",
+              "Sorting the list moves references, not the objects themselves, so every "
+              "object keeps the values it had."],
+        chips=["order from the list", "meaning from the object", "sort moves names"],
+        chip_size=10, chip_w=1.72,
+        strip="a list of students is a list of references",
+        note="A collection separates where something is in the list from what it is.",
+        panel="what the list holds",
+        fig={"k": "steps", "args": {
+            "steps": [("students = [mona, ali]", "a list of references"),
+                      ("students[0]", "the first object"),
+                      ("sorted(students)", "the references move"),
+                      ("mona", "the object is untouched")],
+            "gate": 3,
+            "note_text": "Sorting changes the order of the list, never the objects."}},
+    ),
+    ex2=dict(
+        title="Which question goes to which one",
+        intro=["Ask the list where something is; ask the object what it is. Mixing the "
+               "two up is where the confusion starts."],
+        rows=[["operation", "the list", "the object"],
+              ["lookup", "by position", "by field name"],
+              ["sorting", "moves references", "nothing moves"],
+              ["what it adds", "order", "meaning"]],
+        cols=_cols(1.5, 2.1, 2.1),
+        foot="Sorting a list of objects reorders the references; every object keeps "
+             "its own values.",
+        note="Illustrative: no object is copied when the list is sorted.",
+        panel="order here, meaning there",
+        fig={"k": "signals", "args": {
+            "rows": [("the list", "order", "by position", "ink"),
+                     ("the object", "state", "own values", "ok")],
+            "note_text": "Two jobs, so a change to one does not disturb the other."}},
+    ),
+    q=dict(
+        text="Write the three lines that make two students from one class and give "
+             "only one of them a different grade. Then: after you sort the list, what "
+             "moves?",
+        hint="The class is called once per object, and a field is set on the object.",
+        work_title="work it out here",
+        work_rows=[["line", "what it does"], ["1", ""], ["2", ""], ["3", ""],
+                   ["after sort", ""]],
+        work_cols=_cols(1.15, 2.35),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="own",
+        headline="Each object owns its values; the class owns none.",
+        body=["mona = Student() and ali = Student() make two objects. Setting "
+              "mona.grade changes that object alone, because the value lives on the "
+              "object and the class still holds no student data.",
+              "Sorting the list moves the references. The objects stay where they are, "
+              "so every field keeps the value it had."],
+        fig={"k": "steps", "args": {
+            "steps": [("mona = Student()", "object one"),
+                      ("ali = Student()", "object two"),
+                      ("mona.grade = ...", "one object only"),
+                      ("sorted(students)", "references move")],
+            "gate": 3,
+            "note_text": "One class, two objects, two independent sets of values."}},
+    ),
+    summary=[
+        ("A class is a description.",
+         "It is written once and holds no student data of its own."),
+        ("An object is a thing.",
+         "Each one carries its own values, so changing mona.grade leaves ali.grade "
+         "alone."),
+        ("A list gives order, the object gives meaning.",
+         "Sorting moves references, not the objects."),
+    ],
+    source=dict(
+        title="Where this comes from",
+        rows=[["Term", "Where it comes from"],
+              ["Student()", "the class the scene names, called to make an object"],
+              ["mona, ali", "the two objects the scene names"],
+              ["attribute", "the class's fields and methods, as the scene states"],
+              ["sorting", "the scene's own statement: references move, objects do "
+                          "not"]],
+        note="Sources: Python 3 Tutorial \u2014 Classes "
+             "(docs.python.org/3/tutorial/classes.html); Python 3 Tutorial \u2014 Data "
+             "structures (docs.python.org/3/tutorial/datastructures.html).",
     ),
 )
 
