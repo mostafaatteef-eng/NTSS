@@ -27,7 +27,15 @@
       "نموذج تعليمي بافتراضات مكتوبة: CPU = 25 + 55×load، الذاكرة = 35 + 20×load + 2.2×دقائق التسريب، زمن الاستجابة = 80 + 260×load² + 11×دقائق التسريب مللي ثانية، ونسبة الأخطاء بتبدأ لما الذاكرة تعدّي 85%.",
       "Teaching model with stated assumptions: CPU = 25 + 55×load, memory = 35 + 20×load + 2.2×leak minutes, latency = 80 + 260×load² + 11×leak minutes ms, and the error rate starts once memory passes 85%."
     );
-    root.append(figWrap, ctrls, note);
+    /* Phase 06 asks for the data to be labelled for what it is: synthetic
+       training numbers for the model, never measurements off a real plant. */
+    const dataNote = document.createElement("p");
+    dataNote.className = "vl-note";
+    dataNote.textContent = L(
+      "الأرقام دي بيانات تدريبية اصطناعية للنموذج، مش قياسات من مصنع حقيقي.",
+      "These numbers are synthetic training data for the model, not measurements from a real factory."
+    );
+    root.append(figWrap, ctrls, dataNote, note);
     host.appendChild(root);
 
     ctrls.querySelector("#fx-load").addEventListener("input", (e) => {

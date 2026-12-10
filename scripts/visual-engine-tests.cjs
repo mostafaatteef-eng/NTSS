@@ -277,5 +277,127 @@ ok("51 curriculum keys, none repeated", seenKeys.size === 51, seenKeys.size);
   }
 }
 
+/* ---------- Phase 06: boundary, invalid and consistency cases ---------- */
+/* Every number a student sees comes from these functions, so each one is pinned
+ * at its edges: the extremes the sliders allow, the inputs that have no answer,
+ * and the relations that must hold between two functions at the same point. */
+{
+  /* clamp and round */
+  ok("clamp holds the low edge", M.clamp(-3, 0, 1) === 0);
+  ok("clamp holds the high edge", M.clamp(9, 0, 1) === 1);
+  ok("clamp leaves the middle alone", M.clamp(0.25, 0, 1) === 0.25);
+  ok("round keeps the requested decimals", M.round(1.2345, 2) === 1.23 && M.round(2.5) === 3);
+
+  /* the normal curve at its limits */
+  ok("erf(0) is 0 to within the approximation's 1e-7 error", near(M.erf(0), 0, 1e-6), M.erf(0));
+  ok("erf(3) is 1 to within 1e-4", near(M.erf(3), 1, 1e-4), M.erf(3));
+  ok("Φ(-1) is the mirror of Φ(1)", near(M.normalCdf(-1), 1 - M.normalCdf(1), 1e-12));
+  ok("Φ is monotonic from -4 to 4", (() => { let p = -Infinity; for (let x = -4; x <= 4; x += 0.25) { const v = M.normalCdf(x); if (v < p) return false; p = v; } return true; })());
+  ok("pdf at the mean is 1/sqrt(2π)", near(M.normalPdf(0), 1 / Math.sqrt(2 * Math.PI), 1e-12));
+  ok("two-tailed p at z=0 is 1 to within 1e-6", near(M.twoTailedP(0), 1, 1e-6), M.twoTailedP(0));
+  ok("two-tailed p is symmetric in z", near(M.twoTailedP(-2.4), M.twoTailedP(2.4), 1e-12));
+  ok("one-tailed p at z=0 is 0.5 to within 1e-6", near(M.oneTailedP(0), 0.5, 1e-6), M.oneTailedP(0));
+
+  /* descriptive statistics with no data, one point, and an even count */
+  ok("mean of nothing is NaN, not 0", Number.isNaN(M.mean([])));
+  ok("median of nothing is NaN", Number.isNaN(M.median([])));
+  ok("mean of one point is that point", M.mean([5]) === 5);
+  ok("sample variance of one point is NaN (n-1 = 0)", Number.isNaN(M.variance([5])));
+  ok("median of an even count is the middle two", M.median([1, 2, 3, 4]) === 2.5);
+  ok("mode of an empty list is null", M.mode([]) === null);
+  ok("variance of 2,4 is 2", near(M.variance([2, 4]), 2, 1e-12));
+  ok("sd is the square root of the variance", near(M.sd([2, 3, 5, 7]), Math.sqrt(M.variance([2, 3, 5, 7])), 1e-12));
+
+  /* vectors: the cases a slider can reach */
+  ok("the zero vector has no angle", Number.isNaN(M.vAngle([0, 0], [1, 1])));
+  ok("a vector against itself is 0°", near(M.vAngle([2, 3], [2, 3]), 0, 1e-5), M.vAngle([2, 3], [2, 3]));
+  ok("a vector against its negation is 180°", near(M.vAngle([1, 0], [-1, 0]), 180, 1e-9));
+  ok("perpendicular is 90°", near(M.vAngle([1, 0], [0, 7]), 90, 1e-9));
+  ok("|(3,4)| = 5", M.vLen([3, 4]) === 5);
+  ok("dot product of perpendicular vectors is 0", M.vDot([-5, 1], [1, 5]) === 0);
+  ok("projection onto the zero vector is the zero vector", JSON.stringify(M.vProject([1, 1], [0, 0])) === "[0,0]");
+  ok("projection of (3,4) onto (1,0) is (3,0)", JSON.stringify(M.vProject([3, 4], [1, 0])) === "[3,0]");
+  ok("a + b and a - b are inverses", JSON.stringify(M.vSub(M.vAdd([3, 1], [1, 3]), [1, 3])) === "[3,1]");
+
+  /* gradient descent: every learning rate the chips offer, plus the edge that
+     must not move at all */
+  {
+    const at = (lr) => M.gradientDescent({ lr, w0: -2, target: 3, steps: 24 });
+    const c = at(0.1), o = at(1), d = at(1.05), still = at(0);
+    ok("lr 0.1 converges", c.verdict === "converging", c.verdict);
+    ok("lr 0.1 first step lands on -1", c.rows[1].w === -1, c.rows[1].w);
+    ok("lr 1 oscillates", o.verdict === "oscillating", o.verdict);
+    ok("lr 1.05 diverges", d.verdict === "diverging", d.verdict);
+    ok("lr 0 never moves", still.rows.every((r) => r.w === -2), JSON.stringify(still.rows.slice(0, 3)));
+    ok("each row's loss and gradient match its own w", c.rows.every((r) => near(r.loss, Math.pow(r.w - 3, 2), 1e-9) && near(r.grad, 2 * (r.w - 3), 1e-9)));
+    ok("steps + 1 rows, step 0 is the start", c.rows.length === 25 && c.rows[0].w === -2);
+  }
+
+  /* the SQL subset: refuses what it does not support instead of guessing */
+  {
+    const T = {
+      t: { columns: ["id", "v"], rows: [{ id: 1, v: 10 }, { id: 2, v: 20 }, { id: 3, v: 30 }] },
+      empty: { columns: ["id"], rows: [] },
+    };
+    const throws = (fn) => { try { fn(); return false; } catch (e) { return true; } };
+    ok("unknown table throws", throws(() => M.runQuery(T, { from: "nope" })));
+    ok("unknown operator throws", throws(() => M.runQuery(T, { from: "t", where: { field: "v", op: "~", value: 1 } })));
+    ok("where >= includes the boundary", M.runQuery(T, { from: "t", where: { field: "v", op: ">=", value: 20 } }).rows.length === 2);
+    ok("where > excludes the boundary", M.runQuery(T, { from: "t", where: { field: "v", op: ">", value: 20 } }).rows.length === 1);
+    ok("an empty table returns no rows", M.runQuery(T, { from: "empty" }).rows.length === 0);
+    ok("a join with no match returns no rows", M.runQuery(T, { from: "t", join: { table: "empty", on: ["id", "id"] } }).rows.length === 0);
+    const g = M.runQuery(T, { from: "t", groupBy: "id", select: [{ fn: "count", as: "n" }, { fn: "sum", field: "v", as: "s" }, { fn: "avg", field: "v", as: "a" }] });
+    ok("group by counts, sums and averages each group", g.rows.length === 3 && g.rows[0].n === 1 && g.rows[2].s === 30 && g.rows[2].a === 30);
+    ok("order by desc sorts the other way", M.runQuery(T, { from: "t", orderBy: { field: "v", dir: "desc" } }).rows[0].v === 30);
+  }
+
+  /* the monitoring model: clamps, integer latency, and the cause boundaries */
+  {
+    ok("load above 100% is clamped to 100%", JSON.stringify(M.monitorModel({ load: 2 })) === JSON.stringify(M.monitorModel({ load: 1 })));
+    ok("negative load is clamped to 0", JSON.stringify(M.monitorModel({ load: -1 })) === JSON.stringify(M.monitorModel({ load: 0 })));
+    ok("a leak longer than 30 minutes is clamped", JSON.stringify(M.monitorModel({ leakMinutes: 99 })) === JSON.stringify(M.monitorModel({ leakMinutes: 30 })));
+    ok("latency is a whole number of milliseconds", Number.isInteger(M.monitorModel({ load: 0.37, leakMinutes: 7 }).latency));
+    ok("no symptom at zero load and no leak", M.monitorModel({ load: 0 }).cause === "none");
+    ok("latency over 260 with a calm CPU is a memory cause", M.monitorModel({ load: 0.45, leakMinutes: 20 }).cause === "memory");
+    ok("CPU over 80 is a CPU cause", M.monitorModel({ load: 1, leakMinutes: 0 }).cause !== "memory");
+    ok("the error rate never leaves 0..40", (() => { for (let l = 0; l <= 1; l += 0.05) for (let k = 0; k <= 30; k += 1) { const e = M.monitorModel({ load: l, leakMinutes: k }).errorRate; if (e < 0 || e > 40) return false; } return true; })());
+  }
+
+  /* no scene may invent a number: a random draw would make every reading above
+     untestable and every lesson unrepeatable */
+  {
+    const dirs = ["visual-engine", "visual-engine/sims", "visual-lessons"];
+    const rand = [];
+    for (const d of dirs) {
+      for (const f of fs.readdirSync(path.join(__dirname, "..", d))) {
+        if (!f.endsWith(".js")) continue;
+        const src = fs.readFileSync(path.join(__dirname, "..", d, f), "utf8");
+        if (/Math\.random/.test(src)) rand.push(d + "/" + f);
+      }
+    }
+    ok("no simulator draws a random number", rand.length === 0, rand.join(", "));
+  }
+
+  /* every registered sim is reachable from a scene, and every scene's sim is registered */
+  {
+    const reg = [];
+    for (const f of fs.readdirSync(path.join(__dirname, "..", "visual-engine", "sims"))) {
+      const src = fs.readFileSync(path.join(__dirname, "..", "visual-engine", "sims", f), "utf8");
+      for (const m of src.matchAll(/E\.register\("([a-z0-9-]+)"/g)) reg.push(m[1]);
+    }
+    const used = new Set();
+    for (const f of fs.readdirSync(path.join(__dirname, "..", "visual-lessons"))) {
+      if (!/^lesson-data/.test(f)) continue;
+      const src = fs.readFileSync(path.join(__dirname, "..", "visual-lessons", f), "utf8");
+      for (const m of src.matchAll(/sim:\s*"([a-z0-9-]+)"/g)) used.add(m[1]);
+    }
+    const unused = reg.filter((r) => !used.has(r));
+    const missing = [...used].filter((u) => !reg.includes(u));
+    ok("every registered sim is used by a scene", unused.length === 0, unused.join(", "));
+    ok("every scene's sim is registered", missing.length === 0, missing.join(", "));
+    ok("ten sims are registered", reg.length === 10, reg.length);
+  }
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

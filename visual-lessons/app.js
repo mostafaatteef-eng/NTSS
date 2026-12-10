@@ -321,6 +321,7 @@
     }
     canvas.classList.remove("vl-stage__canvas--plain", "vl-stage__canvas--figure");
     const host = document.createElement("div");
+    host.className = "vl-sim-host";
     host.style.cssText = "width:100%;display:grid;place-items:center";
     canvas.innerHTML = "";
     canvas.appendChild(host);
@@ -391,16 +392,23 @@
       $("#sim-step").onclick = () => { stopPlay(); stopClock(); state.sim.step(); sync(); };
     }
     $("#sim-reset").onclick = () => { stopPlay(); stopClock(); state.sim.reset && state.sim.reset(); sync(); };
-    $("#sim-play").onclick = () => {
-      if (state.clock && state.clock.running) { stopClock(); setPlay(false); return; }
-      if (state.playing) { stopPlay(); return; }
-      state.clock = window.VL.engine.createClock(() => {
-        if (!state.sim || state.sim.canStep === false) { stopClock(); setPlay(false); return; }
-        state.sim.step(); sync();
-      }, 900);
-      setPlay(true);
-      state.clock.start();
-    };
+    /* Only a sim that can advance has a Play button. Assigning the handler
+       unconditionally threw on the six sims that cannot, and the throw took the
+       rest of the boot with it: the Back, Next and Listen handlers are attached
+       after this call, so navigation died on every scene whose sim has no
+       step(). */
+    if (canStep) {
+      $("#sim-play").onclick = () => {
+        if (state.clock && state.clock.running) { stopClock(); setPlay(false); return; }
+        if (state.playing) { stopPlay(); return; }
+        state.clock = window.VL.engine.createClock(() => {
+          if (!state.sim || state.sim.canStep === false) { stopClock(); setPlay(false); return; }
+          state.sim.step(); sync();
+        }, 900);
+        setPlay(true);
+        state.clock.start();
+      };
+    }
     sync();
   }
 
