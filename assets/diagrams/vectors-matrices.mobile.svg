@@ -1,13 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" role="img" aria-label="Vectors and matrices" class="diagram diagram--vectors-matrices" data-concept="vectors-matrices" data-note-ar="المحدد بيقول المساحة اتكبّرت قد إيه
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img" aria-label="Vectors and matrices" class="diagram diagram--vectors-matrices" data-concept="vectors-matrices" data-note-ar="المحدد بيقول المساحة اتكبّرت قد إيه
 الضرب النقطي بيقيس التوافق في الاتجاه" data-note-en="the determinant scales area
 The dot product measures alignment of direction">
 <title>المتجهات والمصفوفات · Vectors and matrices</title>
-<line x1="60" y1="170" x2="250" y2="170" stroke="#DDE7E3" stroke-width="1.4"/>
-<line x1="60" y1="170" x2="60" y2="40" stroke="#DDE7E3" stroke-width="1.4"/>
-<line x1="60" y1="170" x2="170" y2="170" stroke="#1CA29A" stroke-width="3"/>
-<line x1="60" y1="170" x2="60" y2="70" stroke="#D9B800" stroke-width="3"/>
-<text x="176" y="176" direction="ltr" font-size="14" font-weight="800" fill="#116B65" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">a</text>
-<text x="48" y="66" direction="ltr" font-size="14" font-weight="800" fill="#D9B800" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">b</text>
-<text x="96" y="148" direction="ltr" font-size="14" font-weight="700" fill="#5B7572" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">90°</text>
-<text x="60" y="210" direction="ltr" font-size="14" font-weight="800" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">det(A) = 6</text>
+<line x1="50" y1="150" x2="260" y2="150" stroke="#DDE7E3" stroke-width="1.4"/>
+<line x1="50" y1="150" x2="50" y2="30" stroke="#DDE7E3" stroke-width="1.4"/>
+<path d="M50,150 L180,150 L180,60 Z" fill="#DFF3F1" opacity=".7" stroke="none"/>
+<line x1="50" y1="150" x2="180" y2="150" stroke="#1CA29A" stroke-width="3"/>
+<line x1="50" y1="150" x2="180" y2="60" stroke="#116B65" stroke-width="2.4"/>
+<line x1="50" y1="150" x2="50" y2="60" stroke="#D9B800" stroke-width="3"/>
+<text x="186" y="156" direction="ltr" font-size="14" font-weight="800" fill="#116B65" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">a</text>
+<text x="40" y="56" direction="ltr" font-size="14" font-weight="800" fill="#D9B800" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">b</text>
+<path d="M50,138 L62,138 L62,150" fill="none" stroke="#5B7572" stroke-width="1.4"/>
+<text x="68" y="126" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">90°</text>
+<text x="50" y="196" direction="ltr" font-size="14" font-weight="800" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">det(A) = 6</text>
+<text data-lang="ar" direction="rtl" x="50" y="226" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المساحة ×6</text><text data-lang="en" direction="ltr" x="50" y="226" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">area ×6</text>
 </svg>

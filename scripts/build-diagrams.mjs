@@ -611,19 +611,34 @@ ${NOTE("نفس السؤال بإجابتين، والفرق هو اللي الإ
  * drop to a few axis numbers and stack dense figures instead of shrinking them.
  */
 const MOBILE = {
-  "hypothesis-test": { h: 250, body: `
-${LINE(24, 168, 276, 168, { stroke: C.line, sw: 1.4 })}
-${[-2, 0, 2].map((v) => T(150 + v * 46, 186, String(v), { a: "middle", s: 13, mono: true, c: C.ink3 })).join("")}
-${[-2, -1.96, 1.96, 2].map((z) => LINE(150 + z * 46, 168, 150 + z * 46, 168 - Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI) * 260, { stroke: C.tur, sw: 1.2 })).join("")}
-${LINE(150 - 1.96 * 46, 168, 150 - 1.96 * 46, 128, { stroke: C.crit, sw: 1.4, dash: "4 4" })}
-${LINE(150 + 1.96 * 46, 168, 150 + 1.96 * 46, 128, { stroke: C.crit, sw: 1.4, dash: "4 4" })}
-${T(150 - 1.96 * 46 - 6, 210, "−1.96", { a: "end", s: 14, mono: true, c: C.crit })}
-${T(150 + 1.96 * 46 + 6, 210, "+1.96", { s: 14, mono: true, c: C.crit })}
-${LINE(150 + 2 * 46, 168, 150 + 2 * 46, 96, { stroke: C.ink, sw: 1.6 })}
-${CIRC(150 + 2 * 46, 96, 4, { fill: C.ink, stroke: C.white, sw: 2 })}
-${T(150 + 2 * 46 + 8, 88, "z = 2.00", { s: 14, mono: true, w: 800 })}
-${T(150, 236, "α = 0.05 · p = 0.0455", { a: "middle", s: 14, mono: true, w: 800, c: C.teal })}
-` },
+  "hypothesis-test": { h: 240, body: (() => {
+    const pdf = (z) => Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI);
+    const X = (z) => 150 + z * 34, Y = (v) => 150 - v * 250;
+    const curve = [], seg = (a, b) => { const out = []; for (let z = a; z <= b + 1e-9; z += 0.05) out.push(`${X(z).toFixed(1)},${Y(pdf(z)).toFixed(1)}`); return out; };
+    for (let z = -3.2; z <= 3.2001; z += 0.05) curve.push(`${X(z).toFixed(1)},${Y(pdf(z)).toFixed(1)}`);
+    const aL = seg(-3.2, -1.96), aR = seg(1.96, 3.2), pL = seg(-3.2, -2), pR = seg(2, 3.2);
+    return `
+${LINE(20, 150, 280, 150, { stroke: C.line, sw: 1.4 })}
+<path d="M${aL.join(" L")} L${X(-1.96).toFixed(1)},150 Z" fill="${C.crit}" opacity=".16"/>
+<path d="M${aR.join(" L")} L${X(3.2).toFixed(1)},150 Z" fill="${C.crit}" opacity=".16"/>
+<path d="M${pL.join(" L")} L${X(-2).toFixed(1)},150 Z" fill="${C.gold600}" opacity=".5"/>
+<path d="M${pR.join(" L")} L${X(3.2).toFixed(1)},150 Z" fill="${C.gold600}" opacity=".5"/>
+<polyline points="${curve.join(" ")}" fill="none" stroke="${C.tur}" stroke-width="2.6"/>
+${LINE(X(-1.96), 150, X(-1.96), 96, { stroke: C.crit, sw: 1.4, dash: "4 4" })}
+${LINE(X(1.96), 150, X(1.96), 96, { stroke: C.crit, sw: 1.4, dash: "4 4" })}
+${LINE(X(2), 150, X(2), Y(pdf(2)) - 26, { stroke: C.ink, sw: 1.6 })}
+${CIRC(X(2), Y(pdf(2)) - 26, 4, { fill: C.ink, stroke: C.white, sw: 2 })}
+${T(X(2) + 8, Y(pdf(2)) - 34, "z = 2.00", { s: 13, mono: true, w: 800 })}
+${T(X(-2), 172, "−2", { a: "middle", s: 13, mono: true, c: C.ink3 })}
+${T(X(0), 172, "0", { a: "middle", s: 13, mono: true, c: C.ink3 })}
+${T(X(2), 172, "2", { a: "middle", s: 13, mono: true, c: C.ink3 })}
+${T(X(-1.96) - 4, 198, "−1.96", { a: "end", s: 13, mono: true, c: C.crit })}
+${T(X(1.96) + 4, 198, "+1.96", { s: 13, mono: true, c: C.crit })}
+${T(30, 126, "α", { s: 13, c: C.crit, w: 800 })}
+${T(262, 126, "p", { s: 13, c: C.gold600, w: 800 })}
+${T(150, 226, "α = 0.05 · p = 0.0455", { a: "middle", s: 14, mono: true, w: 800, c: C.teal })}
+`;
+  })() },
   "distributions": { h: 250, body: `
 ${BI(150, 26, "طبيعي (Normal)", "Normal", { s: 13, c: C.tur })}
 ${Array.from({ length: 41 }, (_, i) => { const z = -3 + i * 0.15; return `${150 + z * 36},${116 - Math.exp((-z * z) / 2) * 58}`; }).join(" ").replace(/^/, '<polyline points="').concat('" fill="none" stroke="' + C.tur + '" stroke-width="2.4"/>')}
@@ -632,22 +647,30 @@ ${BI(150, 158, "ملتوي (Skewed)", "Skewed", { s: 13, c: C.violet })}
 ${Array.from({ length: 41 }, (_, i) => { const x = i / 40; const y = Math.exp(-Math.pow((x - 0.22) / 0.16, 2) / 2) + 0.35 * Math.exp(-Math.pow((x - 0.62) / 0.3, 2) / 2); return `${30 + x * 240},${228 - y * 46}`; }).join(" ").replace(/^/, '<polyline points="').concat('" fill="none" stroke="' + C.violet + '" stroke-width="2.4"/>')}
 ${LINE(24, 230, 276, 230, { stroke: C.line, sw: 1.2 })}
 ` },
-  "vectors-matrices": { h: 230, body: `
-${LINE(60, 170, 250, 170, { stroke: C.line, sw: 1.4 })}
-${LINE(60, 170, 60, 40, { stroke: C.line, sw: 1.4 })}
-${LINE(60, 170, 170, 170, { stroke: C.tur, sw: 3 })}
-${LINE(60, 170, 60, 70, { stroke: C.gold600, sw: 3 })}
-${T(176, 176, "a", { s: 14, mono: true, w: 800, c: C.teal })}
-${T(48, 66, "b", { s: 14, mono: true, w: 800, c: C.gold600 })}
-${T(96, 148, "90°", { s: 14, mono: true, c: C.ink3 })}
-${T(60, 210, "det(A) = 6", { s: 14, mono: true, w: 800 })}
+  "vectors-matrices": { h: 260, body: `
+${LINE(50, 150, 260, 150, { stroke: C.line, sw: 1.4 })}
+${LINE(50, 150, 50, 30, { stroke: C.line, sw: 1.4 })}
+<path d="M50,150 L180,150 L180,60 Z" fill="${C.tur100}" opacity=".7" stroke="none"/>
+${LINE(50, 150, 180, 150, { stroke: C.tur, sw: 3 })}
+${LINE(50, 150, 180, 60, { stroke: C.teal, sw: 2.4 })}
+${LINE(50, 150, 50, 60, { stroke: C.gold600, sw: 3 })}
+${T(186, 156, "a", { s: 14, mono: true, w: 800, c: C.teal })}
+${T(40, 56, "b", { s: 14, mono: true, w: 800, c: C.gold600 })}
+<path d="M50,138 L62,138 L62,150" fill="none" stroke="${C.ink3}" stroke-width="1.4"/>
+${T(68, 126, "90°", { s: 13, mono: true, c: C.ink3 })}
+${T(50, 196, "det(A) = 6", { s: 14, mono: true, w: 800 })}
+${BI(50, 226, "المساحة ×6", "area ×6", { s: 13, c: C.ink3 })}
 ` },
-  "data-pipelines": { h: 300, body: `
-${[["المصدر", "source"], ["تحقق", "validate"], ["تحويل", "transform"], ["مخزن", "warehouse"], ["لوحة", "dashboard"]].map(([ar], i) => {
-  const y = 20 + i * 56;
-  return R(40, y, 220, 44, { fill: i === 4 ? C.cream : C.white, stroke: C.line }) + BI(150, y + 29, ar, ar, { s: 14 });
+  "data-pipelines": { h: 330, body: `
+${[["المصدر", "source"], ["تحقق", "validate"], ["تحويل", "transform"], ["مخزن", "warehouse"], ["لوحة", "dashboard"]].map(([ar, en], i) => {
+  const y = 16 + i * 50;
+  return R(30, y, 240, 40, { fill: i === 4 ? C.cream : C.white, stroke: C.line }) + BI(150, y + 26, ar + " (" + en + ")", en, { s: 13 });
 }).join("")}
-${[0, 1, 2, 3].map((i) => LINE(150, 66 + i * 56, 150, 74 + i * 56, { stroke: C.tur, sw: 2 })).join("")}
+${[0, 1, 2, 3].map((i) => LINE(150, 56 + i * 50, 150, 64 + i * 50, { stroke: C.tur, sw: 2 })).join("")}
+${R(30, 272, 240, 46, { fill: C.tur100, stroke: C.tur })}
+${T(46, 292, "دخل: 10,000", { s: 13 })}
+${T(46, 310, "خرج: 9,842", { s: 13 })}
+${T(170, 310, "اترفض: 158", { s: 13, c: C.crit })}
 ` },
 };
 
