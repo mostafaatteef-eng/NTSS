@@ -22,9 +22,9 @@
       wide: { W: 720, H: 366, cx: 250, cy: 200, r: 112, tickR: 142, tickDot: 15, fCenter: 44, fCap: 14, fTick: 13,
               cardX: 440, cardW: 230, totalY: 96, exitY: 210, cardH: 92, fCard: 14, fVal: 34, fVerdict: 18,
               yesFrom: [440, 254], yesTo: [290, 240], outFrom: [146, 160], outTo: [70, 160] },
-      compact: { W: 340, H: 396, cx: 170, cy: 118, r: 74, tickR: 96, tickDot: 11, fCenter: 34, fCap: 17, fTick: 16,
-              cardX: 14, cardW: 258, totalY: 226, exitY: 300, cardH: 64, fCard: 16, fVal: 26, fVerdict: 17,
-              yesFrom: [282, 334], yesTo: [240, 200], outFrom: [101, 78], outTo: [52, 78] },
+      compact: { W: 340, H: 404, cx: 170, cy: 118, r: 74, tickR: 96, tickDot: 11, fCenter: 34, fCap: 17, fTick: 16,
+              cardX: 14, cardW: 258, totalY: 222, exitY: 296, cardH: 74, fCard: 16, fVal: 26, fVerdict: 17,
+              yesFrom: [308, 344], yesTo: [258, 190], outFrom: [101, 78], outTo: [52, 78] },
     };
     let k = 0;
 
