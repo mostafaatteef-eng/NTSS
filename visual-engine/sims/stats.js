@@ -92,16 +92,25 @@
         svg.appendChild(S.biText("بعد", "after", { x: 8, y: axisY - 8, "font-size": 11, fill: "var(--v-2)" }));
         const mB = M.mean(after);
         svg.appendChild(S.line(X(mB), axisY - 100, X(mB), axisY + 24, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
-        svg.appendChild(S.text(M.round(mB, 2), { x: X(mB) + 6, y: axisY + 40, "font-size": 11, "font-weight": 800, fill: "var(--v-2)", "font-family": "var(--font-mono)" }));
+        svg.appendChild(S.biText("بعد · المتوسط " + M.round(mB, 2), "after · mean " + M.round(mB, 2), { x: W - 24, y: 50, "text-anchor": "end", "font-size": 11, "font-weight": 800, fill: "var(--v-2)" }));
       }
 
       /* mean as a balance triangle under the axis */
       svg.appendChild(S.path(`M${X(m)},${axisY + 26} l9,16 h-18 z`, { fill: "var(--c-teal)" }));
       svg.appendChild(S.line(X(m), 46, X(m), axisY + 24, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
-      svg.appendChild(S.biText("المتوسط", "mean", { x: X(m), y: two ? 30 : 34, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
-      /* median marker */
+      /* every marker carries its own value and, with two readings on, the word
+         that says which sample it belongs to */
+      if (two) {
+        svg.appendChild(S.biText("قبل · المتوسط " + M.round(m, 2), "before · mean " + M.round(m, 2), { x: W - 24, y: 34, "text-anchor": "end", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
+      } else {
+        svg.appendChild(S.biText("المتوسط " + M.round(m, 2), "mean " + M.round(m, 2), { x: X(m), y: 34, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
+      }
+      /* median: a diamond on the axis, its value in the label, and a leader
+         joining the two so the label can never be read against the mean */
       svg.appendChild(S.line(X(med), 52, X(med), axisY, { stroke: "var(--c-gold-600)", "stroke-width": 2, "stroke-dasharray": "2 4" }));
-      svg.appendChild(S.biText("الوسيط", "median", { x: X(med), y: two ? axisY + 62 : 64, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-gold-600)" }));
+      svg.appendChild(S.path(`M${X(med)},${axisY - 8} l8,8 -8,8 -8,-8 z`, { fill: "var(--c-gold-600)" }));
+      svg.appendChild(S.line(X(med), axisY + 8, X(med), axisY + 48, { stroke: "var(--c-gold-600)", "stroke-width": 1, "stroke-dasharray": "2 3", opacity: .8 }));
+      svg.appendChild(S.biText("الوسيط " + med, "median " + med, { x: X(med), y: axisY + 60, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-gold-600)" }));
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
 
