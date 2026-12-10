@@ -16,6 +16,13 @@ body.vl{background:var(--c-surface-2)}
 .vl-stage__canvas .diagram{width:100%;height:auto;max-height:min(60vh,520px)}
 .vl-stage__canvas .diagram text{font-family:var(--font-ui)}
 
+/* A flow drawn right-to-left is correct in Arabic, where reading starts at the
+   right. English reads the other way, so the group is mirrored back for that
+   mode: the geometry flips and each text run flips around its own centre, so
+   the glyphs stay upright and in order. */
+html[lang="en"] .diagram g.flow-rtl{transform:scaleX(-1);transform-box:view-box;transform-origin:50% 50%}
+html[lang="en"] .diagram g.flow-rtl text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+
 /* tile art crops the diagram to its top-left region for a thumbnail */
 
 

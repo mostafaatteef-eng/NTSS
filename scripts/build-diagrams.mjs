@@ -648,23 +648,24 @@ ${NOTE("التصنيف بيدي فئة للعنصر كله، والمربع بي
 
 /* ---------------- 31. the annotation tool ---------------- */
 fig("annotation-tool", "أداة التوسيم", "Inside an annotation tool", "ai", defs(["t"]) + `
-${BI(120, 40, "رسم الحدود", "draw the boundary", { s: 13, w: 800 })}
-${R(30, 56, 180, 120, { fill: C.white, stroke: C.line })}
-${R(58, 76, 120, 80, { fill: "none", stroke: C.tur, sw: 2.4 })}
-${R(86, 92, 64, 48, { rx: 10, fill: C.tur100, stroke: C.tur, sw: 1.4 })}
-${CIRC(64, 82, 5, { fill: C.white, stroke: C.tur, sw: 2 })}${CIRC(172, 82, 5, { fill: C.white, stroke: C.tur, sw: 2 })}
-${CIRC(64, 150, 5, { fill: C.white, stroke: C.tur, sw: 2 })}${CIRC(172, 150, 5, { fill: C.white, stroke: C.tur, sw: 2 })}
-${BI(120, 200, "المربع بيلف العنصر بالظبط", "the box hugs the item", { s: 12, c: C.ink3 })}
-${BI(350, 40, "الفئة من القايمة", "class from the list", { s: 13, w: 800 })}
-${["damaged", "intact", "unknown"].map((c, i) => R(250, 56 + i * 40, 200, 32, { rx: 8, fill: i === 0 ? C.gold : C.white, stroke: i === 0 ? C.gold600 : C.line }) + T(270, 77 + i * 40, c, { s: 12, mono: true, w: i === 0 ? 800 : 400 })).join("")}
-${BI(350, 200, "الاختيار من القايمة بيمنع اختلاف التهجئة", "picking from the list prevents spelling drift", { s: 12, c: C.ink3 })}
-${BI(546, 40, "التصدير", "the export", { s: 13, w: 800 })}
-${R(460, 56, 172, 120, { rx: 8, fill: C.ink, stroke: C.ink })}
-${T(468, 84, '{"image":', { s: 11.5, mono: true, c: C.white })}
-${T(468, 104, ' "p-014.jpg",', { s: 11.5, mono: true, c: C.white })}
-${T(468, 124, ' "class":"damaged",', { s: 11.5, mono: true, c: C.white })}
-${T(468, 144, ' "bbox":[58,76,120,80]}', { s: 11.5, mono: true, c: C.white })}
-${BI(546, 200, "صيغة التدريب", "the training format", { s: 12, c: C.ink3 })}
+${BI(109, 40, "رسم الحدود", "draw the boundary", { s: 13, w: 800 })}
+${R(24, 56, 170, 120, { fill: C.white, stroke: C.line })}
+${R(52, 76, 114, 80, { fill: "none", stroke: C.tur, sw: 2.4 })}
+${R(78, 92, 62, 48, { rx: 10, fill: C.tur100, stroke: C.tur, sw: 1.4 })}
+${CIRC(58, 82, 5, { fill: C.white, stroke: C.tur, sw: 2 })}${CIRC(160, 82, 5, { fill: C.white, stroke: C.tur, sw: 2 })}
+${CIRC(58, 150, 5, { fill: C.white, stroke: C.tur, sw: 2 })}${CIRC(160, 150, 5, { fill: C.white, stroke: C.tur, sw: 2 })}
+${BI(109, 200, "المربع بيلف العنصر بالظبط", "the box hugs the item", { s: 12, c: C.ink3 })}
+${BI(300, 40, "الفئة من القايمة", "class from the list", { s: 13, w: 800 })}
+${["damaged", "intact", "unknown"].map((c, i) => R(210, 56 + i * 40, 180, 32, { rx: 8, fill: i === 0 ? C.gold : C.white, stroke: i === 0 ? C.gold600 : C.line }) + T(230, 77 + i * 40, c, { s: 12, mono: true, w: i === 0 ? 800 : 400 })).join("")}
+${BI(300, 200, "الاختيار من القايمة بيمنع اختلاف التهجئة", "picking from the list prevents spelling drift", { s: 12, c: C.ink3 })}
+${BI(512, 40, "التصدير", "the export", { s: 13, w: 800 })}
+${R(400, 56, 224, 120, { rx: 8, fill: C.ink, stroke: C.ink })}
+${T(410, 80, "{", { s: 11.5, mono: true, c: C.white })}
+${T(410, 100, '  "image": "p-014.jpg",', { s: 11.5, mono: true, c: C.white })}
+${T(410, 120, '  "class": "damaged",', { s: 11.5, mono: true, c: C.white })}
+${T(410, 140, '  "bbox": [58, 76, 120, 80]', { s: 11.5, mono: true, c: C.white })}
+${T(410, 160, "}", { s: 11.5, mono: true, c: C.white })}
+${BI(512, 200, "صيغة التدريب", "the training format", { s: 12, c: C.ink3 })}
 ${NOTE("المربع الواسع بيدخّل الخلفية جوه العنصر، والفئة المكتوبة بإيد بتقسّم الفئة الواحدة لاتنين.", "A loose box teaches background as part of the item, and a hand-typed class splits one class into two.")}
 `, 640, 230);
 
@@ -787,28 +788,32 @@ ${NOTE("الطلبات بترتفع مع الساعة، لكن الارتفاع 
 
 /* ---------------- 3:2:3 backup restore ---------------- */
 fig("backup-restore", "النسخ الاحتياطي والاستعادة", "Backup, restore and verify", "data", defs(["t"]) + `
-${box(24, 84, 170, 70, "نسخة 02:00", "backup 02:00", { fill: C.white })}
-${box(240, 84, 170, 70, "استعادة تجريبية", "restore in staging", { fill: C.tur100 })}
-${box(456, 84, 160, 70, "تحقق", "verify", { fill: C.cream })}
-${ARROW(196, 119, 238, 119, { id: "t" })}${ARROW(412, 119, 454, 119, { id: "t" })}
-${T(109, 186, "48,120 rows", { a: "middle", s: 12, mono: true, c: C.ink3 })}
-${T(325, 186, "18 min", { a: "middle", s: 12, mono: true, c: C.ink3 })}
-${T(536, 186, "48,120 = 48,120", { a: "middle", s: 12, mono: true, c: C.pos })}
+<g class="flow-rtl">
+${box(446, 84, 170, 70, "نسخة 02:00", "backup 02:00", { fill: C.white })}
+${box(238, 84, 170, 70, "استعادة تجريبية", "restore in staging", { fill: C.tur100 })}
+${box(24, 84, 170, 70, "تحقق", "verify", { fill: C.cream })}
+${ARROW(444, 119, 412, 119, { id: "t" })}${ARROW(236, 119, 204, 119, { id: "t" })}
+${T(531, 186, "48,120 rows", { a: "middle", s: 12, mono: true, c: C.ink3 })}
+${T(323, 186, "18 min", { a: "middle", s: 12, mono: true, c: C.ink3 })}
+${T(109, 186, "48,120 = 48,120", { a: "middle", s: 12, mono: true, c: C.pos })}
+</g>
 ${BI(320, 236, "النسخة الموجودة مش دليل إنها بترجع", "a backup existing is not proof it restores", { s: 12, c: C.ink })}
 ${NOTE("اختبر الاستعادة في بيئة منفصلة، وقيس زمن الاستعلام قبل التحسين وبعده.", "Test restoration in a separate environment, and measure query time before and after tuning.")}
 `, 640, 262);
 
 /* ---------------- 3:2:4 update testing ---------------- */
 fig("update-testing", "تحديث الأنظمة والاختبار", "System updates and testing", "data", defs(["t"]) + `
-${box(24, 92, 130, 64, "إصدار v2.4", "version v2.4", { fill: C.white })}
-${box(176, 92, 130, 64, "اختبار انحدار", "regression test", { fill: C.white })}
-${box(328, 92, 130, 64, "نشر تدريجي", "canary deploy", { fill: C.tur100 })}
-${box(480, 92, 130, 64, "خطة رجوع", "rollback", { fill: C.cream })}
-${ARROW(156, 124, 174, 124, { id: "t" })}${ARROW(308, 124, 326, 124, { id: "t" })}${ARROW(460, 124, 478, 124, { id: "t" })}
-${T(89, 186, "staging", { a: "middle", s: 12, mono: true, c: C.ink3 })}
-${T(241, 186, "42/42 pass", { a: "middle", s: 12, mono: true, c: C.pos })}
-${T(393, 186, "10%", { a: "middle", s: 12, mono: true, c: C.ink3 })}
-${T(545, 186, "v2.3", { a: "middle", s: 12, mono: true, c: C.ink3 })}
+<g class="flow-rtl">
+${box(486, 92, 130, 64, "إصدار v2.4", "version v2.4", { fill: C.white })}
+${box(334, 92, 130, 64, "اختبار انحدار", "regression test", { fill: C.white })}
+${box(182, 92, 130, 64, "نشر تدريجي", "canary deploy", { fill: C.tur100 })}
+${box(30, 92, 130, 64, "خطة رجوع", "rollback", { fill: C.cream })}
+${ARROW(484, 124, 466, 124, { id: "t" })}${ARROW(332, 124, 314, 124, { id: "t" })}${ARROW(180, 124, 162, 124, { id: "t" })}
+${T(551, 186, "staging", { a: "middle", s: 12, mono: true, c: C.ink3 })}
+${T(399, 186, "42/42 pass", { a: "middle", s: 12, mono: true, c: C.pos })}
+${T(247, 186, "10%", { a: "middle", s: 12, mono: true, c: C.ink3 })}
+${T(95, 186, "v2.3", { a: "middle", s: 12, mono: true, c: C.ink3 })}
+</g>
 ${BI(320, 232, "فشل أي اختبار = وقف النشر", "any failing test stops the deploy", { s: 12, c: C.ink })}
 ${NOTE("الرجوع الآمن بيتوقف على توافق قاعدة البيانات مع الإصدار القديم، مش على الكود بس.", "A safe rollback depends on the database staying compatible with the old version, not on the code alone.")}
 `, 640, 258);
@@ -1336,7 +1341,7 @@ ${R(116, 330, 54, 24, { rx: 12, fill: C.tur100, stroke: C.tur })}
 ${T(143, 346, "GPE", { a: "middle", s: 13, mono: true, w: 800 })}
 ${BI(150, 384, "الفئة جوه الجملة", "class inside the sentence", { s: 13, c: C.ink3 })}
 ` },
-  "annotation-tool": { h: 600, body: `
+  "annotation-tool": { h: 640, body: `
 ${defs(["t"])}
 ${BI(150, 26, "رسم الحدود", "draw the boundary", { s: 13, w: 800 })}
 ${R(60, 38, 180, 110, { fill: C.white, stroke: C.line })}
@@ -1349,12 +1354,13 @@ ${BI(150, 216, "الفئة من القايمة", "class from the list", { s: 13,
 ${["damaged", "intact", "unknown"].map((c, i) => R(50, 228 + i * 40, 200, 32, { rx: 8, fill: i === 0 ? C.gold : C.white, stroke: i === 0 ? C.gold600 : C.line }) + T(70, 249 + i * 40, c, { s: 13, mono: true, w: i === 0 ? 800 : 400 })).join("")}
 ${BI(150, 384, "الاختيار من القايمة بيمنع اختلاف التهجئة", "picking from the list prevents spelling drift", { s: 13, c: C.ink3 })}
 ${BI(150, 428, "التصدير", "the export", { s: 13, w: 800 })}
-${R(34, 440, 232, 84, { rx: 8, fill: C.ink, stroke: C.ink })}
-${T(54, 462, '{"image":', { s: 13, mono: true, c: C.white })}
-${T(54, 481, ' "p-014.jpg",', { s: 13, mono: true, c: C.white })}
-${T(54, 500, ' "class":"damaged",', { s: 13, mono: true, c: C.white })}
-${T(54, 519, ' "bbox":[58,76,120,80]}', { s: 13, mono: true, c: C.white })}
-${BI(150, 552, "صيغة التدريب", "the training format", { s: 13, c: C.ink3 })}
+${R(34, 440, 232, 126, { rx: 8, fill: C.ink, stroke: C.ink })}
+${T(46, 466, "{", { s: 13, mono: true, c: C.white })}
+${T(46, 488, '  "image": "p-014.jpg",', { s: 13, mono: true, c: C.white })}
+${T(46, 510, '  "class": "damaged",', { s: 13, mono: true, c: C.white })}
+${T(46, 532, '  "bbox": [58, 76, 120, 80]', { s: 13, mono: true, c: C.white })}
+${T(46, 552, "}", { s: 13, mono: true, c: C.white })}
+${BI(150, 596, "صيغة التدريب", "the training format", { s: 13, c: C.ink3 })}
 ` },
   "annotation-agreement": { h: 366, body: (() => {
     const A = [50, 40, 160, 110], B = [58, 44, 160, 110];
@@ -1423,18 +1429,18 @@ ${BI(150, 338, "تحت الحد", "under the limit", { s: 13, c: C.teal })}
 ${T(150, 380, "320 ≤ 500 ms", { a: "middle", s: 13, mono: true, c: C.pos })}
 `},
   "ai-monitoring-tools": { h: 412, body: `
-${R(20, 20, 260, 100, { fill: C.white })}
-${BI(150, 50, "السجلات", "logs", { s: 13 })}
-${T(150, 82, "12:04 ERROR", { a: "middle", s: 13, mono: true, c: C.crit })}
-${T(150, 106, "timeout", { a: "middle", s: 13, mono: true, c: C.ink3 })}
+${R(20, 20, 260, 100, { fill: C.tur100 })}
+${BI(150, 50, "المقاييس", "metrics", { s: 13 })}
+${T(150, 82, "p95", { a: "middle", s: 13, mono: true, c: C.ink })}
+${T(150, 106, "320 ms", { a: "middle", s: 13, mono: true, c: C.teal })}
 ${R(20, 132, 260, 100, { fill: C.white })}
-${BI(150, 162, "التتبعات", "traces", { s: 13 })}
-${T(150, 194, "checkout", { a: "middle", s: 13, mono: true, c: C.ink })}
-${T(150, 218, "820 ms", { a: "middle", s: 13, mono: true, c: C.ink3 })}
-${R(20, 244, 260, 100, { fill: C.tur100 })}
-${BI(150, 274, "المقاييس", "metrics", { s: 13 })}
-${T(150, 306, "p95", { a: "middle", s: 13, mono: true, c: C.ink })}
-${T(150, 330, "320 ms", { a: "middle", s: 13, mono: true, c: C.teal })}
+${BI(150, 162, "السجلات", "logs", { s: 13 })}
+${T(150, 194, "12:04 ERROR", { a: "middle", s: 13, mono: true, c: C.crit })}
+${T(150, 218, "timeout", { a: "middle", s: 13, mono: true, c: C.ink3 })}
+${R(20, 244, 260, 100, { fill: C.white })}
+${BI(150, 274, "التتبعات", "traces", { s: 13 })}
+${T(150, 306, "checkout", { a: "middle", s: 13, mono: true, c: C.ink })}
+${T(150, 330, "820 ms", { a: "middle", s: 13, mono: true, c: C.ink3 })}
 ${BI(150, 384, "المقياس يكشف، السجل يفسر، التتبع يحدد المسار", "metrics detect, logs explain, traces locate", { s: 13 })}
 `},
   "user-activity": { h: 400, body: (() => {
@@ -1442,11 +1448,11 @@ ${BI(150, 384, "المقياس يكشف، السجل يفسر، التتبع ي�
     const req = [120, 90, 80, 140, 420, 900, 1500, 2400];
     const max = 2400;
     const bars = hrs.map((h, i) => {
-      const y = 18 + i * 30, w = (req[i] / max) * 128, peak = req[i] === max;
-      return T(30, y + 17, h, { a: "middle", s: 13, mono: true, c: C.ink3 }) +
-        R(48, y + 3, 128, 22, { rx: 6, fill: C.white, stroke: C.line, sw: 1.2 }) +
-        R(48, y + 3, w, 22, { rx: 6, fill: peak ? C.gold : C.tur100, stroke: peak ? C.gold600 : C.tur, sw: 1.4 }) +
-        T(186, y + 17, req[i].toLocaleString("en-US"), { s: 13, mono: true, w: 800, c: peak ? C.ink : C.ink3 });
+      const y = 18 + i * 30, w = (req[i] / max) * 156, peak = req[i] === max;
+      return T(282, y + 17, h, { a: "middle", s: 13, mono: true, c: C.ink3 }) +
+        R(96, y + 3, 156, 22, { rx: 6, fill: C.white, stroke: C.line, sw: 1.2 }) +
+        R(252 - w, y + 3, w, 22, { rx: 6, fill: peak ? C.gold : C.tur100, stroke: peak ? C.gold600 : C.tur, sw: 1.4 }) +
+        T(86, y + 17, req[i].toLocaleString("en-US"), { a: "end", s: 13, mono: true, w: 800, c: peak ? C.ink : C.ink3 });
     }).join("");
     return `
 ${bars}
@@ -1482,9 +1488,9 @@ ${BI(150, 412, "فشل أي اختبار = وقف النشر", "any failing test
 `},
   "feedback-loop": { h: 330, body: (() => {
     const rows = [["تعطل", "crash", 96], ["بطء", "slow", 60], ["تصميم", "design", 84]];
-    const maxW = 170, peak = 96;
+    const maxW = 170, total = 240;
     return rows.map(([ar, en, v], i) => {
-      const y = 30 + i * 70, w = (v / peak) * maxW;
+      const y = 30 + i * 70, w = (v / total) * maxW;
       return R(96, y, maxW, 34, { rx: 8, fill: C.white, stroke: C.line }) +
         R(96, y, w, 34, { rx: 8, fill: i === 0 ? C.gold : C.tur100, stroke: i === 0 ? C.gold600 : C.tur, sw: 1.5 }) +
         BI(52, y + 23, ar, en, { s: 13 }) +
