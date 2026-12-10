@@ -9710,8 +9710,8 @@ SPECS["stats-cases"] = dict(
     ans=dict(
         bignum="0.07",
         panel="above the alpha of 0.05",
-        headline="so the case cannot reject the null, and it still owes the reader the "
-                 "cost of being wrong.",
+        headline="the case cannot reject the null, and it still owes the reader the cost "
+                 "of being wrong.",
         body=["p = 0.07 is above the stated alpha of 0.05, so the result does not fall in "
               "the rejection region. That is a decision, not a discovery.",
               "What is missing is the sentence: what the case will do if the test is "
