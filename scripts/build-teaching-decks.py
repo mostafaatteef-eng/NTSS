@@ -4230,6 +4230,152 @@ SPECS["functions-debug"] = dict(
 )
 
 
+SPECS["modules"] = dict(
+    objectives=[
+        ("A module is a file of names",
+         "import math binds one name, and the names inside it are reached "
+         "through it."),
+        ("Keep the source visible",
+         "math.sqrt(9) says where the function came from; from math import sqrt "
+         "hides it."),
+        ("Pin what you borrow",
+         "An unpinned library updates under you, and the failure then appears in "
+         "your code, not theirs."),
+    ],
+    s1=dict(
+        body=["math.sqrt(9) is a function someone else wrote, tested and "
+              "documented. Using it means trusting its contract, not reading its "
+              "source.",
+              "import math binds one module name. Every call through that name "
+              "says where the function came from, which is what you need a month "
+              "later."],
+        chips=["import", "call", "check"],
+        chip_size=10, chip_w=1.35,
+        note="Know which name came from which module when you read the code again.",
+        panel="what import brings in",
+        fig={"k": "steps", "args": {
+            "steps": [("import math", "binds one name: math"),
+                      ("math.sqrt(9)", "returns 3.0"),
+                      ("the name is in the call", "the source stays visible")],
+            "gate": 2,
+            "note_text": "The module name is the receipt."}},
+    ),
+    ex1=dict(
+        title="Three calls, three receipts",
+        intro=["The same function can arrive by three different names. Only the "
+               "first two say where it came from when you read them again."],
+        rows=[["call", "returns", "where the name came from"],
+              ["math.sqrt(9)", "%.1f" % math.sqrt(9), "the math module"],
+              ["math.sqrt(16)", "%.1f" % math.sqrt(16), "the math module"],
+              ["sqrt(9), imported", "%.1f" % math.sqrt(9), "your own file"]],
+        cols=_cols(1.9, 1.1, 2.4),
+        foot="The value is the module's answer; the call tells you whose answer it "
+             "was.",
+        panel="which name came from where",
+        fig={"k": "signals", "args": {
+            "rows": [("import math", "one name", "math.sqrt(9)", "ok"),
+                     ("from math import sqrt", "one name", "sqrt(9)", "caution"),
+                     ("import *", "every name", "no source at all", "caution")],
+            "note_text": "The second form hides where the function came from."}},
+    ),
+    mistake=dict(
+        title="An unpinned library",
+        body=["It works today. Then the library updates under you and the failure "
+              "appears in your code, on a line you never touched.",
+              "Pin the version and log the version you actually ran with. Then a "
+              "failure names the change instead of costing you a day."],
+        chips=[("unpinned", "caution"), ("pinned", "ok")],
+        side=["Moves under you.", "Holds still."],
+        panel="what each one gives you",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["it works today", "and breaks next month"],
+            "cause": "The version was never pinned.",
+            "check": "the check: log the version you ran",
+            "note_text": "Log the version you actually ran with."}},
+    ),
+    s2=dict(
+        body=["A pipeline of stages fails at one of them, and the counts tell you "
+              "which. The last count that moved names the stage that broke.",
+              "A module you cannot replace has become part of your program's "
+              "contract, so treat its version like your own code."],
+        strip="the counts name the stage",
+        note="Log a count per stage, and log the version of every module in it.",
+        panel="which stage stopped",
+        fig={"k": "steps", "args": {
+            "steps": [("load", "reports a count"),
+                      ("clean", "reports a count"),
+                      ("score", "the count stops moving")],
+            "gate": 1,
+            "note_text": "The last count that moved is the last stage that worked."}},
+    ),
+    ex2=dict(
+        title="Read the chain by its counts",
+        intro=["One failing stage stops the chain. What the counts do tells you "
+               "which stage it was before you read any code."],
+        rows=[["what you see", "what it means"],
+              ["counts fall at clean", "clean dropped rows"],
+              ["counts stop at score", "score raised"],
+              ["no count at all", "load never ran"]],
+        cols=_cols(2.2, 3.0),
+        foot="A stage that raises leaves no count, which is also a reading.",
+        panel="what the counts say",
+        fig={"k": "signals", "args": {
+            "rows": [("counts fall", "dropped", "expected or not", "ink"),
+                     ("counts stop", "raised", "read that log", "caution"),
+                     ("no count", "skipped", "check the import", "caution")],
+            "note_text": "One stage failing stops the chain."}},
+    ),
+    q=dict(
+        text="math.sqrt(9) returns 3.0. Write the import that keeps the source "
+             "visible, and say what you would log if the call failed.",
+        hint="Keep the module name in the call. Then think about what you would "
+             "need to know a month later.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["the import line", ""],
+                   ["the call", ""],
+                   ["the value it returns", ""],
+                   ["what you log", ""],
+                   ["why the import matters later", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="9 and 3.0 come from the lesson's own call.",
+    ),
+    ans=dict(
+        bignum="3.0",
+        panel="what the call keeps",
+        headline="import math, then math.sqrt(9) returns 3.0.",
+        body=["The module name stays in the call, so a month later you can still "
+              "see where the function came from and read that module's contract.",
+              "Log the version you ran. An unpinned library updates under you, and "
+              "the failure then looks like your bug."],
+        fig={"k": "signals", "args": {
+            "rows": [("import math", "visible", "math.sqrt(9)", "ok"),
+                     ("from math import sqrt", "hidden", "sqrt(9)", "caution")],
+            "note_text": "The second form works; you just cannot see whose it is."}},
+    ),
+    summary=[
+        ("A module is a file of names.",
+         "import math binds one name, and the functions inside it are reached "
+         "through that name."),
+        ("Keep the source visible.",
+         "math.sqrt(9) returns 3.0 and says where it came from; from math import "
+         "sqrt returns the same 3.0 and hides it."),
+        ("Pin and log the version.",
+         "An unpinned library updates under you; the version in the log is what "
+         "turns a mystery into a change."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["math.sqrt(9) returns 3.0", "the caption of the lesson's first scene"],
+              ["math.sqrt(16) returns 4.0", "computed by the math module at build time"],
+              ["sqrt(9) returns 3.0", "the same module, imported by name"]],
+        note="Source: Python 3 Tutorial, Modules "
+             "(docs.python.org/3/tutorial/modules.html).",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
