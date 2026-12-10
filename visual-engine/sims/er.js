@@ -18,6 +18,18 @@
     },
   ];
 
+  /* sample rows, so a key can be tried instead of only pointed at. One student
+     in one class in one term is one enrollment row, and its primary key is the
+     three columns together. */
+  const ROWS = {
+    students: [{ id: 1, name: "Mona" }, { id: 2, name: "Ali" }, { id: 3, name: "Sara" }],
+    classes: [{ id: 10, room: "A2" }, { id: 11, room: "B1" }, { id: 12, room: "C3" }],
+    enrollments: [
+      { sid: 1, cid: 10, term: 1 }, { sid: 1, cid: 11, term: 1 },
+      { sid: 2, cid: 10, term: 1 }, { sid: 3, cid: 12, term: 1 },
+    ],
+  };
+
   E.register("er", function (host, api) {
     const W = 760, H = 460;
     let focus = "all";
@@ -32,8 +44,78 @@
     ].map(([k, l]) => '<button class="vl-chip" data-focus="' + k + '" aria-pressed="' + (k === "all") + '">' + l + "</button>").join("");
     const figWrap = document.createElement("div");
     figWrap.style.cssText = "display:flex;justify-content:center";
-    root.append(chips, figWrap);
+    const panel = document.createElement("div");
+    panel.style.cssText = "display:grid;gap:8px;max-width:520px;margin:0 auto;width:100%";
+    const listWrap = document.createElement("div");
+    const form = document.createElement("div");
+    form.className = "vl-controls";
+    form.style.cssText = "grid-template-columns:1fr 1fr 1fr auto;gap:8px;max-width:none";
+    form.innerHTML =
+      '<div class="vl-field"><div class="vl-field__top"><label for="er-sid">student_id</label></div><input class="er-in" id="er-sid" type="text" style="width:100%;padding:6px 8px;border:1px solid var(--c-line);border-radius:8px;font:inherit;font-family:var(--font-mono)" inputmode="numeric" value="1"></div>' +
+      '<div class="vl-field"><div class="vl-field__top"><label for="er-cid">class_id</label></div><input class="er-in" id="er-cid" type="text" style="width:100%;padding:6px 8px;border:1px solid var(--c-line);border-radius:8px;font:inherit;font-family:var(--font-mono)" inputmode="numeric" value="10"></div>' +
+      '<div class="vl-field"><div class="vl-field__top"><label for="er-term">term</label></div><input class="er-in" id="er-term" type="text" style="width:100%;padding:6px 8px;border:1px solid var(--c-line);border-radius:8px;font:inherit;font-family:var(--font-mono)" inputmode="numeric" value="1"></div>' +
+      '<button class="vl-btn vl-btn--sm vl-btn--primary" id="er-add" type="button" style="align-self:end">' + L("جرّب تضيف", "try to insert") + "</button>";
+    const verdict = document.createElement("p");
+    verdict.className = "vl-note";
+    verdict.style.cssText = "font-weight:700;min-height:2.6em";
+    panel.append(listWrap, form, verdict);
+    root.append(chips, figWrap, panel);
     host.appendChild(root);
+
+    /* every rejected row gets exactly one reason: the checks run in a fixed
+       order and stop at the first failure, so the student never has to guess
+       which rule fired */
+    function check(sidRaw, cidRaw, termRaw) {
+      const rows = ROWS.enrollments;
+      if (String(sidRaw).trim() === "") {
+        return { ok: false, reason: L("مرفوض: المفتاح الأساسي مينفعش NULL — student_id فاضي.", "Rejected: a primary key cannot be NULL, and student_id is empty.") };
+      }
+      const sid = Number(sidRaw), cid = Number(cidRaw), term = Number(termRaw);
+      if (!ROWS.students.some((r) => r.id === sid)) {
+        return { ok: false, reason: L("مرفوض: student_id " + sid + " مش موجود في STUDENTS، فالمفتاح الخارجي مكسور.", "Rejected: student_id " + sid + " is not in STUDENTS, so the foreign key is broken.") };
+      }
+      if (!ROWS.classes.some((r) => r.id === cid)) {
+        return { ok: false, reason: L("مرفوض: class_id " + cid + " مش موجود في CLASSES، فالمفتاح الخارجي مكسور.", "Rejected: class_id " + cid + " is not in CLASSES, so the foreign key is broken.") };
+      }
+      if (rows.some((r) => r.sid === sid && r.cid === cid && r.term === term)) {
+        return { ok: false, reason: L("مرفوض: المفتاح (" + sid + ", " + cid + ", " + term + ") موجود بالفعل، والمفتاح الأساسي لازم يكون فريد.", "Rejected: the key (" + sid + ", " + cid + ", " + term + ") already exists, and a primary key has to be unique.") };
+      }
+      return { ok: true, reason: L("اتقبل: الطالب " + sid + " والفصل " + cid + " موجودين، والمفتاح جديد. الصفوف " + rows.length + " → " + (rows.length + 1) + ".", "Accepted: student " + sid + " and class " + cid + " both exist and the key is new. Rows " + rows.length + " → " + (rows.length + 1) + ".") };
+    }
+
+    function drawPanel() {
+      listWrap.innerHTML = "";
+      const t = document.createElement("table");
+      t.className = "vl-table vl-table--sm";
+      t.setAttribute("dir", "ltr");
+      t.innerHTML = "<caption>ENROLLMENTS</caption><thead><tr><th>student_id</th><th>class_id</th><th>term</th></tr></thead>";
+      const tb = document.createElement("tbody");
+      ROWS.enrollments.forEach((r) => {
+        const tr = document.createElement("tr");
+        [r.sid, r.cid, r.term].forEach((v) => { const td = document.createElement("td"); td.textContent = v; td.className = "num"; tr.appendChild(td); });
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      const w = document.createElement("div");
+      w.className = "vl-table-wrap";
+      w.appendChild(t);
+      const cnt = document.createElement("p");
+      cnt.className = "vl-note";
+      cnt.id = "er-count";
+      cnt.textContent = L("صفوف ENROLLMENTS: " + ROWS.enrollments.length, "ENROLLMENTS rows: " + ROWS.enrollments.length);
+      listWrap.append(w, cnt);
+    }
+
+    form.querySelector("#er-add").addEventListener("click", () => {
+      const sid = form.querySelector("#er-sid").value;
+      const cid = form.querySelector("#er-cid").value;
+      const term = form.querySelector("#er-term").value;
+      const res = check(sid, cid, term);
+      verdict.textContent = res.reason;
+      verdict.style.color = res.ok ? "var(--c-teal)" : "var(--c-critical)";
+      if (res.ok) { ROWS.enrollments.push({ sid: Number(sid), cid: Number(cid), term: Number(term) }); drawPanel(); }
+    });
+    drawPanel();
     chips.addEventListener("click", (e) => {
       const b = e.target.closest("[data-focus]"); if (!b) return;
       focus = b.dataset.focus;
