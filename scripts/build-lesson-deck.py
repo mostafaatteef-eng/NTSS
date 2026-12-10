@@ -154,6 +154,19 @@ def eyebrow(slide, txt, color=TEAL):
     return bar
 
 
+def pair_geometry(caption):
+    """Read the before/after geometry straight out of the scene's own caption:
+    two "W×H" image sizes, then four "a,b" pairs (position and size, before
+    then after). Raises instead of drawing a picture that contradicts the
+    words printed next to it."""
+    sizes = [(int(a), int(b)) for a, b in re.findall(r"(\d+)\s*×\s*(\d+)", caption)]
+    pairs = [(int(a), int(b)) for a, b in re.findall(r"(\d+)\s*,\s*(\d+)", caption)]
+    if len(sizes) < 2 or len(pairs) < 4:
+        raise ValueError("scene caption carries no before/after geometry: " + caption)
+    return dict(img0=sizes[0], img1=sizes[1],
+                pos0=pairs[0], size0=pairs[1], pos1=pairs[2], size1=pairs[3])
+
+
 def build(lesson, out):
     prs = Presentation()
     prs.slide_width, prs.slide_height = W, H
@@ -169,12 +182,10 @@ def build(lesson, out):
          [lesson["title"]["ar"]], size=44, color=INK, bold=True)
     text(s, Inches(0.9), Inches(3.1), Inches(11.4), Inches(1.5),
          [lesson["subtitle"]["ar"]], size=20, color=INK_2, spacing=1.35)
-    chip = rect(s, Inches(0.9), Inches(4.62), Inches(0.85), Inches(0.6),
-                fill=TURQ_100, line=TEAL, radius=0.22)
-    label(chip, lesson["mark"], size=20, color=TEAL_900, bold=True)
-    text(s, Inches(2.0), Inches(4.62), Inches(10.3), Inches(0.6),
+    rect(s, Inches(0.9), Inches(4.55), Inches(11.53), Inches(0.022), fill=TEAL)
+    text(s, Inches(0.9), Inches(4.78), Inches(11.4), Inches(0.6),
          [lesson["domain"]["ar"] + " · " + lesson["grade"]["ar"]], size=16, color=TEAL,
-         bold=True, anchor=MSO_ANCHOR.MIDDLE)
+         bold=True)
     # the curriculum line lives in the footer only: twice on one slide reads
     # like a copy-paste mistake
     chrome(s, lesson, 1, total)
@@ -232,18 +243,33 @@ def build(lesson, out):
             text(s, fx + fw - Inches(2.6), fy + fh - Inches(0.5), Inches(2.35), Inches(0.35),
                  ["المربع المايل"], size=11, color=GOLD, bold=True)
         else:
-            big = Inches(1.5)
-            small = Inches(0.95)
-            bx, by = cx + Inches(0.75), cy - big / 2
-            sx, sy = cx - Inches(2.15), cy - small / 2
-            rect(s, sx, sy, small, small, fill=SURFACE_3, line=INK_3)
-            rect(s, bx, by, big, big, fill=TURQ_100, line=TEAL)
-            text(s, sx - Inches(0.1), sy + small + Inches(0.08), Inches(1.15), Inches(0.3),
-                 ["قبل"], size=12, color=INK_3)
-            text(s, bx - Inches(0.1), by + big + Inches(0.08), Inches(1.15), Inches(0.3),
-                 ["بعد"], size=12, color=TEAL, bold=True)
-            text(s, fx + Inches(0.25), fy + fh - Inches(0.5), Inches(4.6), Inches(0.35),
-                 ["الصورة والمربع بيتغيروا مع بعض"], size=11, color=INK_3)
+            # "after" is exactly half of "before", and the picture and the box
+            # are drawn from the numbers the caption prints, on one scale
+            g = pair_geometry(sc["caption"]["ar"])
+            pad = Inches(0.45)
+            avail_w = fw - 2 * pad
+            avail_h = fh - Inches(1.75)
+            w0 = min(avail_w * 0.62, avail_h * g["img0"][0] / g["img0"][1])
+            h0 = w0 * g["img0"][1] / g["img0"][0]
+            w1 = w0 * g["img1"][0] / g["img0"][0]
+            h1 = h0 * g["img1"][1] / g["img0"][1]
+            base = fy + Inches(0.6) + max(h0, h1)
+            panels = (
+                (fx + pad, base - h0, w0, g["img0"], g["pos0"], g["size0"],
+                 SURFACE_3, INK_3, "قبل", INK_3),
+                (fx + fw - pad - w1, base - h1, w1, g["img1"], g["pos1"], g["size1"],
+                 TURQ_100, TEAL, "بعد", TEAL),
+            )
+            for ox, oy, pw, (iw, ih), pos, size, fill, line, lab, lab_col in panels:
+                rect(s, ox, oy, pw, pw * ih / iw, fill=fill, line=line)
+                k = pw / iw
+                rect(s, ox + pos[0] * k, oy + pos[1] * k, size[0] * k, size[1] * k,
+                     fill=None, line=GOLD, line_w=2.25)
+                text(s, ox, base + Inches(0.16), max(pw, Inches(1.5)), Inches(0.32),
+                     [lab + " \u2066" + str(iw) + "×" + str(ih) + "\u2069"], size=12,
+                     color=lab_col, bold=(lab == "بعد"))
+            text(s, fx + Inches(0.25), fy + fh - Inches(0.52), Inches(5.1), Inches(0.35),
+                 ["نفس النسبة: الصورة والمربع بيصغروا مع بعض"], size=11, color=INK_3)
         chrome(s, lesson, n, total)
         n += 1
 
@@ -286,7 +312,7 @@ def build(lesson, out):
         text(s, Inches(1.35), y + Inches(0.86), Inches(10.4), Inches(0.45),
              ["بيغطّي: " + " · ".join(titles)], size=12, color=INK_3)
         y += Inches(1.75)
-    text(s, Inches(0.9), y + Inches(0.35), Inches(11.5), Inches(1.2),
+    text(s, Inches(0.9), max(y + Inches(0.35), Inches(5.15)), Inches(11.5), Inches(1.2),
          ["كل رقم في العرض جاي من بيانات المشهد نفسه، وكل عنصر في السلايد قابل للتعديل: مفيش صور مسطّحة."],
          size=15, color=INK_3, spacing=1.4)
     chrome(s, lesson, total, total)
