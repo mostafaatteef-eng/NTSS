@@ -33,7 +33,7 @@
        to under 4px, so the phone gets its own frame and its own type sizes */
     const VARIANTS = {
       wide: { W: 760, nameX: 50, nameW: 160, objX: 400, objW: 180, divider: 300, rowGap: 70, top: 80, fHead: 14, fName: 18, fVal: 22, fType: 13, typeSide: true },
-      compact: { W: 340, nameX: 6, nameW: 126, objX: 184, objW: 120, divider: 162, rowGap: 64, top: 74, fHead: 16, fName: 18, fVal: 20, fType: 16, typeSide: false },
+      compact: { W: 340, nameX: 6, nameW: 126, objX: 184, objW: 120, divider: 162, rowGap: 92, top: 74, fHead: 16, fName: 18, fVal: 20, fType: 16, typeSide: false },
     };
     /* step 0 is the state before the program runs: the namespace is empty, and
        the caption says the thing the scene exists to say. Starting at 1 hid it
@@ -64,7 +64,8 @@
       /* The figure is only as tall as the rows it draws. A fixed 300-unit box
          left the bottom third of the stage empty on a phone. */
       const rows = Math.max(Object.keys(st.names).length, st.objects.length, 1);
-      const H = V.top + (rows - 1) * V.rowGap + 46;
+      /* the phone puts the type tag under each box, so the last row needs room for it */
+      const H = V.top + (rows - 1) * V.rowGap + (V.typeSide ? 46 : 74);
       /* the line the trace is currently on: 0 before the program starts */
       const active = step === 0 ? -1 : step - 1;
       code.innerHTML = LINES.map((ln, i) =>
@@ -77,8 +78,10 @@
 
       /* columns */
       const nameCx = V.nameX + V.nameW / 2, objCx = V.objX + V.objW / 2;
-      svg.appendChild(S.biText("الأسماء (namespace)", "Names (namespace)", { x: nameCx, y: 26, "text-anchor": "middle", "font-size": V.fHead, "font-weight": 800, fill: "var(--c-ink-3)" }));
-      svg.appendChild(S.biText("الكائنات (objects)", "Objects", { x: objCx, y: 26, "text-anchor": "middle", "font-size": V.fHead, "font-weight": 800, fill: "var(--c-ink-3)" }));
+      /* the parenthetical only fits the wide frame; on the phone the header
+         overflowed the left edge of the canvas */
+      svg.appendChild(S.biText(V.typeSide ? "الأسماء (namespace)" : "الأسماء", V.typeSide ? "Names (namespace)" : "Names", { x: nameCx, y: 26, "text-anchor": "middle", "font-size": V.fHead, "font-weight": 800, fill: "var(--c-ink-3)" }));
+      svg.appendChild(S.biText(V.typeSide ? "الكائنات (objects)" : "الكائنات", V.typeSide ? "Objects" : "Objects", { x: objCx, y: 26, "text-anchor": "middle", "font-size": V.fHead, "font-weight": 800, fill: "var(--c-ink-3)" }));
       svg.appendChild(S.line(V.divider, 40, V.divider, H - 20, { stroke: "var(--c-line)", "stroke-width": 1, "stroke-dasharray": "4 6" }));
 
       /* names */
@@ -102,7 +105,7 @@
         /* the type tag sits beside the box when there is room, and under it on the phone */
         svg.appendChild(S.text("int", V.typeSide
           ? { x: V.objX + V.objW + 20, y: y + 5, "font-size": V.fType, "font-weight": 700, fill: "var(--c-ink-3)", "font-family": "var(--font-mono)" }
-          : { x: objCx, y: y + V.fType * 0.9 + 26, "text-anchor": "middle", "font-size": V.fType, "font-weight": 700, fill: "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
+          : { x: objCx, y: y + 48, "text-anchor": "middle", "font-size": V.fType, "font-weight": 700, fill: "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
       });
 
       /* name → object arrows */
