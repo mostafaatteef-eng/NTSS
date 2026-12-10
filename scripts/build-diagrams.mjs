@@ -888,7 +888,7 @@ ${[0, 90, 180, 270, 360].map((d, i) => T(X(d).toFixed(1), 264, String(d), { a: i
 ${onPeak(45)}${onPeak(135)}
 ${onTrough(0)}${onTrough(90)}
 ${BI(293, 286, "الزاوية θ", "angle θ", { s: 12, c: C.ink3 })}
-${BI(293, 22, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 12, c: C.ink3 })}
+${BI(293, 22, "مساحة الصندوق ÷ مساحته الأصلية", "box area ÷ original area", { s: 12, c: C.ink3 })}
 ${BI(440, 236, "لو الدوران كان تحجيم", "if rotation were a resize", { s: 11.5, c: C.ink3 })}
 ${NOTE("الركنة بتلف على دايرة، فالضلع مش بيقصر.", "The corner travels on a circle, so the side cannot get shorter.")}
 ${NOTE("الصندوق بيكبر لـ" + peak.toFixed(2) + " ضعف عند 45° وبيرجع 1.00 عند 90°.", "The box grows to " + peak.toFixed(2) + "× at 45° and is back to 1.00× at 90°.")}
@@ -1584,7 +1584,7 @@ ${[0, 90, 180, 270, 360].map((d, i) => T(X(d).toFixed(1), 268, String(d), { a: i
 ${onPeak(45)}${onPeak(135)}
 ${onTrough(0)}${onTrough(90)}
 ${BI(164, 292, "الزاوية θ", "angle θ", { s: 13, c: C.ink3 })}
-${BI(150, 20, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 13, c: C.ink3 })}
+${BI(150, 23, "مساحة الصندوق ÷ مساحته الأصلية", "box area ÷ original area", { s: 13, c: C.ink3 })}
 ${BI(178, 247, "لو الدوران كان تحجيم", "if rotation were a resize", { s: 13, c: C.ink3 })}
 `;
   })() },

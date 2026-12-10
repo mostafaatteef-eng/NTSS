@@ -87,14 +87,18 @@
     .catch(() => DIAGRAMS);
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
   /* aspect-ratio of the file this width will actually load */
-  function reserveStyle(id) {
+  function reserveRatio(id) {
     const b = id && BOX[id];
     if (!b) return "";
     const parts = String(b).split("|");
     const narrow = window.matchMedia("(max-width: 720px)").matches;
     const vb = String((narrow ? parts[1] || parts[0] : parts[0] || parts[1]) || "").split("/").map(Number);
     if (!vb[0] || !vb[1]) return "";
-    return ' style="aspect-ratio:' + vb[0] + " / " + vb[1] + '"';
+    return vb[0] + " / " + vb[1];
+  }
+  function reserveStyle(id) {
+    const r = reserveRatio(id);
+    return r ? ' style="aspect-ratio:' + r + '"' : "";
   }
   function notesReserve(id) {
     const b = id && BOX[id];
@@ -122,7 +126,10 @@
     .then((m) => new Set((m.diagrams || []).filter((d) => d.mobileFile).map((d) => d.id)))
     .catch(() => new Set());
   /* ---------- diagrams ---------- */
-  async function loadDiagram(host, id) {
+  async function loadDiagram(host, id, opts) {
+    /* the notes can belong to a sibling box: a drawing and its notes must not
+       share one reserved aspect-ratio box, or the notes are pushed outside it */
+    const noteHost = (opts && opts.notesHost) || host;
     try {
       /* narrow screens get the 300-unit variant: same figure, larger text */
       const narrow = window.matchMedia("(max-width: 720px)").matches;
@@ -153,8 +160,8 @@
       svg.removeAttribute("data-note-ar");
       svg.removeAttribute("data-note-en");
       const svgEl = document.importNode(svg, true);
-      const preNotes = host.querySelector(".vl-figure__notes");
-      if (preNotes) { host.insertBefore(svgEl, preNotes); applyLang(); return; }
+      const preNotes = noteHost.querySelector(".vl-figure__notes");
+      if (preNotes) { host.appendChild(svgEl); applyLang(); return; }
       host.innerHTML = "";
       host.appendChild(svgEl);
       const arLines = notes.map((n) => n.ar || "");
@@ -170,7 +177,7 @@
         if (!/[\u0600-\u06FF]/.test(a.textContent)) a.setAttribute("dir", "ltr");
         const e = document.createElement("span"); e.setAttribute("data-lang", "en"); e.textContent = enLines[i] || "";
         p.appendChild(a); p.appendChild(e);
-        host.appendChild(p);
+        noteHost.appendChild(p);
       }
       applyLang();
     } catch (e) {
@@ -279,6 +286,10 @@
       applyLang();
       return;
     }
+    if (scene.diagram && scene.sim) {
+      mountFigureAndSim(canvas, scene);
+      return;
+    }
     if (scene.diagram && !scene.sim) {
       canvas.classList.add("vl-stage__canvas--plain", "vl-stage__canvas--figure");
       loadDiagram(canvas, scene.diagram);
@@ -289,7 +300,39 @@
     host.style.cssText = "width:100%;display:grid;place-items:center";
     canvas.innerHTML = "";
     canvas.appendChild(host);
+    mountSim(host, scene);
+  }
 
+  /* A scene can carry a drawing and a simulator at once. The drawing keeps the
+     box the shell reserved for it, and its notes; the simulator gets a host of
+     its own, outside that aspect ratio. Left inside the drawing's box the sim is
+     squeezed into a shape that is not its own, and it spills out of the stage. */
+  function mountFigureAndSim(canvas, scene) {
+    const ratio = reserveRatio(scene.diagram);
+    const notes = canvas.querySelector(".vl-figure__notes");
+    /* the reserved box holds the drawing and nothing else: notes inside it would
+       be pushed past its aspect ratio and land on top of the simulator */
+    const figure = document.createElement("div");
+    figure.className = "vl-stage__canvas--plain vl-stage__canvas--figure vl-figure-host";
+    figure.style.cssText = "width:100%;padding:0" + (ratio ? ";aspect-ratio:" + ratio : "");
+    const notesBox = document.createElement("div");
+    notesBox.className = "vl-figure-notes-host";
+    if (notes) notesBox.appendChild(notes);
+    canvas.removeAttribute("style");
+    canvas.innerHTML = "";
+    canvas.appendChild(figure);
+    canvas.appendChild(notesBox);
+    const simHost = document.createElement("div");
+    simHost.className = "vl-sim-host";
+    simHost.style.cssText = "width:100%;display:grid;place-items:center;margin-top:16px";
+    canvas.appendChild(simHost);
+    loadDiagram(figure, scene.diagram, { notesHost: notesBox });
+    mountSim(simHost, scene);
+  }
+
+  function mountSim(host, scene) {
+    const foot = $("#scene-foot");
+    const stepsEl = $("#scene-steps");
     state.sim = window.VL.engine.mount(host, { sim: scene.sim }, {
       lang: state.lang,
       onCaption: (ar, en) => {

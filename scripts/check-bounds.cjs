@@ -21,6 +21,39 @@ const LANG = (argv.indexOf("--lang") >= 0 && argv[argv.indexOf("--lang") + 1]) |
 const WIDTH = Number((argv.indexOf("--width") >= 0 && argv[argv.indexOf("--width") + 1]) || 320);
 const json = argv.includes("--json");
 const dir = path.join(__dirname, "..", "assets", "diagrams");
+/* Two things a local getBBox() cannot see: the transform chain, and the font.
+ * A rotated label was reported 53 units out of bounds because the box was read
+ * before the rotate; and a sentence that fits in Cairo was reported out because
+ * a bare page measures it in a fallback that is wider. Both are fixed here:
+ * every box is mapped through getCTM() into viewBox units, and the page's own
+ * woff2 fonts are embedded so text is measured in the font it is drawn in. */
+const MEASURE = `(el) => {
+  let b; try { b = el.getBBox(); } catch (e) { return null; }
+  if (!b || (b.width === 0 && b.height === 0)) return null;
+  const svg = el.ownerSVGElement || el;
+  let rel = null;
+  try {
+    const sctm = svg.getCTM(), ectm = el.getCTM();
+    if (sctm && ectm) rel = sctm.inverse().multiply(ectm);
+  } catch (e) { rel = null; }
+  if (!rel) return { left: b.x, right: b.x + b.width, top: b.y, bottom: b.y + b.height };
+  /* SVGMatrix, not DOMMatrix: a, b, c, d, e, f by hand */
+  const map = (x, y) => ({ x: rel.a * x + rel.c * y + rel.e, y: rel.b * x + rel.d * y + rel.f });
+  const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]
+    .map(([x, y]) => map(x, y));
+  const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+  return { left: Math.min.apply(null, xs), right: Math.max.apply(null, xs), top: Math.min.apply(null, ys), bottom: Math.max.apply(null, ys) };
+}`;
+const fontFace = (() => {
+  const b64 = (f) => { try { return fs.readFileSync(path.join(__dirname, "..", "fonts", f)).toString("base64"); } catch (e) { return ""; } };
+  const ar = b64("cairo-arabic.woff2"), la = b64("cairo-latin.woff2");
+  if (!ar || !la) return "";
+  return '<style>' +
+    '@font-face{font-family:"Cairo";font-style:normal;font-weight:200 1000;src:url(data:font/woff2;base64,' + ar + ') format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}' +
+    '@font-face{font-family:"Cairo";font-style:normal;font-weight:200 1000;src:url(data:font/woff2;base64,' + la + ') format("woff2");unicode-range:U+0000-00FF,U+2000-206F}' +
+    '</style>';
+})();
+
 const files = fs.readdirSync(dir).filter((f) => f.endsWith(".svg")).sort();
 
 
@@ -54,12 +87,25 @@ async function liveCheck(browser) {
       const hidden = (el) => { const st = getComputedStyle(el); return st.display === "none" || st.visibility === "hidden" || st.opacity === "0"; };
       const inDefs = (el) => !!el.closest("defs,marker,clipPath,symbol,pattern,mask");
       const bad = [];
+      /* the live page ships a CSP without unsafe-eval, so this one is spelled
+         out instead of evaluated: same maths as MEASURE above */
+      const measure = (el) => {
+        let b; try { b = el.getBBox(); } catch (e) { return null; }
+        if (!b || (b.width === 0 && b.height === 0)) return null;
+        let rel = null;
+        try { const sctm = svg.getCTM(), ectm = el.getCTM(); if (sctm && ectm) rel = sctm.inverse().multiply(ectm); } catch (e) { rel = null; }
+        if (!rel) return { left: b.x, right: b.x + b.width, top: b.y, bottom: b.y + b.height };
+        const map = (x, y) => ({ x: rel.a * x + rel.c * y + rel.e, y: rel.b * x + rel.d * y + rel.f });
+        const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => map(x, y));
+        const xs = pts.map((q) => q.x), ys = pts.map((q) => q.y);
+        return { left: Math.min.apply(null, xs), right: Math.max.apply(null, xs), top: Math.min.apply(null, ys), bottom: Math.max.apply(null, ys) };
+      };
       const consider = (el, kind) => {
         if (hidden(el) || inDefs(el)) return;
-        let b; try { b = el.getBBox(); } catch (e) { return; }
-        if (!b || (b.width === 0 && b.height === 0)) return;
-        if (kind === "shape" && b.width >= W * 0.95 && b.height >= H * 0.95) return;
-        const over = Math.max(X0 + margin - b.x, b.x + b.width - (X0 + W - margin), Y0 + margin - b.y, b.y + b.height - (Y0 + H - margin));
+        const b = measure(el);
+        if (!b) return;
+        if (kind === "shape" && b.right - b.left >= W * 0.95 && b.bottom - b.top >= H * 0.95) return;
+        const over = Math.max(X0 + margin - b.left, b.right - (X0 + W - margin), Y0 + margin - b.top, b.bottom - (Y0 + H - margin));
         if (over > 0.5) bad.push({ kind, label: (el.textContent || el.tagName).trim().slice(0, 24), over: +over.toFixed(1) });
       };
       for (const t of svg.querySelectorAll("text")) consider(t, "text");
@@ -82,7 +128,8 @@ async function liveCheck(browser) {
     headless: "new",
   });
   const page = await browser.newPage();
-  await page.setContent("<!doctype html><html><body style='margin:0'><div id='h'></div></body></html>");
+  await page.setContent("<!doctype html><html><head>" + fontFace + "</head><body style='margin:0'><div id='h'></div></body></html>");
+  await page.evaluate(() => Promise.all([document.fonts.load('700 13px Cairo', 'اختبار'), document.fonts.load('700 13px Cairo', 'test')]));
 
   if (BASE) {
     const live = await liveCheck(browser);
@@ -104,21 +151,22 @@ async function liveCheck(browser) {
   const rows = [];
   for (const f of files) {
     const text = fs.readFileSync(path.join(dir, f), "utf8");
-    const res = await page.evaluate((svgText, margin) => {
+    const res = await page.evaluate(async (svgText, margin, measureSrc) => {
       const host = document.getElementById("h");
       host.innerHTML = svgText;
       const svg = host.querySelector("svg");
       if (!svg) return { error: "no svg" };
+      await document.fonts.ready;
+      const measure = eval(measureSrc);
       const vb = svg.viewBox.baseVal;
       const X0 = vb.x || 0, Y0 = vb.y || 0;
       const W = vb.width, H = vb.height;
       const out = [];
       const consider = (el, kind) => {
-        let b;
-        try { b = el.getBBox(); } catch (e) { return; }
-        if (!b || (b.width === 0 && b.height === 0)) return;
-        if (kind === "shape" && b.width >= W * 0.95 && b.height >= H * 0.95) return; /* background plate */
-        const left = b.x, right = b.x + b.width, top = b.y, bottom = b.y + b.height;
+        const b = measure(el);
+        if (!b) return;
+        if (kind === "shape" && b.right - b.left >= W * 0.95 && b.bottom - b.top >= H * 0.95) return; /* background plate */
+        const left = b.left, right = b.right, top = b.top, bottom = b.bottom;
         const over = Math.max(X0 + margin - left, right - (X0 + W - margin), Y0 + margin - top, bottom - (Y0 + H - margin));
         if (over > 0.5) {
           out.push({
@@ -136,7 +184,7 @@ async function liveCheck(browser) {
       for (const t of svg.querySelectorAll("text")) { if (!inDefs(t)) consider(t, "text"); }
       for (const s of svg.querySelectorAll("rect,circle,ellipse,path,polyline,polygon,line")) { if (!inDefs(s)) consider(s, "shape"); }
       return { W, H, out };
-    }, text, MARGIN);
+    }, text, MARGIN, MEASURE);
     rows.push({ file: f, ...res });
     await page.evaluate(() => { document.getElementById("h").innerHTML = ""; });
   }
