@@ -116,8 +116,10 @@ ${NOTE("البيانات بتتحرك من التخزين للذاكرة للم�
 
 /* ---------------- 3. data flow ---------------- */
 fig("data-flow", "رحلة البيانات", "The data journey", "data", defs(["t"]) + `
-${["جمع", "تنظيف", "تحويل", "تخزين", "تحليل"].map((s, i) => box(24 + i * 120, 150, 104, 64, s, ["Collect", "Clean", "Transform", "Store", "Analyse"][i], { fill: i === 4 ? C.cream : C.white })).join("")}
-${[0, 1, 2, 3].map((i) => ARROW(128 + i * 120, 182, 146 + i * 120, 182, { id: "t" })).join("")}
+<g class="flow-rtl">
+${["جمع", "تنظيف", "تحويل", "تخزين", "تحليل"].map((s, i) => box(504 - i * 120, 150, 104, 64, s, ["Collect", "Clean", "Transform", "Store", "Analyse"][i], { fill: i === 4 ? C.cream : C.white })).join("")}
+${[0, 1, 2, 3].map((i) => ARROW(504 - i * 120, 182, 488 - i * 120, 182, { id: "t" })).join("")}
+</g>
 ${BI(320, 110, "كل خطوة بتقلل الفوضى وبتزيد القيمة", "Each step removes noise and adds value", { s: 12, c: C.ink3 })}
 ${NOTE("لو خطوة فشلت، الخطأ بيكمل لآخر السلسلة.", "If one step fails, the error travels to the end.")}
 `);
@@ -472,19 +474,21 @@ ${NOTE("كل طبقة ليها نقطة فشل واحدة على الأقل.", "
 
 /* ---------------- 22. backup and recovery ---------------- */
 fig("backup-recovery", "النسخ الاحتياطي والاسترجاع", "Backup and recovery", "data", `
+<g class="flow-rtl">
 ${LINE(40, 200, 600, 200, { stroke: C.line, sw: 2 })}
 ${["النسخة الكاملة", "تغييرات يومية", "نقطة الاسترجاع", "الحادثة", "الاسترجاع"].map((s, i) => {
-  const x = 70 + i * 120;
+  const x = 570 - i * 120;
   const en = ["full backup", "daily changes", "restore point", "incident", "recovery"][i];
   const col = i === 3 ? C.crit : i === 4 ? C.pos : C.tur;
   return CIRC(x, 200, 11, { fill: C.white, stroke: col, sw: 3 }) + BI(x, 240, s, en, { s: 10, c: col });
 }).join("")}
-${R(40, 60, 250, 90, { fill: C.tur100, stroke: C.tur })}
-${BI(165, 92, "RPO", "RPO", { s: 12, c: C.teal })}
-${BI(165, 116, "كام بيانات ممكن نخسرها", "how much data may be lost", { s: 10.5 })}
-${R(330, 60, 270, 90, { fill: C.cream, stroke: C.gold600 })}
-${BI(465, 92, "RTO", "RTO", { s: 12 })}
-${BI(465, 116, "كام وقت نستحمل نوقف", "how long we can stay down", { s: 10.5 })}
+${R(350, 60, 250, 90, { fill: C.tur100, stroke: C.tur })}
+${BI(475, 92, "RPO", "RPO", { s: 12, c: C.teal })}
+${BI(475, 116, "كام بيانات ممكن نخسرها", "how much data may be lost", { s: 10.5 })}
+${R(40, 60, 270, 90, { fill: C.cream, stroke: C.gold600 })}
+${BI(175, 92, "RTO", "RTO", { s: 12 })}
+${BI(175, 116, "كام وقت نستحمل نوقف", "how long we can stay down", { s: 10.5 })}
+</g>
 ${NOTE("النسخة اللي متجرّبتش استرجاع مش نسخة.", "A backup that was never restored is not a backup.")}
 `);
 
@@ -722,11 +726,13 @@ ${NOTE("غيّر الحجم أو الصيغة واضرب كل إحداثي في 
 
 /* ---------------- 3:1:5 annotation projects ---------------- */
 fig("annotation-project", "مشروعات توسيم البيانات", "Annotation projects", "ai", defs(["t"]) + `
-${box(24, 96, 130, 64, "تحديد", "Define", { fill: C.white })}
-${box(176, 96, 130, 64, "توسيم", "Annotate", { fill: C.white })}
-${box(328, 96, 130, 64, "مراجعة", "QA", { fill: C.tur100 })}
-${box(480, 96, 130, 64, "تسليم", "Deliver", { fill: C.cream })}
-${ARROW(156, 128, 174, 128, { id: "t" })}${ARROW(308, 128, 326, 128, { id: "t" })}${ARROW(460, 128, 478, 128, { id: "t" })}
+<g class="flow-rtl">
+${box(486, 96, 130, 64, "تحديد", "Define", { fill: C.white })}
+${box(334, 96, 130, 64, "توسيم", "Annotate", { fill: C.white })}
+${box(182, 96, 130, 64, "مراجعة", "QA", { fill: C.tur100 })}
+${box(30, 96, 130, 64, "تسليم", "Deliver", { fill: C.cream })}
+${ARROW(486, 128, 466, 128, { id: "t" })}${ARROW(334, 128, 314, 128, { id: "t" })}${ARROW(182, 128, 162, 128, { id: "t" })}
+</g>
 ${BI(320, 200, "1,200 صورة", "1,200 images", { s: 12, c: C.ink })}
 ${BI(320, 222, "عينة المراجعة 10% = 120", "QA sample 10% = 120", { s: 12, c: C.ink3 })}
 ${NOTE("ابدأ بمشروع تجريبي صغير، احسم الحالات الملتبسة، وبعدها وسّع.", "Run a small pilot first, settle the ambiguous cases, then scale up.")}
@@ -751,6 +757,7 @@ ${NOTE("دقة النموذج لوحدها مش وصف لصحة النظام: ر
 
 /* ---------------- 3:2:1 monitoring tools ---------------- */
 fig("ai-monitoring-tools", "أدوات مراقبة الأداء", "Performance monitoring tools", "ai", `
+<g class="flow-rtl">
 ${R(20, 60, 190, 140, { fill: C.white })}
 ${BI(115, 90, "السجلات", "logs", { s: 13 })}
 ${T(115, 128, "12:04 ERROR", { a: "middle", s: 12, mono: true, c: C.crit })}
@@ -763,6 +770,7 @@ ${R(430, 60, 190, 140, { fill: C.tur100 })}
 ${BI(525, 90, "المقاييس", "metrics", { s: 13 })}
 ${T(525, 128, "p95", { a: "middle", s: 12, mono: true, c: C.ink })}
 ${T(525, 152, "320 ms", { a: "middle", s: 12, mono: true, c: C.teal })}
+</g>
 ${BI(320, 240, "المقياس يكشف، السجل يفسر، التتبع يحدد المسار", "metrics detect, logs explain, traces locate", { s: 12, c: C.ink })}
 ${NOTE("الإنذار دليل على عَرَض، مش بالضرورة على السبب.", "An alert is evidence of a symptom, not necessarily of the cause.")}
 `, 640, 262);
