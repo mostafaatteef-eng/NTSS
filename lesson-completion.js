@@ -6,15 +6,28 @@ window.EBDA_COMPLETION=(function(){
  const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const id=x=>String(x).replace(/[^a-z0-9:_-]/gi,"");
  const key=({subject,grade,unit,index})=>[subject,grade,unit,index].join(":");
- function getName(k){return names.get(k)||""}
+ /* One name per device: asked once, reused for every lesson and restored after a reload.
+    Stored only in this browser, never sent anywhere. */
+ const DEVICE_KEY="ebda-student-name";
+ const cleanName=v=>String(v||"").replace(/[\u0000-\u001f]/g,"").trim().replace(/\s+/g," ").slice(0,80);
+ function deviceStore(){try{return window.localStorage||null}catch(_){return null}}
+ function deviceName(){try{const store=deviceStore();return store?cleanName(store.getItem(DEVICE_KEY)||""):""}catch(_){return ""}}
+ function rememberDevice(v){try{const store=deviceStore(),n=cleanName(v);if(store&&n.length>=3)store.setItem(DEVICE_KEY,n)}catch(_){}}
+ function getName(k){return names.get(k)||deviceName()}
  function setName(k,v){
   // The name is chosen at lesson entry, never replaced on a completed attempt.
   if(names.has(k))return false;
   const name=String(v||"").replace(/[\u0000-\u001f]/g,"").trim().replace(/\s+/g," ").slice(0,80);
   if(name.length<3)return false;
-  names.set(k,name);return true;
+  names.set(k,name);rememberDevice(name);return true;
  }
  function freshAttempt(k){unbound.delete(k)}
+ /* The name is asked when a certificate is issued, never before the lesson. */
+ function nameForCertificate(k,raw){
+  const name=cleanName(raw);
+  if(name.length<3)return false;
+  names.set(k,name);unbound.delete(k);shown.delete(k);rememberDevice(name);return true;
+ }
  function checkpointIdentity(k){return !unbound.has(k)&&getName(k)?{name:getName(k)}:null}
  function restoreIdentity(k,identity){
   const name=String(identity?.name||"").replace(/[\u0000-\u001f]/g,"").trim().replace(/\s+/g," ").slice(0,80);
@@ -22,7 +35,8 @@ window.EBDA_COMPLETION=(function(){
   names.set(k,name);unbound.delete(k);shown.add(k);return true;
  }
  function attemptNotice(k,arabic=false){
-  return '<p class="ebda-attempt-identity" role="status" dir="auto">'+(unbound.has(k)?(arabic?"هذه محاولة محفوظة قديمة بلا اسم أصلي. يمكنك استكمال التدريب، لكن إصدار شهادة يحتاج محاولة جديدة.":"This saved attempt has no original name. You can continue learning, but a certificate requires a new attempt."):(arabic?"اسم هذه المحاولة: ":"Name for this attempt: ")+esc(getName(k)))+'</p>';
+  if(!unbound.has(k))return '';
+  return '<p class="ebda-attempt-identity" role="status" dir="auto">'+(arabic?"هذه محاولة محفوظة قديمة بلا اسم أصلي. يمكنك استكمال التدريب، لكن إصدار شهادة يحتاج محاولة جديدة.":"This saved attempt has no original name. You can continue learning, but a certificate requires a new attempt.")+'</p>';
  }
  function open(k){if(unbound.has(k)||getName(k).trim().length<3)return;shown.add(k);window.EBDA_APP_RENDER?.()}
  function forget(k){names.delete(k);shown.delete(k);unbound.delete(k)}
@@ -39,7 +53,7 @@ window.EBDA_COMPLETION=(function(){
   const title=arabic?"اكتمل الدرس!":"Lesson Completed!";
   const header='<div class="ebda-finish-header"><span class="ebda-brand-tag">EBDA <span>NTSS</span></span><span class="ebda-finish-eyebrow">LEARN · PRACTICE · ACHIEVE</span></div>';
   const intro='<div class="ebda-finish-celebration" aria-hidden="true"><span class="ebda-finish-ring">✦</span></div><h1 class="ebda-finish-title">'+title+'</h1><p class="ebda-finish-lesson">'+esc(lesson)+'</p><div class="ebda-finish-data"><div><strong>'+correct+' / '+total+'</strong><span>'+(arabic?"إجابات صحيحة":"Correct answers")+'</span></div><div><strong>'+score+'%</strong><span>'+(arabic?"النتيجة":"Score")+'</span></div><div><strong>'+(eligible?"🏅":"↻")+'</strong><span>'+(arabic?(unbound.has(k)?"للتدريب فقط":eligible?"مؤهل للشهادة":"راجع وتدرب"):(unbound.has(k)?"Learning only":eligible?"Certificate ready":"Keep practicing"))+'</span></div></div>';
-  const msg=unbound.has(k)?(arabic?"هذه النتيجة للمراجعة فقط، وليست شهادة باسم الطالب.":"This result is for learning only, not a named certificate."):eligible?(arabic?"أحسنت! تصدر الشهادة بالاسم الذي أدخلته في بداية المحاولة، ولا يمكن تغييره هنا.":"Excellent work! Your certificate uses the name entered at the start of this attempt. It cannot be changed here."):(arabic?"لقد أكملت الدرس. يلزم الحصول على 70% على الأقل لإصدار شهادة الإتمام. راجع أخطاءك وأعد المحاولة.":"You completed the lesson. A score of at least 70% is required for a completion certificate. Review and try again.");
+  const msg=unbound.has(k)?(arabic?"هذه النتيجة للمراجعة فقط، وليست شهادة باسم الطالب.":"This result is for learning only, not a named certificate."):eligible?(arabic?"أحسنت! اكتب اسم الطالب هنا لإنشاء الشهادة. الاسم يُحفظ على هذا الجهاز فقط ويُستخدم في الشهادات الجاية.":"Excellent work! Enter the student name here to create the certificate. The name is saved on this device only and reused for future certificates."):(arabic?"لقد أكملت الدرس. يلزم الحصول على 70% على الأقل لإصدار شهادة الإتمام. راجع أخطاءك وأعد المحاولة.":"You completed the lesson. A score of at least 70% is required for a completion certificate. Review and try again.");
 
   // Show evidence-based feedback from the five actual ten-question stages.
   // This is a formative breakdown and is not part of the certificate itself.
@@ -78,13 +92,13 @@ window.EBDA_COMPLETION=(function(){
       '<p class="ebda-certificate-disclaimer">Locally generated practice record · Not an officially verified school credential</p>'+
       '</article>';
   }
-  const form=eligible?(name.trim().length>=3?'<div class="ebda-finish-print-actions">'+(visible?("<button class=\"ebda-finish-btn ebda-finish-primary\" "+window.NTSS_EVENTS.bind("click",function(event){EBDA_COMPLETION.print()},"EBDA_COMPLETION.print")+">⬇ "+(arabic?"حفظ PDF / طباعة":"Save as PDF / Print")+"</button>"):("<button class=\"ebda-finish-btn ebda-finish-primary\" "+window.NTSS_EVENTS.bind("click",function(event){EBDA_COMPLETION.open((k))},"EBDA_COMPLETION.open")+">"+(arabic?"معاينة الشهادة":"Preview certificate")+"</button>"))+'</div>':'<p role="status">'+(arabic?"لا يوجد اسم مسجل لهذه المحاولة. ارجع لبداية الدرس.":"This attempt has no starting name. Return to the lesson start.")+'</p>'):"";
+  const form=eligible?(name.trim().length>=3?'<div class="ebda-finish-print-actions">'+(visible?("<button class=\"ebda-finish-btn ebda-finish-primary\" "+window.NTSS_EVENTS.bind("click",function(event){EBDA_COMPLETION.print()},"EBDA_COMPLETION.print")+">⬇ "+(arabic?"حفظ PDF / طباعة":"Save as PDF / Print")+"</button>"):("<button class=\"ebda-finish-btn ebda-finish-primary\" "+window.NTSS_EVENTS.bind("click",function(event){EBDA_COMPLETION.open((k))},"EBDA_COMPLETION.open")+">"+(arabic?"معاينة الشهادة":"Preview certificate")+"</button>"))+'</div>':'<form class="ebda-certificate-name" '+window.NTSS_EVENTS.bind("submit",function(event){const field=document.getElementById("ebda-certificate-name");const error=document.getElementById("ebda-certificate-name-error");if(EBDA_COMPLETION.nameForCertificate(k,field?field.value:"")){window.EBDA_APP_RENDER?.()}else if(error){error.textContent=arabic?"اكتب ثلاثة أحرف على الأقل.":"Enter at least three characters."}return false},"EBDA_COMPLETION.nameForCertificate")+'><label for="ebda-certificate-name">'+(arabic?"اسم الطالب بالكامل":"Student full name")+'</label><input id="ebda-certificate-name" type="text" dir="auto" minlength="3" maxlength="80" autocomplete="off" required placeholder="'+(arabic?"اسم الطالب":"Your full name")+'"><p id="ebda-certificate-name-error" role="alert"></p><button class="ebda-finish-btn ebda-finish-primary" type="submit">'+(arabic?"إنشاء الشهادة":"Create certificate")+'</button><small>'+(arabic?"الاسم يُحفظ على هذا الجهاز فقط ويُستخدم في الشهادات الجاية.":"The name is saved on this device only and reused for future certificates.")+'</small></form>'):"";
   return '<section class="ebda-lesson-completed" dir="'+(arabic?"rtl":"ltr")+'" lang="'+locale+'"><div class="ebda-finish-card">'+header+intro+attemptNotice(k,arabic)+'<p class="ebda-finish-message">'+msg+'</p>'+missionReview+form+actions+'</div>'+certificate+'</section>';
  }
  function participation({subject,grade,unit,index,lesson,back}){
   const k=key({subject,grade,unit,index}),name=getName(k).trim(),valid=name.length>=3&&!unbound.has(k);
   const date=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(new Date());
-  if(!valid)return '<section class="ebda-lesson-completed"><div class="ebda-finish-card"><h2>Enter your name before this project</h2><p>Return to the project and enter your name to create your participation record.</p></div></section>';
+  if(!valid)return '<section class="ebda-lesson-completed"><div class="ebda-finish-card"><form class="ebda-certificate-name" '+window.NTSS_EVENTS.bind("submit",function(event){const field=document.getElementById("ebda-certificate-name");const error=document.getElementById("ebda-certificate-name-error");if(EBDA_COMPLETION.nameForCertificate(k,field?field.value:"")){window.EBDA_APP_RENDER?.()}else if(error){error.textContent="Enter at least three characters."}return false},"EBDA_COMPLETION.nameForCertificate")+'><label for="ebda-certificate-name">Student full name</label><input id="ebda-certificate-name" type="text" dir="auto" minlength="3" maxlength="80" autocomplete="off" required placeholder="Your full name"><p id="ebda-certificate-name-error" role="alert"></p><button class="ebda-finish-btn ebda-finish-primary" type="submit">Create participation record</button></form></div></section>';
   const sheet='<article id="ebda-certificate-sheet" class="ebda-certificate" dir="ltr" lang="en">'+
     '<div class="ebda-certificate-header">'+logo()+'</div>'+
     '<h2 class="ebda-certificate-heading">Certificate of Participation</h2>'+
@@ -101,5 +115,5 @@ window.EBDA_COMPLETION=(function(){
     '<p class="ebda-certificate-disclaimer">Self-reported project preparation only · No teacher verification or academic grade · Not an official school certificate</p></article>';
   return ("<section class=\"ebda-lesson-completed\"><div class=\"ebda-finish-card\"><h1 class=\"ebda-finish-title\">"+(window.NTSS_UI?.pair("Project preparation recorded","تم تسجيل إعداد المشروع")||"Project preparation recorded")+"</h1><p>Your outline has been prepared. Actual presentation and writing skills require teacher assessment.</p><div class=\"ebda-finish-print-actions\"><button class=\"ebda-finish-btn ebda-finish-primary\" "+window.NTSS_EVENTS.bind("click",function(event){EBDA_COMPLETION.print()},"EBDA_COMPLETION.print")+">"+(window.NTSS_UI?.pair("Save as PDF / Print","حفظ PDF / طباعة")||"Save as PDF / Print")+"</button>"+(back?("<button class=\"ebda-finish-btn ebda-finish-secondary\" "+window.NTSS_EVENTS.bind("click",function(event){(back).call(this,event)})+">"+(window.NTSS_UI?.back()||'Back to lessons')+"</button>"):'')+"</div></div>"+(sheet)+"</section>");
  }
- return {render,participation,setName,getName,open,forget,print,freshAttempt,checkpointIdentity,restoreIdentity,attemptNotice};
+ return {render,participation,setName,getName,open,forget,print,freshAttempt,checkpointIdentity,restoreIdentity,attemptNotice,nameForCertificate,deviceName};
 })();

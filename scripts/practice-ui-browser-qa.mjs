@@ -6,7 +6,8 @@ for(const width of[390,1440])for(const lang of['ar','en']){
  const p=await b.newPage({viewport:{width,height:900},serviceWorkers:'block'});p.on('pageerror',e=>errors.push(e.message));await p.goto(url,{waitUntil:'load'});await p.evaluate(async lang=>{if(EBDA_I18N.current()!==lang)EBDA_I18N.toggle();await NTSS_LAZY.ensureAllCurricula();await NTSS_LAZY.ensureStudio();await Promise.all(Object.keys(NTSS_LAZY.subjectFiles).map(x=>NTSS_LAZY.ensureSubject(x)))},lang);
  const lessons=await p.evaluate(()=>allSearchLessons());const groups=new Set();
  for(const l of lessons){const key=l.subject+':'+l.grade;if(groups.has(key))continue;groups.add(key);
-  await p.evaluate(l=>{nav('home');searchOpen(l.grade,l.unit,l.session,l.subject)},l);await p.locator('#ebda-lesson-student-name').fill('Repair QA Student');await p.locator('.ebda-name-gate form button').click();
+  await p.evaluate(l=>{nav('home');searchOpen(l.grade,l.unit,l.session,l.subject)},l);
+  assert.equal(await p.locator('.ebda-name-gate').count(),0,'No name gate before lesson content '+key);
   if(l.subject==='ai')await p.locator('.lesson-jump').click();
   assert.equal(await p.locator('.practice-language-bar button').count(),1,'Language access in every focused path');
   assert.ok(await p.getByRole('button',{name:lang==='ar'?'العودة للدروس':'Back to lessons',exact:true}).count(),'Shared return label '+key);
@@ -17,7 +18,7 @@ for(const width of[390,1440])for(const lang of['ar','en']){
  }
  if(width===390&&lang==='ar')for(const l of lessons.filter(x=>x.subject==='data-analysis')){
   await p.evaluate(l=>{nav('home');searchOpen(l.grade,l.unit,l.session,l.subject)},l); // Name may already be available for representative lesson.
-  if(await p.locator('#ebda-lesson-student-name').count()){await p.locator('#ebda-lesson-student-name').fill('Repair QA Student');await p.locator('.ebda-name-gate form button').click()}
+  assert.equal(await p.locator('.ebda-name-gate').count(),0,'Data Analysis lesson opens without a name gate');
   for(let n=0;n<50;n++){
    if(await p.locator('.ntss-stage-gate').count())await p.locator('.ntss-stage-gate button').click();
    await p.evaluate(()=>{const e=EBDAA_DATA_ANALYSIS_PRACTICE;e.answer(e.currentQuestion().answer)});await p.locator('#da-check').click();
@@ -25,6 +26,10 @@ for(const width of[390,1440])for(const lang of['ar','en']){
    await p.locator('#da-check').click();
    if(n===10&&l.grade===1&&l.session===0)await p.screenshot({path:artifacts+'/data-analysis-past10.png',fullPage:true});
   }
+  if(await p.locator('#ebda-certificate-name').count()){await p.locator('#ebda-certificate-name').fill('Repair QA Student');await p.locator('.ebda-certificate-name button[type=submit]').click();await p.waitForSelector('.ebda-finish-print-actions button',{timeout:5000})}
+  if(await p.locator('#ebda-certificate-sheet').count()===0)await p.locator('.ebda-finish-print-actions button').first().click();
+  await p.waitForFunction(()=>document.querySelector('#ebda-certificate-sheet'),null,{timeout:5000});
+  assert.ok((await p.locator('#ebda-certificate-sheet').innerText()).includes('Repair QA Student'),'Certificate carries the student name '+l.grade+' '+l.session);
   assert.equal(await p.locator('#ebda-certificate-sheet').count(),1,'Data Analysis named certificate '+l.grade+' '+l.session);if(l.grade===1&&l.session===0)await p.screenshot({path:artifacts+'/data-analysis-completed.png',fullPage:true});da++;
  }
  await p.close();

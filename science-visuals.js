@@ -14,8 +14,8 @@ function widget(host,lang,name,description,controls,draw){
  const g=make('svg',{viewBox:'0 0 640 330',role:'img','aria-label':tr(...description),class:'pv-svg'});wrap.append(g);
  const result=E('p');result.className='pv-result';result.setAttribute('aria-live','polite');wrap.append(result);
  const panel=E('div');panel.className='pv-controls';const values=controls.map(c=>c[4]);const inputs=[];
- controls.forEach((c,i)=>{let label=E('label');let span=E('span',tr(c[0],c[1])),out=E('output',String(c[4])),input=E('input');input.type='range';input.min=c[2];input.max=c[3];input.step=c[5]||1;input.value=c[4];input.setAttribute('aria-label',tr(c[0],c[1]));label.append(span,out,input);panel.append(label);inputs.push(input);input.oninput=()=>{values[i]=Number(input.value);out.textContent=input.value;render()}});
- if(controls.length){const reset=E('button',tr('إعادة','Reset'));reset.type='button';reset.className='secondary';reset.onclick=()=>{inputs.forEach((x,i)=>{x.value=controls[i][4];values[i]=controls[i][4];x.parentNode.querySelector('output').textContent=x.value});render()};panel.append(reset);wrap.append(panel)}
+ controls.forEach((c,i)=>{let label=E('label');let span=E('span',tr(c[0],c[1])),out=E('output',String(c[4])),input=E('input');input.type='range';input.min=c[2];input.max=c[3];input.step=c[5]||1;input.value=c[4];input.setAttribute('aria-label',tr(c[0],c[1]));label.append(span,out,input);panel.append(label);inputs.push(input);input.addEventListener("input",()=>{values[i]=Number(input.value);out.textContent=input.value;render()})});
+ if(controls.length){const reset=E('button',tr('إعادة','Reset'));reset.type='button';reset.className='secondary';reset.addEventListener("click",()=>{inputs.forEach((x,i)=>{x.value=controls[i][4];values[i]=controls[i][4];x.parentNode.querySelector('output').textContent=x.value});render()});panel.append(reset);wrap.append(panel)}
  function render(){g.replaceChildren();rect(g,1,1,638,328,'#f8fcfb','#dbe9e6',18);result.textContent=draw(g,values,tr)||''}
  host.append(wrap);render();return true
 }

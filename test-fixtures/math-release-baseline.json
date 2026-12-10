@@ -2,7 +2,7 @@
   "baseCommit": "682351c1ec6384e28ba6111a4be16878ace63a7b",
   "pilotCommit": "89ae19837c587c3f303e4d93e16578fbc40eb182",
   "pilotMathSha256": "c7f334b177c762db28d8aa8cb6056b67703bb2f7b3ca3b271786683b8dba6a53",
-  "baseIndexSha256": "bef047c8a8764f27d66fcef2345cbceb78c6c01efcad0fd5cc6954c5852d85f4",
+  "baseIndexSha256": "67b6828f8b5df552767c16969193413df2fcef69d019fe57c5c3570c0ceb97a9",
   "baseLoaderSha256": "9cc322a4a28c936f8991d3fb5791026bbaef81e9b9ec64e18ed0aa5a08119d63",
   "unchangedRuntime": {
     "physics-curriculum.js": "4505d1893f7de86fcd75e3c04812fc50adb5a7667eaaaace11ce5a3a92d64f7f",
@@ -78,7 +78,8 @@
     "theory-studio.js": "68705d9d7c1632d09e47f63655d05f47409069fbf56458771389b163bca23600",
     "missions-data.js": "e10218e77af4ce14f7dd148efddb1e0cbc812226481f3192ed9ced6ebf71ef3a",
     "performance-map.js": "491a202a22b6deb0209f6ec2106764bd8e05bf5b5bce595d8791f79dcc5f45b3",
-    "lesson-explain.js": "4968ce32822034b945fb4305d32a29c2601f4f34732ea3a98ff83c61b4502690"
+    "lesson-explain.js": "4968ce32822034b945fb4305d32a29c2601f4f34732ea3a98ff83c61b4502690",
+    "science-visuals.js": "f6c232c07f24587389deed409d52cce50b2fe602ca80ea14a733de45795b0fa3"
   },
   "baseMathSha256": "d4c6c6ac8f62283c8d948face8e324588c2fb3f0e2abf3f05b07465dc7862206"
 }

@@ -58,11 +58,9 @@ function check(condition,msg){assert.ok(condition,msg)}
     check(!routingError,device.name+' '+testCase.name+': '+routingError);
     // New privacy/name requirement: wait for the on-demand module, enter a synthetic name,
     // then check the actual lesson rather than assuming immediate question rendering.
-    await page.locator('.ebda-name-gate').waitFor({timeout:20000});
-    check((await page.locator('.ebda-name-gate__lesson').innerText()).trim().length>0,
-      device.name+' '+testCase.name+' name gate missing lesson title');
-    await page.locator('#ebda-lesson-student-name').fill('QA Student');
-    await page.getByRole('button',{name:/Start lesson|ابدأ الدرس/i}).click();
+    // Product decision (2026-12-10): the lesson opens for reading with no name.
+    check(await page.locator('.ebda-name-gate').count()===0,
+      device.name+' '+testCase.name+' must open without a name gate');
     await page.locator('.practice-question').first().waitFor({timeout:20000});
     const result=await page.evaluate(()=>({
        lesson:document.querySelector('.practice-focus__lesson')?.textContent||'',

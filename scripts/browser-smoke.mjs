@@ -122,8 +122,10 @@ try{
  await page.evaluate(()=>window.EBDAA_PRACTICE.restart());
  // Restart intentionally clears the original attempt identity. Enter the new
  // attempt through its real name gate before looking for question controls.
- await page.locator('#ebda-lesson-student-name').fill('QA Student');
- await page.getByRole('button',{name:/Start lesson/i}).click();
+ if(await page.locator('#ebda-lesson-student-name').count()){
+  await page.locator('#ebda-lesson-student-name').fill('QA Student');
+  await page.getByRole('button',{name:/Start lesson/i}).click();
+ }
  const current=await page.evaluate(()=>window.EBDAA_PRACTICE.questionOrder());
  if(prior.length!==50||new Set(prior).size!==50||prior.join("|")===current.join("|"))throw Error("New attempt did not reshuffle its 50 unique questions");
  const q=await page.evaluate(()=>window.EBDAA_PRACTICE.currentQuestion());
