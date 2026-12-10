@@ -9743,6 +9743,228 @@ SPECS["stats-cases"] = dict(
     ),
 )
 
+SPECS["programming"] = dict(
+    objectives=[
+        ("A name points at an object",
+         "Assignment binds a name to an object; it does not put a value in a box, so two "
+         "names can point at the same object."),
+        ("A condition takes one path",
+         "The test is true or false and exactly one branch runs, so the boundary value is "
+         "the most useful case to try."),
+        ("A loop repeats, then exits",
+         "range gives the loop its items, and the loop ends when there is no next item, "
+         "not when a counter hits a magic number."),
+        ("A function returns a value",
+         "One value comes back, the same inputs give the same output, and that is what "
+         "makes the function testable."),
+    ],
+    s1=dict(
+        body=["In Python a variable is a name bound to an object. The name holds no value "
+              "of its own, so x = 5 creates an object 5 and binds the name x to it.",
+              "y = x binds a second name to the same object: nothing is copied. Then "
+              "x = x + 1 builds a new object 6 and moves x onto it, and y still points at "
+              "5."],
+        strip="names point at objects; assignment rebinds the name",
+        note="The box picture is a teaching simplification. Names point, they do not hold.",
+        panel="one object, two names",
+        fig={"k": "steps", "args": {
+            "steps": [["x = 5", "an object 5, bound to x"],
+                      ["y = x", "y bound to the same object"],
+                      ["x = x + 1", "a new 6, and x moves to it"]],
+            "note_text": "Two names can point at one object, and rebinding one of them "
+                         "leaves the other where it was."}},
+    ),
+    ex1=dict(
+        title="Trace the two names, line by line",
+        intro=["Four lines, and the state of each name after every one of them."],
+        rows=[["the line", "x", "y", "what happened"],
+              ["x = 5", "5", "none", "object 5 created"],
+              ["y = x", "5", "5", "second name, same object"],
+              ["x = x + 1", "6", "5", "new object 6, x moved"],
+              ["print(y)", "6", "5", "prints 5, not 6"]],
+        cols=_cols(1.5, 0.7, 0.7, 3.3),
+        foot="x ends on 6 and y ends on 5, because the third line built a new object "
+             "instead of changing the one y points at. This is the whole reason the "
+             "printed answer is 5.",
+        note="The four lines are the lesson's own example.",
+        panel="what each name points at",
+        fig={"k": "signals", "args": {
+            "rows": [["x after", "6", "which object?", "ok"],
+                     ["y after", "5", "which object?", "ok"],
+                     ["printed", "5", "what came out?", "caution"]],
+            "note_text": "Two names, two objects, and one line printed the older one."}},
+    ),
+    s2=dict(
+        body=["The condition score >= 50 is either true or false. There is no third option "
+              "and no partial run of both branches: one branch runs, the other does not.",
+              "Change the value and watch the branch change. At 49 the fail branch runs, "
+              "at 50 the pass branch runs, so the boundary belongs to the true side."],
+        strip="a boundary value is the most useful test case",
+        note="Test 49, 50 and 51: the two sides and the boundary itself.",
+        panel="one test, two branches",
+        fig={"k": "steps", "args": {
+            "steps": [["score >= 50", "true or false, nothing else"],
+                      ["the true side", "the pass branch runs"],
+                      ["the false side", "the fail branch runs"]]}},
+    ),
+    ex2=dict(
+        title="Three values, one boundary",
+        intro=["The same line of code, tried at the boundary and on both sides of it."],
+        rows=[["score", "score >= 50", "the branch"],
+              ["49", "false", "fail"],
+              ["50", "true", "pass"],
+              ["51", "true", "pass"]],
+        cols=_cols(1.3, 1.7, 1.7),
+        foot="49 and 50 are one apart and take different branches, which is why the "
+             "boundary is the case that finds the bug. A test at 80 and a test at 20 both "
+             "pass while the boundary is wrong.",
+        note="The three values are the lesson's own example.",
+        panel="the three test values",
+        fig={"k": "bars", "args": {
+            "rows": [["score 49", 49, "caution"], ["score 50", 50, "ok"],
+                     ["score 51", 51, "ok"]],
+            "vmax": 51, "unit": "",
+            "note_text": "Three values one apart: the branch changes between the first "
+                         "two."}},
+    ),
+    s3=dict(
+        body=["range(1, 5) produces 1, 2, 3, 4. The stop value 5 is never produced, so the "
+              "loop runs four times, and the loop stops when the range has no next item.",
+              "total starts at 0 and each iteration adds the current i: 1, then 3, then "
+              "6, then 10. Trace the counter and the accumulator together; either one "
+              "alone hides the bug."],
+        strip="the loop ends when there is no next item",
+        note="range stops before its second number, which is the usual off-by-one.",
+        panel="four items, not five",
+        fig={"k": "split", "args": {
+            "parts": [["produced", 4, "ok"], ["the stop value", 1, "caution"]],
+            "total": 5, "unit": "", "label": "range(1, 5)",
+            "note_text": "Five numbers from 1 to 5, and the range produces four of them."}},
+    ),
+    ex3=dict(
+        title="The accumulator, iteration by iteration",
+        intro=["The same loop, with total printed after each pass."],
+        rows=[["iteration", "i", "total before", "total after"],
+              ["1", "1", "0", "1"],
+              ["2", "2", "1", "3"],
+              ["3", "3", "3", "6"],
+              ["4", "4", "6", "10"]],
+        cols=_cols(1.4, 0.8, 1.6, 1.6),
+        foot="The column on the right is the one that matters: 1, 3, 6, 10. Each row "
+             "starts from the previous answer, so a wrong total stays wrong for every row "
+             "after it.",
+        note="The trace is the lesson's own loop: range(1, 5) summed.",
+        panel="the total after each pass",
+        fig={"k": "bars", "args": {
+            "rows": [["after pass 1", 1, "ok"], ["after pass 2", 3, "ok"],
+                     ["after pass 3", 6, "ok"], ["after pass 4", 10, "ink"]],
+            "vmax": 10, "unit": "",
+            "note_text": "1, 3, 6, 10: each pass adds the next i to the total so far."}},
+    ),
+    s4=dict(
+        body=["add(3, 4) returns 7 every time, and that repeatability is what makes a "
+              "function testable: one value goes in, one value comes out, and the same "
+              "inputs give the same output.",
+              "A function that prints instead of returning is harder to test, because the "
+              "result is not a value you can check. Return a value, then test the value."],
+        strip="return a value, then test the value",
+        note="Printing is for people; returning is for the program.",
+        panel="a machine you can test",
+        fig={"k": "steps", "args": {
+            "steps": [["the inputs", "3 and 4 go in"],
+                      ["the body", "one value is computed"],
+                      ["the return", "7 comes back, every time"]]}},
+    ),
+    ex4=dict(
+        title="The same call, three times",
+        intro=["A function is testable because the answer does not change between calls."],
+        rows=[["the call", "inputs", "returns"],
+              ["add(3, 4)", "3, 4", "7"],
+              ["add(3, 4)", "3, 4", "7"],
+              ["add(0, 0)", "0, 0", "0"]],
+        cols=_cols(1.7, 1.5, 1.5),
+        foot="The first two rows are the same call and the same answer, which is the "
+             "property the test relies on. The third row shows a second case: 0 and 0 "
+             "return 0, not nothing.",
+        note="The calls are the lesson's own example.",
+        panel="same call, same answer",
+        fig={"k": "signals", "args": {
+            "rows": [["add(3, 4)", "7", "what comes back?", "ok"],
+                     ["add(3, 4)", "7", "again?", "ok"],
+                     ["add(0, 0)", "0", "a second case?", "ink"]],
+            "note_text": "One value back, the same every time: a value a test can check."}},
+    ),
+    mistake=dict(
+        title="A function that prints instead of returning",
+        body=["A function that prints the answer leaves nothing for the test to check. The "
+              "call returns None, and None is the same for a right answer and a wrong one.",
+              "Returning the value separates the two jobs: the function computes, the "
+              "caller decides what to do with the answer, and the test compares values."],
+        chips=[("returns 7", "ok"), ("prints 7", "caution")],
+        side=["A value a test can check.",
+              "Nothing to compare."],
+        panel="what the call gives back",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["it prints 7", "the call returns None", "the test passes anyway"],
+            "cause": "The function prints the answer instead of returning it, so the test "
+                     "compares None with None.",
+            "check": "Can you write answer = f(...) and check the value?",
+            "note_text": "Printing is for people; a test needs a value."}},
+    ),
+    q=dict(
+        text="total = 0, then for i in range(1, 5): total = total + i. How many times does "
+             "the loop run, and what is total at the end?",
+        hint="range stops before its second number; add i each pass.",
+        work_title="work it out here",
+        work_rows=[["the question", "your answer"],
+                   ["the items from range", ""],
+                   ["how many passes", ""],
+                   ["total after pass 1", ""],
+                   ["total after pass 4", ""],
+                   ["what prints", ""]],
+        work_cols=_cols(2.0, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="10",
+        panel="the total at the end",
+        headline="after four passes: 1, then 3, then 6, then 10, and the loop ends "
+                 "because range has no fifth item.",
+        body=["range(1, 5) gives 1, 2, 3 and 4, so the loop runs four times and the "
+              "accumulator ends at 10. Nothing reaches the stop value 5.",
+              "The exit is the range running out, not a counter reaching 5. If the line "
+              "said range(1, 6) the same code would print 15, which is the off-by-one to "
+              "watch for."],
+        fig={"k": "bars", "args": {
+            "rows": [["after pass 1", 1, "ok"], ["after pass 2", 3, "ok"],
+                     ["after pass 3", 6, "ok"], ["after pass 4", 10, "ink"]],
+            "vmax": 10, "unit": "",
+            "note_text": "Four passes, and the total climbs 1, 3, 6, 10."}},
+    ),
+    summary=[
+        ("A name points at an object.",
+         "y = x binds a second name to the same object, and x = x + 1 builds a new one, "
+         "which is why y still sees 5."),
+        ("A condition takes one branch.",
+         "True or false, never both, and the boundary value is the case that finds the "
+         "bug."),
+        ("Loops exit when the items run out.",
+         "range(1, 5) gives four items, and the accumulator is what the loop was for."),
+        ("A function returns a value.",
+         "Same inputs, same output, and a value a test can compare."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["5, 6 and the printed 5", "the lesson's own three-line example"],
+              ["49, 50 and 51", "the lesson's boundary values"],
+              ["range(1, 5) and 1, 3, 6, 10", "the lesson's own loop trace"],
+              ["add(3, 4) = 7", "the lesson's own function example"]],
+        note="Sources: Python 3 Reference - Data model; Python 3 Tutorial - More control "
+             "flow tools, Defining functions.",
+    ),
+)
+
 SPECS["indexing"] = dict(
     objectives=[
         ("See what a sorted copy buys",
@@ -10167,14 +10389,17 @@ def build(lesson, spec, out):
     # ---- 2. objectives ----------------------------------------------------
     sl = blank(prs)
     head(sl, "This lesson", "By the end of this lesson you can")
-    y = Inches(2.15)
+    _no = len(spec["objectives"])
+    y = Inches(2.15) if _no <= 3 else Inches(1.62)
+    _ostep = Inches(1.42) if _no <= 3 else Inches(1.22)
+    _osize = 22 if _no <= 3 else 20
     for i, (title, detail) in enumerate(spec["objectives"], 1):
         chip(sl, M, y + Inches(0.04), Inches(0.52), Inches(0.52), str(i), size=18)
-        text(sl, Inches(1.6), y, Inches(10.6), Inches(0.42), [title], size=22,
+        text(sl, Inches(1.6), y, Inches(10.6), Inches(0.42), [title], size=_osize,
              color=INK, bold=True)
-        text(sl, Inches(1.6), y + Inches(0.5), Inches(10.6), Inches(0.6),
-             [detail], size=16, color=INK_2, spacing=1.25)
-        y += Inches(1.42)
+        text(sl, Inches(1.6), y + Inches(0.46), Inches(10.6), Inches(0.6),
+             [detail], size=15 if _no > 3 else 16, color=INK_2, spacing=1.2)
+        y += _ostep
     nxt(sl)
 
     # ---- 3. concept one ---------------------------------------------------
@@ -10232,6 +10457,58 @@ def build(lesson, spec, out):
     if not spec.get("s4"):
         emit_mistake()
 
+    # ---- 6. concept two ---------------------------------------------------
+    c2 = spec["s2"]
+    sl = blank(prs)
+    head(sl, "Scene 2 · concept", scenes[1]["title"]["en"])
+    para(sl, Inches(1.9), c2["body"], size=17, h=Inches(2.35))
+    if c2.get("chips"):
+        chips_row(sl, Inches(4.42), c2["chips"], size=c2.get("chip_size", 9.5),
+                  w=Inches(c2.get("chip_w", 1.04)),
+                  h=Inches(0.46))
+    elif c2.get("strip"):
+        strip_box(sl, Inches(4.35), c2["strip"])
+    if c2.get("note"):
+        small_note(sl, Inches(5.35), c2["note"])
+    panel_box(sl, c2["panel"], c2["fig"])
+    nxt(sl)
+
+    # ---- 7. worked example two -------------------------------------------
+    e2 = spec['ex2']
+    sl = blank(prs)
+    head(sl, 'Scene 2 · worked example', e2['title'])
+    para(sl, Inches(1.85), e2['intro'], size=15, h=Inches(1.1), spacing=1.3)
+    rows = e2['rows']
+    rh = Inches(0.36) if len(rows) > 6 else Inches(0.42)
+    table(sl, M, Inches(3.0), COL_W, rows, e2['cols'], size=13, row_h=rh,
+          body_font=e2.get('body_font'))
+    small_note(sl, Inches(3.0) + rh * len(rows) + Inches(0.16), e2['foot'],
+               size=12.5)
+    if e2.get('note'):
+        text(sl, M, Inches(6.28), COL_W, Inches(0.34), [e2['note']], size=10,
+             color=INK_3, font=MONO, spacing=1.2)
+    panel_box(sl, e2['panel'], e2['fig'])
+    nxt(sl)
+
+    # ---- 8. concept three (optional third scene) --------------------------
+    if spec.get("s3") and not spec.get("s4"):
+        c3 = spec["s3"]
+        sl = blank(prs)
+        head(sl, c3.get("eyebrow", "Scene 3 \u00b7 concept"),
+             c3.get("title") or scenes[2]["title"]["en"])
+        para(sl, Inches(1.9), c3["body"], size=17, h=Inches(2.35))
+        if c3.get("chips"):
+            chips_row(sl, Inches(4.42), c3["chips"],
+                      size=c3.get("chip_size", 9.5),
+                      w=Inches(c3.get("chip_w", 1.04)),
+                      h=Inches(0.46))
+        elif c3.get("strip"):
+            strip_box(sl, Inches(4.35), c3["strip"])
+        if c3.get("note"):
+            small_note(sl, Inches(5.35), c3["note"])
+        panel_box(sl, c3["panel"], c3["fig"])
+        nxt(sl)
+
     # ---- 8b. scenes three and four, each a concept and an example ---------
     if spec.get("s4"):
         for idx, (ckey, ekey) in enumerate((("s3", "ex3"), ("s4", "ex4")), start=3):
@@ -10269,58 +10546,6 @@ def build(lesson, spec, out):
             panel_box(sl, eX["panel"], eX["fig"])
             nxt(sl)
         emit_mistake()
-
-    # ---- 6. concept two ---------------------------------------------------
-    c2 = spec["s2"]
-    sl = blank(prs)
-    head(sl, "Scene 2 · concept", scenes[1]["title"]["en"])
-    para(sl, Inches(1.9), c2["body"], size=17, h=Inches(2.35))
-    if c2.get("chips"):
-        chips_row(sl, Inches(4.42), c2["chips"], size=c2.get("chip_size", 9.5),
-                  w=Inches(c2.get("chip_w", 1.04)),
-                  h=Inches(0.46))
-    elif c2.get("strip"):
-        strip_box(sl, Inches(4.35), c2["strip"])
-    if c2.get("note"):
-        small_note(sl, Inches(5.35), c2["note"])
-    panel_box(sl, c2["panel"], c2["fig"])
-    nxt(sl)
-
-    # ---- 7. worked example two -------------------------------------------
-    e2 = spec['ex2']
-    sl = blank(prs)
-    head(sl, 'Scene 2 · worked example', e2['title'])
-    para(sl, Inches(1.85), e2['intro'], size=15, h=Inches(1.1), spacing=1.3)
-    rows = e2['rows']
-    rh = Inches(0.36) if len(rows) > 6 else Inches(0.42)
-    table(sl, M, Inches(3.0), COL_W, rows, e2['cols'], size=13, row_h=rh,
-          body_font=e2.get('body_font'))
-    small_note(sl, Inches(3.0) + rh * len(rows) + Inches(0.16), e2['foot'],
-               size=12.5)
-    if e2.get('note'):
-        text(sl, M, Inches(6.28), COL_W, Inches(0.34), [e2['note']], size=10,
-             color=INK_3, font=MONO, spacing=1.2)
-    panel_box(sl, e2['panel'], e2['fig'])
-    nxt(sl)
-
-    # ---- 8. concept three (optional third scene) --------------------------
-    if spec.get("s3"):
-        c3 = spec["s3"]
-        sl = blank(prs)
-        head(sl, c3.get("eyebrow", "Scene 3 \u00b7 concept"),
-             c3.get("title") or scenes[2]["title"]["en"])
-        para(sl, Inches(1.9), c3["body"], size=17, h=Inches(2.35))
-        if c3.get("chips"):
-            chips_row(sl, Inches(4.42), c3["chips"],
-                      size=c3.get("chip_size", 9.5),
-                      w=Inches(c3.get("chip_w", 1.04)),
-                      h=Inches(0.46))
-        elif c3.get("strip"):
-            strip_box(sl, Inches(4.35), c3["strip"])
-        if c3.get("note"):
-            small_note(sl, Inches(5.35), c3["note"])
-        panel_box(sl, c3["panel"], c3["fig"])
-        nxt(sl)
 
     # ---- 9. your turn -----------------------------------------------------
     q = spec['q']
@@ -10391,17 +10616,21 @@ def build(lesson, spec, out):
 
     # ---- 10. summary ------------------------------------------------------
     sl = blank(prs)
-    head(sl, 'Summary', 'Three things to keep')
-    y = Inches(2.05)
+    _words = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five'}
+    head(sl, 'Summary', '%s things to keep' % _words.get(len(spec['summary']), len(spec['summary'])))
+    _ns = len(spec['summary'])
+    y = Inches(2.05) if _ns <= 3 else Inches(1.72)
+    _h = Inches(1.35) if _ns <= 3 else Inches(1.12)
+    _step = Inches(1.55) if _ns <= 3 else Inches(1.26)
     for i, (title, detail) in enumerate(spec['summary'], 1):
-        rect(sl, M, y, Inches(11.6), Inches(1.35), fill=SURFACE_2, line=LINE,
+        rect(sl, M, y, Inches(11.6), _h, fill=SURFACE_2, line=LINE,
              radius=0.05)
-        rect(sl, M, y + Inches(0.08), Inches(0.07), Inches(1.19), fill=TEAL)
-        text(sl, Inches(1.25), y + Inches(0.2), Inches(10.9), Inches(0.4),
+        rect(sl, M, y + Inches(0.08), Inches(0.07), _h - Inches(0.16), fill=TEAL)
+        text(sl, Inches(1.25), y + Inches(0.16), Inches(10.9), Inches(0.4),
              [title], size=20, color=INK, bold=True)
-        text(sl, Inches(1.25), y + Inches(0.65), Inches(10.9), Inches(0.55),
-             [detail], size=15, color=INK_2, spacing=1.25)
-        y += Inches(1.55)
+        text(sl, Inches(1.25), y + Inches(0.58), Inches(10.9), Inches(0.5),
+             [detail], size=15, color=INK_2, spacing=1.2)
+        y += _step
     nxt(sl)
 
     # ---- 11. source -------------------------------------------------------
