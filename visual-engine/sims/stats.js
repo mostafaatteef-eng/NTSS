@@ -88,29 +88,32 @@
       dots(data, baseA, false);
       if (after) {
         dots(after, axisY - 12, true);
-        svg.appendChild(S.biText("قبل", "before", { x: 8, y: baseA + 4, "font-size": 11, fill: "var(--c-ink-3)" }));
-        svg.appendChild(S.biText("بعد", "after", { x: 8, y: axisY - 8, "font-size": 11, fill: "var(--v-2)" }));
+        svg.appendChild(S.text(L("قبل", "before"), { x: 8, y: baseA + 4, "font-size": 11, fill: "var(--c-ink-3)" }));
+        svg.appendChild(S.text(L("بعد", "after"), { x: 8, y: axisY - 8, "font-size": 11, fill: "var(--v-2)" }));
         const mB = M.mean(after);
-        svg.appendChild(S.line(X(mB), axisY - 100, X(mB), axisY + 24, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
-        svg.appendChild(S.biText("بعد · المتوسط " + M.round(mB, 2), "after · mean " + M.round(mB, 2), { x: W - 24, y: 50, "text-anchor": "end", "font-size": 11, "font-weight": 800, fill: "var(--v-2)" }));
+        svg.appendChild(S.line(X(mB), axisY - 100, X(mB), axisY, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
+        svg.appendChild(S.circle(X(mB), axisY, 6, { fill: "var(--v-2)", stroke: "#fff", "stroke-width": 2 }));
+        svg.appendChild(S.text(L("بعد · المتوسط " + M.round(mB, 2), "after · mean " + M.round(mB, 2)), { x: W - 24, y: 50, "text-anchor": "end", "font-size": 11, "font-weight": 800, fill: "var(--v-2)" }));
       }
 
       /* mean as a balance triangle under the axis */
-      svg.appendChild(S.path(`M${X(m)},${axisY + 26} l9,16 h-18 z`, { fill: "var(--c-teal)" }));
+      /* a marker on the axis for each mean, in its own colour, so neither mean
+         is an unexplained shape: the words and values are in the legend */
+      svg.appendChild(S.circle(X(m), axisY, 6, { fill: "var(--c-teal)", stroke: "#fff", "stroke-width": 2 }));
       svg.appendChild(S.line(X(m), 46, X(m), axisY + 24, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
       /* every marker carries its own value and, with two readings on, the word
          that says which sample it belongs to */
       if (two) {
-        svg.appendChild(S.biText("قبل · المتوسط " + M.round(m, 2), "before · mean " + M.round(m, 2), { x: W - 24, y: 34, "text-anchor": "end", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
+        svg.appendChild(S.text(L("قبل · المتوسط " + M.round(m, 2), "before · mean " + M.round(m, 2)), { x: W - 24, y: 34, "text-anchor": "end", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
       } else {
-        svg.appendChild(S.biText("المتوسط " + M.round(m, 2), "mean " + M.round(m, 2), { x: X(m), y: 34, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
+        svg.appendChild(S.text(L("المتوسط " + M.round(m, 2), "mean " + M.round(m, 2)), { x: X(m), y: 34, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
       }
       /* median: a diamond on the axis, its value in the label, and a leader
          joining the two so the label can never be read against the mean */
       svg.appendChild(S.line(X(med), 52, X(med), axisY, { stroke: "var(--c-gold-600)", "stroke-width": 2, "stroke-dasharray": "2 4" }));
       svg.appendChild(S.path(`M${X(med)},${axisY - 8} l8,8 -8,8 -8,-8 z`, { fill: "var(--c-gold-600)" }));
       svg.appendChild(S.line(X(med), axisY + 8, X(med), axisY + 48, { stroke: "var(--c-gold-600)", "stroke-width": 1, "stroke-dasharray": "2 3", opacity: .8 }));
-      svg.appendChild(S.biText("الوسيط " + med, "median " + med, { x: X(med), y: axisY + 60, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-gold-600)" }));
+      svg.appendChild(S.text(L("الوسيط " + med, "median " + med), { x: X(med), y: axisY + 60, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-gold-600)" }));
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
 
@@ -152,7 +155,7 @@
       );
     }
     draw();
-    return { start() {}, pause() {}, reset() { outlier = 7; n = 5; two = false; shift = 1; input.value = 7; outv.textContent = 7; nIn.value = "5"; nOut.textContent = "5"; twoBtn.setAttribute("aria-pressed", "false"); twoOut.textContent = L("مقفول", "off"); shiftF.style.display = "none"; shiftIn.value = "1"; shiftOut.textContent = "+1"; draw(); }, destroy() { figWrap.innerHTML = ""; } };
+    return { start() {}, pause() {}, reset() { outlier = 7; n = 5; two = true; shift = 1; input.value = 7; outv.textContent = 7; nIn.value = "5"; nOut.textContent = "5"; twoBtn.setAttribute("aria-pressed", "true"); twoOut.textContent = L("مفتوح", "on"); shiftF.style.display = ""; shiftIn.value = "1"; shiftOut.textContent = "+1"; draw(); }, destroy() { figWrap.innerHTML = ""; } };
   });
 
   /* ---------- 2. one-sample z-test ---------- */
@@ -202,14 +205,18 @@
         pts.push(`${X(to)},${baseY}`, `${X(from)},${baseY}`);
         svg.appendChild(S.el("polygon", { points: pts.join(" "), fill: "var(--c-critical)", opacity: 0.16 }));
       }
-      /* observed tail area */
+      /* observed tail area: p is two-tailed, so both tails beyond |z| are
+         shaded. Shading only the side the sample landed on drew half of the
+         number the badge reports. */
       if (Math.abs(z) < 4) {
-        const pts = [];
-        const side = z < 0 ? -1 : 1;
-        const from = side < 0 ? -4 : z, to = side < 0 ? z : 4;
-        for (let t = from; t <= to + 1e-9; t += 0.05) pts.push(`${X(t)},${Y(t)}`);
-        pts.push(`${X(to)},${baseY}`, `${X(from)},${baseY}`);
-        svg.appendChild(S.el("polygon", { points: pts.join(" "), fill: "var(--c-gold)", opacity: 0.55 }));
+        const a = Math.abs(z);
+        for (const side of [-1, 1]) {
+          const pts = [];
+          const from = side < 0 ? -4 : a, to = side < 0 ? -a : 4;
+          for (let t = from; t <= to + 1e-9; t += 0.05) pts.push(`${X(t)},${Y(t)}`);
+          pts.push(`${X(to)},${baseY}`, `${X(from)},${baseY}`);
+          svg.appendChild(S.el("polygon", { points: pts.join(" "), fill: "var(--c-gold)", opacity: 0.55 }));
+        }
       }
 
       /* curve */
