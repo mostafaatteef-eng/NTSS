@@ -247,6 +247,32 @@ ${CIRC(320, 190, 6, { fill: C.gold600, stroke: C.white, sw: 2 })}
 ${BI(320, 372, "الرسم بيوضّح العلاقة، لكن الحساب هو اللي بيحدد القيمة بالظبط", "The drawing shows the relation; the calculation fixes the exact value", { s: 11, c: C.ink3 })}
 `);
 
+/* ---------------- 24. anatomy of a query ---------------- */
+{
+  const code = (x, y, t, c) => `<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="${c || C.ink}" direction="ltr" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(t)}</text>`;
+  fig("sql-query", "تشريح الاستعلام", "Anatomy of a query", "databases", defs(["t"]) + `
+${R(30, 20, 250, 156, { fill: C.white, stroke: C.line })}
+${code(44, 44, "SELECT name, COUNT(*)", C.teal)}
+${code(44, 66, "FROM enrolments")}
+${code(44, 88, "WHERE term = 'T1'")}
+${code(44, 110, "GROUP BY name")}
+${code(44, 132, "HAVING COUNT(*) > 1")}
+${code(44, 154, "ORDER BY 2 DESC")}
+${code(44, 172, "LIMIT 10", C.ink3)}
+${ARROW(288, 98, 330, 98, { id: "t" })}
+${R(340, 26, 270, 44, { rx: 10, fill: C.tur100, stroke: C.tur })}
+${BI(475, 45, "FROM ثم WHERE: الصفوف بتتفلتر الأول", "FROM then WHERE: rows are filtered first", { s: 11 })}
+${BI(475, 62, "الصف المرفوض مش بيوصل لأي مجموعة", "a rejected row never reaches a group", { s: 9.5, c: C.ink3 })}
+${R(340, 82, 270, 44, { rx: 10, fill: C.white, stroke: C.line })}
+${BI(475, 101, "GROUP BY ثم HAVING: مجموعات بتتفلتر", "GROUP BY then HAVING: groups are filtered", { s: 11 })}
+${BI(475, 118, "HAVING بيتكلم عن مجموعة، WHERE عن صف", "HAVING speaks about a group, WHERE about a row", { s: 9.5, c: C.ink3 })}
+${R(340, 138, 270, 44, { rx: 10, fill: C.white, stroke: C.line })}
+${BI(475, 157, "ORDER BY ثم LIMIT: ترتيب وبعدها قطع", "ORDER BY then LIMIT: sort, then cut", { s: 11 })}
+${BI(475, 174, "LIMIT من غير ORDER BY بيرجّع صفوف عشوائية", "LIMIT without ORDER BY returns arbitrary rows", { s: 9.5, c: C.ink3 })}
+${BI(320, 222, "ترتيب التنفيذ مش ترتيب الكتابة: FROM ثم WHERE ثم GROUP BY ثم HAVING ثم SELECT ثم ORDER BY ثم LIMIT", "Execution order is not writing order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT", { c: C.ink3, s: 10.5 })}
+`, 640, 250);
+}
+
 /* ---------------- 12. probability ---------------- */
 fig("probability", "الاحتمال", "Probability", "statistics", `
 ${T(40, 46, "Sample space · two dice", { s: 12, w: 900, c: C.teal })}

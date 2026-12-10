@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 23,
+  "count": 24,
   "diagrams": [
     {
       "id": "computer-systems",
@@ -97,6 +97,14 @@
       "titleEn": "Operations and relations",
       "domain": "math",
       "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "sql-query",
+      "file": "assets/diagrams/sql-query.svg",
+      "titleAr": "تشريح الاستعلام",
+      "titleEn": "Anatomy of a query",
+      "domain": "databases",
+      "viewBox": "0 0 640 250"
     },
     {
       "id": "probability",
