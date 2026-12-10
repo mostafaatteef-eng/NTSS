@@ -66,7 +66,7 @@ window.VL_LESSONS = {
             ar: "أربع دورات لـ ⁦for i in range(1, 5)⁩، واحدة واحدة.",
           },
           body: [
-            { en: "range(1, 5) produces 1, 2, 3, 4. The stop value 5 is never produced, so the loop runs four times.", ar: "range(1, 5) بينتج 1، 2، 3، 4. قيمة التوقف 5 مش بتظهر، فالحلقة بتلف أربع مرات." },
+            { en: "⁦range(1, 5)⁩ produces 1, 2, 3, 4. The stop value 5 is never produced, so the loop runs four times.", ar: "⁦range(1, 5)⁩ بينتج 1، 2، 3، 4. قيمة التوقف 5 مش بتظهر، فالحلقة بتلف أربع مرات." },
             { en: "total starts at 0 and each iteration adds the current i: 1, then 3, then 6, then 10.", ar: "total بيبدأ من 0 وكل دورة بتضيف i الحالية: 1 ثم 3 ثم 6 ثم 10." },
             { en: "The loop stops when the range has no next item — not because a counter reached a magic number.", ar: "الحلقة بتقف لما الـ range يخلص عناصره، مش لما عدّاد يوصل لرقم سحري." },
           ],
