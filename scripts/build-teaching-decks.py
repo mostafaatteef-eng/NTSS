@@ -4077,6 +4077,158 @@ FIGURES["grad"] = fig_grad
 SCALED.add("grad")
 
 
+SPECS["errors"] = dict(
+    objectives=[
+        ("Catch the type you can handle",
+         "except ValueError runs only when that exception type is raised, and "
+         "keeps the type and the message in the log."),
+        ("Never write a bare except",
+         "A bare except catches everything, including the typos and the "
+         "interrupts you wanted to see, so it hides bugs."),
+        ("Let the rest travel",
+         "An error nobody handled moves up the chain until something handles it "
+         "or the program stops, and the traceback is the path it took."),
+    ],
+    s1=dict(
+        body=["try runs the block. except runs only when that exception type is "
+              "raised, so the type you name decides what you catch.",
+              "except ValueError as e keeps the type and the message, so the log "
+              "says what actually happened. A bare except catches everything, "
+              "including the typos and the interrupts you wanted to see."],
+        chips=["try", "except", "finally"],
+        chip_size=10, chip_w=1.35,
+        note="If you cannot say what you will do after catching it, do not catch "
+             "it.",
+        panel="the three blocks",
+        fig={"k": "steps", "args": {
+            "steps": [("try", "the block that may raise"),
+                      ("except ValueError", "runs only for that type"),
+                      ("finally", "runs either way")],
+            "gate": 1,
+            "note_text": "Name the type, keep the message, and let the rest go."}},
+    ),
+    ex1=dict(
+        title="What each except actually catches",
+        intro=["The exception is a value with a type, and the except clause "
+               "matches on that type. Three cases, three different outcomes."],
+        rows=[["raised", "except clause", "result"],
+              ["ValueError", "ValueError", "kept, logged"],
+              ["ValueError", "TypeError", "travels up"],
+              ["KeyboardInterrupt", "bare", "swallowed"]],
+        cols=_cols(1.7, 1.5, 2.0),
+        foot="The wrong type does not catch: it lets the error travel, which is "
+             "what you want when you cannot fix it.",
+        panel="what each except catches",
+        fig={"k": "signals", "args": {
+            "rows": [("except ValueError", "matches", "message kept", "ok"),
+                     ("except TypeError", "no match", "travels up", "caution"),
+                     ("bare except", "all", "hides bugs", "caution")],
+            "note_text": "The type you name is the whole decision."}},
+    ),
+    mistake=dict(
+        title="The bare except that hides the bug",
+        body=["A bare except catches everything: the typo in your own code, the "
+              "Ctrl-C you pressed, the interrupt that was meant to stop the run.",
+              "The log then says nothing, because there is nothing to say: the "
+              "error was caught and thrown away."],
+        chips=[("bare except", "caution"), ("the type", "ok")],
+        side=["Caught and lost.", "Caught and logged."],
+        panel="what each one leaves",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["a blank line", "in the log"],
+            "cause": "The bare except threw the error away.",
+            "check": "the check: the traceback you never saw",
+            "note_text": "Catch the type you can fix, and nothing else."}},
+    ),
+    s2=dict(
+        body=["An exception that is not handled moves up the chain: the caller, "
+              "then its caller, until something handles it or the program stops.",
+              "The traceback is the path the error took. Read it from the last "
+              "line backwards and it names the exact call that failed."],
+        strip="let it reach the layer that knows",
+        note="Cleanup belongs in finally, or in a with block.",
+        panel="the path the error takes",
+        fig={"k": "steps", "args": {
+            "steps": [("the function that raised", "no handler here"),
+                      ("its caller", "no handler: it passes on"),
+                      ("the top level", "prints the traceback")],
+            "gate": 2,
+            "note_text": "Nothing is lost on the way up; each layer can decide."}},
+    ),
+    ex2=dict(
+        title="Reading a traceback backwards",
+        intro=["The traceback is not noise: it is the list of calls the error "
+               "travelled through, newest last."],
+        rows=[["line in the traceback", "what it names"],
+              ["the last line", "the type and message"],
+              ["the line above it", "the call that raised"],
+              ["the top", "where the program started"]],
+        cols=_cols(2.0, 3.2),
+        foot="Start at the last line, then walk up until you reach the line you "
+             "can fix.",
+        panel="reading a traceback",
+        fig={"k": "signals", "args": {
+            "rows": [("last line", "the type", "start here", "ok"),
+                     ("above it", "the call", "the line you fix", "ink"),
+                     ("the top", "the start", "the path it took", "ink")],
+            "note_text": "Newest last, so read it from the bottom up."}},
+    ),
+    q=dict(
+        text="A function reads a number from a file and raises ValueError when "
+             "the text is not a number. Write the try/except that catches that "
+             "ValueError, keeps its message in the log, and lets every other "
+             "error travel.",
+        hint="Name the type after except. If you want the message, bind it with "
+             "as. Do not write a bare except.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["the block that may raise", ""],
+                   ["the type you name", ""],
+                   ["what the log says", ""],
+                   ["what you let travel", ""],
+                   ["what you do not write", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="ValueError and the file read come from the lesson's first scene: "
+             "there is no number on this slide to take on trust.",
+    ),
+    ans=dict(
+        bignum="0",
+        panel="what you catch",
+        headline="No bare except: except ValueError as e keeps the message.",
+        body=["try runs the read; except ValueError catches only that type and "
+              "binds the exception to e, so the log line carries the real "
+              "message.",
+              "Every other error, including a TypeError in your own code, has no "
+              "handler here and travels up to the layer that knows what to do."],
+        fig={"k": "signals", "args": {
+            "rows": [("caught", "ValueError", "logged with its message", "ok"),
+                     ("let travel", "the rest", "the caller decides", "ink")],
+            "note_text": "One type named, no bare except, nothing thrown away."}},
+    ),
+    summary=[
+        ("An exception is a value with a type.",
+         "except matches on that type, and except ValueError as e keeps the type "
+         "and the message so the log says what happened."),
+        ("A bare except hides bugs.",
+         "It catches the typos and the interrupts too, and then there is nothing "
+         "left to read in the log."),
+        ("Let the rest travel, and read the traceback backwards.",
+         "The last line names the error; the lines above name the calls it "
+         "passed through on the way up."),
+    ],
+    source=dict(
+        title="Where all this comes from",
+        rows=[["What", "Where it comes from"],
+              ["try / except / finally", "the caption of the lesson's first scene"],
+              ["a bare except hides bugs", "the same scene's note"],
+              ["the traceback is the path", "the lesson's second scene"]],
+        note="Sources: Python 3 Tutorial, Errors and exceptions "
+             "(docs.python.org/3/tutorial/errors.html). No invented numbers: "
+             "every name on these slides comes from the lesson's two scenes.",
+    ),
+)
+
+
 SPECS["files"] = dict(
     objectives=[
         ("Open, use, close in that order",
