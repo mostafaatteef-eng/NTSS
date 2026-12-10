@@ -474,7 +474,7 @@
           },
           body: [
             { en: "A row rejected by WHERE never reaches a group, so an aggregate cannot see it.", ar: "الصف اللي WHERE رفضه مش بيوصل لمجموعة، فدالة التجميع مش هتشوفه." },
-            { en: "LIMIT without ORDER BY returns an arbitrary set: the database owes you no order.", ar: "LIMIT من غير ORDER BY بيرجّع مجموعة عشوائية: قاعدة البيانات مش ملزمة بترتيب." },
+            { en: "LIMIT without ORDER BY returns an arbitrary set: the database owes you no order.", ar: "LIMIT من غير ORDER BY بيرجّع مجموعة مش مضمون ترتيبها: قاعدة البيانات مش ملزمة بترتيب." },
           ],
           keyline: { en: "If the answer changes between runs, you are missing an ORDER BY.", ar: "لو الإجابة بتتغير بين تشغيل وتشغيل، ناقصك ORDER BY." },
           source: "PostgreSQL Documentation — SELECT, <span dir=\"ltr\">postgresql.org/docs/current/sql-select.html</span>",

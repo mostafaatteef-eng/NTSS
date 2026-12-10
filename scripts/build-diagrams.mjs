@@ -183,7 +183,7 @@ ${R(380, 110, 220, 70, { fill: C.tur100, stroke: C.tur })}
 ${T(400, 140, "total", { s: 11, mono: true, c: C.teal })}
 ${T(400, 166, "0 → 1 → 3 → 6 → 10", { s: 12, mono: true, w: 800 })}
 ${R(380, 200, 220, 70, { fill: C.white, stroke: C.line })}
-${BI(400, 230, "شرط الخروج", "exit condition", { s: 10, c: C.ink3, a: "start" })}
+${BI(339, 222, "شرط الخروج", "exit condition", { s: 10, c: C.ink3 })}
 ${T(400, 254, "no more items → stop", { s: 11, mono: true })}
 ${ARROW(302, 150, 376, 145, { id: "t" })}
 ${ARROW(376, 236, 302, 230, { id: "t" })}
@@ -249,28 +249,35 @@ ${BI(320, 372, "الرسم بيوضّح العلاقة، لكن الحساب ه�
 
 /* ---------------- 24. anatomy of a query ---------------- */
 {
-  const code = (x, y, t, c) => `<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="${c || C.ink}" direction="ltr" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(t)}</text>`;
-  fig("sql-query", "تشريح الاستعلام", "Anatomy of a query", "databases", defs(["t"]) + `
-${R(30, 20, 250, 156, { fill: C.white, stroke: C.line })}
-${code(44, 44, "SELECT name, COUNT(*)", C.teal)}
-${code(44, 66, "FROM enrolments")}
-${code(44, 88, "WHERE term = 'T1'")}
-${code(44, 110, "GROUP BY name")}
-${code(44, 132, "HAVING COUNT(*) > 1")}
-${code(44, 154, "ORDER BY 2 DESC")}
-${code(44, 172, "LIMIT 10", C.ink3)}
-${ARROW(288, 98, 330, 98, { id: "t" })}
-${R(340, 26, 270, 44, { rx: 10, fill: C.tur100, stroke: C.tur })}
-${BI(475, 45, "FROM ثم WHERE: الصفوف بتتفلتر الأول", "FROM then WHERE: rows are filtered first", { s: 11 })}
-${BI(475, 62, "الصف المرفوض مش بيوصل لأي مجموعة", "a rejected row never reaches a group", { s: 9.5, c: C.ink3 })}
-${R(340, 82, 270, 44, { rx: 10, fill: C.white, stroke: C.line })}
-${BI(475, 101, "GROUP BY ثم HAVING: مجموعات بتتفلتر", "GROUP BY then HAVING: groups are filtered", { s: 11 })}
-${BI(475, 118, "HAVING بيتكلم عن مجموعة، WHERE عن صف", "HAVING speaks about a group, WHERE about a row", { s: 9.5, c: C.ink3 })}
-${R(340, 138, 270, 44, { rx: 10, fill: C.white, stroke: C.line })}
-${BI(475, 157, "ORDER BY ثم LIMIT: ترتيب وبعدها قطع", "ORDER BY then LIMIT: sort, then cut", { s: 11 })}
-${BI(475, 174, "LIMIT من غير ORDER BY بيرجّع صفوف عشوائية", "LIMIT without ORDER BY returns arbitrary rows", { s: 9.5, c: C.ink3 })}
-${BI(320, 222, "ترتيب التنفيذ مش ترتيب الكتابة: FROM ثم WHERE ثم GROUP BY ثم HAVING ثم SELECT ثم ORDER BY ثم LIMIT", "Execution order is not writing order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT", { c: C.ink3, s: 10.5 })}
-`, 640, 250);
+  const code = (x, y, t) => `<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="${C.ink}" direction="ltr" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(t)}</text>`;
+  /* The badge on each line is the step number in execution order, not the
+     written position: SELECT is written first and runs fifth. Every label lives
+     inside its own clipped box, so no language or fallback font can push a
+     label out of its box and onto the code. */
+  const step = (y, n) =>
+    `<circle cx="42" cy="${y - 4}" r="9" fill="${C.tur100}" stroke="${C.tur}" stroke-width="1.2"/>` +
+    `<text x="42" y="${y - 0.5}" font-size="9.5" font-weight="700" fill="${C.teal}" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${n}</text>`;
+  const lines = [["FROM enrolments", 1], ["WHERE term = 'T1'", 2], ["GROUP BY name", 3], ["HAVING COUNT(*) > 1", 4], ["SELECT name, COUNT(*)", 5], ["ORDER BY 2 DESC", 6], ["LIMIT 10", 7]];
+  const codeLines = lines.map(([t, n], i) => step(40 + i * 22, n) + code(58, 40 + i * 22, t)).join("");
+  const note = (y, ar, en) => BI(467, y, ar, en, { s: 10, c: C.ink3 });
+  const head = (y, t) => T(467, y, t, { a: "middle", s: 10.5, w: 800, c: C.teal, mono: true });
+  fig("sql-query", "تشريح الاستعلام", "Anatomy of a query", "databases", defs(["t"]) + `<defs>
+<clipPath id="sq-code"><rect x="28" y="20" width="268" height="164" rx="8"/></clipPath>
+<clipPath id="sq-b1"><rect x="322" y="20" width="290" height="46" rx="8"/></clipPath>
+<clipPath id="sq-b2"><rect x="322" y="78" width="290" height="46" rx="8"/></clipPath>
+<clipPath id="sq-b3"><rect x="322" y="136" width="290" height="46" rx="8"/></clipPath>
+<clipPath id="sq-note"><rect x="6" y="194" width="628" height="26" rx="6"/></clipPath>
+</defs>` + `
+${R(24, 18, 276, 168, { fill: C.white, stroke: C.line })}
+<g clip-path="url(#sq-code)">${codeLines}</g>
+${R(318, 18, 298, 50, { rx: 10, fill: C.white, stroke: C.line })}
+<g clip-path="url(#sq-b1)">${head(38, "WHERE")}${note(54, "بيفلتر الصفوف قبل التجميع", "filters rows before grouping")}</g>
+${R(318, 76, 298, 50, { rx: 10, fill: C.white, stroke: C.line })}
+<g clip-path="url(#sq-b2)">${head(96, "HAVING")}${note(112, "بيفلتر المجموعات بعده", "filters the groups after it")}</g>
+${R(318, 134, 298, 50, { rx: 10, fill: C.white, stroke: C.line })}
+<g clip-path="url(#sq-b3)">${head(154, "ORDER BY · LIMIT")}${note(170, "ترتيب النتيجة، وبعدها قطع", "sorts the result, then cuts it")}</g>
+${BI(320, 212, "الرقم جنب كل سطر هو ترتيب التنفيذ، مش ترتيب الكتابة", "The number beside each line is its execution step, not where it is written", { c: C.ink3, s: 10.5 })}
+`, 640, 232);
 }
 
 /* ---------------- 12. probability ---------------- */
@@ -286,7 +293,8 @@ ${BI(465, 90, "مجموع ٧ بيحصل في ٦ حالات", "A sum of 7 happens
 ${T(465, 122, "P(7) = 6/36 = 1/6 ≈ 0.167", { a: "middle", s: 14, mono: true, w: 800 })}
 ${BI(465, 152, "من ٣٦ حالة ممكنة كلها متساوية", "out of 36 equally likely outcomes", { s: 11, c: C.ink3 })}
 ${R(320, 210, 290, 100, { fill: C.white, stroke: C.line })}
-${BI(465, 240, "التجربة بتقرب من ١/٦ كل ما عدد الرميات يزيد", "The experiment approaches 1/6 as the number of throws grows", { s: 11 })}
+${BI(465, 236, "التجربة بتقرب من ١/٦", "The experiment approaches 1/6", { s: 11 })}
+${BI(465, 254, "كل ما عدد الرميات يزيد", "as the number of throws grows", { s: 10, c: C.ink3 })}
 ${BI(320, 370, "الاحتمال النظري ≠ نتيجة تجربة واحدة", "Theoretical probability ≠ the result of one experiment", { s: 11, c: C.ink3 })}
 `);
 
@@ -349,12 +357,14 @@ ${["source", "validate", "transform", "warehouse", "dashboard"].map((s, i) => {
 }).join("")}
 ${[0, 1, 2, 3].map((i) => ARROW(140, 104 + i * 60, 140, 116 + i * 60, { id: "t" })).join("")}
 ${R(320, 60, 290, 200, { fill: C.tur100, stroke: C.tur })}
-${BI(465, 96, "كل مرحلة بتسجّل: كام صف دخل، كام خرج، وكام اترفض", "Every stage logs rows in, rows out, and rows rejected", { s: 11 })}
+${BI(465, 90, "كل مرحلة بتسجّل:", "Every stage logs:", { s: 11 })}
+${BI(465, 106, "كام صف دخل، وكام خرج، وكام اترفض", "rows in, rows out, rows rejected", { s: 10, c: C.ink3 })}
 ${T(465, 130, "in: 10,000", { a: "middle", s: 11, mono: true })}
 ${T(465, 152, "out: 9,842", { a: "middle", s: 11, mono: true })}
 ${T(465, 174, "rejected: 158", { a: "middle", s: 11, mono: true, c: C.crit })}
-${BI(465, 210, "لو الأرقام دي مش متساوية، فيه خطوة بتضيّع بيانات", "If those numbers do not add up, a step is losing data", { s: 10.5, c: C.ink3 })}
-${BI(320, 330, "الأنابيب بتشتغل على دفعات أو على تدفق مستمر", "Pipelines run in batches or as a stream", { s: 11, c: C.ink3 })}
+${BI(465, 210, "لو الأرقام مش متساوية", "If those numbers do not add up", { s: 10, c: C.ink3 })}
+${BI(465, 226, "فيه خطوة بتضيّع بيانات", "a step is losing data", { s: 10, c: C.ink3 })}
+${BI(320, 372, "الأنابيب بتشتغل على دفعات أو على تدفق مستمر", "Pipelines run in batches or as a stream", { s: 11, c: C.ink3 })}
 `);
 
 /* ---------------- 17. AI models ---------------- */
@@ -403,9 +413,9 @@ ${CIRC(330, 132, 9, { fill: C.tur, stroke: C.teal })}
 ${T(330, 112, "vibration 2.1 mm/s", { a: "middle", s: 9.5, mono: true, c: C.ink3 })}
 ${CIRC(470, 132, 9, { fill: C.blue, stroke: C.blue })}
 ${T(470, 112, "pressure 4.2 bar", { a: "middle", s: 9.5, mono: true, c: C.ink3 })}
-${R(360, 40, 250, 50, { fill: C.tur100, stroke: C.tur })}
-${BI(485, 62, "قراءة ← فلترة ← عتبة", "reading → filter → threshold", { s: 10.5 })}
-${BI(485, 80, "التنبيه بيتبني على العتبة مش على قراءة واحدة", "An alert needs a threshold, not a single reading", { s: 9.5, c: C.ink3 })}
+${R(356, 34, 258, 66, { fill: C.tur100, stroke: C.tur })}
+${BI(485, 58, "قراءة ← فلترة ← عتبة", "reading → filter → threshold", { s: 10.5 })}
+${BI(485, 78, "التنبيه محتاج عتبة مش قراءة واحدة", "An alert needs a threshold, not one reading", { s: 9.5, c: C.ink3 })}
 ${BI(320, 260, "الحساس بيقيس؛ والقرار محتاج سياق", "A sensor measures; a decision needs context", { s: 12 })}
 ${BI(320, 288, "قراءة واحدة شاذة مش دليل على عطل", "One odd reading is not proof of a fault", { s: 11, c: C.ink3 })}
 ${BI(320, 330, "الصيانة التنبؤية بتستخدم اتجاه القراءات مع الوقت", "Predictive maintenance uses the trend over time", { s: 11, c: C.ink3 })}
