@@ -5762,6 +5762,229 @@ SPECS["mathematics"] = dict(
 )
 
 
+SPECS["mathematics"] = dict(
+    objectives=[
+        ("Read a vector as direction and length",
+         "Two numbers give a direction and a length, and the dot product says how much "
+         "two of them point the same way."),
+        ("Get the angle from the dot product",
+         "cos of the angle is the dot product over the two lengths, so a zero dot product "
+         "is a right angle."),
+        ("Take a step against the slope",
+         "On f(w) = (w - 3)² the gradient is 2(w - 3), and one step moves w by the "
+         "rate times that slope."),
+        ("Judge the rate on enough steps",
+         "0.5 lands in one step, 1.0 bounces forever, and above 1.0 the steps grow until "
+         "the method diverges."),
+    ],
+    s1=dict(
+        body=["A vector holds a direction and a length at the same time, and the grid is "
+              "where both can be read. The dot product measures how much two vectors point "
+              "the same way: positive, zero for perpendicular, or negative.",
+              "A matrix is a transformation of the plane, and its determinant says how much "
+              "area it scales. Both are statements about the same picture."],
+        strip="zero dot product is the algebra of perpendicular",
+        note="Direction, length and agreement, all in one pair of numbers.",
+        panel="three things in one arrow",
+        fig={"k": "steps", "args": {
+            "steps": [["a direction", "where it points"],
+                      ["a length", "how far it reaches"],
+                      ["the dot product", "how much they agree"]],
+            "note_text": "Positive, zero or negative: the sign is the agreement."}},
+    ),
+    ex1=dict(
+        title="Two vectors at a right angle",
+        intro=["a = (2, 1) and b = (-1, 2), drawn on one grid where each step is 1."],
+        rows=[["the quantity", "the value", "the arithmetic"],
+              ["a · b", "0", "2(-1) + 1(2)"],
+              ["the length of a", "2.24", "the root of 5"],
+              ["the length of b", "2.24", "the root of 5"],
+              ["the angle", "90.00°", "cos 0: perpendicular"]],
+        cols=_cols(1.9, 1.2, 2.1),
+        foot="The dot product is exactly zero, so the arrows meet at a right angle. The "
+             "dashed sides show that angle; they are not a third vector.",
+        note="a and b are the lesson's own two vectors.",
+        panel="a and b on one grid",
+        fig={"k": "vectors", "args": {"va": (2, 1), "vb": (-1, 2)}},
+    ),
+    s2=dict(
+        body=["a + b is the diagonal of the parallelogram built on a and b, so adding two "
+              "arrows is one more arrow.",
+              "The projection of a on b has length (a·b)/|b|, which is exactly what "
+              "the dot product measures. The angle comes from cos θ = "
+              "(a·b)/(|a||b|), and when either vector is zero the angle is undefined "
+              "rather than 0°."],
+        strip="keep the formula next to the drawing",
+        note="The drawing alone can hide a sign error; the formula cannot.",
+        panel="three results, one pair",
+        fig={"k": "steps", "args": {
+            "steps": [["a + b", "the diagonal of the two"],
+                      ["the projection", "(a · b) over |b|"],
+                      ["the angle", "the dot over both lengths"]],
+            "note_text": "Each result is computed from the same two vectors."}},
+    ),
+    ex2=dict(
+        title="Add them, then measure the angle",
+        intro=["a = (2, 1) again, with b = (1, 3)."],
+        rows=[["the quantity", "the value", "the arithmetic"],
+              ["a + b", "(3, 4)", "2 + 1, then 1 + 3"],
+              ["a · b", "5", "2(1) + 1(3)"],
+              ["the two lengths", "7.07", "2.24 times 3.16"],
+              ["cos of the angle", "0.7071", "5 over 7.07"],
+              ["the angle", "45.00°", "the arc of 0.7071"]],
+        cols=_cols(1.9, 1.2, 2.1),
+        foot="The dot is 5 against a maximum of 7.07, so cos is 0.7071 and the angle is 45 "
+             "degrees. The projection of a on b is 5 / 3.16 = 1.58.",
+        note="b is illustrative here; a is the lesson's own vector.",
+        panel="the dot against the maximum",
+        fig={"k": "bars", "args": {
+            "rows": [["the dot product", 5.00, "ink"],
+                     ["|a| times |b|", 7.07, "caution"],
+                     ["the projection", 1.58, "ok"]],
+            "vmax": 7.07, "unit": "", "decimals": 2,
+            "note_text": "5 of a possible 7.07 is cos 0.7071, which is 45 degrees."}},
+    ),
+    s3=dict(
+        body=["On f(w) = (w - 3)² the gradient is 2(w - 3), and the update is "
+              "w ← w - lr · gradient. Each step moves against the slope, and the "
+              "size of the move is the rate times that slope.",
+              "For this quadratic the exact rule is 0 < lr < 1, because the update "
+              "multiplies the error by (1 - 2·lr). At lr = 1 that multiplier is -1, so "
+              "the error never shrinks, it only flips sign."],
+        strip="the size of the move is the rate times the slope",
+        note="Overshoot is the arithmetic of a rate that is too large, not a bug.",
+        panel="the rule, stated",
+        fig={"k": "steps", "args": {
+            "steps": [["the gradient", "2(w - 3)"],
+                      ["the step", "lr times the gradient"],
+                      ["the new w", "w minus the step"],
+                      ["the error", "multiplied by 1 - 2 lr"]]}},
+    ),
+    ex3=dict(
+        title="Four steps at a rate of 0.10",
+        intro=["Start at w = -2.00. The gradient there is 2(-5.00) = -10.00, so the first "
+               "step is -2.00 - 0.10(-10.00) = -1.00."],
+        rows=[["the step", "w", "the distance to 3"],
+              ["start", "-2.00", "5.00"],
+              ["after one", "-1.00", "4.00"],
+              ["after two", "-0.20", "3.20"],
+              ["after three", "0.44", "2.56"]],
+        cols=_cols(1.9, 1.1, 2.0),
+        foot="Each step repeats the same arithmetic, and the distance to 3 is multiplied "
+             "by 0.8 every time: 5.00, then 4.00, 3.20 and 2.56. The rate is small, so it "
+             "arrives slowly.",
+        note="Computed here from the lesson's own update rule.",
+        panel="the distance to 3, step by step",
+        fig={"k": "bars", "args": {
+            "rows": [["start", 5.00, "ink"], ["after one", 4.00, "ok"],
+                     ["after two", 3.20, "ok"], ["after three", 2.56, "ok"]],
+            "vmax": 5.0, "unit": "", "decimals": 2,
+            "note_text": "5.00, 4.00, 3.20, 2.56: a factor of 0.8 on every step."}},
+    ),
+    s4=dict(
+        body=["After 24 steps the five rates have separated completely, and the numbers "
+              "are the real output of the same update rule rather than a hand-written "
+              "table.",
+              "A rate can look fine for a few steps and still end in divergence, because "
+              "the error is multiplied by (1 - 2·lr) on every step: at 1.2 that "
+              "multiplier is -1.4, so each step makes the error larger."],
+        strip="judge after enough steps, not after two",
+        note="The rate is tuned against the numbers, not against the first two steps.",
+        panel="what each rate does",
+        fig={"k": "steps", "args": {
+            "steps": [["below 0.5", "arrives, slowly"],
+                      ["0.5", "arrives in one step"],
+                      ["1.0", "bounces forever"],
+                      ["above 1.0", "the error grows"]]}},
+    ),
+    ex4=dict(
+        title="Five rates, twenty-four steps",
+        intro=["The same start, w = -2.00, and the same curve, with 24 steps for each "
+               "rate."],
+        rows=[["the rate", "w after 24", "what happened"],
+              ["0.1", "2.98", "still arriving"],
+              ["0.3", "3.00", "arrived"],
+              ["0.5", "3.00", "arrived in one step"],
+              ["1.0", "-2.00", "bouncing forever"],
+              ["1.2", "-16068", "diverged"]],
+        cols=_cols(1.3, 1.4, 2.4),
+        foot="Below 1 the rates close in on 3. At 1.0 the error only flips sign, so w "
+             "alternates between -2.00 and 8.00. At 1.2 it is multiplied by -1.4 each step.",
+        note="Computed here from the update rule.",
+        panel="three of the five, after 24",
+        fig={"k": "signals", "args": {
+            "rows": [["rate 0.1", "2.98", "arriving?", "ok"],
+                     ["rate 0.5", "3.00", "arrived?", "ok"],
+                     ["rate 1.2", "-16068", "diverged?", "caution"]],
+            "note_text": "Two rates end at the answer; the third is 16068 away from it."}},
+    ),
+    mistake=dict(
+        title="A rate that looks fine for two steps",
+        body=["Watch only the first two steps and lr = 1.2 looks reasonable: w moves from "
+              "-2.00 toward 3.00 and then past it. The damage shows up later, when each "
+              "step makes the error 1.4 times larger.",
+              "The rule for this curve is 0 < lr < 1, and it comes from the multiplier "
+              "(1 - 2·lr), not from how the first two steps feel."],
+        chips=[("two steps", "caution"), ("twenty-four steps", "ok")],
+        side=["Looks fine.", "Shows the divergence."],
+        panel="why two steps are not enough",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["two good steps", "then it grows", "w runs outward"],
+            "cause": "The rate was judged on the first steps, while the error multiplies by "
+                     "1 - 2 lr every step.",
+            "check": "Run enough steps and check 0 < lr < 1.",
+            "note_text": "A rate of 1.2 multiplies the error by -1.4 each step."}},
+    ),
+    q=dict(
+        text="Start at w = -2.00 on f(w) = (w - 3)² with a rate of 0.5. What is w "
+             "after one step, and after two?",
+        hint="The gradient is 2(w - 3), and the step is the rate times it.",
+        work_title="work it out here",
+        work_rows=[["the question", "your answer"],
+                   ["the gradient at -2.00", ""],
+                   ["the step", ""],
+                   ["w after one step", ""],
+                   ["the gradient there", ""],
+                   ["w after two steps", ""]],
+        work_cols=_cols(2.2, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="3.00",
+        panel="after one step at 0.5",
+        headline="one step lands on the minimum: a rate of 0.5 multiplies the error by zero.",
+        body=["The gradient at -2.00 is -10.00, and the step is 0.5 times that, which is "
+              "-5.00, so w becomes 3.00. The error is now zero.",
+              "The second step has nothing to do: the gradient at 3.00 is 0, so w stays at "
+              "3.00. That is the boundary case of the rule 0 < lr < 1, where the multiplier "
+              "(1 - 2·lr) is exactly zero."],
+        fig={"k": "signals", "args": {
+            "rows": [["one step", "3.00", "the minimum?", "ok"],
+                     ["two steps", "3.00", "still there?", "ok"]],
+            "note_text": "The first step lands on 3.00 and the second has nothing to do."}},
+    ),
+    summary=[
+        ("A vector is direction and length.",
+         "The dot product says how much two of them agree, and zero means perpendicular."),
+        ("The angle comes from the dot product.",
+         "cos is 5 over 7.07, which is 0.7071, and that is 45 degrees."),
+        ("A step moves against the slope.",
+         "At a rate of 0.1 the distance to 3 goes 5.00, 4.00, 3.20, 2.56."),
+        ("The rate decides the ending.",
+         "0.5 lands in one step, 1.0 bounces forever, and 1.2 ends 16068 away."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["a = (2, 1), b = (-1, 2)", "the lesson's own two vectors"],
+              ["b = (1, 3) and 45°", "a second vector on the lesson's a"],
+              ["(w - 3)² and lr 0.1", "the lesson's own curve and rate"],
+              ["2.98 to -16068, 24 steps", "computed from the update rule"]],
+        note="Sources: Dot product and determinants; Gradient descent (update rule and the "
+             "0 < lr < 1 condition for this quadratic).",
+    ),
+)
+
 SPECS["industrial-ai"] = dict(
     objectives=[
         ("A reading is not a decision",
