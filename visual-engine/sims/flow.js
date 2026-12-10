@@ -59,12 +59,12 @@
 
       /* the branch that runs says so in words and carries a filled triangle, so
          the reading does not depend on the colour of the box. */
-      const tag = (x, y, on, ar, en) => {
+      const tag = (x, y, on) => {
         if (on) svg.appendChild(S.path("M" + x + "," + (y - 7) + " l9,7 h-9 z", { fill: "var(--c-ink)" }));
-        svg.appendChild(S.text(L(ar, en), { x: x + (on ? 13 : 0), y, "font-size": 11.5, "font-weight": 800, fill: on ? "var(--c-ink)" : "var(--c-ink-3)" }));
+        svg.appendChild(S.text(on ? L("اتنفّذ", "ran") : L("مبيتنفّذش", "skipped"), { x: x + (on ? 13 : 0), y, "font-size": 11.5, "font-weight": 800, fill: on ? "var(--c-ink)" : "var(--c-ink-3)" }));
       };
-      tag(bx + 4, ty + 46, pass, "اتنفّذ", "ran");
-      tag(bx + 4, fy + 46, !pass, "اتنفّذ", "ran");
+      tag(bx + 4, ty + 46, pass);
+      tag(bx + 4, fy + 46, !pass);
 
       /* value badge */
       svg.appendChild(S.rect(cx - 42, cy - dh / 2 - 46, 84, 30, { rx: 15, fill: "var(--c-teal)" }));
