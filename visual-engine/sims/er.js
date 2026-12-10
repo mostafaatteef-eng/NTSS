@@ -143,7 +143,9 @@
         en.attrs.forEach((a, i) => {
           const y = en.y + 60 + i * 26;
           const isPK = a[1].includes("PK"), isFK = a[1].includes("FK");
-          const show = focus === "all" || (focus === "pk" && isPK) || (focus === "fk" && isFK);
+          /* in foreign-key mode both ends of the reference stay lit: the column
+             that points and the column it points at */
+          const show = focus === "all" || (focus === "pk" && isPK) || (focus === "fk" && (isFK || (isPK && en.id !== "enroll")));
           const op = show ? 1 : 0.28;
           svg.appendChild(S.text(a[0], { x: en.x + 16, y, "font-size": 12, fill: "var(--c-ink)", opacity: op, "font-family": "var(--font-mono)", "font-weight": isPK ? 800 : 500 }));
           if (a[1]) {

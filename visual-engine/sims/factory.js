@@ -103,15 +103,22 @@
       );
       svg.appendChild(S.text(causeShort, { x: 500, y: boxY + 76, "font-size": 11, "font-weight": 800, fill: m.cause === "none" ? "var(--c-positive)" : "var(--c-caution)", "font-family": "var(--font-mono)" }));
 
-      /* pipeline of the AI system */
-      const steps = ["sensor", "collect", "model", "alert"];
-      steps.forEach((s, i) => {
+      /* pipeline of the AI system: each card carries its own word, and in
+         Arabic the flow runs right to left so the reading order matches the
+         cards. A single caption line under four cards could not line up with
+         them in both directions. */
+      const steps = [["sensor", "قراءة"], ["collect", "تجميع"], ["model", "موديل"], ["alert", "تنبيه"]];
+      const rtl = api.lang === "ar";
+      const order = rtl ? steps.slice().reverse() : steps;
+      order.forEach((pair, i) => {
         const x = 490 + i * 60;
         svg.appendChild(S.rect(x, 330, 54, 30, { rx: 8, fill: "var(--c-surface)", stroke: "var(--c-line-strong)" }));
-        svg.appendChild(S.text(s, { x: x + 27, y: 350, "text-anchor": "middle", "font-size": 9, "font-weight": 800, fill: "var(--c-ink-2)", "font-family": "var(--font-mono)" }));
-        if (i < 3) svg.appendChild(S.line(x + 54, 345, x + 60, 345, { stroke: "var(--c-line-strong)", "stroke-width": 2 }));
+        svg.appendChild(S.text(rtl ? pair[1] : pair[0], { x: x + 27, y: 350, "text-anchor": "middle", "font-size": 9, "font-weight": 800, fill: "var(--c-ink-2)", "font-family": rtl ? "var(--font-ui)" : "var(--font-mono)" }));
+        if (i < order.length - 1) {
+          const from = rtl ? x : x + 54, to = rtl ? x - 6 : x + 60;
+          svg.appendChild(S.line(from, 345, to, 345, { stroke: "var(--c-line-strong)", "stroke-width": 2 }));
+        }
       });
-      svg.appendChild(S.biText("قراءة ← تجميع ← موديل ← تنبيه", "reading → collect → model → alert", { x: 490, y: 384, "font-size": 9.5, fill: "var(--c-ink-3)" }));
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
       api.caption(
