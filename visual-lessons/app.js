@@ -161,7 +161,13 @@
       svg.removeAttribute("data-note-en");
       const svgEl = document.importNode(svg, true);
       const preNotes = noteHost.querySelector(".vl-figure__notes");
-      if (preNotes) { host.appendChild(svgEl); applyLang(); return; }
+      if (preNotes) {
+        /* same box: the drawing goes above its notes, exactly as before; split
+           boxes: the notes are already in their own box below the drawing */
+        if (noteHost === host) host.insertBefore(svgEl, preNotes); else host.appendChild(svgEl);
+        applyLang();
+        return;
+      }
       host.innerHTML = "";
       host.appendChild(svgEl);
       const arLines = notes.map((n) => n.ar || "");
