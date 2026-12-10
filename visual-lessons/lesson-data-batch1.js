@@ -138,8 +138,8 @@
           diagram: "oop",
           title: { en: "One class, many objects", ar: "كلاس واحد، كائنات كتير" },
           caption: {
-            en: "Student() is the description. mona and ali are two separate objects with their own name and grade.",
-            ar: "Student() هو الوصف. mona و ali كائنين منفصلين، كل واحد ليه اسمه ودرجته.",
+            en: "⁦Student()⁩ is the description. mona and ali are two separate objects with their own name and grade.",
+            ar: "⁦Student()⁩ هو الوصف. mona و ali كائنين منفصلين، كل واحد ليه اسمه ودرجته.",
           },
           body: [
             { en: "The class holds the attributes and the methods; it holds no student data of its own.", ar: "الكلاس فيه الخصائص والدوال، ومفيهوش بيانات طالب معين." },
@@ -200,8 +200,8 @@
           diagram: "conditionals",
           title: { en: "The call picks one method", ar: "النداء بيختار دالة واحدة" },
           caption: {
-            en: "student.promote() runs one version of promote, decided by the object's class — never both.",
-            ar: "student.promote() بينفّذ نسخة واحدة من promote، بيحددها كلاس الكائن، ومش الاتنين.",
+            en: "⁦student.promote()⁩ runs one version of promote, decided by the object's class — never both.",
+            ar: "⁦student.promote()⁩ بينفّذ نسخة واحدة من promote، بيحددها كلاس الكائن، ومش الاتنين.",
           },
           body: [
             { en: "The same call text does different work depending on the object. That is polymorphism: the caller does not name the class.", ar: "نفس النداء بيعمل شغل مختلف حسب الكائن. ده تعدد الأشكال: اللي بينادي مش بيسمّي الكلاس." },
@@ -326,8 +326,8 @@
           diagram: "derivative-tangent",
           title: { en: "The tangent gives the slope at one point", ar: "المماس بيدي الميل عند نقطة" },
           caption: {
-            en: "At x = 3 the curve f(x) = x²/4 has slope 1.5: one step right, 1.5 steps up.",
-            ar: "عند x = 3 المنحنى f(x) = x²/4 ميله 1.5: خطوة لليمين تقابلها 1.5 خطوة لفوق.",
+            en: "At x = 3 the curve ⁦f(x) = x²/4⁩ has slope 1.5: one step right, 1.5 steps up.",
+            ar: "عند x = 3 المنحنى ⁦f(x) = x²/4⁩ ميله 1.5: خطوة لليمين تقابلها 1.5 خطوة لفوق.",
           },
           body: [
             { en: "The tangent touches the curve at exactly one point, so its slope is the rate of change right there — not an average over an interval.", ar: "المماس بيلمس المنحنى في نقطة واحدة بس، فميله هو معدل التغيّر عند النقطة دي، مش متوسط على فترة." },
@@ -377,7 +377,7 @@
             ar: "البيانات بتتحرك في اتجاه واحد بين الخطوات، والخطأ في خطوة بيكمل لآخر السلسلة.",
           },
           body: [
-            { en: "with open(path, encoding=\"utf-8\") as f: closes the file even if the block raises, which is why the with form is the default.", ar: "with open(path, encoding=\"utf-8\") as f: بيقفل الملف حتى لو حصل خطأ جوه البلوك، وعشان كده صيغة with هي الأصل." },
+            { en: "⁦with open(path, encoding=\"utf-8\") as f:⁩ closes the file even if the block raises, which is why the with form is the default.", ar: "⁦with open(path, encoding=\"utf-8\") as f:⁩ بيقفل الملف حتى لو حصل خطأ جوه البلوك، وعشان كده صيغة with هي الأصل." },
             { en: "Writing to a file you also read from without closing loses data: the buffer has not reached the disk yet.", ar: "الكتابة في ملف بتقرا منه قبل ما تقفله بتضيّع بيانات، لأن الـbuffer لسه موصلش للقرص." },
           ],
           keyline: { en: "Read the whole file once, then work in memory; or stream it line by line when it is larger than RAM.", ar: "اقرا الملف كله مرة واشتغل في الذاكرة، أو اقراه سطر سطر لو أكبر من الرام." },

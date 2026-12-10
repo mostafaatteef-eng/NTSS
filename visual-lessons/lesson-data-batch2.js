@@ -313,8 +313,8 @@
           diagram: "derivative-tangent",
           title: { en: "The slope points uphill", ar: "الميل بيشاور ناحية الطلوع" },
           caption: {
-            en: "At x = 3 the curve f(x) = x²/4 has slope 1.5, so the way down is the negative direction.",
-            ar: "عند x = 3 المنحنى f(x) = x²/4 ميله 1.5، فالطريق لتحت هو الاتجاه السالب.",
+            en: "At x = 3 the curve ⁦f(x) = x²/4⁩ has slope 1.5, so the way down is the negative direction.",
+            ar: "عند x = 3 المنحنى ⁦f(x) = x²/4⁩ ميله 1.5، فالطريق لتحت هو الاتجاه السالب.",
           },
           body: [
             { en: "Each step moves the weight against the slope: w ← w − lr · f'(w). The sign is the whole algorithm.", ar: "كل خطوة بتتحرك عكس الميل: w ← w − lr · f'(w). الإشارة هي الخوارزمية كلها." },

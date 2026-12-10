@@ -51,7 +51,7 @@ window.VL_LESSONS = {
             ar: "حرّك القيمة وشوف البرنامج بينفّذ أنهي مسار فعلًا.",
           },
           body: [
-            { en: "The condition score >= 50 is either true or false. There is no third option and no partial run of both branches.", ar: "الشرط score >= 50 إما صح أو غلط. مفيش احتمال تالت ومفيش تنفيذ نصفي للفرعين." },
+            { en: "The condition ⁦score >= 50⁩ is either true or false. There is no third option and no partial run of both branches.", ar: "الشرط ⁦score >= 50⁩ إما صح أو غلط. مفيش احتمال تالت ومفيش تنفيذ نصفي للفرعين." },
             { en: "Change the value: at 49 the fail branch runs, at 50 the pass branch runs. The boundary belongs to the true side.", ar: "غيّر القيمة: عند 49 بيتنفّذ مسار fail، وعند 50 بيتنفّذ مسار pass. الحد نفسه داخل في جانب الصح." },
           ],
           keyline: { en: "A boundary value is the most useful test case for any condition.", ar: "قيمة الحد هي أهم حالة اختبار لأي شرط." },
@@ -62,8 +62,8 @@ window.VL_LESSONS = {
           sim: "loops",
           title: { en: "A loop repeats, then exits", ar: "الحلقة بتكرّر وبعدين بتقفل" },
           caption: {
-            en: "Four iterations of for i in range(1, 5), one at a time.",
-            ar: "أربع دورات لـ for i in range(1, 5)، واحدة واحدة.",
+            en: "Four iterations of ⁦for i in range(1, 5)⁩, one at a time.",
+            ar: "أربع دورات لـ ⁦for i in range(1, 5)⁩، واحدة واحدة.",
           },
           body: [
             { en: "range(1, 5) produces 1, 2, 3, 4. The stop value 5 is never produced, so the loop runs four times.", ar: "range(1, 5) بينتج 1، 2، 3، 4. قيمة التوقف 5 مش بتظهر، فالحلقة بتلف أربع مرات." },
@@ -82,7 +82,7 @@ window.VL_LESSONS = {
             ar: "المدخلات بتدخل، قيمة واحدة بتخرج، ونفس المدخلات بتدي نفس المخرجات دايمًا.",
           },
           body: [
-            { en: "add(3, 4) returns 7 every time. That repeatability is what makes a function testable.", ar: "add(3, 4) بترجع 7 في كل مرة. التكرار ده هو اللي بيخلي الدالة قابلة للاختبار." },
+            { en: "⁦add(3, 4)⁩ returns 7 every time. That repeatability is what makes a function testable.", ar: "⁦add(3, 4)⁩ بترجع 7 في كل مرة. التكرار ده هو اللي بيخلي الدالة قابلة للاختبار." },
             { en: "A function that prints instead of returning is harder to test: the result is not a value you can check.", ar: "الدالة اللي بتطبع بدل ما ترجع أصعب في الاختبار: الناتج مش قيمة تقدر تتحقق منها." },
           ],
           keyline: { en: "Return a value, then test the value. Printing is for people, returning is for the program.", ar: "رجّع قيمة واختبر القيمة. الطباعة للناس، والإرجاع للبرنامج." },
@@ -299,8 +299,8 @@ window.VL_LESSONS = {
           sim: "gradient",
           title: { en: "The learning rate decides the ending", ar: "معدل التعلّم بيحدد النهاية" },
           caption: {
-            en: "f(w) = (w − 3)², gradient 2(w − 3), update w ← w − lr · gradient.",
-            ar: "f(w) = (w − 3)²، والميل 2(w − 3)، والتحديث w ← w − lr × الميل.",
+            en: "⁦f(w) = (w − 3)²⁩, gradient 2(w − 3), update w ← w − lr · gradient.",
+            ar: "⁦f(w) = (w − 3)²⁩، والميل 2(w − 3)، والتحديث w ← w − lr × الميل.",
           },
           body: [
             { en: "Each step moves against the slope. The size of the move is the learning rate times the slope.", ar: "كل خطوة بتتحرك عكس الميل. وحجم الحركة = معدل التعلّم × الميل." },
@@ -315,8 +315,8 @@ window.VL_LESSONS = {
           custom: "math-rates",
           title: { en: "The same curve, five rates", ar: "نفس المنحنى، خمس معدلات" },
           caption: {
-            en: "After 24 steps on f(w) = (w − 3)², starting from w = −2.",
-            ar: "بعد 24 خطوة على f(w) = (w − 3)²، بداية من w = −2.",
+            en: "After 24 steps on ⁦f(w) = (w − 3)²⁩, starting from w = −2.",
+            ar: "بعد 24 خطوة على ⁦f(w) = (w − 3)²⁩، بداية من w = −2.",
           },
           body: [
             { en: "These numbers are the real output of the same update rule the visual runs, not a hand-written table.", ar: "الأرقام دي مخرجات حقيقية لنفس قاعدة التحديث اللي الرسم بيشغّلها، مش جدول مكتوب بإيد." },
