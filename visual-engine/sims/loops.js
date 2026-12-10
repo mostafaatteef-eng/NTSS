@@ -31,7 +31,8 @@
     root.append(code, figWrap, readouts);
     host.appendChild(root);
 
-    const LINES = ["total = 0", "for i in range(1, 5):", "    total += i", "print(total)"];
+    const RANGE = "range(" + VALUES[0] + ", " + (VALUES[VALUES.length - 1] + 1) + ")";
+    const LINES = ["total = 0", "for i in " + RANGE + ":", "    total += i", "print(total)"];
 
     function draw() {
       const st = TRACE[k];
@@ -76,7 +77,7 @@
       /* exit condition */
       const exit = st.phase === "done";
       svg.appendChild(S.rect(440, 210, 230, 92, { rx: 16, fill: exit ? "var(--c-positive-100)" : "var(--c-surface)", stroke: exit ? "var(--c-positive)" : "var(--c-line-strong)", "stroke-width": exit ? 2 : 1.5 }));
-      svg.appendChild(S.biText("فيه عنصر تالي؟", "another item in range(1,5)?", { x: 460, y: 240, "font-size": 11, "font-weight": 700, fill: "var(--c-ink-3)" }));
+      svg.appendChild(S.biText("فيه عنصر تالي؟", "another item in " + RANGE + "?", { x: 460, y: 240, "font-size": 11, "font-weight": 700, fill: "var(--c-ink-3)" }));
       /* in Arabic the line reads right to left, so the arrow points left or it
          reads "exit → no". */
       svg.appendChild(S.text(exit ? L("لأ ← اخرج", "no → exit") : L("أيوه ← كمّل", "yes → next"), { x: 460, y: 276, "font-size": 18, "font-weight": 900, fill: exit ? "var(--c-positive)" : "var(--c-ink)", "font-family": "var(--font-mono)" }));

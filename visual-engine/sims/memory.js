@@ -5,13 +5,6 @@
   "use strict";
   const S = window.VL.svg, E = window.VL.engine;
 
-  const PROGRAM = [
-    { code: "x = 5", ar: "الاسم x بقى يشاور على الكائن 5", en: "The name x now points at the object 5" },
-    { code: "y = x", ar: "y يشاور على نفس الكائن — مفيش نسخة جديدة", en: "y points at the same object — nothing was copied" },
-    { code: "x = x + 1", ar: "x + 1 بنى كائنًا جديدًا 6، وx بقى يشاور عليه", en: "x + 1 built a new object 6; x now points at it" },
-    { code: "print(y)", ar: "y لسه يشاور على 5 — عشان كده المخرجات 5", en: "y still points at 5 — so the output is 5" },
-  ];
-
   /* state after each step: objects created, and where each name points */
   const STATES = [
     { names: {}, objects: [], out: "" },
@@ -19,6 +12,19 @@
     { names: { x: 5, y: 5 }, objects: [5], out: "" },
     { names: { x: 6, y: 5 }, objects: [5, 6], out: "" },
     { names: { x: 6, y: 5 }, objects: [5, 6], out: "5" },
+  ];
+
+  /* every number in the words below is read out of the trace, so the code lines
+     and the captions cannot drift from the state the figure draws */
+  const V1 = STATES[1].names.x;
+  const V2 = STATES[3].names.x;
+  const YV = STATES[4].names.y;
+  const OUT = STATES[4].out;
+  const PROGRAM = [
+    { code: "x = " + V1, ar: "الاسم x بقى يشاور على الكائن " + V1, en: "The name x now points at the object " + V1 },
+    { code: "y = x", ar: "y يشاور على نفس الكائن — مفيش نسخة جديدة", en: "y points at the same object — nothing was copied" },
+    { code: "x = x + 1", ar: "x + 1 بنى كائنًا جديدًا " + V2 + "، وx بقى يشاور عليه", en: "x + 1 built a new object " + V2 + "; x now points at it" },
+    { code: "print(y)", ar: "y لسه يشاور على " + YV + " — عشان كده المخرجات " + OUT, en: "y still points at " + YV + " — so the output is " + OUT },
   ];
 
   E.register("memory", function (host, api) {
@@ -43,7 +49,7 @@
     root.append(code, figWrap, readouts);
     host.appendChild(root);
 
-    const LINES = ["x = 5", "y = x", "x = x + 1", "print(y)"];
+    const LINES = PROGRAM.map((p) => p.code);
 
     function draw() {
       const st = STATES[step];

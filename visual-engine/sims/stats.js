@@ -255,8 +255,8 @@
       add(L("القرار", "decision"), reject ? L("ارفض H₀", "reject H₀") : L("لا ترفض H₀", "do not reject H₀"), reject ? "bad" : "ok");
 
       api.caption(
-        "H₀: μ = 100، σ = 15، n = 25 فـ SE = 3. متوسط العينة " + xbar.toFixed(1) + " بيدي z = " + z.toFixed(2) + " و p = " + (p < 0.0001 ? "< 0.0001" : p.toFixed(4)) + "، وده " + (reject ? "أصغر" : "أكبر") + " من α = 0.05، يعني " + (reject ? "بنرفض H₀." : "مش بنرفض H₀."),
-        "H₀: μ = 100, σ = 15, n = 25, so SE = 3. A sample mean of " + xbar.toFixed(1) + " gives z = " + z.toFixed(2) + " and p = " + (p < 0.0001 ? "< 0.0001" : p.toFixed(4)) + ", which is " + (reject ? "below" : "above") + " α = 0.05, so we " + (reject ? "reject H₀." : "do not reject H₀.")
+        "H₀: μ = " + MU0 + "، σ = " + SIGMA + "، n = " + N + " فـ SE = " + M.round(SE, 2) + ". متوسط العينة " + xbar.toFixed(1) + " بيدي z = " + z.toFixed(2) + " و p = " + (p < 0.0001 ? "< 0.0001" : p.toFixed(4)) + "، وده " + (reject ? "أصغر" : "أكبر") + " من α = " + ALPHA + "، يعني " + (reject ? "بنرفض H₀." : "مش بنرفض H₀."),
+        "H₀: μ = " + MU0 + ", σ = " + SIGMA + ", n = " + N + ", so SE = " + M.round(SE, 2) + ". A sample mean of " + xbar.toFixed(1) + " gives z = " + z.toFixed(2) + " and p = " + (p < 0.0001 ? "< 0.0001" : p.toFixed(4)) + ", which is " + (reject ? "below" : "above") + " α = " + ALPHA + ", so we " + (reject ? "reject H₀." : "do not reject H₀.")
       );
     }
     draw();

@@ -8,6 +8,9 @@
   E.register("flow", function (host, api) {
     const L = (ar, en) => (ar && api.lang === "ar" ? ar : en);
     const W = 720, H = 366;
+    /* the threshold was typed in the diamond, in the test and in both captions;
+       now it is one constant and every mention reads it. */
+    const THRESH = 50;
     let score = 72;
 
     const root = document.createElement("div");
@@ -29,7 +32,7 @@
     input.addEventListener("input", () => { score = Number(input.value); out.textContent = score; draw(); });
 
     function draw() {
-      const pass = score >= 50;
+      const pass = score >= THRESH;
       const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "if statement branch" });
       svg.classList.add("vl-figure");
       svg.appendChild(S.defs({ ink: "var(--c-ink-3)", ok: "var(--c-positive)", bad: "var(--c-critical)" }));
@@ -42,7 +45,7 @@
       const cx = 300, cy = 200, dw = 190, dh = 96;
       svg.appendChild(S.path(`M${cx},${cy - dh / 2} L${cx + dw / 2},${cy} L${cx},${cy + dh / 2} L${cx - dw / 2},${cy} Z`,
         { fill: "var(--c-gold-100)", stroke: "var(--c-gold-600)", "stroke-width": 2 }));
-      svg.appendChild(S.text("score >= 50", { x: cx, y: cy + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.text("score >= " + THRESH, { x: cx, y: cy + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
       svg.appendChild(S.arrow(160, 200, cx - dw / 2 - 4, 200, { stroke: "var(--c-ink-3)" }));
 
       /* true / false branches */
@@ -78,10 +81,10 @@
       figWrap.innerHTML = "";
       figWrap.appendChild(svg);
       api.caption(
-        pass ? "الشرط صحّ: " + score + " ≥ 50، فالمسار اللي اتنفّذ هو pass."
-             : "الشرط غلط: " + score + " أصغر من 50، فالمسار اللي اتنفّذ هو fail.",
-        pass ? "The condition is true: " + score + " ≥ 50, so the pass branch runs."
-             : "The condition is false: " + score + " is below 50, so the fail branch runs."
+        pass ? "الشرط صحّ: " + score + " ≥ " + THRESH + "، فالمسار اللي اتنفّذ هو pass."
+             : "الشرط غلط: " + score + " أصغر من " + THRESH + "، فالمسار اللي اتنفّذ هو fail.",
+        pass ? "The condition is true: " + score + " ≥ " + THRESH + ", so the pass branch runs."
+             : "The condition is false: " + score + " is below " + THRESH + ", so the fail branch runs."
       );
     }
     draw();

@@ -6,11 +6,12 @@
   const S = window.VL.svg, E = window.VL.engine, M = window.VL.math;
 
   const RATES = [0.05, 0.1, 0.9, 1.0, 1.05];
+  const STEPS = 24;
   E.register("gradient", function (host, api) {
     const L = (ar, en) => (api.lang === "ar" ? ar : en);
     const W = 720, H = 380;
     let lr = 0.1, k = 0;
-    const run = () => M.gradientDescent({ w0: -2, target: 3, lr, steps: 24 });
+    const run = () => M.gradientDescent({ w0: -2, target: 3, lr, steps: STEPS });
 
     const root = document.createElement("div");
     root.style.cssText = "width:100%;display:grid;gap:12px";
@@ -99,10 +100,10 @@
       const ct = document.createElement("table");
       ct.className = "vl-table vl-table--sm";
       ct.setAttribute("dir", "ltr");
-      ct.innerHTML = "<caption>" + L("الخمسة معدلات بعد 24 خطوة", "all five rates after 24 steps") + "</caption><thead><tr><th>lr</th><th>w</th><th>f(w)</th><th>|w − 3|</th><th>" + L("السلوك", "verdict") + "</th></tr></thead>";
+      ct.innerHTML = "<caption>" + L("الخمسة معدلات بعد " + STEPS + " خطوة", "all five rates after " + STEPS + " steps") + "</caption><thead><tr><th>lr</th><th>w</th><th>f(w)</th><th>|w − 3|</th><th>" + L("السلوك", "verdict") + "</th></tr></thead>";
       const ctb = document.createElement("tbody");
       RATES.forEach((r) => {
-        const rr = M.gradientDescent({ w0: -2, target: 3, lr: r, steps: 24 });
+        const rr = M.gradientDescent({ w0: -2, target: 3, lr: r, steps: STEPS });
         const last = rr.rows[rr.rows.length - 1];
         const tr = document.createElement("tr");
         if (r === lr) tr.dataset.hit = "1";
