@@ -4839,6 +4839,157 @@ SPECS["probability-intro"] = dict(
 )
 
 
+def _f(a):
+    return 2 * a + 1
+
+SPECS["spreadsheets"] = dict(
+    objectives=[
+        ("A cell holds a relation",
+         "=2*A1+1 is a relation, not the number 7: the cell shows the result and "
+         "recomputes when A1 changes."),
+        ("A typed number freezes the sheet",
+         "Type 7 over the formula and the next change to A1 leaves a wrong number "
+         "sitting there silently."),
+        ("Three visible steps",
+         "Raw column, then a calculated column, then a summary, with one row per "
+         "record and one meaning per column."),
+    ],
+    s1=dict(
+        body=["A1 holds 3 and the cell holds =2*A1+1. The cell is a relation, not "
+              "the number 7: what you see is the result of the relation, and it "
+              "recomputes when the input changes.",
+              "That is the whole point of a spreadsheet. A typed number where a "
+              "formula belongs turns the sheet into a picture of old data."],
+        chips=["A1 = 3", "=2*A1+1", "shows 7"],
+        chip_size=10, chip_w=1.45,
+        note="If you typed a number where a formula belongs, the sheet is a picture.",
+        panel="the relation and its result",
+        fig={"k": "steps", "args": {
+            "steps": [("A1 = 3", "the input"),
+                      ("=2*A1+1", "the relation"),
+                      ("the cell shows 7", "change A1 and it recomputes")],
+            "gate": 1,
+            "note_text": "The formula is the cell, not the number in it."}},
+    ),
+    ex1=dict(
+        title="One formula, three inputs",
+        intro=["The formula never changes. Only the input does, and the cell follows "
+               "it every time."],
+        rows=[["A1", "the formula", "the cell shows"],
+              ["3", "=2*A1+1", str(_f(3))],
+              ["5", "=2*A1+1", str(_f(5))],
+              ["10", "=2*A1+1", str(_f(10))]],
+        cols=_cols(1.4, 2.2, 2.1),
+        foot="The relation is what the sheet stores. The number is only what it shows "
+             "this time.",
+        panel="formula kept, number typed",
+        fig={"k": "signals", "args": {
+            "rows": [("the formula", "kept", "recomputes", "ok"),
+                     ("a typed 7", "frozen", "stays wrong", "caution")],
+            "note_text": "Only one of them follows the input."}},
+    ),
+    mistake=dict(
+        title="Someone typed over the formula",
+        body=["The number looked right that day, so it was typed in and the formula "
+              "was gone. The next time A1 changed, the cell kept the old answer and "
+              "nothing warned anyone.",
+              "The fix is not a better number. It is the relation back in the cell, "
+              "with the reference pointing at the input."],
+        chips=[("typed 7", "caution"), ("kept formula", "ok")],
+        side=["A picture.", "A sheet."],
+        panel="what each one leaves",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["someone typed 7", "over the formula"],
+            "cause": "The relation is gone, so the cell cannot follow the input.",
+            "check": "the check: change A1 and watch",
+            "note_text": "A typed number makes the sheet a picture."}},
+    ),
+    s2=dict(
+        body=["Raw column, then a calculated column, then a summary. Each step stays "
+              "visible instead of hiding inside one giant cell, and the sheet can be "
+              "read by someone else.",
+              "Keep one row per record and one meaning per column. Otherwise every "
+              "later calculation has to guess what a column means."],
+        strip="raw, then calculated, then a summary",
+        note="Tidy data first; every chart after that gets easier.",
+        panel="three visible steps",
+        fig={"k": "steps", "args": {
+            "steps": [("raw column", "the data as it arrived"),
+                      ("calculated column", "one formula, copied down"),
+                      ("summary", "one number per question")],
+            "gate": 2,
+            "note_text": "Each step visible, none hidden in a giant cell."}},
+    ),
+    ex2=dict(
+        title="What the references and the layout do",
+        intro=["Two things in a sheet decide whether it survives being copied and "
+               "sorted: the reference, and the layout."],
+        rows=[["what it decides", "the effect"],
+              ["$A$1 vs A1", "whether it moves on copy"],
+              ["a merged cell", "sorting and filtering stop working"],
+              ["two meanings in one column", "every later calculation guesses"]],
+        cols=_cols(2.4, 3.0),
+        body_font=BODY,
+        foot="A merged cell holds the value in one place but looks like it covers "
+             "several, which is why sorting breaks.",
+        panel="absolute and relative",
+        fig={"k": "signals", "args": {
+            "rows": [("$A$1", "absolute", "does not move", "ok"),
+                     ("A1", "relative", "moves when copied", "ink")],
+            "note_text": "The $ decides what moves."}},
+    ),
+    q=dict(
+        text="A1 holds 3 and B1 holds =2*A1+1. What does B1 show, what does it show "
+             "after A1 becomes 5, and what would you write so the formula still "
+             "points at A1 when copied down a column?",
+        hint="Work the relation twice, then decide which part of the reference has to "
+             "stay fixed.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["B1 with A1 = 3", ""],
+                   ["B1 with A1 = 5", ""],
+                   ["why the cell changed", ""],
+                   ["the reference to copy down", ""],
+                   ["what breaks if you type 7", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="3, 5 and 7 come from the lesson's own scene.",
+    ),
+    ans=dict(
+        bignum="7",
+        panel="formula kept, number typed",
+        headline="=2*A1+1 shows 7, and 11 once A1 becomes 5.",
+        body=["The cell holds the relation, so changing the input changes the answer "
+              "with no other edit. Typing 7 would freeze it, and the next change to "
+              "A1 would leave a wrong number behind.",
+              "To copy the formula down a column and still point at A1, write $A$1. "
+              "The $ is what decides whether a reference moves."],
+        fig={"k": "signals", "args": {
+            "rows": [("the formula", "kept", "recomputes", "ok"),
+                     ("a typed 7", "frozen", "stays wrong", "caution")],
+            "note_text": "Only one of them follows the input."}},
+    ),
+    summary=[
+        ("A cell holds a relation.",
+         "=2*A1+1 shows 7 today and 11 when A1 becomes 5, because the relation is "
+         "what the cell stores."),
+        ("Never type over the formula.",
+         "A typed number freezes the cell, and the next change to the input leaves a "
+         "wrong answer with no warning."),
+        ("Three visible steps.",
+         "Raw column, calculated column, summary: one row per record, one meaning "
+         "per column, no merged cells."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["=2*A1+1 shows 7", "the caption of the lesson's first scene"],
+              ["A1 = 5 shows 11, A1 = 10 shows 21", "the same relation, computed at build time"],
+              ["$A$1", "Excel's absolute reference syntax, from the same scene"]],
+        note="Source: Microsoft Support, Overview of formulas in Excel.",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
