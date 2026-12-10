@@ -5204,7 +5204,7 @@ SPECS["statistics"] = dict(
         note="Look at the distribution first: the summary number is a claim about the shape.",
         panel="five values on one axis",
         fig={"k": "markers", "args": {
-            "values": _BASE, "mean": _mean(_BASE), "median": _med(_BASE),
+            "values": _BASE, "mean": int(_mean(_BASE)), "median": _med(_BASE),
             "vmax": 7,
             "note_text": "Mean " + ("%g" % _mean(_BASE)) + ", median "
                          + ("%g" % _med(_BASE)) + ", sd " + ("%.1f" % _sd(_BASE)) + "."}},
@@ -5214,9 +5214,9 @@ SPECS["statistics"] = dict(
         intro=["The same five values with the largest one raised twice. The median "
                "does not move at all; the mean climbs every time."],
         rows=[["the values", "mean", "median"],
-              ["2, 3, 3, 5, 7", "%.1f" % _mean(_BASE), "%g" % _med(_BASE)],
-              ["2, 3, 3, 5, 10", "%.1f" % _mean(_UP), "%g" % _med(_UP)],
-              ["2, 3, 3, 5, 20", "%.1f" % _mean(_UP2), "%g" % _med(_UP2)]],
+              ["2, 3, 3, 5, 7", _q(_mean(_BASE)), _q(_med(_BASE))],
+              ["2, 3, 3, 5, 10", _q(_mean(_UP)), _q(_med(_UP))],
+              ["2, 3, 3, 5, 20", _q(_mean(_UP2)), _q(_med(_UP2))]],
         cols=_cols(2.4, 1.6, 1.7),
         body_font=BODY,
         foot="The raised values 10 and 20 are illustrative; every mean and median is "
@@ -5295,10 +5295,10 @@ SPECS["statistics"] = dict(
         foot="15, 25, 100 and 0.05 come from the lesson's own setup.",
     ),
     ans=dict(
-        bignum="2.0",
+        bignum="2.00",
         panel="compare p with \u03b1",
-        headline="z = 2.0 gives p = 0.046, below \u03b1 = 0.05, so reject H\u2080.",
-        body=["The standard error is 15/5 = 3, so z = (106 \u2212 100)/3 = 2.0 and the "
+        headline="z = 2.00 gives p = 0.046, below \u03b1 = 0.05, so reject H\u2080.",
+        body=["The standard error is 15/5 = 3, so z = (106 \u2212 100)/3 = 2.00 and the "
               "two-tailed p is 0.046.",
               "That is not proof H\u2080 is false, and failing to reject would not be "
               "proof it is true. The data cleared the bar you set before looking."],
@@ -6102,7 +6102,8 @@ def build(lesson, spec, out):
     rect(sl, 0, 0, W, H, fill=SURFACE_2)
     rect(sl, 0, 0, Inches(0.22), H, fill=TEAL)
     text(sl, Inches(0.95), Inches(1.35), Inches(11.2), Inches(0.3),
-         [code + "  ·  " + lesson["domain"]["en"].upper() + "  ·  "
+         [(code + "  ·  " if code else "")
+          + lesson["domain"]["en"].upper() + "  ·  "
           + lesson["grade"]["en"].upper()], size=12, color=TEAL, bold=True,
          font=MONO)
     text(sl, Inches(0.95), Inches(1.85), Inches(11.4), Inches(1.6),
