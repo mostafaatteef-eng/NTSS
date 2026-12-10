@@ -5930,8 +5930,7 @@ SPECS["mathematics"] = dict(
         panel="why two steps are not enough",
         fig={"k": "symptom_cause", "args": {
             "symptom": ["two good steps", "then it grows", "w runs outward"],
-            "cause": "The rate was judged on the first steps, while the error multiplies by "
-                     "1 - 2 lr every step.",
+            "cause": "Judged on the first two steps, not the run.",
             "check": "Run enough steps and check 0 < lr < 1.",
             "note_text": "A rate of 1.2 multiplies the error by -1.4 each step."}},
     ),
@@ -6136,6 +6135,225 @@ SPECS["industrial-ai"] = dict(
 
 
 
+
+SPECS["industrial-ai"] = dict(
+    objectives=[
+        ("Turn a reading into a decision",
+         "A sensor reports a number. An alert needs a threshold, a window and a rule for "
+         "what happens next."),
+        ("See why the label sets the ceiling",
+         "A model cannot be better than its labels, and agreement between annotators is "
+         "how you measure them."),
+        ("Separate the symptom from the cause",
+         "Latency alone cannot say why it rose. CPU and memory together can."),
+        ("Close the loop",
+         "A metric with a threshold, an alert that reaches a person, and a review that "
+         "records what changed."),
+    ],
+    s1=dict(
+        body=["A sensor reports a number, and a number on its own decides nothing. An "
+              "alert needs a threshold you wrote down, a time window, and a rule for what "
+              "happens next.",
+              "One odd reading is noise until it repeats. Predictive maintenance works on "
+              "the trend, not on a single sample, which is why the window is part of the "
+              "rule and not a detail added later."],
+        strip="an alert nobody can explain is worse than no alert",
+        note="A reading, a threshold and a window: the three parts of one alert.",
+        panel="three parts of one alert",
+        fig={"k": "steps", "args": {
+            "steps": [["a reading", "one number from a sensor"],
+                      ["a threshold", "the line you wrote down"],
+                      ["a window", "how long it must hold"]],
+            "note_text": "Write the threshold down before the alert fires."}},
+    ),
+    ex1=dict(
+        title="Four readings against one line",
+        intro=["Temperature on one line, with a threshold of 80 and a rule of two readings "
+               "in the window."],
+        rows=[["the reading", "value", "over 80?"],
+              ["1", "74", "no"],
+              ["2", "79", "no"],
+              ["3", "83", "yes"],
+              ["4", "81", "yes"]],
+        cols=_cols(1.6, 1.1, 1.5),
+        foot="Two of the four readings are above 80, so the rule fires. A single reading of "
+             "83 on its own would be noise: the rule, not the number, is what made the "
+             "decision.",
+        note="Illustrative readings for the lesson's threshold.",
+        panel="the readings against 80",
+        fig={"k": "bars", "args": {
+            "rows": [["reading 1", 74, "ok"], ["reading 2", 79, "ok"],
+                     ["reading 3", 83, "caution"], ["reading 4", 81, "caution"]],
+            "vmax": 90, "unit": "",
+            "note_text": "Two bars cross 80, and the rule needs two."}},
+    ),
+    s2=dict(
+        body=["A tight box teaches the shape of the object; a loose box teaches the "
+              "background around it. Model accuracy cannot exceed the quality of its "
+              "labels, and a systematically loose box teaches the wrong region.",
+              "Review the labels by measuring agreement between annotators. If two people "
+              "disagree on the same box, the instruction is unclear, and the fix is in the "
+              "guide rather than in more data."],
+        strip="fix the annotation guide before you collect more data",
+        note="Agreement is the measurement; the guide is the thing you change.",
+        panel="what a box teaches",
+        fig={"k": "steps", "args": {
+            "steps": [["a tight box", "teaches the shape"],
+                      ["a loose box", "teaches the background"],
+                      ["agreement", "tests the guide"]]}},
+    ),
+    ex2=dict(
+        title="Twenty images, sixteen agree",
+        intro=["Two annotators labelled the same twenty images."],
+        rows=[["the count", "value", "what it means"],
+              ["the images", "20", "the sample"],
+              ["they agree", "16", "same box"],
+              ["they disagree", "4", "other region"],
+              ["agreement", "80%", "16 over 20"]],
+        cols=_cols(1.8, 1.0, 2.0),
+        foot="80% is under the 90% bar, and four disagreements on twenty images point at "
+             "the guide, not at the annotators. More images would repeat the same four "
+             "mistakes.",
+        note="Illustrative sample for the lesson's agreement test.",
+        panel="twenty images, split by agreement",
+        fig={"k": "split", "args": {
+            "parts": [["agree", 16, "ok"], ["disagree", 4, "caution"]],
+            "total": 20, "label": "the twenty images",
+            "note_text": "16 of 20 is 80% agreement."}},
+    ),
+    s3=dict(
+        body=["CPU, memory, latency and the error rate are measured together. Latency alone "
+              "cannot tell you why it rose, because every cause raises it.",
+              "In this teaching model memory that grows while CPU stays moderate points at "
+              "a leak, and CPU pinned high points at load. The formulas are printed under "
+              "the panel: nothing hidden, and nothing presented as a real cluster."],
+        strip="a symptom is a measurement, a cause is a claim",
+        note="Two metrics together narrow the cause; one metric never does.",
+        panel="what you change and what you read",
+        fig={"k": "steps", "args": {
+            "steps": [["the load", "what you changed"],
+                      ["the metrics", "cpu, memory, latency"],
+                      ["the cause", "the one that explains it"]]}},
+    ),
+    ex3=dict(
+        title="Three runs, one formula each",
+        intro=["The teaching model prints its own formulas: latency = 100 + cpu, and memory "
+               "= 500 + 4 per minute while the leak runs."],
+        rows=[["the run", "cpu", "memory", "latency"],
+              ["quiet", "40%", "500 MB", "140 ms"],
+              ["loaded", "90%", "505 MB", "190 ms"],
+              ["leaking", "42%", "900 MB", "142 ms"]],
+        cols=_cols(1.5, 0.9, 1.3, 1.3),
+        foot="The leaking run has almost the same CPU as the quiet one and almost the same "
+             "latency, but its memory grew by 400 MB. A leak shows in memory first; a load "
+             "problem shows in CPU first.",
+        note="Computed from the model's own formulas; the cluster is not real.",
+        panel="latency in the three runs",
+        fig={"k": "bars", "args": {
+            "rows": [["quiet", 140, "ink"], ["loaded", 190, "caution"],
+                     ["leaking", 142, "ok"]],
+            "vmax": 190, "unit": " ms",
+            "note_text": "190 ms against 140 and 142: latency alone cannot tell them "
+                         "apart."}},
+    ),
+    s4=dict(
+        body=["Latency up three times is the symptom. The cause is whichever metric "
+              "explains it, and the review is where you write down what you changed.",
+              "Monitoring needs three things to be useful: a metric with a threshold, an "
+              "alert that reaches a person, and a review that closes the loop. An AI system "
+              "adds two more: input drift and prediction quality."],
+        strip="record what you changed",
+        note="Alert on the cause where you can, and always close the loop.",
+        panel="what useful monitoring needs",
+        fig={"k": "steps", "args": {
+            "steps": [["a metric", "with a threshold"],
+                      ["an alert", "that reaches a person"],
+                      ["a review", "that closes the loop"]]}},
+    ),
+    ex4=dict(
+        title="Latency tripled: which metric explains it",
+        intro=["The same service before and after the change."],
+        rows=[["the metric", "before", "after", "the reading"],
+              ["latency", "120 ms", "360 ms", "3 times"],
+              ["cpu", "40%", "88%", "pinned"],
+              ["memory", "500 MB", "520 MB", "flat"]],
+        cols=_cols(1.4, 1.1, 1.1, 1.5),
+        foot="Memory barely moved and CPU nearly doubled, so the cause is load and not a "
+             "leak. A leak would have shown the opposite: memory climbing while CPU stayed "
+             "moderate.",
+        note="Illustrative numbers for the lesson's 3x symptom.",
+        panel="the symptom, then the cause",
+        fig={"k": "signals", "args": {
+            "rows": [["latency", "3 times", "the symptom?", "caution"],
+                     ["cpu", "88%", "the cause?", "ok"],
+                     ["memory", "520 MB", "ruled out?", "ink"]],
+            "note_text": "CPU moved and memory did not, so the cause is load."}},
+    ),
+    mistake=dict(
+        title="A slow system is not a slow CPU",
+        body=["Latency tripled and the first instinct is to blame the CPU. If the CPU is "
+              "moderate while memory climbs, that instinct sends you to the wrong machine.",
+              "A symptom is a measurement and a cause is a claim you have to prove, with the "
+              "metric that moved and the change you made at the same time."],
+        chips=[("the symptom", "caution"), ("the metric that moved", "ok")],
+        side=["What you saw.", "What explains it."],
+        panel="symptom and cause, kept apart",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["latency 3x", "cpu moderate", "memory climbing"],
+            "cause": "The cause is the metric that moved and explains the symptom, not the "
+                     "first one you suspected.",
+            "check": "Which metric moved, and when did it start?",
+            "note_text": "Memory climbing with CPU flat is a leak, not a load problem."}},
+    ),
+    q=dict(
+        text="Four temperature readings in one window: 74, 79, 83 and 81, with a threshold "
+             "of 80 and a rule of two readings above it. Does the alert fire, and how many "
+             "readings are above the line?",
+        hint="Compare each reading with 80, then compare the count with the rule.",
+        work_title="work it out here",
+        work_rows=[["the question", "your answer"],
+                   ["reading 1: 74", ""],
+                   ["reading 2: 79", ""],
+                   ["reading 3: 83", ""],
+                   ["reading 4: 81", ""],
+                   ["readings above 80", ""]],
+        work_cols=_cols(2.0, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="2",
+        panel="readings above the line",
+        headline="the alert fires: two of the four readings are above 80, which is the rule.",
+        body=["83 and 81 are the two, and 74 and 79 are below. The rule needs two readings "
+              "in the window, so the count and the rule agree.",
+              "A rule of one reading would have fired on 83 alone, which is the single "
+              "sample the lesson warns about: noise until it repeats."],
+        fig={"k": "bars", "args": {
+            "rows": [["readings above 80", 2, "caution"], ["the rule needs", 2, "ink"]],
+            "vmax": 2, "unit": "",
+            "note_text": "The count meets the rule exactly."}},
+    ),
+    summary=[
+        ("A reading is not a decision.",
+         "A threshold, a window and a rule turn a number into an alert."),
+        ("The label sets the ceiling.",
+         "16 of 20 boxes agree, which is 80%, and that points at the guide."),
+        ("Symptom and cause are different.",
+         "Latency 3 times is what you saw; CPU at 88% is why."),
+        ("Close the loop.",
+         "A metric, an alert that reaches a person, and a review that records the change."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["74, 79, 83, 81 and 80", "illustrative readings for the threshold"],
+              ["20 images, 16 agree", "illustrative annotation sample"],
+              ["100 + cpu, 500 + 4 a minute", "the teaching model in the lesson"],
+              ["120 to 360 ms", "the lesson's own 3x latency symptom"]],
+        note="Sources: Sensor-based condition monitoring; Inter-annotator agreement; AI "
+             "system monitoring and concept drift.",
+    ),
+)
 
 SPECS["excel-charts"] = dict(
     objectives=[
