@@ -9587,6 +9587,162 @@ SPECS["stats-nonparametric"] = dict(
     ),
 )
 
+SPECS["stats-cases"] = dict(
+    objectives=[
+        ("Write the chain before the test",
+         "Source, collection, cleaning, analysis, conclusion: the claim is only as "
+         "strong as its weakest link."),
+        ("Name who was missing",
+         "The second link breaks most often: who was measured, and who never entered "
+         "the data at all."),
+        ("Fix the cost of being wrong",
+         "A false alarm wastes work and a missed effect keeps a bad decision alive, and "
+         "alpha is chosen with that cost in view."),
+    ],
+    s1=dict(
+        body=["Source, collection, cleaning, analysis, conclusion: break one link and the "
+              "conclusion stops being supported. Write the chain down before the test, "
+              "because it shows which link the claim depends on.",
+              "The most common broken link is the second one: who was measured, and who "
+              "was missing. A survey that reached the people who answer surveys describes "
+              "the people who answer surveys."],
+        strip="a conclusion is only as strong as its weakest link",
+        note="If you cannot name the source, you cannot defend the number.",
+        panel="the chain behind a number",
+        fig={"k": "steps", "args": {
+            "steps": [["source", "where the rows came from"],
+                      ["collection", "who was measured, who was not"],
+                      ["cleaning", "what was dropped, and why"],
+                      ["analysis", "the test and its assumptions"],
+                      ["conclusion", "what it does not cover"]],
+            "gate": 1}},
+    ),
+    ex1=dict(
+        title="One case, link by link",
+        intro=["An illustrative case with one weak link, written down as a table."],
+        rows=[["link", "this case", "the gap"],
+              ["source", "one term of orders", "one term only"],
+              ["collection", "1,200 of 1,500 invited", "300 never answered"],
+              ["cleaning", "12 duplicates dropped", "why 12?"],
+              ["analysis", "two-tailed test", "assumes independence"]],
+        cols=_cols(1.4, 2.4, 1.9),
+        foot="The analysis is sound and the conclusion still cannot be generalised past "
+             "one term, because the source link says one term. The chain is read from the "
+             "outside in, and the weakest link is the one to write next to the number.",
+        note="Illustrative case; the five links are the lesson's.",
+        panel="where the chain is thin",
+        fig={"k": "signals", "args": {
+            "rows": [["source", "1 term", "how far does it reach?", "caution"],
+                     ["collection", "300 missing", "who is not in it?", "caution"],
+                     ["analysis", "two-tailed", "what does it assume?", "ok"]],
+            "note_text": "Two weak links and one sound one: the conclusion is capped by "
+                         "the weakest."}},
+    ),
+    mistake=dict(
+        title="Deciding alpha after seeing p",
+        body=["If alpha is chosen once p is on the screen, the decision is already made "
+              "and the number is decoration. Choosing 0.10 because p came out 0.07 is "
+              "choosing the answer.",
+              "alpha belongs in the method, written before the data, with the cost of "
+              "being wrong next to it: a false alarm costs a review, a missed effect "
+              "costs the decision you were trying to make."],
+        chips=[("alpha first", "ok"), ("p first", "caution")],
+        side=["The test decides.",
+              "The result decides."],
+        panel="which number came first",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["p = 0.07", "alpha 0.05", "alpha moved"],
+            "cause": "alpha chosen after p was seen, so the threshold was fitted to the "
+                     "result.",
+            "check": "Was alpha written down before the data arrived?",
+            "note_text": "A threshold you moved is not a threshold."}},
+    ),
+    s2=dict(
+        body=["The case ends with a stated alpha, a computed p, and a sentence that says "
+              "what happens if you are wrong. The sentence is the part people leave out, "
+              "and it is the part that makes the number usable.",
+              "Every test has a cost when it is wrong: a false alarm wastes work, a "
+              "missed effect keeps a bad decision alive. Naming the cost is how alpha "
+              "gets its value instead of its habit."],
+        strip="say what you will do if the test is wrong",
+        note="A conclusion without a cost is a number without a decision.",
+        panel="the sentence at the end",
+        fig={"k": "steps", "args": {
+            "steps": [["alpha", "written before the data"],
+                      ["p", "computed from the data"],
+                      ["the sentence", "what happens if wrong"],
+                      ["the limits", "who and what it does not cover"]],
+            "note_text": "Three numbers and one sentence: the sentence is the deliverable."}},
+    ),
+    ex2=dict(
+        title="Two ways to be wrong",
+        intro=["The same test, and the two costs that decide what alpha should be."],
+        rows=[["if wrong", "what it costs", "which way to lean"],
+              ["a false alarm", "a review that was not needed", "a smaller alpha"],
+              ["a missed effect", "a bad decision stays alive", "a larger alpha"]],
+        cols=_cols(1.6, 2.6, 1.7),
+        foot="Neither direction is free: a smaller alpha buys fewer false alarms with "
+             "more missed effects. The choice belongs to whoever pays the cost, written "
+             "down before the test.",
+        note="The two costs are the lesson's; the wording is the case's.",
+        panel="the cost of each mistake",
+        fig={"k": "signals", "args": {
+            "rows": [["false alarm", "wasted work", "who pays?", "ok"],
+                     ["missed effect", "a bad decision", "who pays?", "caution"],
+                     ["alpha", "the balance", "who chooses?", "ink"]],
+            "note_text": "Alpha is where the two costs meet, so the person who pays them "
+                         "sets it."}},
+    ),
+    q=dict(
+        text="A case reports alpha = 0.05, p = 0.07 and stops there. What is missing from "
+             "the conclusion, and what would you write next to the p?",
+        hint="The test answered one question; the report owes the reader two more things.",
+        work_title="work it out here",
+        work_rows=[["the question", "your answer"],
+                   ["alpha", "0.05"],
+                   ["p", "0.07"],
+                   ["the decision", ""],
+                   ["what is missing", ""],
+                   ["the sentence", ""]],
+        work_cols=_cols(2.0, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="0.07",
+        panel="above the alpha of 0.05",
+        headline="so the case cannot reject the null, and it still owes the reader the "
+                 "cost of being wrong.",
+        body=["p = 0.07 is above the stated alpha of 0.05, so the result does not fall in "
+              "the rejection region. That is a decision, not a discovery.",
+              "What is missing is the sentence: what the case will do if the test is "
+              "wrong, and who the conclusion does not cover. A report that stops at p "
+              "leaves the reader to invent both."],
+        fig={"k": "bars", "args": {
+            "rows": [["alpha", 0.05, "ink"], ["p", 0.07, "caution"]],
+            "vmax": 0.08, "unit": "",
+            "note_text": "0.07 against a stated 0.05: the result sits outside the "
+                         "rejection region."}},
+    ),
+    summary=[
+        ("The chain is the argument.",
+         "Source, collection, cleaning, analysis, conclusion: the weakest link caps what "
+         "the claim can say."),
+        ("Collection is where it breaks.",
+         "Who was measured and who was missing decides how far the conclusion reaches."),
+        ("alpha before p, cost before alpha.",
+         "A threshold chosen after the result is not a threshold, and a conclusion "
+         "without a cost is a number without a decision."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["1,500, 1,200 and 12", "an illustrative case"],
+              ["alpha 0.05 and p 0.07", "the question's own values"],
+              ["the five links", "NIST/SEMATECH e-Handbook"]],
+        note="Sources: NIST/SEMATECH e-Handbook of Statistical Methods.",
+    ),
+)
+
 SPECS["indexing"] = dict(
     objectives=[
         ("See what a sorted copy buys",
