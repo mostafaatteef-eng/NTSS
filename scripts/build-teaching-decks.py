@@ -10054,7 +10054,7 @@ def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
     prs.slide_width, prs.slide_height = W, H
-    total = 12 if spec.get("s3") else 11
+    total = 15 if spec.get("s4") else (12 if spec.get("s3") else 11)
     _cur = lesson["curriculum"]["en"]
     if "—" in _cur:
         code, course = [x.strip() for x in _cur.split("—", 1)]
@@ -10207,26 +10207,68 @@ def build(lesson, spec, out):
     panel_box(sl, e1["panel"], e1["fig"])
     nxt(sl)
 
-    # ---- 5. the mistake ---------------------------------------------------
-    mk = spec["mistake"]
-    sl = blank(prs)
-    head(sl, "Scene 1 · the mistake", mk["title"])
-    para(sl, Inches(1.9), mk["body"], size=16, h=Inches(2.7), spacing=1.34)
-    if len(mk["chips"]) == 3:
-        for i, (label, kind) in enumerate(mk["chips"]):
-            badge(sl, M, Inches(4.55) + Inches(0.52) * i, Inches(2.5),
-                  Inches(0.42), label, kind)
-        text(sl, M + Inches(2.75), Inches(4.75), Inches(2.9), Inches(1.2),
-             mk["side"], size=15, color=INK_3, spacing=1.35)
-    else:
-        for i, (label, kind) in enumerate(mk["chips"]):
-            cy = Inches(4.95) + Inches(0.6) * i
-            badge(sl, M, cy, Inches(3.2), Inches(0.5), label, kind, size=12)
-            if i < len(mk["side"]):
-                text(sl, M + Inches(3.4), cy + Inches(0.09), Inches(2.4),
-                     Inches(0.4), [mk["side"][i]], size=15, color=INK_3)
-    panel_box(sl, mk["panel"], mk["fig"])
-    nxt(sl)
+    # ---- 5. the mistake (placed after the last worked example) ------------
+    def emit_mistake():
+        mk = spec["mistake"]
+        sl = blank(prs)
+        head(sl, "The mistake", mk["title"])
+        para(sl, Inches(1.9), mk["body"], size=16, h=Inches(2.7), spacing=1.34)
+        if len(mk["chips"]) == 3:
+            for i, (label, kind) in enumerate(mk["chips"]):
+                badge(sl, M, Inches(4.55) + Inches(0.52) * i, Inches(2.5),
+                      Inches(0.42), label, kind)
+            text(sl, M + Inches(2.75), Inches(4.75), Inches(2.9), Inches(1.2),
+                 mk["side"], size=15, color=INK_3, spacing=1.35)
+        else:
+            for i, (label, kind) in enumerate(mk["chips"]):
+                cy = Inches(4.95) + Inches(0.6) * i
+                badge(sl, M, cy, Inches(3.2), Inches(0.5), label, kind, size=12)
+                if i < len(mk["side"]):
+                    text(sl, M + Inches(3.4), cy + Inches(0.09), Inches(2.4),
+                         Inches(0.4), [mk["side"][i]], size=15, color=INK_3)
+        panel_box(sl, mk["panel"], mk["fig"])
+        nxt(sl)
+
+    if not spec.get("s4"):
+        emit_mistake()
+
+    # ---- 8b. scenes three and four, each a concept and an example ---------
+    if spec.get("s4"):
+        for idx, (ckey, ekey) in enumerate((("s3", "ex3"), ("s4", "ex4")), start=3):
+            cX = spec[ckey]
+            sl = blank(prs)
+            head(sl, "Scene %d \u00b7 concept" % idx,
+                 cX.get("title") or scenes[idx - 1]["title"]["en"])
+            para(sl, Inches(1.9), cX["body"], size=17, h=Inches(2.35))
+            if cX.get("chips"):
+                chips_row(sl, Inches(4.42), cX["chips"],
+                          size=cX.get("chip_size", 9.5),
+                          w=Inches(cX.get("chip_w", 1.04)),
+                          h=Inches(0.46))
+            elif cX.get("strip"):
+                strip_box(sl, Inches(4.35), cX["strip"])
+            if cX.get("note"):
+                small_note(sl, Inches(5.35), cX["note"])
+            panel_box(sl, cX["panel"], cX["fig"])
+            nxt(sl)
+
+            eX = spec[ekey]
+            sl = blank(prs)
+            head(sl, "Scene %d \u00b7 worked example" % idx, eX["title"])
+            para(sl, Inches(1.85), eX["intro"], size=15, h=Inches(1.1),
+                 spacing=1.3)
+            rows = eX["rows"]
+            rh = Inches(0.36) if len(rows) > 6 else Inches(0.42)
+            table(sl, M, Inches(3.0), COL_W, rows, eX["cols"], size=13,
+                  row_h=rh, body_font=eX.get("body_font"))
+            small_note(sl, Inches(3.0) + rh * len(rows) + Inches(0.16),
+                       eX["foot"], size=12.5)
+            if eX.get("note"):
+                text(sl, M, Inches(6.28), COL_W, Inches(0.34), [eX["note"]],
+                     size=10, color=INK_3, font=MONO, spacing=1.2)
+            panel_box(sl, eX["panel"], eX["fig"])
+            nxt(sl)
+        emit_mistake()
 
     # ---- 6. concept two ---------------------------------------------------
     c2 = spec["s2"]
