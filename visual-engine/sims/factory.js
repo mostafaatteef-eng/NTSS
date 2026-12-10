@@ -101,7 +101,9 @@
       const symptom = outOfBand.length ? outOfBand[0] : null;
       const causeKey = m.cause === "memory" ? "memory" : m.cause === "cpu" ? "cpu" : m.cause === "load" ? "latency" : null;
       if (symptom) svg.appendChild(S.path("M478," + (rowY[symptom[0]] - 4) + " l6,10 h-12 z", { fill: "var(--c-ink)" }));
-      if (causeKey) svg.appendChild(S.rect(474, rowY[causeKey] - 4, 8, 8, { fill: "var(--c-ink)" }));
+      /* rx: 0 is load-bearing: S.rect defaults to rx 10, and on an 8×8 box that
+         rounds a square into a dot, which erases the shape distinction. */
+      if (causeKey) svg.appendChild(S.rect(474, rowY[causeKey] - 4, 8, 8, { rx: 0, fill: "var(--c-ink)" }));
 
       /* symptom vs root cause */
       const causeAr = { none: "مفيش مشكلة", memory: "السبب الجذري: تسريب ذاكرة", cpu: "السبب الجذري: ضغط على المعالج", load: "السبب الجذري: حمل عالي" }[m.cause];
