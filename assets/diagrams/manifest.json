@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 29,
+  "count": 40,
   "diagrams": [
     {
       "id": "computer-systems",
@@ -433,6 +433,160 @@
         {
           "ar": "نفس السؤال بإجابتين، والفرق هو اللي الإطار سابه بره.",
           "en": "The same question, two answers: the gap is what the frame left out."
+        }
+      ]
+    },
+    {
+      "id": "annotation-types",
+      "file": "assets/diagrams/annotation-types.svg",
+      "titleAr": "أنواع الوسم",
+      "titleEn": "Kinds of label",
+      "domain": "ai",
+      "viewBox": "0 0 640 420",
+      "notes": [
+        {
+          "ar": "التصنيف بيدي فئة للعنصر كله، والمربع بيضيف مكانه، والكيانات بتعلّم أجزاء جوه الجملة.",
+          "en": "A class labels the whole item, a box adds where it is, and entity tags mark parts inside a sentence."
+        }
+      ]
+    },
+    {
+      "id": "annotation-tool",
+      "file": "assets/diagrams/annotation-tool.svg",
+      "titleAr": "أداة التوسيم",
+      "titleEn": "Inside an annotation tool",
+      "domain": "ai",
+      "viewBox": "0 0 640 230",
+      "notes": [
+        {
+          "ar": "المربع الواسع بيدخّل الخلفية جوه العنصر، والفئة المكتوبة بإيد بتقسّم الفئة الواحدة لاتنين.",
+          "en": "A loose box teaches background as part of the item, and a hand-typed class splits one class into two."
+        }
+      ]
+    },
+    {
+      "id": "annotation-agreement",
+      "file": "assets/diagrams/annotation-agreement.svg",
+      "titleAr": "اتفاق المراجعين",
+      "titleEn": "Agreement between annotators",
+      "domain": "ai",
+      "viewBox": "0 0 640 272",
+      "notes": [
+        {
+          "ar": "نفس القواعد المكتوبة لكل المراجعين هي اللي بتخلي الأرقام دي معنى.",
+          "en": "The same written guidelines for every annotator are what make these numbers mean something."
+        }
+      ]
+    },
+    {
+      "id": "annotation-transform",
+      "file": "assets/diagrams/annotation-transform.svg",
+      "titleAr": "تحويل البيانات واتساق الوسوم",
+      "titleEn": "Transformation and label consistency",
+      "domain": "ai",
+      "viewBox": "0 0 640 262",
+      "notes": [
+        {
+          "ar": "غيّر الحجم أو الصيغة واضرب كل إحداثي في نفس النسبة، وبعدها اتأكد إن المربع لسه جوّه الصورة.",
+          "en": "Resize or reformat, multiply every coordinate by the same ratio, then check the box still sits inside the image."
+        }
+      ]
+    },
+    {
+      "id": "annotation-project",
+      "file": "assets/diagrams/annotation-project.svg",
+      "titleAr": "مشروعات توسيم البيانات",
+      "titleEn": "Annotation projects",
+      "domain": "ai",
+      "viewBox": "0 0 640 248",
+      "notes": [
+        {
+          "ar": "ابدأ بمشروع تجريبي صغير، احسم الحالات الملتبسة، وبعدها وسّع.",
+          "en": "Run a small pilot first, settle the ambiguous cases, then scale up."
+        }
+      ]
+    },
+    {
+      "id": "ai-metrics",
+      "file": "assets/diagrams/ai-metrics.svg",
+      "titleAr": "مؤشرات أنظمة الذكاء الاصطناعي",
+      "titleEn": "AI system metrics",
+      "domain": "ai",
+      "viewBox": "0 0 640 288",
+      "notes": [
+        {
+          "ar": "دقة النموذج لوحدها مش وصف لصحة النظام: راقب الزمن والأخطاء والموارد كمان.",
+          "en": "Model accuracy alone does not describe system health: watch latency, errors and resources too."
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-tools",
+      "file": "assets/diagrams/ai-monitoring-tools.svg",
+      "titleAr": "أدوات مراقبة الأداء",
+      "titleEn": "Performance monitoring tools",
+      "domain": "ai",
+      "viewBox": "0 0 640 262",
+      "notes": [
+        {
+          "ar": "الإنذار دليل على عَرَض، مش بالضرورة على السبب.",
+          "en": "An alert is evidence of a symptom, not necessarily of the cause."
+        }
+      ]
+    },
+    {
+      "id": "user-activity",
+      "file": "assets/diagrams/user-activity.svg",
+      "titleAr": "نشاط المستخدم وصحة قواعد البيانات",
+      "titleEn": "User activity and database health",
+      "domain": "ai",
+      "viewBox": "0 0 640 340",
+      "notes": [
+        {
+          "ar": "الطلبات بترتفع مع الساعة، لكن الارتفاع المتزامن مش دليل على السببية.",
+          "en": "Requests rise with the hour, but a rise happening at the same time is not proof of cause."
+        }
+      ]
+    },
+    {
+      "id": "backup-restore",
+      "file": "assets/diagrams/backup-restore.svg",
+      "titleAr": "النسخ الاحتياطي والاستعادة",
+      "titleEn": "Backup, restore and verify",
+      "domain": "data",
+      "viewBox": "0 0 640 262",
+      "notes": [
+        {
+          "ar": "اختبر الاستعادة في بيئة منفصلة، وقيس زمن الاستعلام قبل التحسين وبعده.",
+          "en": "Test restoration in a separate environment, and measure query time before and after tuning."
+        }
+      ]
+    },
+    {
+      "id": "update-testing",
+      "file": "assets/diagrams/update-testing.svg",
+      "titleAr": "تحديث الأنظمة والاختبار",
+      "titleEn": "System updates and testing",
+      "domain": "data",
+      "viewBox": "0 0 640 258",
+      "notes": [
+        {
+          "ar": "الرجوع الآمن بيتوقف على توافق قاعدة البيانات مع الإصدار القديم، مش على الكود بس.",
+          "en": "A safe rollback depends on the database staying compatible with the old version, not on the code alone."
+        }
+      ]
+    },
+    {
+      "id": "feedback-loop",
+      "file": "assets/diagrams/feedback-loop.svg",
+      "titleAr": "ملاحظات المستخدمين",
+      "titleEn": "User feedback",
+      "domain": "ai",
+      "viewBox": "0 0 640 288",
+      "notes": [
+        {
+          "ar": "صنّف بحسب الأثر والتكرار والجهد: التعطل المتكرر قبل أي تغيير تجميلي.",
+          "en": "Classify by impact, frequency and effort: a repeated crash comes before a cosmetic change."
         }
       ]
     }

@@ -109,7 +109,7 @@ ok("full load is blamed on load, not memory", M.monitorModel({ load: 1, leakMinu
 
 /* ---------- diagram library ---------- */
 const MAN = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "assets", "diagrams", "manifest.json"), "utf8"));
-ok("manifest lists 29 diagrams", MAN.count === 29, MAN.count);
+ok("manifest lists 40 diagrams", MAN.count === 40, MAN.count);
 ok("every manifest figure file exists", MAN.diagrams.every((d) => fs.existsSync(path.join("assets/diagrams", d.id + ".svg"))), MAN.diagrams.length);
 let badSvg = 0, noLang = 0, big = 0;
 for (const d of MAN.diagrams) {
@@ -177,7 +177,7 @@ ok("ten interactive engines are used", sims.size === 10, [...sims].join(","));
 const vm = require("node:vm");
 const ctxAll = { window: {} };
 vm.createContext(ctxAll);
-for (const f of ["lesson-data.js", "lesson-data-batch1.js", "lesson-data-batch2.js", "lesson-data-batch3.js", "lesson-data-batch4.js"]) {
+for (const f of ["lesson-data.js", "lesson-data-batch1.js", "lesson-data-batch2.js", "lesson-data-batch3.js", "lesson-data-batch4.js", "lesson-data-batch5.js"]) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "visual-lessons", f), "utf8"), ctxAll);
 }
 const ALL = ctxAll.window.VL_LESSONS;
@@ -203,8 +203,8 @@ for (const l of ALL.lessons) {
   }
 }
 ok("every lesson scene resolves to a real diagram or sim", problems.length === 0, problems.slice(0, 6).join(", "));
-ok("45 lessons in total", ALL.lessons.length === 45, ALL.lessons.length);
-ok("40 curriculum keys, none repeated", seenKeys.size === 40, seenKeys.size);
+ok("56 lessons in total", ALL.lessons.length === 56, ALL.lessons.length);
+ok("51 curriculum keys, none repeated", seenKeys.size === 51, seenKeys.size);
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

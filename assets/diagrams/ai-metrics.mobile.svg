@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 430" role="img" aria-label="AI system metrics" class="diagram diagram--ai-metrics" data-concept="ai-metrics" data-notes="[{&quot;ar&quot;:&quot;دقة النموذج لوحدها مش وصف لصحة النظام: راقب الزمن والأخطاء والموارد كمان.&quot;,&quot;en&quot;:&quot;Model accuracy alone does not describe system health: watch latency, errors and resources too.&quot;}]">
+<title>مؤشرات أنظمة الذكاء الاصطناعي · AI system metrics</title>
+<rect x="30" y="20" width="240" height="84" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<text data-lang="ar" direction="rtl" x="150" y="50" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">زمن الاستجابة</text><text data-lang="en" direction="ltr" x="150" y="50" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">latency</text>
+<text x="150" y="84" direction="ltr" font-size="14" font-weight="800" fill="#116B65" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">p95 = 320 ms</text>
+<rect x="30" y="116" width="240" height="84" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<text data-lang="ar" direction="rtl" x="150" y="146" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">معدل الأخطاء</text><text data-lang="en" direction="ltr" x="150" y="146" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">error rate</text>
+<text x="150" y="180" direction="ltr" font-size="14" font-weight="800" fill="#116B65" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">1.8%</text>
+<rect x="30" y="212" width="240" height="84" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<text data-lang="ar" direction="rtl" x="150" y="242" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الموارد</text><text data-lang="en" direction="ltr" x="150" y="242" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">resources</text>
+<text x="150" y="276" direction="ltr" font-size="14" font-weight="800" fill="#116B65" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">CPU 62%</text>
+<rect x="60" y="312" width="180" height="40" rx="10" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
+<text data-lang="ar" direction="rtl" x="150" y="338" font-size="13" font-weight="700" fill="#116B65" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">تحت الحد</text><text data-lang="en" direction="ltr" x="150" y="338" font-size="13" font-weight="700" fill="#116B65" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">under the limit</text>
+<text x="150" y="380" direction="ltr" font-size="13" font-weight="700" fill="#1B8A5A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">320 ≤ 500 ms</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" role="img" aria-label="Performance monitoring tools" class="diagram diagram--ai-monitoring-tools" data-concept="ai-monitoring-tools" data-notes="[{&quot;ar&quot;:&quot;الإنذار دليل على عَرَض، مش بالضرورة على السبب.&quot;,&quot;en&quot;:&quot;An alert is evidence of a symptom, not necessarily of the cause.&quot;}]">
+<title>أدوات مراقبة الأداء · Performance monitoring tools</title>
+<rect x="20" y="60" width="190" height="140" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<text data-lang="ar" direction="rtl" x="115" y="90" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">السجلات</text><text data-lang="en" direction="ltr" x="115" y="90" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">logs</text>
+<text x="115" y="128" direction="ltr" font-size="12" font-weight="700" fill="#B4372F" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">12:04 ERROR</text>
+<text x="115" y="152" direction="ltr" font-size="12" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">timeout</text>
+<rect x="225" y="60" width="190" height="140" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<text data-lang="ar" direction="rtl" x="320" y="90" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">التتبعات</text><text data-lang="en" direction="ltr" x="320" y="90" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">traces</text>
+<text x="320" y="128" direction="ltr" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">checkout</text>
+<text x="320" y="152" direction="ltr" font-size="12" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">820 ms</text>
+<rect x="430" y="60" width="190" height="140" rx="12" fill="#DFF3F1" stroke="#DDE7E3" stroke-width="1.5"/>
+<text data-lang="ar" direction="rtl" x="525" y="90" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المقاييس</text><text data-lang="en" direction="ltr" x="525" y="90" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">metrics</text>
+<text x="525" y="128" direction="ltr" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">p95</text>
+<text x="525" y="152" direction="ltr" font-size="12" font-weight="700" fill="#116B65" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">320 ms</text>
+<text data-lang="ar" direction="rtl" x="320" y="240" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المقياس يكشف، السجل يفسر، التتبع يحدد المسار</text><text data-lang="en" direction="ltr" x="320" y="240" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">metrics detect, logs explain, traces locate</text>
+</svg>
