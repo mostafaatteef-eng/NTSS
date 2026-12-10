@@ -3786,14 +3786,21 @@ def _seg(sl, x1, y1, x2, y2, color=TEAL, w=2.25, head=False):
 
 
 def _plane(sl, ox, oy, unit, xmin, xmax, ymin, ymax):
-    for x in range(int(math.ceil(xmin)), int(math.floor(xmax)) + 1):
-        _seg(sl, ox + x * unit, oy - ymin * unit, ox + x * unit,
-             oy - ymax * unit, color=LINE, w=0.75)
-    for y in range(int(math.ceil(ymin)), int(math.floor(ymax)) + 1):
-        _seg(sl, ox + xmin * unit, oy - y * unit, ox + xmax * unit,
+    """A grid of whole steps, closed on all four sides: every line, vertical or
+    horizontal, starts and ends on the same whole-step rectangle, so the mesh
+    can never overhang the rows and columns it belongs to."""
+    ix0, ix1 = int(math.ceil(xmin)), int(math.floor(xmax))
+    iy0, iy1 = int(math.ceil(ymin)), int(math.floor(ymax))
+    for x in range(ix0, ix1 + 1):
+        _seg(sl, ox + x * unit, oy - iy0 * unit, ox + x * unit,
+             oy - iy1 * unit, color=LINE, w=0.75)
+    for y in range(iy0, iy1 + 1):
+        _seg(sl, ox + ix0 * unit, oy - y * unit, ox + ix1 * unit,
              oy - y * unit, color=LINE, w=0.75)
-    _seg(sl, ox + xmin * unit, oy, ox + xmax * unit, oy, color=INK_3, w=1.0)
-    _seg(sl, ox, oy - ymin * unit, ox, oy - ymax * unit, color=INK_3, w=1.0)
+    if ix0 <= 0 <= ix1:
+        _seg(sl, ox, oy - iy0 * unit, ox, oy - iy1 * unit, color=INK_3, w=1.0)
+    if iy0 <= 0 <= iy1:
+        _seg(sl, ox + ix0 * unit, oy, ox + ix1 * unit, oy, color=INK_3, w=1.0)
 
 
 def _fit(px, py, pw, ph, xmin, xmax, ymin, ymax):
@@ -3875,11 +3882,16 @@ def fig_area(sl, px, py, pw, ph, m=(2, 1, 0, 3)):
 
     area = shoelace(img)
     det = a * d - b * c
-    xmin = min(p[0] for p in img + base) - 0.8
-    xmax = max(p[0] for p in img + base) + 0.8
-    ymin = min(p[1] for p in img + base) - 0.8
-    ymax = max(p[1] for p in img + base) + 0.8
-    unit, ox, oy = _fit(px, py, pw, ph, xmin, xmax, ymin, ymax)
+    allp = img + base
+    xmin = math.ceil(min(p[0] for p in allp) - 0.6)
+    xmax = math.floor(max(p[0] for p in allp) + 0.6)
+    ymin = math.ceil(min(p[1] for p in allp) - 0.6)
+    ymax = math.floor(max(p[1] for p in allp) + 0.6)
+    gx, gy0 = px + Inches(0.45), py + Inches(0.95)
+    gw, gh = pw - Inches(2.9), ph - Inches(2.05)
+    unit = min(gw / float(xmax - xmin), gh / float(ymax - ymin))
+    ox = gx - xmin * unit
+    oy = gy0 + (gh - (ymax - ymin) * unit) / 2.0 + ymax * unit
     _plane(sl, ox, oy, unit, xmin, xmax, ymin, ymax)
     pts = [(int(ox + x * unit), int(oy - y * unit)) for x, y in img]
     builder = sl.shapes.build_freeform(pts[0][0], pts[0][1], scale=1.0)
@@ -3900,20 +3912,21 @@ def fig_area(sl, px, py, pw, ph, m=(2, 1, 0, 3)):
     unit_sq.line.width = Pt(1.5)
     unit_sq.line.dash_style = MSO_LINE_DASH_STYLE.DASH
     unit_sq.shadow.inherit = False
-    ly = py + ph - Inches(1.62)
-    for (col, txt) in ((CAUTION, "the unit square: area 1"),
-                       (TEAL, "its image: area %s" % format(area, "g"))):
-        rect(sl, px + Inches(0.5), ly + Inches(0.05), Inches(0.16),
-             Inches(0.16), fill=col, line=None)
-        mono_label(sl, px + Inches(0.92), ly - Inches(0.02), pw - Inches(1.4),
-                   txt, size=9,
+    lx = gx + (xmax - xmin) * unit + Inches(0.3)
+    lw = px + pw - Inches(0.4) - lx
+    ly = gy0 + (gh - Inches(0.86)) / 2.0
+    for (col, txt) in ((CAUTION, "unit square: 1"),
+                       (TEAL, "image: %s" % format(area, "g"))):
+        rect(sl, lx, ly + Inches(0.05), Inches(0.16), Inches(0.16), fill=col,
+             line=None)
+        mono_label(sl, lx + Inches(0.26), ly, lw - Inches(0.26), txt, size=9,
                    color=col, bold=False)
         ly += Inches(0.28)
     gy = py + ph - Inches(0.95)
-    mono_label(sl, px + Inches(0.5), gy, pw - Inches(1.0),
+    mono_label(sl, px + Inches(0.45), gy, pw - Inches(0.9),
                "det = %d\u00b7%d \u2212 %d\u00b7%d = %s"
                % (a, d, b, c, format(det, "g")), size=10, color=INK)
-    mono_label(sl, px + Inches(0.5), gy + Inches(0.28), pw - Inches(1.0),
+    mono_label(sl, px + Inches(0.45), gy + Inches(0.28), pw - Inches(0.9),
                "the drawn parallelogram has area %s: the same number"
                % format(area, "g"), size=9, color=INK_3, bold=False)
 
