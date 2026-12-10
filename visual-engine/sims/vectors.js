@@ -86,7 +86,10 @@
       const k = compact ? COMPACT_K : 1;
       const svg = S.svg({ viewBox: `0 0 ${W / k} ${H / k}`, label: "vectors in the plane" });
       svg.classList.add("vl-figure");
-      const layer = S.el("g", k === 1 ? {} : { transform: `scale(${k})` });
+      /* scale about the drawing's centre, not the origin: scaling about (0,0)
+         pushed the origin off the frame and the phone saw only the grid */
+      const tx = (W / 2) * (1 / k - k), ty = (H / 2) * (1 / k - k);
+      const layer = S.el("g", k === 1 ? {} : { transform: `translate(${tx} ${ty}) scale(${k})` });
       /* children go into the layer, which carries the compact scale */
       svg.appendChild(layer);
       layer.appendChild(S.defs({ ink: "var(--c-ink-3)", teal: "var(--c-teal)", blue: "var(--v-2)", gold: "var(--c-gold-600)", violet: "var(--v-4)" }));
