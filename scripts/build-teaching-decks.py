@@ -5358,7 +5358,6 @@ SPECS["databases"] = dict(
             "steps": [("a primary key", "uniquely identifies a row"),
                       ("a foreign key", "stores another table's key"),
                       ("the key enforces it", "a drawn line does not")],
-            "gate": 2,
             "note_text": "The constraint, not the line, is the link."}},
     ),
     ex1=dict(
@@ -5377,7 +5376,6 @@ SPECS["databases"] = dict(
         fig={"k": "steps", "args": {
             "steps": [("a drawn line", "documents the link"),
                       ("a foreign key", "enforces it")],
-            "gate": 1,
             "note_text": "Only one of them can refuse a row."}},
     ),
     mistake=dict(
@@ -5403,13 +5401,12 @@ SPECS["databases"] = dict(
               "Both of its columns are also foreign keys, which is how one many-to-many "
               "relationship becomes two one-to-many relationships."],
         strip="(student_id, class_id, term)",
-        note="A junction table is not decoration: it is the only place the relationship can be stored.",
+        note="The composite key is what stops the same student taking the same class twice in one term.",
         panel="how one becomes two",
         fig={"k": "steps", "args": {
             "steps": [("many-to-many", "students and classes"),
                       ("a junction table", "ENROLLMENTS"),
                       ("two foreign keys", "two one-to-many links")],
-            "gate": 2,
             "note_text": "The relationship is stored in the junction row, nowhere else."}},
     ),
     ex2=dict(
@@ -5459,7 +5456,6 @@ SPECS["databases"] = dict(
         fig={"k": "steps", "args": {
             "steps": [("the insert", "class_id = 99"), ("the check", "no class 99"),
                       ("the result", "rejected")],
-            "gate": 2,
             "note_text": "The database, not the drawing, refuses the row."}},
     ),
     summary=[
