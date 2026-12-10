@@ -73,11 +73,16 @@
       const m = M.mean(data), med = M.median(data), mo = M.mode(data), s = M.sd(data);
       const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "dot plot with mean and median" });
       svg.classList.add("vl-figure");
-      const padL = V.padL, padR = V.padR, axisY = V.axisY, xMax = 26;
+      /* the axis fits the data: a fixed 0..26 left two thirds of the frame empty
+         and squeezed every dot into one corner of the phone canvas */
+      const maxV = Math.max(...data, ...(two ? data.map((v) => Math.max(0, v + shift)) : []));
+      const xMax = Math.max(8, Math.ceil((maxV + 1) / 4) * 4);
+      const step = xMax <= 8 ? 2 : 4;
+      const padL = V.padL, padR = V.padR, axisY = V.axisY;
       const X = (v) => padL + (v / xMax) * (W - padL - padR);
       const mono = "var(--font-mono)", face = api.lang === "ar" ? "var(--font-ui)" : mono;
 
-      for (let v = 0; v <= xMax; v += V.tick) {
+      for (let v = 0; v <= xMax; v += step) {
         svg.appendChild(S.line(X(v), axisY - 180, X(v), axisY, { stroke: "var(--v-grid)", "stroke-width": 1 }));
         svg.appendChild(S.text(String(v), { x: X(v), y: axisY + F + 8, "text-anchor": "middle", "font-size": F, fill: "var(--v-axis)", "font-family": mono }));
       }
