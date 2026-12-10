@@ -5812,37 +5812,36 @@ SPECS["programming"] = dict(
             "note_text": "y still points at 5."}},
     ),
     ex1=dict(
-        title="One condition, two values",
-        intro=["score >= 50 is either true or false. There is no third option and no "
-               "partial run of both branches."],
-        rows=[["score", "which branch runs", "why"],
-              ["49", "the fail branch", "below the boundary"],
-              ["50", "the pass branch", "the boundary is true"]],
-        cols=_cols(1.3, 2.0, 2.4),
+        title="Three lines, two names",
+        intro=["The same three lines as the concept slide, traced. Watch which object "
+               "each name points at after every line."],
+        rows=[["line", "x points at", "y points at"],
+              ["x = 5", "5", "nothing yet"],
+              ["y = x", "5", "5"],
+              ["x = x + 1", "6", "5"]],
+        cols=_cols(1.5, 1.6, 1.6),
         body_font=BODY,
-        foot="A boundary value is the most useful test case for any condition: it is the "
-             "one value where the answer flips.",
-        panel="where the answer flips",
+        foot="The last row is the whole lesson: y still points at 5, so print(y) shows 5.",
+        panel="which object, after which line",
         fig={"k": "signals", "args": {
-            "rows": [("score 49", "false", "fail branch", "caution"),
-                     ("score 50", "true", "pass branch", "ok")],
-            "note_text": "The boundary belongs to the true side."}},
+            "rows": [("x = x + 1", "new 6", "x moves", "ink"),
+                     ("y = x", "same 5", "y stays", "ok")],
+            "note_text": "One line moved one name."}},
     ),
     mistake=dict(
-        title="A function that prints cannot be tested",
-        body=["add(3, 4) returns 7 every time. That repeatability is what makes it a "
-              "function you can test: the same inputs always give the same output.",
-              "A function that prints instead of returning is harder to test, because "
-              "the result is not a value you can compare. Printing is for people, "
-              "returning is for the program."],
-        chips=[("returns", "ok"), ("prints", "caution")],
-        side=["a value comes back.", "only a person reads it."],
-        panel="what each one gives you",
+        title="The box picture is a lie",
+        body=["The box picture says x = x + 1 refills the box, so y would change with it. "
+              "It does not: assignment rebinds a name to a new object.",
+              "That is why print(y) shows 5 after the third line. The box picture is a "
+              "teaching simplification, and this is the exact line where it fails."],
+        chips=[("a box", "caution"), ("a pointer", "ok")],
+        side=["gets refilled.", "gets moved."],
+        panel="what each picture predicts",
         fig={"k": "symptom_cause", "args": {
-            "symptom": ["a print inside", "no value comes back"],
-            "cause": "There is nothing for the program to compare.",
-            "check": "the check: does it return?",
-            "note_text": "Return a value, then test the value."}},
+            "symptom": ["y = 6", "after the third line"],
+            "cause": "Assignment was read as refilling a box.",
+            "check": "the check: print y after line three",
+            "note_text": "Names point at objects; assignment rebinds the name."}},
     ),
     s2=dict(
         body=["The condition score >= 50 is either true or false. There is no third "
@@ -5969,7 +5968,7 @@ SPECS["excel-charts"] = dict(
              "separate things.",
         panel="what each chart assumes",
         fig={"k": "signals", "args": {
-            "rows": [("a line", "order", "real gaps", "ink"),
+            "rows": [("a line", "order", "no gaps", "ink"),
                      ("a bar", "categories", "separate", "ok")],
             "note_text": "The gaps are a claim, not a style."}},
     ),
@@ -6217,6 +6216,449 @@ SPECS["viz-advanced"] = dict(
               ["no metrics", "the lesson makes no numeric claims, so none are printed"],
               ["the usual causes", "the lesson's own statement about filters and joins"]],
         note="The lesson cites the dashboard pipeline and the audit of a summary number.",
+    ),
+)
+
+
+SPECS["storytelling"] = dict(
+    objectives=[
+        ("Trace the claim to a stage",
+         "Every stage keeps its counts, so a claim can be checked stage by stage. Name "
+         "the baseline before the change."),
+        ("Rejections are part of the story",
+         "158 dropped rows change how the remaining 9,842 should be read, so the drop "
+         "belongs on the slide."),
+        ("One chart, one message",
+         "A chart that needs three sentences is carrying three claims. The caveat "
+         "belongs with the claim."),
+    ],
+    s1=dict(
+        body=["State the comparison you are making: against last month, against another "
+              "group, or against a target. Without a baseline a number means nothing.",
+              "Rejections are part of the story. 158 dropped rows change how the "
+              "remaining 9,842 should be read, so the drop goes on the slide next to the "
+              "number it changes."],
+        chips=["the baseline", "the counts", "the rejections"],
+        chip_size=9, chip_w=1.62,
+        note="Name the baseline before you name the change.",
+        panel="a claim you can check",
+        fig={"k": "steps", "args": {
+            "steps": [("the claim", "what you want to say"),
+                      ("the stage counts", "where the rows went"),
+                      ("the baseline", "what it is compared to")],
+            "note_text": "Each stage keeps its counts."}},
+    ),
+    ex1=dict(
+        title="The counts behind one number",
+        intro=["Each stage keeps its own count, so the number on the slide can be "
+               "rebuilt from the stages instead of trusted."],
+        rows=[["stage", "count", "what it means"],
+              ["rows read", "10,000", "158 + 9,842"],
+              ["rows dropped", "158", "rejected before the chart"],
+              ["rows remaining", "9,842", "what the chart shows"]],
+        cols=_cols(1.7, 1.4, 2.6),
+        body_font=BODY,
+        foot="10,000 is the sum of the two numbers the lesson gives: 158 dropped and "
+             "9,842 kept.",
+        panel="read it, then check it",
+        fig={"k": "signals", "args": {
+            "rows": [("dropped", "158", "not shown", "caution"),
+                     ("kept", "9,842", "on the chart", "ok")],
+            "note_text": "The drop changes how the rest is read."}},
+    ),
+    mistake=dict(
+        title="A number with no baseline",
+        body=["A number on its own cannot be wrong or right, because there is nothing to "
+              "compare it to. The baseline is the sentence that makes it a claim.",
+              "Against last month, against another group, or against a target: pick one, "
+              "write it on the slide, and then the reader can disagree with something "
+              "specific."],
+        chips=[("a number", "caution"), ("a baseline", "ok")],
+        side=["cannot be judged.", "makes it a claim."],
+        panel="what each one gives the reader",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["a number", "with no comparison"],
+            "cause": "No baseline was named.",
+            "check": "the check: against what?",
+            "note_text": "Name the baseline before you name the change."}},
+    ),
+    s2=dict(
+        body=["A chart that needs three sentences to explain is carrying three claims, "
+              "not one. Show the calculation that produced the number, not only the "
+              "number: readers who can check it trust it.",
+              "State what the data cannot say. A correlation in a sample of 30 is not a "
+              "law about the population, and the slide should say so in the same breath "
+              "as the claim."],
+        strip="claim, then evidence, then caveat",
+        note="The caveat belongs in the same slide as the claim.",
+        panel="what one slide carries",
+        fig={"k": "steps", "args": {
+            "steps": [("the claim", "one message"),
+                      ("the calculation", "so it can be checked"),
+                      ("the caveat", "what the data cannot say")],
+            "note_text": "Three sentences means three claims."}},
+    ),
+    ex2=dict(
+        title="Three things, one slide",
+        intro=["Take any one of them away and the slide still looks finished, which is "
+               "why it is easy to ship without it."],
+        rows=[["what the slide carries", "why it is there", "what breaks without it"],
+              ["the claim", "one message", "the reader supplies their own"],
+              ["the calculation", "so it can be checked", "trust"],
+              ["the caveat", "what the data cannot say", "an overclaim"]],
+        cols=_cols(1.9, 1.9, 1.9),
+        body_font=BODY,
+        foot="The lesson's own rule: the caveat belongs in the same slide as the claim.",
+        panel="three parts of one slide",
+        fig={"k": "signals", "args": {
+            "rows": [("a claim", "one", "checkable", "ok"),
+                     ("three claims", "three", "one chart", "caution")],
+            "note_text": "One chart, one message."}},
+    ),
+    q=dict(
+        text="You kept 9,842 rows and dropped 158. A colleague says the drop is "
+             "negligible. What do you put on the slide so they can check that claim "
+             "instead of arguing with it?",
+        hint="The lesson's answer is the stage counts plus the baseline the drop is "
+             "compared against.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["the two counts", ""],
+                   ["what they add up to", ""],
+                   ["the baseline", ""],
+                   ["what the drop changes", ""],
+                   ["the caveat", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="158 and 9,842 are the lesson's own numbers.",
+    ),
+    ans=dict(
+        bignum="158",
+        panel="three parts of one slide",
+        headline="158 of 10,000 rows were dropped.",
+        body=["Put both counts on the slide: 158 dropped, 9,842 kept. The reader can add "
+              "them and see that nothing vanished silently.",
+              "Then name the baseline the drop is measured against, and say what the "
+              "remaining rows cannot tell you. That is the whole story, and it fits on one "
+              "slide."],
+        fig={"k": "signals", "args": {
+            "rows": [("dropped", "158", "shown", "caution"),
+                     ("kept", "9,842", "shown", "ok")],
+            "note_text": "Both counts, on the same slide."}},
+    ),
+    summary=[
+        ("Name the baseline.",
+         "A number with nothing to compare it to cannot be judged, so the baseline goes on "
+         "the slide with the number."),
+        ("Rejections are part of the story.",
+         "158 dropped rows change how the remaining 9,842 read, so the drop is on the "
+         "slide."),
+        ("One chart, one message.",
+         "The claim, the calculation and the caveat belong together, because the caveat "
+         "is what keeps the claim honest."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["158 dropped", "the first scene's own count"],
+              ["9,842 kept", "the first scene's own count"],
+              ["10,000 read", "158 + 9,842, added on this slide"],
+              ["a sample of 30", "the second scene's example"]],
+        note="The lesson cites the claim, the stage counts and the caveat as one slide.",
+    ),
+)
+
+
+SPECS["scripting"] = dict(
+    objectives=[
+        ("Four steps, one direction",
+         "Read, transform, write, report. An error in one link reaches the end of the "
+         "chain."),
+        ("Arguments, not edits",
+         "Take the input and output paths as arguments, so the same code runs on a new "
+         "file without being edited."),
+        ("Report the counts",
+         "Rows in, rows out, rows rejected. A run without counts is a run you cannot "
+         "audit."),
+    ],
+    s1=dict(
+        body=["A script that reads, transforms and writes is a chain: an error in one "
+              "link reaches the end. Make it take the input path and the output path as "
+              "arguments, so the same code runs on a new file without editing.",
+              "A script that prints a report but writes nothing leaves no evidence that "
+              "it ran. Rerunnable beats clever: the second run should give the same "
+              "output as the first."],
+        chips=["read", "transform", "write"],
+        chip_size=9, chip_w=1.62,
+        note="Rerunnable beats clever: the second run should give the same output.",
+        panel="one direction only",
+        fig={"k": "steps", "args": {
+            "steps": [("read the input", "the path is an argument"),
+                      ("do one job", "one transformation"),
+                      ("write the output", "a file you can diff")],
+            "note_text": "An error in one link reaches the end."}},
+    ),
+    ex1=dict(
+        title="Four steps and what each leaves behind",
+        intro=["Only two of these leave something a person can check later. That is the "
+               "difference between a script you trust and a script you hope ran."],
+        rows=[["step", "what it does", "what it leaves behind"],
+              ["read", "opens the input path", "nothing"],
+              ["transform", "applies one rule", "nothing"],
+              ["write", "writes the output path", "a file you can diff"],
+              ["report", "logs the counts", "a log you can read"]],
+        cols=_cols(1.4, 2.1, 2.2),
+        body_font=BODY,
+        foot="A script that prints a report but writes nothing leaves no evidence that it "
+             "ran.",
+        panel="what survives the run",
+        fig={"k": "signals", "args": {
+            "rows": [("the screen", "gone", "when it closes", "caution"),
+                     ("the log", "kept", "after the run", "ok")],
+            "note_text": "Log to a file, not only to the screen."}},
+    ),
+    mistake=dict(
+        title="A run with no counts cannot be audited",
+        body=["The script printed nothing and exited without an error. That is not "
+              "evidence that it worked: a silent truncation looks exactly like a clean "
+              "run when there are no counts.",
+              "Three numbers make it auditable: rows in, rows out, rows rejected. With "
+              "them, a bad night is visible in the log the next morning."],
+        chips=[("no counts", "caution"), ("three counts", "ok")],
+        side=["looks like success.", "shows the truth."],
+        panel="what the log can tell you",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["a script that ran", "with no numbers"],
+            "cause": "Nothing logged rows in and rows out.",
+            "check": "the check: three counts",
+            "note_text": "A run without counts is a run you cannot audit."}},
+    ),
+    s2=dict(
+        body=["Rows in, rows out, rows rejected: a script that logs these three can be "
+              "trusted at 3 a.m. Log them to a file, not only to the screen, because the "
+              "screen is gone when the terminal closes.",
+              "Exit with a non-zero status on failure, so the scheduler knows the run "
+              "failed instead of guessing from silence."],
+        strip="rows in  /  rows out  /  rows rejected",
+        note="A run without counts is a run you cannot audit.",
+        panel="three counts, one log line",
+        fig={"k": "steps", "args": {
+            "steps": [("rows in", "what the run started with"),
+                      ("rows out", "what it produced"),
+                      ("rows rejected", "what it refused")],
+            "note_text": "Three numbers, written to a file."}},
+    ),
+    ex2=dict(
+        title="What each count catches",
+        intro=["Each count answers a different failure. Logging one of them is how a run "
+               "looks healthy while the output is empty."],
+        rows=[["the count", "what it proves", "what it catches"],
+              ["rows in", "the run had input", "a missing or wrong file"],
+              ["rows out", "the run produced rows", "a silent truncation"],
+              ["rows rejected", "the rule was applied", "a rule that got too strict"]],
+        cols=_cols(1.4, 2.1, 2.2),
+        body_font=BODY,
+        foot="The lesson's own list: rows in, rows out, rows rejected.",
+        panel="three counts, three failures",
+        fig={"k": "signals", "args": {
+            "rows": [("rows in", "input", "proved", "ink"),
+                     ("rows out", "output", "proved", "ok")],
+            "note_text": "One count hides the other failures."}},
+    ),
+    q=dict(
+        text="Your nightly script printed no errors and exited cleanly, and the dashboard "
+             "is empty. Name the three counts you would have logged, and what you would "
+             "check first.",
+        hint="Start from the input: did the run have rows at all, and did it reject them "
+             "all?",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["count 1", ""],
+                   ["count 2", ""],
+                   ["count 3", ""],
+                   ["what you check first", ""],
+                   ["the exit status", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="The three counts and the exit-status rule come from the lesson's own scenes.",
+    ),
+    ans=dict(
+        bignum="3",
+        panel="three counts, three failures",
+        headline="Three counts make a run auditable.",
+        body=["Log rows in, rows out and rows rejected, to a file. If rows in is zero the "
+              "input was missing; if rows out is zero with rows in above zero, the run "
+              "truncated or the rule rejected everything.",
+              "Then exit with a non-zero status on failure, so the scheduler can see a "
+              "failed run instead of guessing from an empty dashboard."],
+        fig={"k": "steps", "args": {
+            "steps": [("rows in", "did it have input"),
+                      ("rows out", "did it produce anything"),
+                      ("rows rejected", "did the rule refuse it")],
+            "note_text": "Exit non-zero when it fails."}},
+    ),
+    summary=[
+        ("Four steps, one direction.",
+         "Read, transform, write, report, with the paths as arguments so the same code "
+         "runs on a new file."),
+        ("Report the counts.",
+         "Rows in, rows out, rows rejected, written to a file: a run without counts cannot "
+         "be audited."),
+        ("Fail loudly.",
+         "Exit with a non-zero status, so the scheduler knows the run failed instead of "
+         "guessing."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["three counts", "the second scene's own list"],
+              ["no data values", "the lesson makes no numeric claims about data"],
+              ["exit non-zero", "the second scene's own rule"]],
+        note="The lesson cites the four steps, the three counts and the exit status.",
+    ),
+)
+
+
+SPECS["regex"] = dict(
+    objectives=[
+        ("Match or no match",
+         "A pattern is a condition on text: one branch runs, never half of both."),
+        ("Anchor it, then test the rejection",
+         "^ and $ anchor the whole string. Without them a pattern matches a substring and "
+         "passes a value you meant to reject."),
+        ("A pattern is a filter",
+         "Values that do not match are rejected at the door with the reason written down. "
+         "For nested structures, use a parser."),
+    ],
+    s1=dict(
+        body=["A pattern answers one question: does this text match? It is a condition on "
+              "text, so one branch runs and never half of both.",
+              "^ and $ anchor the whole string. Without them a pattern matches a "
+              "substring and passes a value you meant to reject, which is why you test a "
+              "value that should fail."],
+        chips=["match", "no match", "anchor"],
+        chip_size=9, chip_w=1.62,
+        note="Anchor it, then test the rejection case.",
+        panel="one question, two answers",
+        fig={"k": "steps", "args": {
+            "steps": [("^", "the string must start here"),
+                      ("$", "the string must end here"),
+                      ("the match", "or nothing at all")],
+            "note_text": "Without anchors, a substring passes."}},
+    ),
+    ex1=dict(
+        title="Anchored and unanchored, on the same input",
+        intro=["Same character class, same input, different answer. The only difference "
+               "is the two anchors."],
+        rows=[["pattern", "input", "result"],
+              ["^[0-9]{3}$", "123", "match, three digits"],
+              ["^[0-9]{3}$", "12", "no match, too short"],
+              ["[0-9]{3}", "1234", "match, a substring"]],
+        cols=_cols(1.7, 1.2, 2.8),
+        body_font=BODY,
+        foot="The third row is the failure the anchors prevent: 1234 is not three digits, "
+             "but the unanchored pattern says yes.",
+        panel="why the anchors matter",
+        fig={"k": "signals", "args": {
+            "rows": [("anchored", "1234", "rejected", "ok"),
+                     ("unanchored", "1234", "accepted", "caution")],
+            "note_text": "The substring is the bug."}},
+    ),
+    mistake=dict(
+        title="A pattern that accepts everything is decoration",
+        body=["A pattern that accepts 99.9% of rows is a filter. One that accepts "
+              "everything is decoration, because it rejects nothing and proves nothing.",
+              "Count the rejections. Zero rejections usually means the pattern is too "
+              "loose, not that the data is clean."],
+        chips=[("zero rejections", "caution"), ("counted", "ok")],
+        side=["too loose.", "measured."],
+        panel="what the count tells you",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["zero rows", "rejected"],
+            "cause": "The pattern is too loose.",
+            "check": "the check: count the rejections",
+            "note_text": "Zero rejections usually means a loose pattern."}},
+    ),
+    s2=dict(
+        body=["The pattern is the validate stage. Values that do not match are rejected at "
+              "the door, and the reason is written down so the rejection can be audited "
+              "later.",
+              "For nested structures such as JSON or HTML, use a parser. A pattern will "
+              "match most cases and fail quietly on the rest, which is the worst of both."],
+        strip="match -> accept  /  no match -> reject",
+        note="Count the rejections: zero rejections usually means the pattern is too loose.",
+        panel="the door, and what it keeps",
+        fig={"k": "signals", "args": {
+            "rows": [("a match", "accepted", "one branch", "ok"),
+                     ("no match", "rejected", "with a reason", "caution")],
+            "note_text": "Write the reason down with the rejection."}},
+    ),
+    ex2=dict(
+        title="A pattern or a parser",
+        intro=["A pattern is a filter on text. When the text has structure inside it, the "
+               "structure is what you actually need, and a pattern will miss it quietly."],
+        rows=[["the input", "a pattern", "a parser"],
+              ["a phone number", "right tool", "overkill"],
+              ["an email field", "right tool", "overkill"],
+              ["a JSON document", "wrong tool", "right tool"],
+              ["an HTML page", "wrong tool", "right tool"]],
+        cols=_cols(1.9, 1.9, 1.9),
+        body_font=BODY,
+        foot="A pattern will match most of a JSON document and fail quietly on the rest, "
+             "which is why the lesson sends nested structures to a parser.",
+        panel="filter or parse",
+        fig={"k": "steps", "args": {
+            "steps": [("a value", "one field, one shape"),
+                      ("a document", "structure inside"),
+                      ("the tool", "pattern or parser")],
+            "note_text": "Structure needs a parser."}},
+    ),
+    q=dict(
+        text="Write the pattern you would use to accept a value that is exactly three "
+             "digits, and name the value you would test it against first.",
+        hint="Two anchors and one character class. The test value is the one that should "
+             "fail.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["the pattern", ""],
+                   ["what it anchors", ""],
+                   ["a value that matches", ""],
+                   ["a value that must fail", ""],
+                   ["what the failure proves", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="The anchored pattern on the fourth slide is the lesson's own example.",
+    ),
+    ans=dict(
+        bignum="^$",
+        panel="filter or parse",
+        headline="Two anchors, one character class.",
+        body=["^[0-9]{3}$ accepts exactly three digits and nothing else. Test it on 1234 "
+              "first: the unanchored version accepts it, and the anchored one does not.",
+              "Then count the rejections. Zero rejections means the pattern is too loose, "
+              "not that the data is clean."],
+        fig={"k": "steps", "args": {
+            "steps": [("^", "start of the string"),
+                      ("[0-9]{3}", "exactly three digits"),
+                      ("$", "end of the string")],
+            "note_text": "Test the value that should fail."}},
+    ),
+    summary=[
+        ("A pattern is a condition.",
+         "One branch runs, never half of both, and the anchors decide what the whole "
+         "string has to be."),
+        ("Test the rejection.",
+         "The value you meant to reject is the test that matters, and the count of "
+         "rejections is the proof."),
+        ("Filter, do not parse.",
+         "A pattern is right for one field and wrong for a document: nested structure "
+         "needs a parser."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["99.9%", "the lesson's own threshold for a filter"],
+              ["123 and 1234", "this slide's illustration of the anchors"],
+              ["no data values", "the lesson makes no claims about a dataset"]],
+        note="The lesson cites anchoring, the count of rejections, and parsers for nested "
+             "structures.",
     ),
 )
 
