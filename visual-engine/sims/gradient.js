@@ -12,8 +12,8 @@
     /* two canvases: the phone frame is narrower and taller, and every label is
        sized so it survives a 262px host */
     const VARIANTS = {
-      wide: { W: 720, H: 380, padL: 40, padR: 30, baseY: 334, topY: 24, f: 13, dot: 9 },
-      compact: { W: 340, H: 420, padL: 30, padR: 12, baseY: 372, topY: 26, f: 16, dot: 8 },
+      wide: { W: 720, H: 380, padL: 56, padR: 30, baseY: 334, topY: 24, f: 13, dot: 9, xStep: 4, yTicks: [0, 20, 40, 60, 80] },
+      compact: { W: 340, H: 420, padL: 44, padR: 16, baseY: 372, topY: 26, f: 16, dot: 8, xStep: 4, yTicks: [0, 40, 80] },
     };
     let lr = 0.1, k = 0;
     const run = () => M.gradientDescent({ w0: -2, target: 3, lr, steps: STEPS });
@@ -66,10 +66,19 @@
       /* axes */
       svg.appendChild(S.line(V.padL, V.baseY, W - V.padR, V.baseY, { stroke: "var(--v-axis)", "stroke-width": 1.5 }));
       svg.appendChild(S.line(V.padL, V.topY, V.padL, V.baseY, { stroke: "var(--v-axis)", "stroke-width": 1.5 }));
-      for (let w = -6; w <= 12; w += 3) {
+      /* ticks every 4 and the axis name above the line: at 3 the last two labels
+         met at the right edge, and "w" landed on the last tick */
+      for (let w = -4; w <= 12; w += V.xStep) {
         svg.appendChild(S.text(String(w), { x: X(w), y: V.baseY + F + 8, "text-anchor": "middle", "font-size": F, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
       }
-      svg.appendChild(S.biText("w", "w", { x: W - V.padR, y: V.baseY + F + 8, "text-anchor": "end", "font-size": F, "font-weight": 800, fill: "var(--v-axis)" }));
+      /* the loss axis carries its own numbers: an unlabelled vertical axis reads
+         as an oversight, not as a scale */
+      V.yTicks.forEach((v) => {
+        const y = Y(v);
+        svg.appendChild(S.line(V.padL, y, W - V.padR, y, { stroke: "var(--v-grid)", "stroke-width": 1 }));
+        svg.appendChild(S.text(String(v), { x: V.padL - 6, y: y + F * 0.35, "text-anchor": "end", "font-size": F, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
+      });
+      svg.appendChild(S.biText("w", "w", { x: W - V.padR, y: V.baseY - 8, "text-anchor": "end", "font-size": F, "font-weight": 800, fill: "var(--v-axis)" }));
       svg.appendChild(S.biText("الخسارة f(w)", "loss f(w)", { x: V.padL + 4, y: V.topY - 6, "font-size": F, "font-weight": 800, fill: "var(--v-axis)" }));
 
       /* curve */
@@ -77,7 +86,9 @@
       for (let w = wMin; w <= wMax; w += 0.08) pts.push(`${X(w)},${Y(Math.pow(w - 3, 2))}`);
       svg.appendChild(S.el("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--c-teal)", "stroke-width": 2.5 }));
       svg.appendChild(S.circle(X(3), Y(0), 5, { fill: "var(--c-teal)" }));
-      svg.appendChild(S.biText("أقل خسارة", "minimum", { x: Math.min(X(3) + 10, W - V.padR - 4), y: Y(0) - 8, "font-size": F, "font-weight": 800, fill: "var(--c-teal)" }));
+      /* above the vertex, in the empty inside of the parabola: sitting beside the
+         point put the label across the curve at both widths */
+      svg.appendChild(S.biText("أقل خسارة", "minimum", { x: X(3), y: Y(0) - F * 1.1, "text-anchor": "middle", "font-size": F, "font-weight": 800, fill: "var(--c-teal)" }));
 
       /* path so far */
       const path = rows.slice(0, idx + 1).map((r) => `${X(r.w)},${Y(r.loss)}`).join(" ");
@@ -94,10 +105,13 @@
       const dx = 1.4;
       svg.appendChild(S.line(X(cur.w - dx), Y(cur.loss - slope * dx), X(cur.w + dx), Y(cur.loss + slope * dx), { stroke: "var(--c-critical)", "stroke-width": 2, "stroke-linecap": "round" }));
       const slopeRight = X(cur.w) > W * 0.62;
-      svg.appendChild(S.text("slope = " + M.round(slope, 2), {
+      /* the label follows the page language: an English-only caption in an
+         Arabic scene is the same defect as an image-only legend */
+      svg.appendChild(S.text(L("الميل = ", "slope = ") + M.round(slope, 2), {
         x: X(cur.w) + (slopeRight ? -12 : 12), y: Y(cur.loss) + 20,
         "text-anchor": slopeRight ? "end" : "start",
-        "font-size": F, "font-weight": 800, fill: "var(--c-critical)", "font-family": "var(--font-mono)",
+        "font-size": F, "font-weight": 800, fill: "var(--c-critical)",
+        "font-family": api.lang === "ar" ? "var(--font-ui)" : "var(--font-mono)",
       }));
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
