@@ -51,7 +51,15 @@
     const readouts = document.createElement("div");
     readouts.className = "vl-readouts";
     readouts.style.justifyContent = "center";
-    root.append(code, figWrap, readouts);
+    /* What this is, said on the page and not only in this comment: a traced
+       example, not an interpreter running the student's code. */
+    const disclosure = document.createElement("p");
+    disclosure.className = "vl-note";
+    disclosure.textContent = L(
+      "ده تتبّع مثال واحد محسوب بالإيد خطوة بخطوة، مش مفسّر بايثون شغّال.",
+      "This is one example traced by hand, step by step, not a running Python interpreter."
+    );
+    root.append(code, figWrap, readouts, disclosure);
     host.appendChild(root);
 
     const LINES = PROGRAM.map((p) => p.code);
