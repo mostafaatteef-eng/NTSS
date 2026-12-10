@@ -3067,6 +3067,168 @@ SPECS["computer-systems"] = dict(
 )
 
 
+SPECS["data-blocks"] = dict(
+    objectives=[
+        ("Pick a structure by its promise",
+         "Each structure makes one operation cheap and pays for it elsewhere. The "
+         "question you need to answer decides which one you want."),
+        ("Read the order rule",
+         "A stack hands back the last thing added, a queue the first. That one rule "
+         "is why undo and print jobs work the way they do."),
+        ("Know when a copy is real",
+         "b = a adds a second name. A shallow copy makes a new list over the same "
+         "inner objects, and a deep copy is the only one that separates them."),
+    ],
+    s1=dict(
+        body=["An array gives a value by index in one step: data[2] is the third "
+              "element, whatever the size of the list.",
+              "A stack returns the last thing added (undo, the back button) and a "
+              "queue returns the first (print jobs, message queues). A balanced tree "
+              "finds one item among a million in about 20 comparisons."],
+        chips=["array: 1 step", "stack: last in", "queue: first in", "tree: 20"],
+        chip_size=9, chip_w=1.33,
+        strip="same data, four different promises",
+        note="A million items in a plain list would cost a million checks; the tree "
+             "costs 20.",
+        panel="what one lookup costs",
+        fig={"k": "bars", "args": {
+            "rows": [["array, by index", 1, "ok"], ["stack, the top", 1, "ok"],
+                     ["queue, the front", 1, "ok"],
+                     ["balanced tree", 20, "caution"]],
+            "vmax": 20, "unit": "",
+            "caption": "operations to reach one item",
+            "note_text": "One step against twenty: the tree pays, the array does "
+                         "not."}},
+    ),
+    ex1=dict(
+        title="Four structures, four cheap operations",
+        intro=["Read the middle column as the promise. Everything else about the "
+               "structure is a cost you accept to keep that promise."],
+        rows=[["structure", "what is cheap", "where you meet it"],
+              ["array", "a value by index", "data[2]"],
+              ["stack", "last one added", "undo, back"],
+              ["queue", "first one added", "print jobs"],
+              ["tree", "search", "one in a million"]],
+        cols=_cols(1.5, 2.2, 2.0),
+        foot="A list in Python is an array under the name: index it and you get the "
+             "value in one step.",
+        panel="three rules, three everyday jobs",
+        fig={"k": "signals", "args": {
+            "rows": [("array", "index", "one step", "ok"),
+                     ("stack", "last in", "undo", "ink"),
+                     ("queue", "first in", "print jobs", "ink")],
+            "note_text": "Only the tree has to look; the other three already know "
+                         "where to go."}},
+    ),
+    mistake=dict(
+        title="b = a read as a copy",
+        body=["b = a does not copy a list. Both names point at the same object, so "
+              "appending through b shows up in a.",
+              "The bug then appears far from its cause: a function that only touched "
+              "b has changed a list it never named."],
+        chips=[("b = a is a copy", "caution"), ("a second name", "ok")],
+        side=["One list.", "Two names."],
+        panel="what one assignment can do",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["b = a", "a changed too"],
+            "cause": "The two names point at one list.",
+            "check": "the check: print a is b, then append through b",
+            "note_text": "Nothing was copied, so nothing was kept apart."}},
+    ),
+    s2=dict(
+        body=["A shallow copy makes a new list whose cells point at the same inner "
+              "objects. A deep copy is needed when the inner objects are also "
+              "changed.",
+              "So ask what the copy has to protect you from before you choose which "
+              "one to make."],
+        chips=["one outer list", "two names", "copy or share"],
+        chip_size=10, chip_w=1.36,
+        strip="the copy is only as deep as you made it",
+        note="list(a), a[:] and a.copy() are shallow; copy.deepcopy goes all the way "
+             "down.",
+        panel="how deep the copy goes",
+        fig={"k": "steps", "args": {
+            "steps": [("a = [[1], [2]]", "one outer list"),
+                      ("b = list(a)", "a new outer list"),
+                      ("b[0].append(9)", "the inner list is shared"),
+                      ("deepcopy(a)", "inner lists copied too")],
+            "gate": 2,
+            "note_text": "The outer list is new; what its cells point at is not."}},
+    ),
+    ex2=dict(
+        title="Choosing between the two copies",
+        intro=["Both copies give you a new outer list. They differ in what happens "
+               "to the objects inside it."],
+        rows=[["", "shallow", "deep"],
+              ["what is new", "the outer list", "every level"],
+              ["what is shared", "the inner objects", "nothing"],
+              ["breaks when", "an inner edit", "never by sharing"]],
+        cols=_cols(1.5, 2.1, 2.1),
+        foot="Shallow is enough when only the outer list changes; deep is needed as "
+             "soon as an inner object is edited.",
+        note="Illustrative: the copy behaviour is the Python data model, not a "
+             "measurement.",
+        panel="which copy protects you",
+        fig={"k": "signals", "args": {
+            "rows": [("shallow", "cells", "same inner", "caution"),
+                     ("deep", "all levels", "nothing shared", "ok")],
+            "note_text": "The extra cost of a deep copy buys separation at every "
+                         "level."}},
+    ),
+    q=dict(
+        text="A balanced tree finds one item among a million in about 20 "
+             "comparisons. Where does 20 come from? Then: after b = a, does "
+             "appending to b change a?",
+        hint="Each comparison throws away half of what is left.",
+        work_title="work it out here",
+        work_rows=[["halvings", "items left"], ["0", "1,000,000"], ["10", ""],
+                   ["20", ""], ["comparisons", ""]],
+        work_cols=_cols(1.45, 2.05),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="20",
+        headline="Twenty halvings take a million down to one.",
+        body=["1,000,000 \u00f7 2\u00b9\u2070 is 0.95, so 20 comparisons reach the "
+              "last item. The count is the number of halvings, not the number of "
+              "items.",
+              "And b = a adds a second name: appending through b appends to the same "
+              "list, so a changes too. Nothing was copied."],
+        fig={"k": "steps", "args": {
+            "steps": [("1,000,000", "the whole list"),
+                      ("after 10", "977 left"),
+                      ("after 20", "0.95 left"),
+                      ("20 comparisons", "one item found")],
+            "gate": 2,
+            "note_text": "977 is 1,000,000 \u00f7 2\u00b9\u2070, and 0.95 is "
+                         "1,000,000 \u00f7 2\u00b2\u2070."}},
+    ),
+    summary=[
+        ("The structure is a promise.",
+         "An array gives a value by index in one step; a stack and a queue differ "
+         "only in which end they serve."),
+        ("A balanced tree is worth its cost.",
+         "One item among a million takes about 20 comparisons, because each one "
+         "halves what is left."),
+        ("A copy must be real.",
+         "b = a adds a second name, a shallow copy makes a new list over the same "
+         "inner objects."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["data[2]", "the third element, as the scene states"],
+              ["1,000,000 items", "the scene's own count"],
+              ["about 20 comparisons", "the scene's figure for a balanced tree"],
+              ["977", "1,000,000 \u00f7 2\u00b9\u2070, computed here"],
+              ["0.95", "1,000,000 \u00f7 2\u00b2\u2070, computed here"]],
+        note="Sources: Python 3 Tutorial \u2014 Data structures "
+             "(docs.python.org/3/tutorial/datastructures.html); Python 3 Library "
+             "Reference \u2014 copy.",
+    ),
+)
+
+
 def fig_resize_box(sl, px, py, pw, ph):
     """Both frames at one scale: the box keeps its place on the object because
     every one of x, y, width and height is multiplied by the same 0.5."""
