@@ -15,15 +15,18 @@ try{
  p.on('console',msg=>{if(/Content Security Policy|violates.*directive|Refused to/i.test(msg.text()))violations.push(msg.text())});
  await p.goto(url,{waitUntil:'load'});
  // Static-shell language control, then all navigation buttons to the original broken path.
- await p.locator('#lang-toggle').click();assert.equal(await p.evaluate(()=>EBDA_I18N.current()),'en');
+ // The shell starts in the browser locale, so assert the control flips the language and then pin English.
+ const langBefore=await p.evaluate(()=>EBDA_I18N.current());
+ await p.locator('#lang-toggle').click();
+ await p.waitForFunction(before=>EBDA_I18N.current()!==before,langBefore,{timeout:5000});
+ assert.equal(await p.evaluate(()=>EBDA_I18N.current()),langBefore==='ar'?'en':'ar');
+ if(await p.evaluate(()=>EBDA_I18N.current())!=='en'){await p.locator('#lang-toggle').click();await p.waitForFunction(()=>EBDA_I18N.current()==='en',null,{timeout:5000});}
  async function enter(unit){
   await p.locator('.logo').click();
   await p.locator('[data-ntss-action="chooseGrade"]').nth(1).click();
   await p.locator('[data-ntss-action="chooseSubject"]').first().click();
   await p.locator('[data-ntss-action="chooseGradeUnit"]').nth(unit).click();
   await p.locator('[data-ntss-action="openAdvancedSession"]').first().click();
-  await p.locator('#ebda-lesson-student-name').fill('Round Two QA');
-  await p.locator('.ebda-name-gate form button').click();
   await p.locator('.stepfooter .stage-next button').click();
   await p.getByText('Try a code challenge with automated tests',{exact:true}).click();
  }
@@ -63,8 +66,14 @@ try{
  assert.equal(await p.locator('[onclick],[oninput],[onchange],[ontoggle],[onkeydown],[onsubmit]').count(),0);
  // Complete a real mathematics attempt, then exercise the migrated print control.
  await p.evaluate(async()=>{chooseGrade(1);await chooseSubject('mathematics');mathChooseUnit(0);mathOpen(0)});
- await p.locator('#ebda-lesson-student-name').fill('Round Two Print QA');await p.locator('.ebda-name-gate form button').click();
+ await p.waitForFunction(()=>window.EBDAA_MATH_PRACTICE&&typeof window.EBDAA_MATH_PRACTICE.start==='function',null,{timeout:20000});
  await p.evaluate(()=>{const e=EBDAA_MATH_PRACTICE;for(let n=0;n<50;n++){e.continueStage?.();e.answer(e.currentQuestion().answer);e.check();e.next()}});
+ // The name is collected at completion now, not before the lesson.
+ await p.waitForFunction(()=>document.querySelector('#ebda-certificate-name')||document.querySelector('#ebda-certificate-sheet')||document.querySelector('.ebda-finish-print-actions'),null,{timeout:10000});
+ const printName=p.locator('#ebda-certificate-name');
+ if(await printName.count()){await printName.fill('Round Two Print QA');await p.locator('.ebda-certificate-name button[type=submit]').click();}
+ if(await p.locator('#ebda-certificate-sheet').count()===0){await p.locator('.ebda-finish-print-actions .ebda-finish-primary').first().click();}
+ await p.waitForSelector('#ebda-certificate-sheet',{timeout:10000});
  assert.equal(await p.locator('#ebda-certificate-sheet').count(),1);
  await p.evaluate(()=>{window.__printCalls=0;window.print=()=>{window.__printCalls++}});
  await p.locator('[data-ntss-action="EBDA_COMPLETION.print"]').click();assert.equal(await p.evaluate(()=>window.__printCalls),1,'Real print button dispatch');

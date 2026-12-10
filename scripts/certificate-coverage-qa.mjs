@@ -23,7 +23,9 @@ const subjects=[
 assert.doesNotMatch(main,/function namedLessonGate\(/,"Lesson entry must not gate content behind a name");
 assert.doesNotMatch(main,/ebda-name-gate/,"No name gate markup may remain in the lesson renderer");
 assert.match(main,/function registerNamedLesson\(/,"Every subject registers its lesson context");
-assert.match(main,/function resumeBanner\(/,"A saved attempt is offered without blocking the lesson");
+assert.match(main,/function resumeCardView\(/,"A saved attempt is offered without blocking the lesson");
+assert.match(main,/function resumeSavedAttempt\(/,"The saved attempt can be resumed from the card");
+assert.match(main,/function startFreshAttempt\(/,"The student can start a fresh attempt from the card");
 const completionSource=read("lesson-completion.js");
 assert.match(completionSource,/function nameForCertificate\(/,"Certificate-time name entry must exist");
 assert.match(completionSource,/ebda-student-name/,"Device name must persist");
