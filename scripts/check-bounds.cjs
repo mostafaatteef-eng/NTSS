@@ -47,7 +47,10 @@ async function liveCheck(browser) {
       svg.removeAttribute("width"); svg.removeAttribute("height");
       svg.classList.add("vl-figure");
       await document.fonts.ready;
-      const vb = svg.viewBox.baseVal, W = vb.width, H = vb.height;
+      /* A cropped viewBox starts at vb.x/vb.y, not at 0, so the visible
+         rectangle is [vb.x, vb.x+W] x [vb.y, vb.y+H]. Reading it as 0-based
+         reported every figure with a cropped canvas as clipped. */
+      const vb = svg.viewBox.baseVal, X0 = vb.x || 0, Y0 = vb.y || 0, W = vb.width, H = vb.height;
       const hidden = (el) => { const st = getComputedStyle(el); return st.display === "none" || st.visibility === "hidden" || st.opacity === "0"; };
       const inDefs = (el) => !!el.closest("defs,marker,clipPath,symbol,pattern,mask");
       const bad = [];
@@ -56,7 +59,7 @@ async function liveCheck(browser) {
         let b; try { b = el.getBBox(); } catch (e) { return; }
         if (!b || (b.width === 0 && b.height === 0)) return;
         if (kind === "shape" && b.width >= W * 0.95 && b.height >= H * 0.95) return;
-        const over = Math.max(margin - b.x, b.x + b.width - (W - margin), margin - b.y, b.y + b.height - (H - margin));
+        const over = Math.max(X0 + margin - b.x, b.x + b.width - (X0 + W - margin), Y0 + margin - b.y, b.y + b.height - (Y0 + H - margin));
         if (over > 0.5) bad.push({ kind, label: (el.textContent || el.tagName).trim().slice(0, 24), over: +over.toFixed(1) });
       };
       for (const t of svg.querySelectorAll("text")) consider(t, "text");
@@ -107,6 +110,7 @@ async function liveCheck(browser) {
       const svg = host.querySelector("svg");
       if (!svg) return { error: "no svg" };
       const vb = svg.viewBox.baseVal;
+      const X0 = vb.x || 0, Y0 = vb.y || 0;
       const W = vb.width, H = vb.height;
       const out = [];
       const consider = (el, kind) => {
@@ -115,7 +119,7 @@ async function liveCheck(browser) {
         if (!b || (b.width === 0 && b.height === 0)) return;
         if (kind === "shape" && b.width >= W * 0.95 && b.height >= H * 0.95) return; /* background plate */
         const left = b.x, right = b.x + b.width, top = b.y, bottom = b.y + b.height;
-        const over = Math.max(margin - left, right - (W - margin), margin - top, bottom - (H - margin));
+        const over = Math.max(X0 + margin - left, right - (X0 + W - margin), Y0 + margin - top, bottom - (Y0 + H - margin));
         if (over > 0.5) {
           out.push({
             kind,
