@@ -19,7 +19,7 @@
       mark: "$",
       domain: { en: "Data engineering", ar: "هندسة البيانات" },
       grade: { en: "Grade 2 · Data track", ar: "الصف التاني · مسار البيانات" },
-      curriculum: { en: "G02-U1-L01 — Python scripting", ar: "G02-U1-L01 — البرمجة النصية ببايثون" },
+      curriculum: { en: "G02-U1-L02 — Python scripting", ar: "G02-U1-L02 — البرمجة النصية ببايثون" },
       title: { en: "A script is a pipeline you can rerun", ar: "السكربت خط تقدر تشغله تاني" },
       subtitle: {
         en: "Read the input, do one job, write the output, report the counts.",
@@ -66,7 +66,7 @@
       mark: ".*",
       domain: { en: "Data engineering", ar: "هندسة البيانات" },
       grade: { en: "Grade 2 · Data track", ar: "الصف التاني · مسار البيانات" },
-      curriculum: { en: "G02-U1-L02 — Regular expressions", ar: "G02-U1-L02 — التعبيرات النمطية" },
+      curriculum: { en: "G02-U1-L03 — Regular expressions", ar: "G02-U1-L03 — التعبيرات النمطية" },
       title: { en: "A pattern is a filter, not a parser", ar: "النمط فلتر، مش محلّل" },
       subtitle: {
         en: "A regular expression answers one question: does this text match? Keep it to that.",
@@ -113,7 +113,7 @@
       mark: "⛃",
       domain: { en: "Data engineering", ar: "هندسة البيانات" },
       grade: { en: "Grade 2 · Data track", ar: "الصف التاني · مسار البيانات" },
-      curriculum: { en: "G02-U1-L03 — Data preprocessing", ar: "G02-U1-L03 — المعالجة المسبقة للبيانات" },
+      curriculum: { en: "G02-U1-L04 — Data preprocessing", ar: "G02-U1-L04 — المعالجة المسبقة للبيانات" },
       title: { en: "Clean is a decision, not a step", ar: "التنظيف قرار، مش خطوة" },
       subtitle: {
         en: "Every missing value and every duplicate is a choice: drop it, fill it, or flag it.",
@@ -160,7 +160,7 @@
       mark: "↻",
       domain: { en: "Data engineering", ar: "هندسة البيانات" },
       grade: { en: "Grade 2 · Data track", ar: "الصف التاني · مسار البيانات" },
-      curriculum: { en: "G02-U1-L04 — Modularization, recursion, sorting", ar: "G02-U1-L04 — التقسيم والاستدعاء الذاتي والترتيب" },
+      curriculum: { en: "G02-U1-L05 — Modularization, recursion, sorting", ar: "G02-U1-L05 — التقسيم والاستدعاء الذاتي والترتيب" },
       title: { en: "Small parts, and a base case", ar: "أجزاء صغيرة، وحالة توقف" },
       subtitle: {
         en: "A recursive function must shrink the problem and stop. A sort must be able to prove it is ordered.",
@@ -254,7 +254,7 @@
       mark: "⇶",
       domain: { en: "Databases", ar: "قواعد البيانات" },
       grade: { en: "Grade 2 · Data track", ar: "الصف التاني · مسار البيانات" },
-      curriculum: { en: "G02-U2-L02 — Normalization", ar: "G02-U2-L02 — تطبيع قواعد البيانات" },
+      curriculum: { en: "G02-U2-L03 — Normalization", ar: "G02-U2-L03 — تطبيع قواعد البيانات" },
       title: { en: "Say each fact once", ar: "قول كل حقيقة مرة واحدة" },
       subtitle: {
         en: "Normalisation removes the places where the same fact can be written twice and disagree.",

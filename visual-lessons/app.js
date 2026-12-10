@@ -14,6 +14,8 @@
     lang: params.get("lang") || D.defaultLang || "en",
     sim: null,
     clock: null,
+    playing: false,
+    resume: false,
   };
   const $ = (s, r) => (r || document).querySelector(s);
 
@@ -269,6 +271,7 @@
     const lesson = D.lessons.find((l) => l.id === state.lessonId);
     if (!lesson) return;
     if (i < 0 || i >= lesson.scenes.length) return;
+    stopPlay();
     stopClock();
     window.VL.engine.unmount();
     window.VL.narration.stop();
@@ -278,6 +281,21 @@
   }
 
   function stopClock() { if (state.clock) { state.clock.pause(); state.clock = null; } }
+  /* The player is one control over two kinds of motion: a sim that exposes
+     step() is advanced by the clock, and a sim that only exposes start/pause
+     plays its own animation. Both stop through stopPlay so the label, the
+     aria state and the motion never disagree. */
+  function stopPlay() {
+    if (state.playing && state.sim && typeof state.sim.pause === "function") state.sim.pause();
+    state.playing = false;
+    setPlay(false);
+  }
+  function setPlay(on) {
+    const b = $("#sim-play");
+    if (!b) return;
+    b.textContent = on ? t({ en: "Pause", ar: "إيقاف" }) : t({ en: "Play", ar: "تشغيل" });
+    b.setAttribute("aria-pressed", String(!!on));
+  }
 
   function mountScene(lesson, scene) {
     const canvas = $("#scene-canvas");
@@ -349,13 +367,18 @@
     });
 
     if (!state.sim) return;
+    /* Play is mounted only for a sim that can actually advance. The interactive
+       sims (a slider, a set of chips, a redraw on input) have no steps: their
+       start() is a stub, so a Play button next to them would be a control that
+       does nothing, which is worse than no control. Those keep Reset, and their
+       own controls live inside the canvas. */
     const canStep = typeof state.sim.step === "function";
-    if (!canStep) return;
+    if (!canStep && typeof state.sim.reset !== "function") return;
 
     foot.innerHTML =
-      '<button class="vl-btn vl-btn--sm" id="sim-back" type="button">' + t({ en: "Step back", ar: "خطوة للخلف" }) + "</button>" +
-      '<button class="vl-btn vl-btn--sm vl-btn--primary" id="sim-step" type="button">' + t({ en: "Step", ar: "خطوة" }) + "</button>" +
-      '<button class="vl-btn vl-btn--sm" id="sim-play" type="button">' + t({ en: "Play", ar: "تشغيل" }) + "</button>" +
+      (canStep ? '<button class="vl-btn vl-btn--sm" id="sim-back" type="button">' + t({ en: "Step back", ar: "خطوة للخلف" }) + "</button>" +
+        '<button class="vl-btn vl-btn--sm vl-btn--primary" id="sim-step" type="button">' + t({ en: "Step", ar: "خطوة" }) + "</button>" +
+        '<button class="vl-btn vl-btn--sm" id="sim-play" type="button" aria-pressed="false">' + t({ en: "Play", ar: "تشغيل" }) + "</button>" : "") +
       '<button class="vl-btn vl-btn--sm vl-btn--ghost" id="sim-reset" type="button">' + t({ en: "Reset", ar: "إعادة" }) + "</button>";
 
     const sync = () => {
@@ -363,16 +386,19 @@
       if (b) b.disabled = state.sim.canBack === false;
       if (s) s.disabled = state.sim.canStep === false;
     };
-    $("#sim-back").onclick = () => { stopClock(); state.sim.back && state.sim.back(); sync(); };
-    $("#sim-step").onclick = () => { stopClock(); state.sim.step(); sync(); };
-    $("#sim-reset").onclick = () => { stopClock(); state.sim.reset && state.sim.reset(); sync(); };
-    $("#sim-play").onclick = (e) => {
-      if (state.clock && state.clock.running) { stopClock(); e.target.textContent = t({ en: "Play", ar: "تشغيل" }); return; }
-      e.target.textContent = t({ en: "Pause", ar: "إيقاف" });
+    if (canStep) {
+      $("#sim-back").onclick = () => { stopPlay(); stopClock(); state.sim.back && state.sim.back(); sync(); };
+      $("#sim-step").onclick = () => { stopPlay(); stopClock(); state.sim.step(); sync(); };
+    }
+    $("#sim-reset").onclick = () => { stopPlay(); stopClock(); state.sim.reset && state.sim.reset(); sync(); };
+    $("#sim-play").onclick = () => {
+      if (state.clock && state.clock.running) { stopClock(); setPlay(false); return; }
+      if (state.playing) { stopPlay(); return; }
       state.clock = window.VL.engine.createClock(() => {
-        if (!state.sim || state.sim.canStep === false) { stopClock(); const b = $("#sim-play"); if (b) b.textContent = t({ en: "Play", ar: "تشغيل" }); return; }
+        if (!state.sim || state.sim.canStep === false) { stopClock(); setPlay(false); return; }
         state.sim.step(); sync();
       }, 900);
+      setPlay(true);
       state.clock.start();
     };
     sync();
@@ -424,6 +450,27 @@
     });
     if (state.lessonId) renderLesson(); else renderGallery();
     applyLang();
+    /* a hidden tab or a student who left the page must not keep animating:
+       the shell's clock and the sim's own animation both stop here. What was
+       playing is remembered so coming back resumes the same motion once,
+       instead of starting a second loop on top of the first. */
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        state.resume = !!(state.playing || (state.clock && state.clock.running));
+        stopPlay(); stopClock();
+        if (state.sim && typeof state.sim.pause === "function") state.sim.pause();
+        return;
+      }
+      if (!state.resume) return;
+      state.resume = false;
+      const play = $("#sim-play");
+      if (play) play.click();
+    });
+    window.addEventListener("pagehide", () => {
+      state.resume = false;
+      stopPlay(); stopClock();
+      if (state.sim && typeof state.sim.pause === "function") state.sim.pause();
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

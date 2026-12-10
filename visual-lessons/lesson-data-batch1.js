@@ -408,7 +408,7 @@
       mark: "!",
       domain: { en: "Data engineering", ar: "هندسة البيانات" },
       grade: { en: "Grade 2 · Data track", ar: "الصف التاني · مسار البيانات" },
-      curriculum: { en: "G02-U1-L05 — Error handling", ar: "G02-U1-L05 — معالجة الأخطاء" },
+      curriculum: { en: "G02-U1-L06 — Error handling", ar: "G02-U1-L06 — معالجة الأخطاء" },
       title: { en: "Catch what you can fix", ar: "امسك اللي تقدر تصلّحه" },
       subtitle: {
         en: "An exception is a value with a type. Catch the type you can handle, and let the rest travel.",
@@ -455,7 +455,7 @@
       mark: "x̄",
       domain: { en: "Statistics", ar: "الإحصاء" },
       grade: { en: "Grade 3 · Data analysis", ar: "الصف التالت · تحليل البيانات" },
-      curriculum: { en: "G03-U1-L01 — Descriptive and inferential statistics", ar: "G03-U1-L01 — الإحصاء الوصفي والاستدلالي" },
+      curriculum: { en: "G03-DA-U1-L01 — Descriptive and inferential statistics", ar: "G03-DA-U1-L01 — الإحصاء الوصفي والاستدلالي" },
       title: { en: "Describe the sample, then judge the claim", ar: "وصف العينة، وبعدين احكم على الادعاء" },
       subtitle: {
         en: "Descriptive statistics summarise what you measured; inference says how far it can travel.",
