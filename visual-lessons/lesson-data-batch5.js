@@ -21,7 +21,7 @@
       mark: "BB",
       domain: { en: "Data annotation", ar: "توسيم البيانات" },
       grade: { en: "Grade 3 · Data track", ar: "الصف التالت · مسار البيانات" },
-      curriculum: { en: "G03-U2-L01 — Data annotation basics", ar: "G03-U2-L01 — أساسيات توسيم البيانات" },
+      curriculum: { en: "G03-U2-L02 — Data annotation basics", ar: "G03-U2-L02 — أساسيات توسيم البيانات" },
       title: { en: "A box and a word make one example", ar: "مربع وكلمة بيعملوا مثال واحد" },
       subtitle: {
         en: "The box says where the thing is, the class says what it is, and the two together are one example the model learns from.",
@@ -68,7 +68,7 @@
       mark: "UI",
       domain: { en: "Data annotation", ar: "توسيم البيانات" },
       grade: { en: "Grade 3 · Data track", ar: "الصف التالت · مسار البيانات" },
-      curriculum: { en: "G03-U2-L02 — The labeling tool", ar: "G03-U2-L02 — أداة التوسيم" },
+      curriculum: { en: "G03-U2-L03 — The labeling tool", ar: "G03-U2-L03 — أداة التوسيم" },
       title: { en: "The tool decides the mistakes you get", ar: "الأداة هي اللي بتحدد الأخطاء اللي هتجيبها" },
       subtitle: {
         en: "A fixed class list and one export format remove two whole families of error before anyone starts annotating.",
@@ -115,7 +115,7 @@
       mark: "IoU",
       domain: { en: "Data annotation", ar: "توسيم البيانات" },
       grade: { en: "Grade 3 · Data track", ar: "الصف التالت · مسار البيانات" },
-      curriculum: { en: "G03-U2-L03 — Agreement between annotators", ar: "G03-U2-L03 — اتفاق المراجعين" },
+      curriculum: { en: "G03-U2-L04 — Agreement between annotators", ar: "G03-U2-L04 — اتفاق المراجعين" },
       title: { en: "Agreement is a number you can check", ar: "الاتفاق رقم تقدر تقيسه" },
       subtitle: {
         en: "IoU divides the shared area by the total area: 0.84 means the two boxes agree on most of the object, not all of it.",
@@ -162,7 +162,7 @@
       mark: "×",
       domain: { en: "Data annotation", ar: "توسيم البيانات" },
       grade: { en: "Grade 3 · Data track", ar: "الصف التالت · مسار البيانات" },
-      curriculum: { en: "G03-U2-L04 — Transformation and consistency", ar: "G03-U2-L04 — التحويل واتساق الوسوم" },
+      curriculum: { en: "G03-U2-L05 — Transformation and consistency", ar: "G03-U2-L05 — التحويل واتساق الوسوم" },
       title: { en: "Move the image, move the box", ar: "غيّر الصورة وغيّر المربع معاها" },
       subtitle: {
         en: "Resize halves both sides, so every coordinate halves with them. Skip that and the box lands somewhere else.",
@@ -210,7 +210,7 @@
       mark: "QA",
       domain: { en: "Data annotation", ar: "توسيم البيانات" },
       grade: { en: "Grade 3 · Data track", ar: "الصف التالت · مسار البيانات" },
-      curriculum: { en: "G03-U2-L05 — Annotation projects", ar: "G03-U2-L05 — مشروعات التوسيم" },
+      curriculum: { en: "G03-U2-L06 — Annotation projects", ar: "G03-U2-L06 — مشروعات التوسيم" },
       title: { en: "Define, annotate, review, deliver", ar: "حدد، وسّم، راجع، سلّم" },
       subtitle: {
         en: "A pilot of a hundred images settles the ambiguous cases before you pay for twelve hundred.",
