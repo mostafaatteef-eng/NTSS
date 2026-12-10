@@ -230,7 +230,7 @@ def panel(slide, x, y, w, h, title=None):
 
 
 def table(slide, x, y, w, rows, col_w, head_fill=TURQ_100, size=14,
-          centre_body=True, row_h=Inches(0.42), body_fill=None):
+          centre_body=True, row_h=Inches(0.42), body_fill=None, body_font=None):
     """A plain editable table: no theme banding, no grid, our own colours."""
     n_rows, n_cols = len(rows), len(rows[0])
     height = row_h * n_rows
@@ -267,6 +267,7 @@ def table(slide, x, y, w, rows, col_w, head_fill=TURQ_100, size=14,
             run.text = str(val)
             run.font.size = Pt(size)
             run.font.bold = (r == 0)
-            run.font.name = BODY if c == 0 or r == 0 else MONO
+            run.font.name = (body_font if (r > 0 and body_font) else
+                             (BODY if c == 0 or r == 0 else MONO))
             run.font.color.rgb = INK if r == 0 else INK_2
     return shp

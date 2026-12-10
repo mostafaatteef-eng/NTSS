@@ -469,7 +469,7 @@ FIGURES = {}
 # no measurement, so they are left out.
 SCALED = {"one_box", "two_boxes", "quality", "answer_share", "export_box",
           "halved", "answer_crop", "iou", "iou_overlap", "answer_iou",
-          "floor", "sample", "sample_bars"}
+          "floor", "sample", "sample_bars", "bars", "split", "dots", "markers"}
 
 
 def note(sl, px, py, pw, ph, lines, size=12):
@@ -906,6 +906,192 @@ def fig_answer_crop(sl, px, py, pw, ph):
 FIGURES["answer_crop"] = fig_answer_crop
 
 
+# ------------------------------------------------------- generic figures
+# These take their data from the lesson's own numbers, so a new lesson is a
+# SPECS entry plus a params dict, not a new drawing routine.
+KIND_COL = {"ok": (TEAL, TURQ_100), "caution": (CAUTION, CAUTION_100),
+            "ink": (INK_3, SURFACE_3)}
+
+
+def fig_steps(sl, px, py, pw, ph, steps=None, gate=None, note_text=None):
+    """A numbered vertical flow. One step can be marked as the gate."""
+    steps = steps or []
+    top = py + Inches(0.95)
+    row = Inches(0.86)
+    for i, (name, sub) in enumerate(steps):
+        y = top + row * i
+        is_gate = (gate is not None and i == gate)
+        fill = TEAL if is_gate else TURQ_100
+        ink = SURFACE if is_gate else TEAL_900
+        sh = rect(sl, px + Inches(0.4), y, Inches(0.42), Inches(0.42), fill=fill,
+                  line=TEAL, radius=0.2)
+        tf = sh.text_frame
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        pp = tf.paragraphs[0]
+        pp.alignment = PP_ALIGN.CENTER
+        r = pp.add_run()
+        r.text = str(i + 1)
+        r.font.size = Pt(12)
+        r.font.bold = True
+        r.font.name = MONO
+        r.font.color.rgb = ink
+        text(sl, px + Inches(1.0), y - Inches(0.02), Inches(3.4), Inches(0.28),
+             [name], size=14, color=INK, bold=True)
+        text(sl, px + Inches(1.0), y + Inches(0.24), Inches(3.9), Inches(0.3),
+             [sub], size=10, color=INK_3, spacing=1.15)
+        if is_gate:
+            chip(sl, px + Inches(4.35), y + Inches(0.06), Inches(0.75),
+                 Inches(0.3), "gate", size=9, fill=TEAL, line=TEAL,
+                 color=SURFACE)
+        if i < len(steps) - 1:
+            rect(sl, px + Inches(0.6), y + Inches(0.44), Inches(0.02),
+                 Inches(0.4), fill=LINE)
+    if note_text:
+        note(sl, px, py, pw, ph, [note_text])
+
+
+FIGURES["steps"] = fig_steps
+
+
+def fig_bars(sl, px, py, pw, ph, rows=None, vmax=1.0, unit="", note_text=None,
+             caption=None):
+    """Horizontal bars drawn from their values: bar length is value / vmax."""
+    rows = rows or []
+    x0 = px + Inches(2.15)
+    span = Inches(2.75)
+    top = py + (Inches(1.35) if caption else Inches(1.05))
+    gap = Inches(0.78)
+    if caption:
+        mono_label(sl, px + Inches(0.4), py + Inches(0.72), pw - Inches(0.8),
+                   caption, size=10)
+    for i, (label, value, kind) in enumerate(rows):
+        y = top + gap * i
+        col, fill = KIND_COL.get(kind, KIND_COL["ink"])
+        mono_label(sl, px + Inches(0.4), y + Inches(0.05), Inches(1.7), label,
+                   size=10, color=col)
+        rect(sl, x0, y, span, Inches(0.34), fill=SURFACE_3, line=LINE, line_w=0.75)
+        w = int(span * (float(value) / float(vmax)))
+        rect(sl, x0, y, max(w, Inches(0.02)), Inches(0.34), fill=col, line=col,
+             line_w=0.75)
+        text(sl, x0 + span + Inches(0.12), y - Inches(0.02), Inches(1.3),
+             Inches(0.3), ["%s%s" % (format(value, ",") if isinstance(value, int)
+                                     else ("%.2f" % value).rstrip("0").rstrip("."),
+                                     unit)],
+             size=11, color=INK, bold=True, font=MONO)
+    if note_text:
+        note(sl, px, py, pw, ph, [note_text])
+
+
+FIGURES["bars"] = fig_bars
+
+
+def fig_split(sl, px, py, pw, ph, parts=None, total=None, unit="", label=None,
+              note_text=None):
+    """One bar cut into its parts, each part as wide as its share of the total."""
+    parts = parts or []
+    total = total or sum(p[1] for p in parts)
+    span = Inches(4.2)
+    x0 = px + Inches(0.55)
+    y = py + Inches(1.45)
+    x = x0
+    for name, value, kind in parts:
+        col, _ = KIND_COL.get(kind, KIND_COL["ink"])
+        w = int(span * (float(value) / float(total)))
+        rect(sl, x, y, max(w, Inches(0.015)), Inches(0.62), fill=col, line=None)
+        x += w
+    rect(sl, x0, y, span, Inches(0.62), fill=None, line=LINE, line_w=1.0)
+    # a legend, not labels under the slices: a thin slice has no room for text
+    for i, (name, value, kind) in enumerate(parts):
+        col, _ = KIND_COL.get(kind, KIND_COL["ink"])
+        ly = y + Inches(0.85) + Inches(0.34) * i
+        rect(sl, x0, ly + Inches(0.05), Inches(0.17), Inches(0.17), fill=col,
+             line=None)
+        mono_label(sl, x0 + Inches(0.28), ly, Inches(1.9), name, size=9,
+                   color=col, bold=False)
+        mono_label(sl, x0 + Inches(2.1), ly, Inches(1.5),
+                   "%s%s" % (format(value, ","), unit), size=10, color=INK)
+    mono_label(sl, px + Inches(0.55), y - Inches(0.34), Inches(3.0),
+               (label or "total %s%s" % (format(total, ","), unit)), size=10)
+    if note_text:
+        note(sl, px, py, pw, ph, [note_text])
+
+
+FIGURES["split"] = fig_split
+
+
+def fig_dots(sl, px, py, pw, ph, inside=None, outside=None, in_avg=None,
+             out_avg=None, all_avg=None, note_text=None):
+    """Who the frame reached: dots inside the frame, and the ones it missed."""
+    inside = inside or []
+    outside = outside or []
+    d = Inches(0.13)
+    step = Inches(0.235)
+    fx, fy = px + Inches(0.55), py + Inches(1.15)
+    cols = 6
+    rows = (len(inside) + cols - 1) // cols
+    fw = step * cols + Inches(0.2)
+    fh = step * rows + Inches(0.2)
+    frame(sl, fx, fy, fw, fh, label="the frame")
+    for i in range(len(inside)):
+        cx = fx + Inches(0.1) + step * (i % cols)
+        cy = fy + Inches(0.1) + step * (i // cols)
+        rect(sl, cx, cy, d, d, fill=TEAL, line=None, shape=MSO_SHAPE.OVAL)
+    oy = fy + fh + Inches(0.35)
+    for i in range(len(outside)):
+        cx = fx + Inches(0.1) + step * (i % 5)
+        cy = oy + step * (i // 5)
+        rect(sl, cx, cy, d, d, fill=CAUTION, line=None, shape=MSO_SHAPE.OVAL)
+    mono_label(sl, fx + fw + Inches(0.2), fy + Inches(0.05), Inches(1.9),
+               "inside: %d" % len(inside), size=10, color=TEAL)
+    mono_label(sl, fx + fw + Inches(0.2), fy + Inches(0.29), Inches(1.9),
+               "average %s" % in_avg, size=10, color=TEAL, bold=False)
+    mono_label(sl, fx + fw + Inches(0.2), oy, Inches(1.9),
+               "outside: %d" % len(outside), size=10, color=CAUTION)
+    mono_label(sl, fx + fw + Inches(0.2), oy + Inches(0.24), Inches(1.9),
+               "average %s" % out_avg, size=10, color=CAUTION, bold=False)
+    mono_label(sl, px + Inches(0.55), oy + Inches(0.62), pw - Inches(1.0),
+               "all %d together: average %s" % (len(inside) + len(outside),
+                                                all_avg), size=10, color=INK)
+    if note_text:
+        note(sl, px, py, pw, ph, [note_text])
+
+
+FIGURES["dots"] = fig_dots
+
+
+def fig_markers(sl, px, py, pw, ph, values=None, mean=None, median=None,
+                vmax=None, note_text=None):
+    """Every value as a dot on one axis, with the mean and the median marked."""
+    values = values or []
+    vmax = vmax or max(values)
+    x0 = px + Inches(0.6)
+    span = Inches(4.1)
+    y = py + Inches(1.95)
+    rect(sl, x0, y + Inches(0.55), span, Inches(0.014), fill=INK_3)
+    mono_label(sl, x0, y + Inches(0.72), Inches(1.0), "0", size=9, bold=False)
+    mono_label(sl, x0 + span - Inches(0.6), y + Inches(0.72), Inches(0.6),
+               format(vmax, ","), size=9, bold=False)
+    for i, v in enumerate(values):
+        cx = x0 + int(span * (float(v) / float(vmax)))
+        rect(sl, cx - Inches(0.06), y - Inches(0.06), Inches(0.13), Inches(0.13),
+             fill=TEAL, line=None, shape=MSO_SHAPE.OVAL)
+    # the markers sit close together on a skewed axis, so their labels stack
+    for row, (val, name, col) in enumerate(((median, "median", TEAL),
+                                           (mean, "mean", CAUTION))):
+        if val is None:
+            continue
+        cx = x0 + int(span * (float(val) / float(vmax)))
+        rect(sl, cx, y - Inches(0.62), Inches(0.02), Inches(1.3), fill=col)
+        mono_label(sl, cx - Inches(0.4), y + Inches(0.92) + Inches(0.26) * row,
+                   Inches(1.9), "%s %s" % (name, val), size=9, color=col)
+    if note_text:
+        note(sl, px, py, pw, ph, [note_text])
+
+
+FIGURES["markers"] = fig_markers
+
+
 A_BOX = (58, 76, 150, 110)          # annotator A, in the lesson figure's units
 B_BOX = (66, 80, 150, 110)          # annotator B
 
@@ -1104,6 +1290,471 @@ def strip_tags(s):
     return "".join(out).strip()
 
 
+# ================================================================= new lessons
+def _cols(*xs):
+    return [int(Inches(x)) for x in xs]
+
+
+SPECS["ai-projects"] = dict(
+    objectives=[
+        ("Run the four steps in order",
+         "Define the classes, the output format and the acceptance rule; annotate; review a sample; then deliver."),
+        ("Size the review from the set",
+         "Work out the review sample and what its error rate says about the whole set."),
+        ("Keep the sample honest",
+         "Say why a sample that looks like the set is the only one that can be trusted."),
+    ],
+    s1=dict(
+        body=["A project is four steps and one gate. Define writes the classes, the "
+              "output format and the acceptance rule, annotate produces the boxes, "
+              "review measures a sample against that rule, and deliver waits for the "
+              "review to pass.",
+              "The gate is the whole point of the order. Without a written rule the "
+              "review has nothing to measure against, and without the gate a delivery "
+              "can pass a review that never happened."],
+        chips=["define", "annotate", "review"],
+        note="1,200 images, a 10% review sample of 120, and a delivery that waits for "
+             "the review.",
+        panel="four steps, one gate",
+        fig={"k": "steps", "args": {
+            "steps": [["Define", "classes, output format, acceptance rule"],
+                      ["Annotate", "1,200 images, drawn by that rule"],
+                      ["Review", "120 images measured against it"],
+                      ["Deliver", "only after the review passes"]],
+            "gate": 2,
+            "note_text": "The review is the gate: a tenth of the set, checked before "
+                         "anything ships."}},
+    ),
+    ex1=dict(
+        title="A hundred images before twelve hundred",
+        intro=["The pilot is not a smaller delivery. It is the run where the rule you "
+               "forgot to write shows up, while a hundred images still cost a "
+               "hundred images."],
+        rows=[["step", "size", "what it decides"],
+              ["pilot", "100 images", "classes and rule"],
+              ["review sample", "120 images", "whether the rule held"],
+              ["delivery", "1,200 images", "what the student sees"]],
+        cols=_cols(1.3, 1.7, 2.7),
+        foot="The pilot is 100 ÷ 1,200 = 8.3% of the set, and the review sample is "
+             "120 ÷ 1,200 = 10%.",
+        panel="the pilot inside the set",
+        fig={"k": "split", "args": {
+            "parts": [["pilot", 100, "caution"], ["the rest", 1100, "ink"]],
+            "total": 1200, "unit": " images", "label": "1,200 images",
+            "note_text": "A hundred images is where a wrong rule is still cheap to "
+                         "find."}},
+    ),
+    mistake=dict(
+        title="A review that only sees a tenth",
+        body=["Ten percent is a sample, not a check of everything. If that sample is "
+              "drawn from the easy images, the error rate it reports belongs to the "
+              "easy images and to nothing else.",
+              "The fix is not a bigger sample on its own. It is a sample drawn across "
+              "the whole set, plus a rule written before anyone draws a box."],
+        chips=[("easy images only", "caution"), ("written rule", "ok")],
+        side=["A sample", "you chose", "proves nothing."],
+        panel="what the gate actually looks at",
+        fig={"k": "split", "args": {
+            "parts": [["reviewed", 120, "ok"], ["never reviewed", 1080, "caution"]],
+            "total": 1200, "unit": " images", "label": "1,200 images, 10% reviewed",
+            "note_text": "The gate sees a tenth, so the sample has to look like the "
+                         "whole tenth."}},
+    ),
+    s2=dict(
+        body=["A sample that scores 4.5 while the whole set scores 3.8 was not drawn "
+              "from the whole set. Whatever is not online was never in the frame to be "
+              "drawn, and it answers differently.",
+              "Split the sample across the conditions in the data, then weight the "
+              "error rate by how much of each condition exists. Keep an evaluation set "
+              "out of training from the start, so the final number is a test and not a "
+              "memory."],
+        strip="the set's error = each condition's error × its share",
+        note="A sample you chose to look good is not a sample.",
+        panel="the sample and the set",
+        fig={"k": "bars", "args": {
+            "rows": [["the sample", 4.5, "ok"], ["the whole set", 3.8, "ink"]],
+            "vmax": 5, "unit": " / 5",
+            "note_text": "The gap between 4.5 and 3.8 is the size of the group the "
+                         "frame left out."}},
+    ),
+    ex2=dict(
+        title="From the pilot rate to the set",
+        intro=["Eight images fail the rule in the pilot of a hundred. The rate is the "
+               "part that travels; the count has to be worked out again for the set."],
+        rows=[["step", "working", "result"],
+              ["pilot", "100 images", "100"],
+              ["failures", "8 of 100", "8%"],
+              ["the set", "1,200 images", "1,200"],
+              ["expected", "1,200 × 8%", "96"]],
+        cols=_cols(1.2, 2.6, 1.9),
+        foot="8 ÷ 100 = 0.08, and 1,200 × 0.08 = 96. The pilot found 8 of the 96 while "
+             "they were still cheap to fix.",
+        note="Illustrative: the eight failures are the pilot's own, and the lesson "
+             "does not state a rate.",
+        panel="the pilot and the set",
+        fig={"k": "bars", "args": {
+            "rows": [["pilot", 8, "ok"], ["the set", 96, "caution"]],
+            "vmax": 100, "unit": "",
+            "note_text": "The same rate at twelve times the size: 8 in 100, about 96 "
+                         "in 1,200."}},
+    ),
+    q=dict(
+        text="The pilot of 100 images found 8 that fail the acceptance rule. The set is "
+             "1,200 images. Work out the failure rate and the number you expect in the "
+             "set.",
+        hint="The rate is failures ÷ images. The estimate is the rate × 1,200.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["failure rate", ""],
+                   ["images in the set", ""], ["expected failures", ""],
+                   ["expected clean images", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="96",
+        headline="images are expected to fail at the pilot's rate, and the pilot is why "
+                 "you know before delivery.",
+        body=["8 ÷ 100 = 0.08 and 1,200 × 0.08 = 96, so 1,104 images are expected to "
+              "pass and 96 ÷ 1,200 = 8% keeps the rate visible.",
+              "The estimate is only as good as the pilot's sample. If those hundred "
+              "images were the easiest hundred, 96 is the number of failures you will "
+              "not find."],
+        fig={"k": "split", "args": {
+            "parts": [["expected failures", 96, "caution"],
+                      ["expected clean", 1104, "ok"]],
+            "total": 1200, "unit": " images", "label": "1,200 images",
+            "note_text": "The pilot turns an unknown into 96, with 1,104 expected to "
+                         "pass."}},
+    ),
+    summary=[
+        ("Four steps, one gate.",
+         "Define, annotate, review, deliver. The delivery waits for the review, and the "
+         "review measures a rule written before it started."),
+        ("The rate travels, the count does not.",
+         "8% of the pilot is 96 of the set: the rate stays, and the count is worked out "
+         "again for the new size."),
+        ("A sample has to look like the set.",
+         "Draw it across the conditions in the data, and keep an evaluation set out of "
+         "training so the final number is a test."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["1,200 images and the 10% sample", "the lesson's own project figure"],
+              ["120 reviewed", "10% of 1,200"],
+              ["4.5 and 3.8 out of 5", "the lesson's sample and set scores"],
+              ["100 pilot images", "the lesson's own subtitle"],
+              ["8 failures and 96 expected", "illustrative, and said so on slide 7"]],
+        note="Sources: Google People + AI Guidebook — Data Collection and Evaluation.",
+    ),
+)
+
+
+SPECS["data-sourcing"] = dict(
+    objectives=[
+        ("Name the frame",
+         "Say which list the sample was actually drawn from, and who could not have "
+         "been in it."),
+        ("Measure what the frame missed",
+         "Work out the average of the whole set from the average inside and outside the "
+         "frame."),
+        ("Make a pipeline show its losses",
+         "Read rows in, rows rejected and rows out as proof that nothing was dropped "
+         "quietly."),
+    ],
+    s1=dict(
+        body=["The sampling frame is the list you can actually draw from. It is almost "
+              "never the whole population: the people without a phone, the orders that "
+              "never reached the database, the images the crawler never saw.",
+              "The gap between 4.5 and 3.8 is not noise. It is the size of the group the "
+              "frame left out, and more sampling inside the frame does not move it."],
+        chips=["the frame", "inside", "outside"],
+        note="Thirty dots sit inside the frame and answer 4.5 out of 5; the ten outside "
+             "answer lower, and the whole set averages 3.8.",
+        panel="who the frame reached",
+        fig={"k": "dots", "args": {
+            "inside": list(range(30)), "outside": list(range(10)),
+            "in_avg": "4.5", "out_avg": "1.7", "all_avg": "3.8",
+            "note_text": "Thirty answers of 4.5 and ten of 1.7 are the set's 3.8."}},
+    ),
+    ex1=dict(
+        title="The average of the whole set",
+        intro=["The lesson gives two of the three averages. The third one, the average "
+               "outside the frame, is what the gap is made of."],
+        rows=[["group", "count", "average", "total"],
+              ["inside the frame", "30", "4.5", "135"],
+              ["outside the frame", "10", "1.7", "17"],
+              ["all forty", "40", "3.8", "152"]],
+        cols=_cols(1.6, 0.9, 1.4, 1.8),
+        foot="30 × 4.5 = 135 and 10 × 1.7 = 17, so 135 + 17 = 152 and 152 ÷ 40 = 3.8. "
+             "The ten outside pull the set 0.7 below the thirty inside.",
+        note="The 1.7 outside is worked out from the other two rows, not measured on "
+             "its own.",
+        panel="the three averages",
+        fig={"k": "bars", "args": {
+            "rows": [["inside the frame", 4.5, "ok"],
+                     ["outside the frame", 1.7, "caution"],
+                     ["all forty", 3.8, "ink"]],
+            "vmax": 5, "unit": " / 5",
+            "note_text": "The set sits between the two groups, nearer the thirty it is "
+                         "mostly made of."}},
+    ),
+    mistake=dict(
+        title="A bigger sample from the wrong frame",
+        body=["Sampling more from inside the frame tightens the estimate of the inside "
+              "average and leaves the gap exactly where it was. The ten outside are not "
+              "rare, they are missing.",
+              "Ask who could not have been in the sample. If the answer is a group with "
+              "a different average, the estimate is wrong in a direction you can name."],
+        chips=[("more of the same", "caution"), ("a wider frame", "ok")],
+        side=["A frame", "is a", "decision."],
+        panel="the thirty and the ten",
+        fig={"k": "split", "args": {
+            "parts": [["inside", 30, "ok"], ["outside", 10, "caution"]],
+            "total": 40, "unit": " answers", "label": "40 answers in the set",
+            "note_text": "Three quarters of the set is inside the frame, and the set's "
+                         "average follows the ten it missed."}},
+    ),
+    s2=dict(
+        body=["Every stage logs what it lost. Rows in, rows out and rows rejected are "
+              "the three numbers that let a pipeline prove it did not quietly drop "
+              "data.",
+              "A stage that rejects 158 rows out of 10,000 is fine if it says so, and a "
+              "problem if it does not. Record the source and the collection date with "
+              "every table, because a dataset without a date cannot be audited."],
+        strip="rows in = rows out + rows rejected",
+        note="A pipeline that hides its rejects hides its bias.",
+        panel="ten thousand rows, one stage",
+        fig={"k": "split", "args": {
+            "parts": [["rows out", 9842, "ok"], ["rejected", 158, "caution"]],
+            "total": 10000, "unit": " rows", "label": "10,000 rows in",
+            "note_text": "9,842 rows out and 158 rejected: the two numbers add back to "
+                         "the input."}},
+    ),
+    ex2=dict(
+        title="The three numbers a stage owes you",
+        intro=["The reject rate is the number to watch. It is small enough to look like "
+               "nothing and big enough to change an average."],
+        rows=[["number", "value", "what it proves"],
+              ["rows in", "10,000", "what the stage was given"],
+              ["rows rejected", "158", "what the rule refused"],
+              ["rows out", "9,842", "what the next stage got"],
+              ["reject rate", "1.58%", "158 ÷ 10,000"]],
+        cols=_cols(1.5, 1.5, 2.7),
+        foot="158 ÷ 10,000 = 0.0158, so 1.58% never reached the table, and "
+             "10,000 − 158 = 9,842 did.",
+        panel="the stage, drawn from its rows",
+        fig={"k": "bars", "args": {
+            "rows": [["rows out", 9842, "ok"], ["rejected", 158, "caution"]],
+            "vmax": 10000, "unit": "",
+            "note_text": "On one axis the rejects are a sliver, and they are still 158 "
+                         "rows."}},
+    ),
+    q=dict(
+        text="A second pipeline takes 8,400 rows and rejects 126 of them. Work out the "
+             "reject rate, then the rows that reach the table.",
+        hint="Reject rate = rejected ÷ rows in. Rows out = rows in − rejected.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["rows in", "8,400"],
+                   ["rows rejected", "126"], ["reject rate", ""], ["rows out", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="1.5%",
+        headline="is the share this stage rejected: 126 of 8,400, leaving 8,274 rows for "
+                 "the next stage.",
+        body=["126 ÷ 8,400 = 0.015, so 1.5% never reached the table, and "
+              "8,400 − 126 = 8,274 did. The rate is what you compare between stages, "
+              "and the count is what you chase.",
+              "A stage that reports its 1.5% and a stage that reports nothing are not "
+              "the same stage, even when both lose the same 126 rows."],
+        fig={"k": "split", "args": {
+            "parts": [["rows out", 8274, "ok"], ["rejected", 126, "caution"]],
+            "total": 8400, "unit": " rows", "label": "8,400 rows in",
+            "note_text": "126 rows rejected and 8,274 kept: 1.5% of the input."}},
+    ),
+    summary=[
+        ("The frame is the list you can draw from.",
+         "It is almost never the whole population, and whoever it misses never enters "
+         "the estimate."),
+        ("The gap is the missing group.",
+         "Thirty answers of 4.5 and ten of 1.7 make a set average of 3.8, and more "
+         "sampling inside the frame does not close it."),
+        ("A pipeline owes you three numbers.",
+         "Rows in, rows rejected, rows out. If they do not add up, something was dropped "
+         "quietly."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["30, 10, 4.5 and 3.8", "the lesson's own frame figure"],
+              ["1.7 outside the frame", "worked out from the other two rows"],
+              ["10,000, 158 and 9,842", "the lesson's own pipeline numbers"],
+              ["1.58%", "158 ÷ 10,000"],
+              ["8,400 and 126", "the question's own pipeline"]],
+        note="Sources: Pew Research Center — Methods; PostgreSQL Documentation — "
+             "Constraints.",
+    ),
+)
+
+
+SPECS["stats-intro"] = dict(
+    objectives=[
+        ("Pick the summary that fits the shape",
+         "Use the mean for a symmetric shape and the median when a tail pulls the mean "
+         "away."),
+        ("Work out both from the same rows",
+         "Compute the mean and the median from six values and see the gap the tail "
+         "makes."),
+        ("Say what the standard error is",
+         "Read 10 ÷ √n as the size of the variation between samples, and say what "
+         "happens when n quadruples."),
+    ],
+    s1=dict(
+        body=["The mean and the median answer the same question, where the middle is, "
+              "and they disagree as soon as the shape is not symmetric. A long tail "
+              "pulls the mean toward itself and leaves the median near the bulk of the "
+              "rows.",
+              "So a summary number is a claim about the shape. Report the median and the "
+              "quartiles for income, house prices and waiting times, and report the mean "
+              "when the shape supports it."],
+        chips=["mean", "median", "the shape"],
+        strip="the mean follows the tail, the median stays with the rows",
+        note="Six values, one of them far out: the mean lands at 18.33 and the median at "
+             "10.5.",
+        panel="six values on one axis",
+        fig={"k": "markers", "args": {
+            "values": [8, 9, 10, 11, 12, 60], "mean": 18.33, "median": 10.5,
+            "vmax": 60,
+            "note_text": "The value at 60 pulls the mean to 18.33 while the median stays "
+                         "at 10.5."}},
+    ),
+    ex1=dict(
+        title="Two summaries of the same six rows",
+        intro=["The six values are 8, 9, 10, 11, 12 and 60. One of them is more than "
+               "twelve times the smallest, and that is enough to move the mean."],
+        rows=[["step", "working", "result"],
+              ["sum", "8 + 9 + 10 + 11 + 12 + 60", "110"],
+              ["count", "six values", "6"],
+              ["mean", "110 ÷ 6", "18.33"],
+              ["median", "(10 + 11) ÷ 2", "10.5"],
+              ["gap", "18.33 − 10.5", "7.83"]],
+        cols=_cols(1.2, 2.7, 1.8),
+        foot="The mean sits 7.83 above the median, and not one value changed: only the "
+             "shape did.",
+        note="Illustrative: the six values are a small example of a skewed shape, and "
+             "the arithmetic on them is exact.",
+        panel="the six values and the two summaries",
+        fig={"k": "markers", "args": {
+            "values": [8, 9, 10, 11, 12, 60], "mean": 18.33, "median": 10.5,
+            "vmax": 60,
+            "note_text": "Five values between 8 and 12, one at 60, and the mean lands in "
+                         "the empty space between them."}},
+    ),
+    mistake=dict(
+        title="Reporting the mean and calling it typical",
+        body=["With a tail, the mean is a number no row is near. Reporting it alone "
+              "describes the tail rather than the data, and a decision made on it lands "
+              "on the wrong person.",
+              "Report the median with the quartiles, and report the mean only next to "
+              "the shape that makes it meaningful."],
+        chips=[("mean alone", "caution"), ("median + quartiles", "ok")],
+        side=["A number", "nobody", "is near."],
+        panel="the mean and the median",
+        fig={"k": "bars", "args": {
+            "rows": [["median", 10.5, "ok"], ["mean", 18.33, "caution"]],
+            "vmax": 20, "unit": "",
+            "note_text": "The mean is 7.83 above the median, in a set whose values stop "
+                         "at 12 before the one at 60."}},
+    ),
+    s2=dict(
+        body=["Inference asks how often a result this far from the expectation would "
+              "appear by chance. A sample statistic moves from sample to sample, and the "
+              "standard error is the size of that movement.",
+              "It shrinks with the square root of n, so the error halves when the sample "
+              "quadruples. Inference never proves the claim; it reports how surprising "
+              "the data would be if the claim were true."],
+        chips=["sample", "standard error", "the claim"],
+        strip="standard error = s ÷ √n",
+        note="Quadruple the sample and the error halves, not quarters.",
+        panel="the error at two sample sizes",
+        fig={"k": "bars", "args": {
+            "rows": [["n = 100", 1.0, "ink"], ["n = 400", 0.5, "ok"]],
+            "vmax": 1.2, "unit": "",
+            "note_text": "With s = 10 the error is 10 ÷ 10 = 1.0 at 100 rows and "
+                         "10 ÷ 20 = 0.5 at 400."}},
+    ),
+    ex2=dict(
+        title="The error, worked out at three sizes",
+        intro=["The spread s stays at 10 and only n changes. The square root is the part "
+               "that decides how fast the error falls."],
+        rows=[["n", "√n", "10 ÷ √n"],
+              ["100", "10", "1.00"],
+              ["400", "20", "0.50"],
+              ["1,600", "40", "0.25"]],
+        cols=_cols(1.9, 1.9, 1.9),
+        foot="Each row quadruples n and halves the error. To halve it again you need "
+             "6,400 rows, not 3,200.",
+        note="Illustrative: s = 10 is a fixed spread chosen to keep the arithmetic "
+             "visible.",
+        panel="the error at three sample sizes",
+        fig={"k": "bars", "args": {
+            "rows": [["n = 100", 1.0, "ink"], ["n = 400", 0.5, "ok"],
+                     ["n = 1,600", 0.25, "ok"]],
+            "vmax": 1.2, "unit": "",
+            "note_text": "Each step quadruples the rows and halves the bar."}},
+    ),
+    q=dict(
+        text="The spread is s = 10. Work out the standard error at n = 900, then say "
+             "what happens to it when the sample grows to 3,600.",
+        hint="Standard error = 10 ÷ √n. √900 = 30 and √3,600 = 60.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["√900", ""],
+                   ["standard error at 900", ""], ["√3,600", ""],
+                   ["standard error at 3,600", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="0.33",
+        headline="is the standard error at 900 rows, and quadrupling the sample halves "
+                 "it to 0.17.",
+        body=["10 ÷ 30 = 0.33 and 10 ÷ 60 = 0.17, so the error halves when the sample "
+              "quadruples. The 0.33 is the movement to expect between two samples of "
+              "900 rows.",
+              "Smaller is not the same as small. Whether 0.33 is small enough depends on "
+              "the claim, and that judgement is not in the arithmetic."],
+        fig={"k": "bars", "args": {
+            "rows": [["n = 900", 0.33, "ink"], ["n = 3,600", 0.17, "ok"]],
+            "vmax": 0.4, "unit": "",
+            "note_text": "Quadruple the rows and the error halves: 0.33 to 0.17."}},
+    ),
+    summary=[
+        ("The shape picks the summary.",
+         "The mean follows a tail and the median stays with the rows, so report the "
+         "median and the quartiles when the shape is skewed."),
+        ("Both are arithmetic on the same rows.",
+         "Six values give a mean of 18.33 and a median of 10.5, and the gap is the tail, "
+         "not an error."),
+        ("The standard error is 10 ÷ √n.",
+         "Quadruple the sample and the error halves. Inference reports how surprising the "
+         "data is, not that the claim is true."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["8, 9, 10, 11, 12, 60", "a six-value example of a skewed shape"],
+              ["18.33 and 10.5", "the mean and the median of those six values"],
+              ["10 ÷ √n", "the standard error of the mean"],
+              ["1.00, 0.50, 0.25", "the error at 100, 400 and 1,600 rows with s = 10"],
+              ["0.33 and 0.17", "the question's own sample sizes"]],
+        note="Sources: OpenStax Introductory Statistics 2e, ch. 2 (Descriptive "
+             "statistics); NIST/SEMATECH e-Handbook of Statistical Methods, §1.1.",
+    ),
+)
+
+
 def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
@@ -1126,12 +1777,22 @@ def build(lesson, spec, out):
         text(slide, M, Inches(0.78), Inches(11.6), Inches(1.0), [title], size=size,
              color=INK, bold=True, spacing=1.02)
 
+    def draw_fig(slide, fig, px, py, pw, ph):
+        if isinstance(fig, dict):
+            FIGURES[fig["k"]](slide, px, py, pw, ph, **fig.get("args", {}))
+        else:
+            FIGURES[fig](slide, px, py, pw, ph)
+
+    def fig_key(fig):
+        return fig["k"] if isinstance(fig, dict) else fig
+
     def panel_box(slide, title, fig_name, box=PANEL):
         px, py, pw, ph = box
-        if fig_name in SCALED and "drawn to scale" not in title:
+        key = fig_key(fig_name)
+        if key in SCALED and "drawn to scale" not in title:
             title = (title + "  \u00b7  drawn to scale") if title else "drawn to scale"
         panel(slide, px, py, pw, ph, title)
-        FIGURES[fig_name](slide, px, py, pw, ph)
+        draw_fig(slide, fig_name, px, py, pw, ph)
 
     def para(slide, y, lines, size=17, h=Inches(2.3), color=INK_2, spacing=1.34):
         size = fit_size(lines, h / 914400.0, top=size)
@@ -1339,8 +2000,8 @@ def build(lesson, spec, out):
     text(sl, Inches(0.95), Inches(3.35), Inches(5.6), Inches(2.4), an['body'],
          size=17, color=INK_2, spacing=1.4, after=8)
     panel(sl, Inches(6.9), Inches(1.0), Inches(5.6), Inches(4.9),
-          "drawn to scale" if an['fig'] in SCALED else None)
-    FIGURES[an['fig']](sl, Inches(6.9), Inches(1.0), Inches(5.6), Inches(4.9))
+          "drawn to scale" if fig_key(an['fig']) in SCALED else None)
+    draw_fig(sl, an['fig'], Inches(6.9), Inches(1.0), Inches(5.6), Inches(4.9))
     chrome(sl, 9)
 
     # ---- 10. summary ------------------------------------------------------
@@ -1365,7 +2026,8 @@ def build(lesson, spec, out):
     rows = src['rows']
     rh = Inches(0.36) if len(rows) > 6 else Inches(0.42)
     table(sl, M, Inches(2.15), Inches(11.4), rows,
-          [Inches(4.6), Inches(6.8)], size=13, centre_body=False, row_h=rh)
+          [Inches(4.6), Inches(6.8)], size=13, centre_body=False, row_h=rh,
+          body_font=BODY)
     text(sl, M, Inches(2.15) + rh * len(rows) + Inches(0.35), Inches(11.4),
          Inches(0.6), [src['note']], size=12, color=INK_3, spacing=1.3)
     text(sl, M, Inches(6.35), Inches(11.4), Inches(0.4),
