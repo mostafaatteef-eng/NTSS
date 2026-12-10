@@ -76,20 +76,19 @@
     /* Two canvases without redrawing the diagram twice: on a phone the same
        geometry is drawn inside a scaled group, so every label grows with the
        frame instead of shrinking to 5px at a 262px host. */
-    const COMPACT_K = 1.6;
     let ro = null;
     function draw() {
       const compact = host.clientWidth > 0 && host.clientWidth < 380;
-      /* the wide frame is capped at 360px tall by the stylesheet, which shrank a
-         13-unit label to 10.2px: the wide type is set 1.35x so it clears 11px */
-      const fs = (n) => (compact ? n : n * 1.35);
-      const k = compact ? COMPACT_K : 1;
-      const svg = S.svg({ viewBox: `0 0 ${W / k} ${H / k}`, label: "vectors in the plane" });
+      /* The phone gets a smaller frame and a smaller unit, not a zoom: scaling
+         the wide frame up cropped the vectors and their labels. Type is set
+         1.25x on the phone and 1.35x on the wide frame, which the stylesheet
+         caps at 360px tall (a 13-unit label came out at 10.2px there). */
+      const W = compact ? 350 : 560, H = compact ? 300 : 460;
+      const ox = W / 2, oy = H / 2, unit = compact ? 22 : 34;
+      const fs = (n) => n * (compact ? 1.25 : 1.35);
+      const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "vectors in the plane" });
       svg.classList.add("vl-figure");
-      /* scale about the drawing's centre, not the origin: scaling about (0,0)
-         pushed the origin off the frame and the phone saw only the grid */
-      const tx = (W / 2) * (1 / k - k), ty = (H / 2) * (1 / k - k);
-      const layer = S.el("g", k === 1 ? {} : { transform: `translate(${tx} ${ty}) scale(${k})` });
+      const layer = S.el("g", {});
       /* children go into the layer, which carries the compact scale */
       svg.appendChild(layer);
       layer.appendChild(S.defs({ ink: "var(--c-ink-3)", teal: "var(--c-teal)", blue: "var(--v-2)", gold: "var(--c-gold-600)", violet: "var(--v-4)" }));
