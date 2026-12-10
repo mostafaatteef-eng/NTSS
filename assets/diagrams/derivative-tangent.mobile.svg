@@ -7,9 +7,9 @@
 <circle cx="178" cy="199.5" r="6" fill="#D9B800" stroke="#FFFFFF" stroke-width="2"/>
 <line x1="178" y1="199.5" x2="214" y2="199.5" stroke="#5B7572" stroke-width="1.4" stroke-dasharray="4 3"/>
 <line x1="214" y1="199.5" x2="214" y2="172.5" stroke="#5B7572" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="220" y="203.5" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">run 1</text>
-<text x="220" y="168.5" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">rise 1.5</text>
+<text x="190.6" y="223.5" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المسافة 1</text>
+<text x="169" y="164.5" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الارتفاع 1.5</text>
 <text x="170" y="187.5" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">x = 3</text>
 <text x="34" y="34" direction="ltr" font-size="13" font-weight="700" fill="#116B65" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">f(x) = x² / 4</text>
-<text x="34" y="280" direction="ltr" font-size="13" font-weight="800" fill="#D9B800" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">slope f'(3) = 1.5</text>
+<text x="150" y="280" font-size="13" font-weight="800" fill="#D9B800" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الميل f'(3) = 1.5</text>
 </svg>

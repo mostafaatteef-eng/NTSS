@@ -93,8 +93,8 @@
       "viewBox": "0 0 640 400",
       "notes": [
         {
-          "ar": "x + 1 بنى كائنًا جديدًا؛ الاسم اتحرك عليه ومش بيتعدّل في مكانه.",
-          "en": "x + 1 built a new object; the name moved to it, nothing was edited in place."
+          "ar": "بعد ⁦x = x + 1⁩ الاسم اتحرك لكائن جديد، ومش بيتعدّل في مكانه.",
+          "en": "After x = x + 1 the name moved to a new object; nothing was edited in place."
         }
       ]
     },

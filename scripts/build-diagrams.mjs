@@ -50,8 +50,10 @@ const fig = (id, title, titleEn, domain, body, w = 640, h = 400) => { figures.pu
 fig("computer-systems", "مراحل تشغيل الحاسب", "How a computer runs a task", "fundamentals", defs(["t", "k"]) + `
 ${box(30, 150, 130, 70, "إدخال", "Input", { fill: C.cream })}
 ${box(235, 140, 170, 90, "معالجة", "Processing", { fill: C.tur100 })}
-${box(450, 45, 160, 70, "تخزين", "Storage", { fill: C.white })}
-${box(450, 235, 160, 70, "إخراج", "Output", { fill: C.cream })}
+${box(450, 40, 160, 80, "تخزين", "Storage", { fill: C.white })}
+${BI(530, 106, "قراءة / كتابة", "read / write", { s: 10, c: C.ink3 })}
+${box(450, 230, 160, 80, "إخراج", "Output", { fill: C.cream })}
+${BI(530, 296, "نتيجة", "result", { s: 10, c: C.ink3 })}
 ${R(250, 258, 140, 40, { fill: C.white, stroke: C.ink3, dash: "5 4", rx: 8 })}
 ${T(320, 283, "CPU + RAM", { a: "middle", c: C.ink3, mono: true, s: 11 })}
 ${LINE(320, 230, 320, 258, { stroke: C.ink3, sw: 1.4, dash: "4 4" })}
@@ -59,9 +61,7 @@ ${ARROW(160, 185, 233, 185, { id: "t" })}
 ${ARROW(405, 160, 446, 95, { id: "t", bow: .06 })}
 ${ARROW(405, 210, 446, 258, { id: "t", bow: -.06 })}
 ${ARROW(450, 120, 412, 158, { id: "k", bow: .1 })}
-${BI(430, 138, "قراءة", "read", { s: 10, c: C.ink3, a: "start" })}
-${BI(430, 165, "كتابة", "write", { s: 10, c: C.ink3, a: "start" })}
-${BI(430, 205, "نتيجة", "result", { s: 10, c: C.ink3, a: "start" })}
+
 ${NOTE("البيانات بتمشي في اتجاه واحد: إدخال ← معالجة ← تخزين ← إخراج.", "Data moves one way: input → processing → storage → output.")}
 ${NOTE("الرام مساحة شغل بتفضى لما الكهربا تقطع، والتخزين بيفضل.", "RAM is a workspace that clears on power off; storage keeps what must survive.")}
 `);
@@ -84,10 +84,10 @@ ${LINE(60, 330, 60, 60, { stroke: C.line })}
 ${CIRC(px(x0), py(y0), 6, { fill: C.gold600, stroke: C.white, sw: 2 })}
 ${LINE(px(x0), py(y0), px(x0 + 1), py(y0), { stroke: C.ink3, sw: 1.4, dash: "4 3" })}
 ${LINE(px(x0 + 1), py(y0), px(x0 + 1), py(y0 + m), { stroke: C.ink3, sw: 1.4, dash: "4 3" })}
-${T(px(x0 + 1) + 6, py(y0) + 4, "run 1", { s: 10, c: C.ink3, mono: true })}
-${T(px(x0 + 1) + 6, py(y0 + m / 2) + 4, "rise 1.5", { s: 10, c: C.ink3, mono: true })}
+${T(px(x0 + 0.35), py(y0) + 21, "المسافة 1", { a: "middle", s: 10.5, c: C.ink3 })}
+${T(px(x0 + 1) - 45, py(y0 + m) - 8, "الارتفاع 1.5", { a: "middle", s: 10.5, c: C.ink3 })}
 ${T(px(x0) - 8, py(y0) - 12, "x = 3", { s: 11, c: C.ink, a: "end", mono: true })}
-${T(px(x0) + 12, py(y0) + 20, "slope f'(3) = 1.5", { s: 11.5, c: C.gold600, w: 800, mono: true })}
+${T(320, 366, "الميل f'(3) = 1.5", { a: "middle", s: 11.5, c: C.gold600, w: 800 })}
 ${T(70, 78, "f(x) = x² / 4", { s: 12, c: C.teal, mono: true })}
 ${NOTE("المماس بيلمس المنحنى عند نقطة واحدة، وميله هو المشتقة عند النقطة دي.", "The tangent touches the curve at one point, and its slope is the derivative there.")}
 `);
@@ -137,10 +137,9 @@ fig("variables-memory", "المتغيرات والذاكرة", "Variables and me
 ${BI(140, 60, "أسماء", "names", { s: 12, c: C.ink3 })}
 ${BI(460, 60, "كائنات", "objects", { s: 12, c: C.ink3 })}
 ${["x", "y"].map((n, i) => R(70, 90 + i * 90, 140, 52, { fill: C.white, stroke: C.tur, sw: 2 }) + T(140, 123 + i * 90, n, { a: "middle", s: 18, mono: true, w: 800 })).join("")}
-${[["5", 0, C.tur100], ["6", 1, C.gold]].map(([v, i, fill]) => R(380, 90 + i * 90, 170, 52, { fill, stroke: i ? C.gold600 : C.tur, sw: 2 }) + T(465, 123 + i * 90, v, { a: "middle", s: 22, mono: true, w: 900 })).join("")}
+${[["6", 0, C.gold], ["5", 1, C.tur100]].map(([v, i, fill]) => R(380, 90 + i * 90, 170, 52, { fill, stroke: fill === C.gold ? C.gold600 : C.tur, sw: 2 }) + T(465, 123 + i * 90, v, { a: "middle", s: 22, mono: true, w: 900 })).join("")}
 ${ARROW(214, 116, 376, 116, { id: "t" })}${ARROW(214, 206, 376, 206, { id: "t" })}
-${ARROW(214, 116, 376, 200, { id: "t", bow: .05 })}
-${NOTE("x + 1 بنى كائنًا جديدًا؛ الاسم اتحرك عليه ومش بيتعدّل في مكانه.", "x + 1 built a new object; the name moved to it, nothing was edited in place.")}
+${NOTE("بعد \u2066x = x + 1\u2069 الاسم اتحرك لكائن جديد، ومش بيتعدّل في مكانه.", "After x = x + 1 the name moved to a new object; nothing was edited in place.")}
 `);
 
 /* ---------------- 6. functions ---------------- */
@@ -200,7 +199,8 @@ ${R(40, 60, 200, 150, { fill: C.white, stroke: C.teal, sw: 2 })}
 ${T(60, 88, "class Student", { s: 12, mono: true, w: 800, c: C.teal })}
 ${LINE(40, 100, 240, 100, { stroke: C.line })}
 ${T(60, 124, "name", { s: 11, mono: true })}${T(60, 146, "grade", { s: 11, mono: true })}${T(60, 176, "promote()", { s: 11, mono: true, c: C.ink3 })}
-${BI(140, 240, "قالب", "blueprint", { s: 11, c: C.ink3 })}
+${R(166, 66, 66, 20, { rx: 10, fill: C.gold, stroke: C.gold600, sw: 1 })}
+${BI(199, 81, "قالب", "blueprint", { s: 10, c: C.ink }) }
 ${R(320, 50, 170, 100, { fill: C.tur100, stroke: C.tur })}
 ${T(340, 78, "mona = Student()", { s: 10.5, mono: true })}
 ${T(340, 104, "name: Mona", { s: 11, mono: true })}
@@ -244,10 +244,11 @@ ${T(330, 78, "x² + 1 = 0", { a: "middle", s: 15, mono: true, w: 800 })}
 ${BI(330, 108, "مفيش حل حقيقي", "no real solution", { s: 11, c: C.crit })}
 ${R(450, 40, 160, 100, { fill: C.white, stroke: C.line })}
 ${T(530, 78, "f'(x)", { a: "middle", s: 15, mono: true, w: 800 })}
-${BI(530, 108, "معدل التغيّر", "rate of change", { s: 11, c: C.ink3 })}
+${BI(530, 108, "معدل التغير", "rate of change", { s: 11, c: C.ink3 })}
 <path d="M60,330 C160,330 200,190 320,190 C440,190 480,250 580,250" fill="none" stroke="${C.tur}" stroke-width="3"/>
 ${LINE(60, 340, 600, 340, { stroke: C.line })}${LINE(60, 340, 60, 160, { stroke: C.line })}
 ${CIRC(320, 190, 6, { fill: C.gold600, stroke: C.white, sw: 2 })}
+${T(320, 172, "القمة: الميل = 0", { a: "middle", s: 11, c: C.gold600, w: 800 })}
 ${NOTE("الرسم بيوضّح العلاقة، لكن الحساب هو اللي بيحدد القيمة بالظبط.", "The drawing shows the relation; the calculation fixes the exact value.")}
 `);
 
@@ -347,6 +348,10 @@ ${T(426, 72, "CLASSES", { s: 11, mono: true, w: 900, c: C.white })}
 ${T(426, 106, "class_id   PK", { s: 10.5, mono: true })}${T(426, 130, "teacher", { s: 10.5, mono: true })}
 ${ARROW(234, 154, 406, 106, { id: "t", bow: .1 })}
 ${R(240, 190, 56, 24, { rx: 12, fill: C.gold })}${T(268, 207, "1 : N", { a: "middle", s: 10, mono: true, w: 900 })}
+${R(240, 236, 220, 72, { rx: 10, fill: C.white, stroke: C.crit, dash: "6 4" })}
+${BI(350, 260, "سطر يتيم", "orphan row", { s: 10.5, w: 800, c: C.crit })}
+${T(350, 281, "student_id 7 · class_id 99", { a: "middle", s: 10.5, mono: true })}
+${BI(350, 300, "مفيش فصل رقم 99", "no class 99", { s: 10.5, c: C.crit })}
 ${NOTE("المفتاح الخارجي هو اللي بيخلّي العلاقة موجودة فعلًا.", "The foreign key is what makes the relationship real.")}
 ${NOTE("من غير مفتاح خارجي، السطر في STUDENTS مش عارف هو تابع لأي فصل.", "Without the foreign key a student row cannot say which class it belongs to.")}
 `);
@@ -592,7 +597,7 @@ ${NOTE("الخط بيوصف الاتجاه، ومش دليل إن x هو الس�
 ${R(52, 56, 194, 156, { rx: 10, fill: C.tur100, stroke: C.tur, dash: "6 5" })}
 ${dots.map((d) => CIRC(d.x, d.y, 7, { fill: d.framed ? C.tur : C.gold, stroke: d.framed ? C.teal : C.gold600, sw: 1.5 })).join("")}
 ${BI(150, 226, "إطار المعاينة", "sampling frame", { s: 9.5, c: C.teal })}
-${BI(278, 240, "اللي مش أونلاين", "offline group", { s: 9.5, c: C.gold600 })}
+${BI(278, 240, "اللي مش أونلاين", "offline group", { s: 9.5, c: C.ink3 })}
 ${R(330, 70, barW, 34, { rx: 8, fill: C.white, stroke: C.line })}
 ${R(330, 70, barW * (mFrame / 5), 34, { rx: 8, fill: C.tur, stroke: C.tur })}
 ${BI(440, 62, "العينة: " + mFrame.toFixed(1) + " من 5", "sample: " + mFrame.toFixed(1) + " / 5", { s: 11 })}
@@ -728,24 +733,24 @@ ${[8, 4, 2, 1].map((w, i) => R(20 + i * 68, 122, 60, 46, { fill: C.tur100, strok
 ${["0", "1", "0", "0"].map((b, i) => T(50 + i * 68, 110, b, { a: "middle", s: 16, w: 900, mono: true, c: b === "1" ? C.teal : C.ink3 })).join("")}
 ${BI(150, 200, "كل خانة وزنها ضعف اللي جنبها", "Each place is worth double the one beside it", { s: 13, c: C.ink3 })}
 ` },
-  "computer-systems": { h: 380, body: (() => {
+  "computer-systems": { h: 396, body: (() => {
     const st = (y, ar, en, fill) => R(20, y, 160, 50, { fill, stroke: C.tur, sw: 1.8 }) + BI(100, y + 31, ar, en, { s: 13 });
     return defs(["t"]) + `
 ${st(14, "إدخال", "Input", C.cream)}
 ${st(88, "معالجة", "Processing", C.tur100)}
 ${R(40, 160, 120, 42, { fill: C.white, stroke: C.ink3, dash: "5 4" })}
 ${T(100, 187, "CPU + RAM", { a: "middle", c: C.ink3, mono: true, s: 13 })}
-${st(236, "تخزين", "Storage", C.white)}
-${st(310, "إخراج", "Output", C.cream)}
+${R(20, 234, 160, 68, { fill: C.white, stroke: C.tur, sw: 1.8 })}
+${BI(100, 262, "تخزين", "Storage", { s: 13 })}
+${BI(100, 288, "قراءة / كتابة", "read / write", { s: 13, c: C.ink3 })}
+${R(20, 322, 160, 68, { fill: C.cream, stroke: C.tur, sw: 1.8 })}
+${BI(100, 350, "إخراج", "Output", { s: 13 })}
+${BI(100, 376, "نتيجة", "result", { s: 13, c: C.ink3 })}
 ${ARROW(100, 64, 100, 86, { id: "t" })}
 ${ARROW(100, 138, 100, 158, { id: "t" })}
-${ARROW(80, 204, 80, 232, { id: "t" })}
-${ARROW(120, 232, 120, 204, { id: "t" })}
-${LINE(126, 218, 172, 218, { stroke: C.ink3, sw: 1.2 })}
-${BI(234, 222, "قراءة / كتابة", "read / write", { s: 13, c: C.ink3 })}
-${ARROW(100, 286, 100, 306, { id: "t" })}
-${LINE(106, 296, 172, 296, { stroke: C.ink3, sw: 1.2 })}
-${BI(234, 300, "نتيجة", "result", { s: 13, c: C.ink3 })}
+${ARROW(80, 204, 80, 230, { id: "t" })}
+${ARROW(120, 230, 120, 204, { id: "t" })}
+${ARROW(100, 302, 100, 318, { id: "t" })}
 `;
   })() },
   "conditionals": { h: 320, body: (() => `
@@ -824,7 +829,7 @@ ${CIRC(45, 362, 16, { fill: C.white, stroke: C.line })}${T(45, 367, "3", { a: "m
 ${CIRC(135, 362, 16, { fill: C.white, stroke: C.line })}${T(135, 367, "10", { a: "middle", s: 13, mono: true })}
 ${LINE(80, 324, 50, 348, { stroke: C.tur })}${LINE(100, 324, 130, 348, { stroke: C.tur })}
 ` },
-  "database-relationships": { h: 292, body: (() => `
+  "database-relationships": { h: 380, body: (() => `
 ${defs(["t"])}
 ${R(20, 14, 260, 122, { fill: C.white, stroke: C.tur, sw: 2 })}
 ${R(20, 14, 260, 32, { fill: C.teal, rx: 12 })}
@@ -840,6 +845,10 @@ ${R(20, 188, 260, 32, { fill: C.teal, rx: 12 })}
 ${T(34, 210, "CLASSES", { s: 13, mono: true, w: 900, c: C.white })}
 ${T(34, 244, "class_id   PK", { s: 13, mono: true })}
 ${T(34, 270, "teacher", { s: 13, mono: true })}
+${R(20, 300, 260, 72, { rx: 10, fill: C.white, stroke: C.crit, dash: "6 4" })}
+${BI(150, 324, "سطر يتيم", "orphan row", { s: 13, w: 800, c: C.crit })}
+${T(150, 345, "student_id 7 · class_id 99", { a: "middle", s: 13, mono: true })}
+${BI(150, 364, "مفيش فصل رقم 99", "no class 99", { s: 13, c: C.crit })}
 `
   )() },
   "db-grants": { h: 384, body: (() => {
@@ -886,11 +895,11 @@ ${LINE(px(1.5), py(y0 + m * (1.5 - x0)), px(4.5), py(y0 + m * (4.5 - x0)), { str
 ${CIRC(px(x0), py(y0), 6, { fill: C.gold600, stroke: C.white, sw: 2 })}
 ${LINE(px(x0), py(y0), px(x0 + 1), py(y0), { stroke: C.ink3, sw: 1.4, dash: "4 3" })}
 ${LINE(px(x0 + 1), py(y0), px(x0 + 1), py(y0 + m), { stroke: C.ink3, sw: 1.4, dash: "4 3" })}
-${T(px(x0 + 1) + 6, py(y0) + 4, "run 1", { s: 13, c: C.ink3, mono: true })}
-${T(px(x0 + 1) + 6, py(y0 + m) - 4, "rise 1.5", { s: 13, c: C.ink3, mono: true })}
+${T(px(x0 + 0.35), py(y0) + 24, "المسافة 1", { a: "middle", s: 13, c: C.ink3 })}
+${T(px(x0 + 1) - 45, py(y0 + m) - 8, "الارتفاع 1.5", { a: "middle", s: 13, c: C.ink3 })}
 ${T(px(x0) - 8, py(y0) - 12, "x = 3", { s: 13, c: C.ink, a: "end", mono: true })}
 ${T(34, 34, "f(x) = x² / 4", { s: 13, c: C.teal, mono: true })}
-${T(34, 280, "slope f'(3) = 1.5", { s: 13, c: C.gold600, w: 800, mono: true })}
+${T(150, 280, "الميل f'(3) = 1.5", { a: "middle", s: 13, c: C.gold600, w: 800 })}
 `;
   })() },
   "functions": { h: 306, body: (() => `
@@ -946,10 +955,11 @@ ${T(150, 122, "x² + 1 = 0", { a: "middle", s: 15, mono: true, w: 800 })}
 ${BI(150, 146, "مفيش حل حقيقي", "no real solution", { s: 13, c: C.crit })}
 ${R(20, 170, 260, 70, { fill: C.white, stroke: C.line })}
 ${T(150, 200, "f'(x)", { a: "middle", s: 15, mono: true, w: 800 })}
-${BI(150, 224, "معدل التغيّر", "rate of change", { s: 13, c: C.ink3 })}
+${BI(150, 224, "معدل التغير", "rate of change", { s: 13, c: C.ink3 })}
 ${LINE(34, 352, 288, 352, { stroke: C.line })}${LINE(34, 352, 34, 256, { stroke: C.line })}
 <path d="M40,352 C80,352 100,300 160,300 C220,300 250,330 284,330" fill="none" stroke="${C.tur}" stroke-width="3"/>
 ${CIRC(160, 300, 6, { fill: C.gold600, stroke: C.white, sw: 2 })}
+${T(160, 282, "القمة: الميل = 0", { a: "middle", s: 13, c: C.gold600, w: 800 })}
 `
   )() },
   "oop": { h: 424, body: (() => `
@@ -958,7 +968,8 @@ ${R(20, 14, 260, 122, { fill: C.white, stroke: C.teal, sw: 2 })}
 ${T(34, 42, "class Student", { s: 13, mono: true, w: 800, c: C.teal })}
 ${LINE(20, 54, 280, 54, { stroke: C.line })}
 ${T(34, 80, "name", { s: 13, mono: true })}${T(34, 104, "grade", { s: 13, mono: true })}${T(34, 128, "promote()", { s: 13, mono: true, c: C.ink3 })}
-${BI(232, 148, "قالب", "blueprint", { s: 13, c: C.ink3 })}
+${R(186, 22, 80, 22, { rx: 11, fill: C.gold, stroke: C.gold600, sw: 1 })}
+${BI(226, 38, "قالب", "blueprint", { s: 13, c: C.ink })}
 ${ARROW(150, 138, 150, 172, { id: "t" })}
 ${R(20, 176, 260, 92, { fill: C.tur100, stroke: C.tur })}
 ${T(34, 202, "mona = Student()", { s: 13, mono: true })}
@@ -999,7 +1010,7 @@ ${R(20, 314, 260, 88, { fill: "none", stroke: C.line })}
 ${R(22, 34, 196, 134, { rx: 10, fill: C.tur100, stroke: C.tur, dash: "6 5" })}
 ${dots.map((d) => CIRC(d.x, d.y, 7, { fill: d.framed ? C.tur : C.gold, stroke: d.framed ? C.teal : C.gold600, sw: 1.5 })).join("")}
 ${BI(120, 190, "إطار المعاينة", "sampling frame", { s: 13, c: C.teal })}
-${BI(236, 214, "اللي مش أونلاين", "offline group", { s: 13, c: C.gold600 })}
+${BI(236, 214, "اللي مش أونلاين", "offline group", { s: 13, c: C.ink3 })}
 ${BI(150, 250, "العينة: " + mFrame.toFixed(1) + " من 5", "sample: " + mFrame.toFixed(1) + " / 5", { s: 13 })}
 ${R(30, 258, 240, 28, { rx: 8, fill: C.white, stroke: C.line })}
 ${R(30, 258, 240 * (mFrame / 5), 28, { rx: 8, fill: C.tur, stroke: C.tur })}
@@ -1074,11 +1085,10 @@ ${BI(100, 26, "أسماء", "names", { s: 13, c: C.ink3 })}
 ${BI(200, 26, "كائنات", "objects", { s: 13, c: C.ink3 })}
 ${R(30, 36, 110, 50, { fill: C.white, stroke: C.tur, sw: 2 })}${T(85, 68, "x", { a: "middle", s: 18, mono: true, w: 800 })}
 ${R(30, 102, 110, 50, { fill: C.white, stroke: C.tur, sw: 2 })}${T(85, 134, "y", { a: "middle", s: 18, mono: true, w: 800 })}
-${R(160, 36, 110, 50, { fill: C.tur100, stroke: C.tur, sw: 2 })}${T(215, 69, "5", { a: "middle", s: 18, mono: true, w: 900 })}
-${R(160, 102, 110, 50, { fill: C.gold, stroke: C.gold600, sw: 2 })}${T(215, 135, "6", { a: "middle", s: 18, mono: true, w: 900 })}
+${R(160, 36, 110, 50, { fill: C.gold, stroke: C.gold600, sw: 2 })}${T(215, 69, "6", { a: "middle", s: 18, mono: true, w: 900 })}
+${R(160, 102, 110, 50, { fill: C.tur100, stroke: C.tur, sw: 2 })}${T(215, 135, "5", { a: "middle", s: 18, mono: true, w: 900 })}
 ${ARROW(144, 61, 156, 61, { id: "t" })}
 ${ARROW(144, 127, 156, 127, { id: "t" })}
-${ARROW(144, 61, 156, 122, { id: "t", bow: .05 })}
 ${BI(150, 186, "الاسم بيتحرك للكائن الجديد", "the name moves to the new object", { s: 13, c: C.ink3 })}
 `
   )() },
