@@ -5,6 +5,7 @@
     {
       "id": "computer-systems",
       "file": "assets/diagrams/computer-systems.svg",
+      "mobileFile": "assets/diagrams/computer-systems.mobile.svg",
       "titleAr": "مراحل تشغيل الحاسب",
       "titleEn": "How a computer runs a task",
       "domain": "fundamentals",
@@ -23,6 +24,7 @@
     {
       "id": "derivative-tangent",
       "file": "assets/diagrams/derivative-tangent.svg",
+      "mobileFile": "assets/diagrams/derivative-tangent.mobile.svg",
       "titleAr": "المشتقة والمماس",
       "titleEn": "The derivative as a tangent slope",
       "domain": "math",
@@ -37,6 +39,7 @@
     {
       "id": "cpu-memory",
       "file": "assets/diagrams/cpu-memory.svg",
+      "mobileFile": "assets/diagrams/cpu-memory.mobile.svg",
       "titleAr": "المعالج والذاكرة",
       "titleEn": "CPU and memory",
       "domain": "fundamentals",
@@ -51,6 +54,7 @@
     {
       "id": "data-flow",
       "file": "assets/diagrams/data-flow.svg",
+      "mobileFile": "assets/diagrams/data-flow.mobile.svg",
       "titleAr": "رحلة البيانات",
       "titleEn": "The data journey",
       "domain": "data",
@@ -65,6 +69,7 @@
     {
       "id": "binary-representation",
       "file": "assets/diagrams/binary-representation.svg",
+      "mobileFile": "assets/diagrams/binary-representation.mobile.svg",
       "titleAr": "تمثيل الأرقام بالبت",
       "titleEn": "Binary representation",
       "domain": "fundamentals",
@@ -87,6 +92,7 @@
     {
       "id": "variables-memory",
       "file": "assets/diagrams/variables-memory.svg",
+      "mobileFile": "assets/diagrams/variables-memory.mobile.svg",
       "titleAr": "المتغيرات والذاكرة",
       "titleEn": "Variables and memory",
       "domain": "programming",
@@ -101,6 +107,7 @@
     {
       "id": "functions",
       "file": "assets/diagrams/functions.svg",
+      "mobileFile": "assets/diagrams/functions.mobile.svg",
       "titleAr": "الدالة كآلة",
       "titleEn": "A function as a machine",
       "domain": "programming",
@@ -115,6 +122,7 @@
     {
       "id": "conditionals",
       "file": "assets/diagrams/conditionals.svg",
+      "mobileFile": "assets/diagrams/conditionals.mobile.svg",
       "titleAr": "الشرط",
       "titleEn": "A conditional",
       "domain": "programming",
@@ -129,6 +137,7 @@
     {
       "id": "loops",
       "file": "assets/diagrams/loops.svg",
+      "mobileFile": "assets/diagrams/loops.mobile.svg",
       "titleAr": "الحلقة",
       "titleEn": "A loop",
       "domain": "programming",
@@ -143,6 +152,7 @@
     {
       "id": "oop",
       "file": "assets/diagrams/oop.svg",
+      "mobileFile": "assets/diagrams/oop.mobile.svg",
       "titleAr": "الكلاس والكائن",
       "titleEn": "Class and object",
       "domain": "programming",
@@ -157,6 +167,7 @@
     {
       "id": "data-structures",
       "file": "assets/diagrams/data-structures.svg",
+      "mobileFile": "assets/diagrams/data-structures.mobile.svg",
       "titleAr": "تركيب البيانات",
       "titleEn": "Data structures",
       "domain": "programming",
@@ -171,6 +182,7 @@
     {
       "id": "math-operations",
       "file": "assets/diagrams/math-operations.svg",
+      "mobileFile": "assets/diagrams/math-operations.mobile.svg",
       "titleAr": "العمليات والعلاقات",
       "titleEn": "Operations and relations",
       "domain": "math",
@@ -185,6 +197,7 @@
     {
       "id": "sql-query",
       "file": "assets/diagrams/sql-query.svg",
+      "mobileFile": "assets/diagrams/sql-query.mobile.svg",
       "titleAr": "تشريح الاستعلام",
       "titleEn": "Anatomy of a query",
       "domain": "databases",
@@ -199,6 +212,7 @@
     {
       "id": "probability",
       "file": "assets/diagrams/probability.svg",
+      "mobileFile": "assets/diagrams/probability.mobile.svg",
       "titleAr": "الاحتمال",
       "titleEn": "Probability",
       "domain": "statistics",
@@ -213,10 +227,11 @@
     {
       "id": "distributions",
       "file": "assets/diagrams/distributions.svg",
+      "mobileFile": "assets/diagrams/distributions.mobile.svg",
       "titleAr": "التوزيعات",
       "titleEn": "Distributions",
       "domain": "statistics",
-      "viewBox": "0 0 640 400",
+      "viewBox": "0 82 640 210",
       "notes": [
         {
           "ar": "المتوسط والانحراف المعياري بيوصفوا المركز والانتشار، مش شكل التوزيع نفسه.",
@@ -231,6 +246,7 @@
     {
       "id": "vectors-matrices",
       "file": "assets/diagrams/vectors-matrices.svg",
+      "mobileFile": "assets/diagrams/vectors-matrices.mobile.svg",
       "titleAr": "المتجهات والمصفوفات",
       "titleEn": "Vectors and matrices",
       "domain": "math",
@@ -249,6 +265,7 @@
     {
       "id": "database-relationships",
       "file": "assets/diagrams/database-relationships.svg",
+      "mobileFile": "assets/diagrams/database-relationships.mobile.svg",
       "titleAr": "العلاقات بين الجداول",
       "titleEn": "Table relationships",
       "domain": "databases",
@@ -267,6 +284,7 @@
     {
       "id": "data-pipelines",
       "file": "assets/diagrams/data-pipelines.svg",
+      "mobileFile": "assets/diagrams/data-pipelines.mobile.svg",
       "titleAr": "خط أنابيب البيانات",
       "titleEn": "A data pipeline",
       "domain": "data",
@@ -281,6 +299,7 @@
     {
       "id": "ai-models",
       "file": "assets/diagrams/ai-models.svg",
+      "mobileFile": "assets/diagrams/ai-models.mobile.svg",
       "titleAr": "الموديل",
       "titleEn": "A model",
       "domain": "ai",
@@ -299,6 +318,7 @@
     {
       "id": "data-annotation",
       "file": "assets/diagrams/data-annotation.svg",
+      "mobileFile": "assets/diagrams/data-annotation.mobile.svg",
       "titleAr": "وسم البيانات",
       "titleEn": "Data annotation",
       "domain": "ai",
@@ -313,6 +333,7 @@
     {
       "id": "industrial-sensors",
       "file": "assets/diagrams/industrial-sensors.svg",
+      "mobileFile": "assets/diagrams/industrial-sensors.mobile.svg",
       "titleAr": "الحساسات في المصنع",
       "titleEn": "Sensors on the line",
       "domain": "ai",
@@ -327,6 +348,7 @@
     {
       "id": "ai-monitoring",
       "file": "assets/diagrams/ai-monitoring.svg",
+      "mobileFile": "assets/diagrams/ai-monitoring.mobile.svg",
       "titleAr": "مراقبة نظام الذكاء الاصطناعي",
       "titleEn": "Monitoring an AI system",
       "domain": "ai",
@@ -341,6 +363,7 @@
     {
       "id": "server-infrastructure",
       "file": "assets/diagrams/server-infrastructure.svg",
+      "mobileFile": "assets/diagrams/server-infrastructure.mobile.svg",
       "titleAr": "بنية الخدمة",
       "titleEn": "Service architecture",
       "domain": "ai",
@@ -355,6 +378,7 @@
     {
       "id": "backup-recovery",
       "file": "assets/diagrams/backup-recovery.svg",
+      "mobileFile": "assets/diagrams/backup-recovery.mobile.svg",
       "titleAr": "النسخ الاحتياطي والاسترجاع",
       "titleEn": "Backup and recovery",
       "domain": "data",
@@ -369,6 +393,7 @@
     {
       "id": "db-grants",
       "file": "assets/diagrams/db-grants.svg",
+      "mobileFile": "assets/diagrams/db-grants.mobile.svg",
       "titleAr": "مين يقدر يلمس أنهي جدول",
       "titleEn": "Who may touch which table",
       "domain": "databases",
@@ -383,6 +408,7 @@
     {
       "id": "db-health",
       "file": "assets/diagrams/db-health.svg",
+      "mobileFile": "assets/diagrams/db-health.mobile.svg",
       "titleAr": "قراءة واحدة مش حادثة",
       "titleEn": "One reading is not an incident",
       "domain": "databases",
@@ -397,6 +423,7 @@
     {
       "id": "hypothesis-test",
       "file": "assets/diagrams/hypothesis-test.svg",
+      "mobileFile": "assets/diagrams/hypothesis-test.mobile.svg",
       "titleAr": "قيمة p على المنحنى",
       "titleEn": "The p-value on the curve",
       "domain": "statistics",
@@ -411,6 +438,7 @@
     {
       "id": "scatter-fit",
       "file": "assets/diagrams/scatter-fit.svg",
+      "mobileFile": "assets/diagrams/scatter-fit.mobile.svg",
       "titleAr": "الخط اللي بيوصف النقط",
       "titleEn": "The line through the points",
       "domain": "statistics",
@@ -425,6 +453,7 @@
     {
       "id": "sampling-bias",
       "file": "assets/diagrams/sampling-bias.svg",
+      "mobileFile": "assets/diagrams/sampling-bias.mobile.svg",
       "titleAr": "اللي برّه الإطار مش في العينة",
       "titleEn": "What the frame misses never enters the sample",
       "domain": "data",
@@ -439,6 +468,7 @@
     {
       "id": "annotation-types",
       "file": "assets/diagrams/annotation-types.svg",
+      "mobileFile": "assets/diagrams/annotation-types.mobile.svg",
       "titleAr": "أنواع الوسم",
       "titleEn": "Kinds of label",
       "domain": "ai",
@@ -453,6 +483,7 @@
     {
       "id": "annotation-tool",
       "file": "assets/diagrams/annotation-tool.svg",
+      "mobileFile": "assets/diagrams/annotation-tool.mobile.svg",
       "titleAr": "أداة التوسيم",
       "titleEn": "Inside an annotation tool",
       "domain": "ai",
@@ -467,6 +498,7 @@
     {
       "id": "annotation-agreement",
       "file": "assets/diagrams/annotation-agreement.svg",
+      "mobileFile": "assets/diagrams/annotation-agreement.mobile.svg",
       "titleAr": "اتفاق المراجعين",
       "titleEn": "Agreement between annotators",
       "domain": "ai",
@@ -481,6 +513,7 @@
     {
       "id": "annotation-transform",
       "file": "assets/diagrams/annotation-transform.svg",
+      "mobileFile": "assets/diagrams/annotation-transform.mobile.svg",
       "titleAr": "تحويل البيانات واتساق الوسوم",
       "titleEn": "Transformation and label consistency",
       "domain": "ai",
@@ -495,6 +528,7 @@
     {
       "id": "annotation-project",
       "file": "assets/diagrams/annotation-project.svg",
+      "mobileFile": "assets/diagrams/annotation-project.mobile.svg",
       "titleAr": "مشروعات توسيم البيانات",
       "titleEn": "Annotation projects",
       "domain": "ai",
@@ -509,6 +543,7 @@
     {
       "id": "ai-metrics",
       "file": "assets/diagrams/ai-metrics.svg",
+      "mobileFile": "assets/diagrams/ai-metrics.mobile.svg",
       "titleAr": "مؤشرات أنظمة الذكاء الاصطناعي",
       "titleEn": "AI system metrics",
       "domain": "ai",
@@ -523,6 +558,7 @@
     {
       "id": "ai-monitoring-tools",
       "file": "assets/diagrams/ai-monitoring-tools.svg",
+      "mobileFile": "assets/diagrams/ai-monitoring-tools.mobile.svg",
       "titleAr": "أدوات مراقبة الأداء",
       "titleEn": "Performance monitoring tools",
       "domain": "ai",
@@ -537,6 +573,7 @@
     {
       "id": "user-activity",
       "file": "assets/diagrams/user-activity.svg",
+      "mobileFile": "assets/diagrams/user-activity.mobile.svg",
       "titleAr": "نشاط المستخدم وصحة قواعد البيانات",
       "titleEn": "User activity and database health",
       "domain": "ai",
@@ -551,6 +588,7 @@
     {
       "id": "backup-restore",
       "file": "assets/diagrams/backup-restore.svg",
+      "mobileFile": "assets/diagrams/backup-restore.mobile.svg",
       "titleAr": "النسخ الاحتياطي والاستعادة",
       "titleEn": "Backup, restore and verify",
       "domain": "data",
@@ -565,6 +603,7 @@
     {
       "id": "update-testing",
       "file": "assets/diagrams/update-testing.svg",
+      "mobileFile": "assets/diagrams/update-testing.mobile.svg",
       "titleAr": "تحديث الأنظمة والاختبار",
       "titleEn": "System updates and testing",
       "domain": "data",
@@ -579,6 +618,7 @@
     {
       "id": "feedback-loop",
       "file": "assets/diagrams/feedback-loop.svg",
+      "mobileFile": "assets/diagrams/feedback-loop.mobile.svg",
       "titleAr": "ملاحظات المستخدمين",
       "titleEn": "User feedback",
       "domain": "ai",

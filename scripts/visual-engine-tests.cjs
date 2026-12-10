@@ -7,6 +7,7 @@
  */
 const fs = require("node:fs");
 const path = require("node:path");
+const { execFileSync } = require("node:child_process");
 const M = require("../visual-engine/math.js");
 
 let pass = 0, fail = 0;
@@ -144,6 +145,11 @@ for (const d of MAN.diagrams) {
   }
 }
 ok("every figure ships its notes as a json array", noteArrays === MAN.count, noteArrays + "/" + MAN.count);
+/* The manifest used to stay silent about mobile variants, so anyone reading it
+ * concluded eight figures had none. It now names the file, and the file has to
+ * be there under the same id. */
+const badMobile = MAN.diagrams.filter((d) => d.mobileFile !== "assets/diagrams/" + d.id + ".mobile.svg" || !fs.existsSync(path.join(__dirname, "..", d.mobileFile)));
+ok("every manifest entry names its mobile file, and the file exists", badMobile.length === 0, badMobile.map((d) => d.id).join(", "));
 ok("no empty note", noteEmpty.length === 0, noteEmpty.join(", "));
 ok("every note ends with terminal punctuation", noteUnterminated.length === 0, noteUnterminated.length + " of " + noteTotal + " -> " + noteUnterminated.slice(0, 3).join(" | "));
 
@@ -205,6 +211,23 @@ for (const l of ALL.lessons) {
 ok("every lesson scene resolves to a real diagram or sim", problems.length === 0, problems.slice(0, 6).join(", "));
 ok("56 lessons in total", ALL.lessons.length === 56, ALL.lessons.length);
 ok("51 curriculum keys, none repeated", seenKeys.size === 51, seenKeys.size);
+
+/* ---------- the generator is the only source of a diagram ---------- */
+/* A hand-edited SVG drifts the moment anyone runs the build again, and the next
+ * person has no way to tell which of the two is the real figure. So the build
+ * runs here and the tree has to come back clean. */
+{
+  const root = path.join(__dirname, "..");
+  let detail = "";
+  try {
+    execFileSync(process.execPath, [path.join(__dirname, "build-diagrams.mjs")], { cwd: root, stdio: "pipe" });
+    const dirty = execFileSync("git", ["status", "--porcelain", "--", "assets/diagrams"], { cwd: root, encoding: "utf8" }).trim();
+    detail = dirty.split("\n").slice(0, 4).join(", ");
+    ok("build-diagrams.mjs reproduces every diagram byte for byte", dirty === "", detail);
+  } catch (e) {
+    ok("build-diagrams.mjs reproduces every diagram byte for byte", false, String(e.message || e).slice(0, 140));
+  }
+}
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

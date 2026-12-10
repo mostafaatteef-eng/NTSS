@@ -44,7 +44,7 @@ const figures = [];
  * 260px phone column: NOTE() hands it to the page and leaves nothing behind. */
 let pendingNote = null;
 const NOTE = (ar, en) => { (pendingNote = pendingNote || []).push({ ar, en }); return ""; };
-const fig = (id, title, titleEn, domain, body, w = 640, h = 400) => { figures.push({ id, title, titleEn, domain, w, h, body, notes: pendingNote || [] }); pendingNote = null; };
+const fig = (id, title, titleEn, domain, body, w = 640, h = 400, vx = 0, vy = 0) => { figures.push({ id, title, titleEn, domain, w, h, vx, vy, body, notes: pendingNote || [] }); pendingNote = null; };
 
 /* ---------------- 1. computer systems ---------------- */
 fig("computer-systems", "مراحل تشغيل الحاسب", "How a computer runs a task", "fundamentals", defs(["t", "k"]) + `
@@ -304,18 +304,22 @@ ${NOTE("الاحتمال النظري ≠ نتيجة تجربة واحدة.", "T
 `);
 
 /* ---------------- 13. distributions ---------------- */
+/* The canvas is cropped to the row of panels: three shapes, one baseline.
+ * Written out in full so the generator reproduces the file byte for byte. */
 fig("distributions", "التوزيعات", "Distributions", "statistics", `
-${LINE(40, 200, 600, 200, { stroke: C.line })}
-<path d="M60,196 C140,196 150,70 220,70 C290,70 300,196 380,196" fill="none" stroke="${C.tur}" stroke-width="3"/>
-<path d="M60,196 L380,196" stroke="${C.tur}" stroke-width="3" opacity=".25"/>
-<path d="M400,196 L400,120 L560,120 L560,196 Z" fill="none" stroke="${C.blue}" stroke-width="3" opacity=".75"/>
-<path d="M400,196 C440,196 450,80 480,80 C510,80 560,196 560,196" fill="none" stroke="${C.violet}" stroke-width="3"/>
-${BI(220, 56, "طبيعي (Normal)", "Normal", { s: 10, c: C.tur })}
-${BI(480, 66, "منتظم / ملتوي (Uniform / Skewed)", "Uniform / Skewed", { s: 10, c: C.violet })}
-${BI(320, 250, "الشكل هو اللي بيحدد أي إحصاء مناسب", "The shape decides which statistic is appropriate", { s: 12 })}
+<line x1="24" y1="236" x2="616" y2="236" stroke="#DDE7E3" stroke-width="1.5"/>
+<path d="M446.0,236.0 C466.0,236.0 466.0,120.0 526.0,120.0 C586.0,120.0 586.0,236.0 606.0,236.0" fill="none" stroke="#1CA29A" stroke-width="3"/>
+<path d="M446,236 L606,236" stroke="#1CA29A" stroke-width="3" opacity=".25"/>
+<rect x="240" y="120" width="160" height="116" fill="none" stroke="#2F5F9E" stroke-width="3" opacity=".85"/>
+<path d="M34,236 C44,236 48,120 64,120 C100,120 108,205 140,224 C162,234 176,236 194,236" fill="none" stroke="#7A4B8E" stroke-width="3"/>
+<path d="M34,236 L194,236" stroke="#7A4B8E" stroke-width="3" opacity=".25"/>
+<text data-lang="ar" direction="rtl" x="526" y="104" font-size="11" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">طبيعي (Normal)</text><text data-lang="en" direction="ltr" x="526" y="104" font-size="11" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Normal</text>
+<text data-lang="ar" direction="rtl" x="320" y="104" font-size="11" font-weight="700" fill="#2F5F9E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">منتظم (Uniform)</text><text data-lang="en" direction="ltr" x="320" y="104" font-size="11" font-weight="700" fill="#2F5F9E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Uniform</text>
+<text data-lang="ar" direction="rtl" x="114" y="104" font-size="11" font-weight="700" fill="#7A4B8E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">ملتوي (Skewed)</text><text data-lang="en" direction="ltr" x="114" y="104" font-size="11" font-weight="700" fill="#7A4B8E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Skewed</text>
+<text data-lang="ar" direction="rtl" x="320" y="284" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الشكل هو اللي بيحدد أي إحصاء مناسب</text><text data-lang="en" direction="ltr" x="320" y="284" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">The shape decides which statistic is appropriate</text>
 ${NOTE("المتوسط والانحراف المعياري بيوصفوا المركز والانتشار، مش شكل التوزيع نفسه.", "Mean and SD describe the centre and the spread, not the shape itself.")}
 ${NOTE("التوزيع الطبيعي متماثل، والملتوي ليه ذيل طويل ناحية واحدة.", "A normal curve is symmetric, while a skewed one has a long tail on one side.")}
-`);
+`, 640, 210, 0, 82);
 
 /* ---------------- 14. vectors and matrices ---------------- */
 fig("vectors-matrices", "المتجهات والمصفوفات", "Vectors and matrices", "math", `
@@ -494,7 +498,7 @@ ${NOTE("النسخة اللي متجرّبتش استرجاع مش نسخة.", "
     return R(x, y, w, h, { fill, stroke: C.line, rx: 8 }) + T(x + w / 2, y + h / 2 + 4, tok, { a: "middle", s: 10.5, mono: true, w: 800, c: col });
   };
   fig("db-grants", "مين يقدر يلمس أنهي جدول", "Who may touch which table", "databases", `
-${T(30, 52, "role", { s: 10.5, mono: true, c: C.ink3, w: 800 })}
+${BI(96, 52, "الدور", "role", { s: 11, c: C.ink3, w: 800 })}
 ${tables.map((t, i) => T(250 + i * 150, 52, t, { a: "middle", s: 10.5, mono: true, c: C.ink3, w: 800 })).join("")}
 ${roles.map(([name, toks], r) => {
   const y = 66 + r * 56;
@@ -860,46 +864,39 @@ ${T(X(0), 172, "0", { a: "middle", s: 13, mono: true, c: C.ink3 })}
 ${T(X(2), 172, "2", { a: "middle", s: 13, mono: true, c: C.ink3 })}
 ${T(X(-1.96) - 4, 198, "−1.96", { a: "end", s: 13, mono: true, c: C.crit })}
 ${T(X(1.96) + 4, 198, "+1.96", { s: 13, mono: true, c: C.crit })}
-${T(30, 126, "α", { s: 13, c: C.crit, w: 800 })}
-${T(262, 126, "p", { s: 13, c: C.gold600, w: 800 })}
+${BI(44, 126, "α", "alpha", { s: 13, c: C.crit, w: 800 })}
+${BI(250, 126, "p", "p", { s: 13, c: C.gold600, w: 800 })}
 ${T(150, 226, "α = 0.05 · p = 0.0455", { a: "middle", s: 14, mono: true, w: 800, c: C.teal })}
 `;
   })() },
-  "distributions": { h: 250, body: `
-${BI(150, 26, "طبيعي (Normal)", "Normal", { s: 13, c: C.tur })}
-${Array.from({ length: 41 }, (_, i) => { const z = -3 + i * 0.15; return `${150 + z * 36},${116 - Math.exp((-z * z) / 2) * 58}`; }).join(" ").replace(/^/, '<polyline points="').concat('" fill="none" stroke="' + C.tur + '" stroke-width="2.4"/>')}
-${LINE(24, 118, 276, 118, { stroke: C.line, sw: 1.2 })}
-${BI(150, 158, "ملتوي (Skewed)", "Skewed", { s: 13, c: C.violet })}
-${Array.from({ length: 41 }, (_, i) => { const x = i / 40; const y = Math.exp(-Math.pow((x - 0.22) / 0.16, 2) / 2) + 0.35 * Math.exp(-Math.pow((x - 0.62) / 0.3, 2) / 2); return `${30 + x * 240},${228 - y * 46}`; }).join(" ").replace(/^/, '<polyline points="').concat('" fill="none" stroke="' + C.violet + '" stroke-width="2.4"/>')}
-${LINE(24, 230, 276, 230, { stroke: C.line, sw: 1.2 })}
-` },
-  "vectors-matrices": { h: 260, body: `
-${LINE(50, 150, 260, 150, { stroke: C.line, sw: 1.4 })}
-${LINE(50, 150, 50, 30, { stroke: C.line, sw: 1.4 })}
-<path d="M50,150 L180,150 L180,60 Z" fill="${C.tur100}" opacity=".7" stroke="none"/>
-${LINE(50, 150, 180, 150, { stroke: C.tur, sw: 3 })}
-${LINE(50, 150, 180, 60, { stroke: C.teal, sw: 2.4 })}
-${LINE(50, 150, 50, 60, { stroke: C.gold600, sw: 3 })}
-${T(186, 156, "a", { s: 14, mono: true, w: 800, c: C.teal })}
-${T(40, 56, "b", { s: 14, mono: true, w: 800, c: C.gold600 })}
-<path d="M50,138 L62,138 L62,150" fill="none" stroke="${C.ink3}" stroke-width="1.4"/>
-${T(68, 126, "90°", { s: 13, mono: true, c: C.ink3 })}
-${T(50, 196, "det(A) = 6", { s: 14, mono: true, w: 800 })}
-${BI(50, 226, "المساحة ×6", "area ×6", { s: 13, c: C.ink3 })}
-` },
-  "data-pipelines": { h: 350, body: `
-${[["المصدر", "source"], ["تحقق", "validate"], ["تحويل", "transform"], ["مخزن", "warehouse"], ["لوحة", "dashboard"]].map(([ar, en], i) => {
-  const y = 16 + i * 50;
-  return R(30, y, 240, 40, { fill: i === 4 ? C.cream : C.white, stroke: C.line }) + BI(150, y + 26, ar + " (" + en + ")", en, { s: 13 });
-}).join("")}
-${[0, 1, 2, 3].map((i) => LINE(150, 56 + i * 50, 150, 64 + i * 50, { stroke: C.tur, sw: 2 })).join("")}
-${R(30, 258, 240, 76, { fill: C.tur100, stroke: C.tur })}
-${BI(150, 282, "دخل: 10,000", "in: 10,000", { s: 13 })}
-${BI(150, 302, "خرج: 9,842", "out: 9,842", { s: 13 })}
-${BI(150, 322, "اترفض: 158", "rejected: 158", { s: 13, c: C.crit })}
-` },
-
-  /* --- batch A: the first twelve of the remaining twenty-five --- */
+  "distributions": { h: 372, body: `<text data-lang="ar" direction="rtl" x="150" y="26" font-size="13" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">طبيعي (Normal)</text><text data-lang="en" direction="ltr" x="150" y="26" font-size="13" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Normal</text>
+<polyline points="42,115.35567820078195 47.39999999999999,115.00080666392516 52.8,114.48495822847275 58.2,113.75390531960346 63.60000000000001,112.74418375562024 69,111.3855484943428 74.39999999999999,109.60546953233985 79.8,107.33585703547575 85.2,104.52187545315036 90.6,101.13227121792573 96,97.17015689321572 101.4,92.68275978051003 106.8,87.76836915432165 112.19999999999999,82.5787137270356 117.6,77.31534497020849 123,72.21930308463757 128.4,67.55432773814623 133.79999999999998,63.58498948335463 139.2,60.55214605368021 144.6,58.64884341254848 150,58 155.4,58.64884341254848 160.79999999999998,60.552146053680204 166.2,63.584989483354626 171.6,67.55432773814621 177,72.21930308463757 182.4,77.31534497020849 187.8,82.57871372703559 193.2,87.76836915432165 198.6,92.68275978051 204,97.17015689321572 209.39999999999998,101.13227121792572 214.8,104.52187545315034 220.2,107.33585703547575 225.6,109.60546953233985 231,111.3855484943428 236.39999999999998,112.74418375562024 241.8,113.75390531960346 247.2,114.48495822847275 252.6,115.00080666392516 258,115.35567820078195" fill="none" stroke="#1CA29A" stroke-width="2.4"/>
+<line x1="24" y1="118" x2="276" y2="118" stroke="#DDE7E3" stroke-width="1.2"/>
+<text data-lang="ar" direction="rtl" x="150" y="158" font-size="13" font-weight="700" fill="#2F5F9E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">منتظم (Uniform)</text><text data-lang="en" direction="ltr" x="150" y="158" font-size="13" font-weight="700" fill="#2F5F9E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Uniform</text>
+<rect x="60" y="188" width="180" height="42" fill="none" stroke="#2F5F9E" stroke-width="2.4"/>
+<line x1="24" y1="230" x2="276" y2="230" stroke="#DDE7E3" stroke-width="1.2"/>
+<text data-lang="ar" direction="rtl" x="150" y="360" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الشكل هو اللي بيحدد أي إحصاء مناسب</text><text data-lang="en" direction="ltr" x="150" y="360" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">The shape decides which statistic is appropriate</text>
+<text data-lang="ar" direction="rtl" x="150" y="272" font-size="13" font-weight="700" fill="#7A4B8E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">ملتوي (Skewed)</text><text data-lang="en" direction="ltr" x="150" y="272" font-size="13" font-weight="700" fill="#7A4B8E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Skewed</text><line x1="24" y1="330" x2="276" y2="330" stroke="#DDE7E3" stroke-width="1.2"/><polyline points="30,317.2 36,312.9 42,308.2 48,303.4 54,298.7 60,294.3 66,290.5 72,287.4 78,285.3 84,284.3 90,284.3 96,285.3 102,287.3 108,290.0 114,293.2 120,296.7 126,300.3 132,303.7 138,306.9 144,309.8 150,312.2 156,314.2 162,315.8 168,317.2 174,318.2 180,319.0 186,319.7 192,320.4 198,321.0 204,321.5 210,322.2 216,322.8 222,323.5 228,324.2 234,325.0 240,325.8 246,326.6 252,327.4 258,328.2 264,329.0 270,329.8" fill="none" stroke="#7A4B8E" stroke-width="2.4"/>` },
+  "vectors-matrices": { h: 320, body: `<line x1="50" y1="150" x2="260" y2="150" stroke="#DDE7E3" stroke-width="1.4"/>
+<line x1="50" y1="150" x2="50" y2="30" stroke="#DDE7E3" stroke-width="1.4"/>
+<path d="M50,150 L180,150 L180,60 Z" fill="#DFF3F1" opacity=".7" stroke="none"/>
+<line x1="50" y1="150" x2="180" y2="150" stroke="#1CA29A" stroke-width="3"/>
+<line x1="50" y1="150" x2="180" y2="60" stroke="#116B65" stroke-width="2.4"/>
+<line x1="50" y1="150" x2="50" y2="60" stroke="#D9B800" stroke-width="3"/>
+<text x="186" y="156" direction="ltr" font-size="14" font-weight="800" fill="#116B65" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">a = (2, 1)</text>
+<text x="40" y="24" direction="ltr" font-size="14" font-weight="800" fill="#D9B800" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">b = (−1, 2)</text>
+<path d="M50,138 L62,138 L62,150" fill="none" stroke="#5B7572" stroke-width="1.4"/>
+<text x="68" y="126" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">90°</text>
+<text x="50" y="196" direction="ltr" font-size="14" font-weight="800" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">det(A) = 6</text>
+<text data-lang="ar" direction="rtl" x="50" y="226" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المساحة ×6</text><text data-lang="en" direction="ltr" x="50" y="226" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">area ×6</text>
+<text data-lang="ar" direction="rtl" x="150" y="180" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">a·b = 0 يعني المتجهين عموديين</text><text data-lang="en" direction="ltr" x="150" y="180" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">a·b = 0 means the vectors are perpendicular</text><text x="50" y="240" direction="ltr" font-size="13" font-weight="800" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">A = [ 2  1 ]</text><text x="50" y="258" direction="ltr" font-size="13" font-weight="800" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">[ 0  3 ]</text><text data-lang="ar" direction="rtl" x="150" y="292" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المصفوفة بتحوّل المستوى</text><text data-lang="en" direction="ltr" x="150" y="292" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">a matrix transforms the plane</text>` },
+  "data-pipelines": { h: 444, body: `<rect x="30" y="16" width="240" height="40" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/><text data-lang="ar" direction="rtl" x="150" y="42" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المصدر (source)</text><text data-lang="en" direction="ltr" x="150" y="42" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">source</text><rect x="30" y="66" width="240" height="40" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/><text data-lang="ar" direction="rtl" x="150" y="92" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">تحقق (validate)</text><text data-lang="en" direction="ltr" x="150" y="92" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">validate</text><rect x="30" y="116" width="240" height="40" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/><text data-lang="ar" direction="rtl" x="150" y="142" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">تحويل (transform)</text><text data-lang="en" direction="ltr" x="150" y="142" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">transform</text><rect x="30" y="166" width="240" height="40" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/><text data-lang="ar" direction="rtl" x="150" y="192" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">مخزن (warehouse)</text><text data-lang="en" direction="ltr" x="150" y="192" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">warehouse</text><rect x="30" y="216" width="240" height="40" rx="12" fill="#FFEAAF" stroke="#DDE7E3" stroke-width="1.5"/><text data-lang="ar" direction="rtl" x="150" y="242" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">لوحة (dashboard)</text><text data-lang="en" direction="ltr" x="150" y="242" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">dashboard</text>
+<line x1="150" y1="56" x2="150" y2="64" stroke="#1CA29A" stroke-width="2"/><line x1="150" y1="106" x2="150" y2="114" stroke="#1CA29A" stroke-width="2"/><line x1="150" y1="156" x2="150" y2="164" stroke="#1CA29A" stroke-width="2"/><line x1="150" y1="206" x2="150" y2="214" stroke="#1CA29A" stroke-width="2"/>
+<rect x="30" y="258" width="240" height="76" rx="12" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
+<text data-lang="ar" direction="rtl" x="150" y="282" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">دخل: 10,000</text><text data-lang="en" direction="ltr" x="150" y="282" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">in: 10,000</text>
+<text data-lang="ar" direction="rtl" x="150" y="302" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">خرج: 9,842</text><text data-lang="en" direction="ltr" x="150" y="302" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">out: 9,842</text>
+<text data-lang="ar" direction="rtl" x="150" y="322" font-size="13" font-weight="700" fill="#B4372F" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">اترفض: 158</text><text data-lang="en" direction="ltr" x="150" y="322" font-size="13" font-weight="700" fill="#B4372F" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">rejected: 158</text>
+<text data-lang="ar" direction="rtl" x="150" y="356" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">كل مرحلة بتسجّل:</text><text data-lang="en" direction="ltr" x="150" y="356" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Every stage logs:</text><text data-lang="ar" direction="rtl" x="150" y="378" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">كام صف دخل، وكام خرج، وكام اترفض</text><text data-lang="en" direction="ltr" x="150" y="378" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">rows in, rows out, rows rejected</text><text data-lang="ar" direction="rtl" x="150" y="406" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">لو الأرقام مش متساوية</text><text data-lang="en" direction="ltr" x="150" y="406" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">If those numbers do not add up</text><text data-lang="ar" direction="rtl" x="150" y="428" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">فيه خطوة بتضيّع بيانات</text><text data-lang="en" direction="ltr" x="150" y="428" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">a step is losing data</text>` },
   "ai-models": { h: 300, body: (() => {
     const feats = [50, 90, 130, 170], hid = [70, 110, 150];
     return defs(["t"]) + `
@@ -1030,7 +1027,7 @@ ${BI(150, 462, "سقف دقة الموديل", "the ceiling on model accuracy", 
   "data-flow": { h: 340, body: (() => {
     const stages = [["جمع", "Collect"], ["تنظيف", "Clean"], ["تحويل", "Transform"], ["تخزين", "Store"], ["تحليل", "Analyse"]];
     return defs(["t"]) + `
-${stages.map(([ar, en], i) => R(40, 14 + i * 56, 220, 44, { fill: i === 4 ? C.cream : C.white, stroke: C.line }) + BI(150, 42 + i * 56, ar + " (" + en + ")", en, { s: 13 })).join("")}
+${stages.map(([ar, en], i) => R(40, 14 + i * 56, 220, 44, { fill: i === 4 ? C.cream : C.white, stroke: C.line }) + BI(150, 42 + i * 56, ar, en, { s: 13 })).join("")}
 ${[0, 1, 2, 3].map((i) => ARROW(150, 58 + i * 56, 150, 68 + i * 56, { id: "t" })).join("")}
 ${BI(150, 316, "كل خطوة بتقلل الفوضى وبتزيد القيمة", "Each step removes noise and adds value", { s: 13, c: C.ink3 })}
 `;
@@ -1072,7 +1069,7 @@ ${T(150, 345, "student_id 7 · class_id 99", { a: "middle", s: 13, mono: true })
 ${BI(150, 364, "مفيش فصل رقم 99", "no class 99", { s: 13, c: C.crit })}
 `
   )() },
-  "db-grants": { h: 384, body: (() => {
+  "db-grants": { h: 408, body: (() => {
     const tables = ["students", "grades", "audit"];
     const roles = [["teacher", ["SELECT", "UPDATE", "—"]], ["student", ["SELECT", "—", "—"]], ["auditor", ["SELECT", "SELECT", "SELECT"]]];
     const chip = (x, y, tok) => {
@@ -1080,8 +1077,8 @@ ${BI(150, 364, "مفيش فصل رقم 99", "no class 99", { s: 13, c: C.crit })
       const col = tok === "SELECT" ? C.teal : tok === "UPDATE" ? C.gold600 : C.ink3;
       return R(x, y, 96, 24, { fill, stroke: C.line, rx: 8 }) + T(x + 48, y + 17, tok, { a: "middle", s: 13, mono: true, w: 800, c: col });
     };
-    return roles.map(([name, toks], r) => {
-      const y = 14 + r * 122;
+    return BI(150, 16, "الدور", "role", { s: 13, c: C.ink3, w: 800 }) + roles.map(([name, toks], r) => {
+      const y = 36 + r * 122;
       return BI(150, y + 18, ({ teacher: "المدرّس", student: "الطالب", auditor: "المراجع" })[name] + " (" + name + ")", name, { s: 14 }) +
         tables.map((t, i) => T(24, y + 50 + i * 26, t, { s: 13, mono: true, c: C.ink3 }) + chip(176, y + 34 + i * 26, toks[i])).join("");
     }).join("");
@@ -1506,7 +1503,7 @@ const manifest = [];
 for (const f of figures) {
   const attrEsc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const noteJson = attrEsc(JSON.stringify((f.notes || []).map((n) => ({ ar: n.ar, en: n.en }))));
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(f.titleEn)}" class="diagram diagram--${f.id}" data-concept="${f.id}" data-notes="${noteJson}">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f.vx || 0} ${f.vy || 0} ${f.w} ${f.h}" role="img" aria-label="${esc(f.titleEn)}" class="diagram diagram--${f.id}" data-concept="${f.id}" data-notes="${noteJson}">
 <title>${esc(f.title)} · ${esc(f.titleEn)}</title>
 ${f.body.trim()}
 </svg>
@@ -1521,7 +1518,7 @@ ${mob.body.trim()}
 `;
     writeFileSync(join(OUT, f.id + ".mobile.svg"), msvg, "utf8");
   }
-  manifest.push({ id: f.id, file: "assets/diagrams/" + f.id + ".svg", titleAr: f.title, titleEn: f.titleEn, domain: f.domain, viewBox: `0 0 ${f.w} ${f.h}`, notes: (f.notes || []).map((n) => ({ ar: n.ar, en: n.en })) });
+  manifest.push({ id: f.id, file: "assets/diagrams/" + f.id + ".svg", mobileFile: "assets/diagrams/" + f.id + ".mobile.svg", titleAr: f.title, titleEn: f.titleEn, domain: f.domain, viewBox: `${f.vx || 0} ${f.vy || 0} ${f.w} ${f.h}`, notes: (f.notes || []).map((n) => ({ ar: n.ar, en: n.en })) });
 }
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ version: 1, count: manifest.length, diagrams: manifest }, null, 2) + "\n", "utf8");
 console.log("wrote", manifest.length, "diagrams");

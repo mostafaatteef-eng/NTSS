@@ -16,7 +16,7 @@
 <text x="218" y="172" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">2</text>
 <text x="79.36" y="198" direction="ltr" font-size="13" font-weight="700" fill="#B4372F" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">−1.96</text>
 <text x="220.64" y="198" direction="ltr" font-size="13" font-weight="700" fill="#B4372F" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">+1.96</text>
-<text x="30" y="126" direction="ltr" font-size="13" font-weight="800" fill="#B4372F" text-anchor="start" font-family="Cairo,system-ui,sans-serif">α</text>
-<text x="262" y="126" direction="ltr" font-size="13" font-weight="800" fill="#D9B800" text-anchor="start" font-family="Cairo,system-ui,sans-serif">p</text>
+<text data-lang="ar" direction="rtl" x="44" y="126" font-size="13" font-weight="800" fill="#B4372F" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">α</text><text data-lang="en" direction="ltr" x="44" y="126" font-size="13" font-weight="800" fill="#B4372F" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">alpha</text>
+<text data-lang="ar" direction="rtl" x="250" y="126" font-size="13" font-weight="800" fill="#D9B800" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">p</text><text data-lang="en" direction="ltr" x="250" y="126" font-size="13" font-weight="800" fill="#D9B800" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">p</text>
 <text x="150" y="226" direction="ltr" font-size="14" font-weight="800" fill="#116B65" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">α = 0.05 · p = 0.0455</text>
 </svg>
