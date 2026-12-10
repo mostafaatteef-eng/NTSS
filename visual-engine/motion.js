@@ -32,12 +32,17 @@
      keeps the glyph and carries the word as aria-label and title. */
   /* The arrows follow the reading direction, not the Latin convention: in a
      right-to-left row "next" is the left arrow. Play and pause never flip. */
+  /* U+2039/U+203A are bidi-mirrored: in a right-to-left run the browser draws
+     "›" as "‹" on its own, which silently flipped the arrows. Each glyph is
+     wrapped in an LTR isolate so the character that is written is the
+     character that is drawn. */
+  const iso = (g) => "\u2066" + g + "\u2069";
   const glyphs = (lang) => ({
-    play: "\u25B6",
-    pause: "\u23F8",
-    restart: "\u21BA",
-    prev: lang === "ar" ? "\u203A" : "\u2039",
-    next: lang === "ar" ? "\u2039" : "\u203A",
+    play: iso("\u25B6"),
+    pause: iso("\u23F8"),
+    restart: iso("\u21BA"),
+    prev: iso(lang === "ar" ? "\u203A" : "\u2039"),
+    next: iso(lang === "ar" ? "\u2039" : "\u203A"),
   });
 
   /* Latin digits and a slash in an Arabic row get reordered by the bidi
