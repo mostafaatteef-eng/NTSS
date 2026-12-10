@@ -1108,21 +1108,40 @@ FIGURES["markers"] = fig_markers
 
 
 def fig_signals(sl, px, py, pw, ph, rows=None, note_text=None):
-    """Three numbers, each with the question it answers about the same request."""
+    """Three numbers, each with the question it answers about the same request.
+
+    The value and its qualifier share one baseline inside a single paragraph,
+    so the qualifier always sits directly after the value it belongs to. A
+    separate box placed at a fixed offset drifted to the far edge of a narrow
+    card and read as a second column with no header.
+    """
     rows = rows or []
     x0 = px + Inches(0.45)
     y = py + Inches(0.95)
+    inner = pw - Inches(0.9)
     for i, (label, value, question, kind) in enumerate(rows):
         yy = y + Inches(0.98) * i
         col = KIND_COL.get(kind, KIND_COL["ink"])[0]
-        mono_label(sl, x0, yy, Inches(1.9), label, size=9.5, color=col)
-        text(sl, x0, yy + Inches(0.24), Inches(1.9), Inches(0.46), [value],
-             size=21, color=col, bold=True, font=MONO)
-        text(sl, x0 + Inches(2.0), yy + Inches(0.16), Inches(2.5), Inches(0.62),
-             [question], size=12, color=INK_2, spacing=1.3)
+        mono_label(sl, x0, yy, inner, label, size=9.5, color=col)
+        box = sl.shapes.add_textbox(x0, yy + Inches(0.22), inner, Inches(0.56))
+        tf = box.text_frame
+        tf.word_wrap = True
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        p = tf.paragraphs[0]
+        p.line_spacing = 1.0
+        r1 = p.add_run()
+        r1.text = value
+        r1.font.size = Pt(21)
+        r1.font.bold = True
+        r1.font.name = MONO
+        r1.font.color.rgb = col
+        r2 = p.add_run()
+        r2.text = "   " + question
+        r2.font.size = Pt(12)
+        r2.font.name = BODY
+        r2.font.color.rgb = INK_2
         if i < len(rows) - 1:
-            rect(sl, x0, yy + Inches(0.82), pw - Inches(0.9), Inches(0.01),
-                 fill=LINE)
+            rect(sl, x0, yy + Inches(0.82), inner, Inches(0.01), fill=LINE)
     if note_text:
         note(sl, px, py, pw, ph, [note_text])
 
@@ -3720,7 +3739,7 @@ SPECS["logic-sets"] = dict(
     ),
     ans=dict(
         bignum="1/6",
-        panel="the part over the whole",
+        panel="six cells of the grid",
         headline="6 of 36 outcomes: the probability is 6 \u00f7 36.",
         body=["The pairs are (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1): six cells of "
               "the grid.",
@@ -4956,7 +4975,7 @@ SPECS["spreadsheets"] = dict(
     ),
     ans=dict(
         bignum="7",
-        panel="formula kept, number typed",
+        panel="the formula recomputes",
         headline="=2*A1+1 shows 7, and 11 once A1 becomes 5.",
         body=["The cell holds the relation, so changing the input changes the answer "
               "with no other edit. Typing 7 would freeze it, and the next change to "
@@ -5119,7 +5138,7 @@ SPECS["gradient-descent"] = dict(
     ),
     ans=dict(
         bignum="1.5",
-        panel="the steps shrink",
+        panel="the steps after each update",
         headline="The slope at x = 3 is 1.5, so the step goes against it.",
         body=["With a step size of 0.5 the first update moves 3 to 2.25. The slope "
               "there is 1.125, so the next step is smaller, and the one after smaller "
@@ -5296,7 +5315,7 @@ SPECS["statistics"] = dict(
     ),
     ans=dict(
         bignum="2.00",
-        panel="compare p with \u03b1",
+        panel="p = 0.046 against \u03b1 = 0.05",
         headline="z = 2.00 gives p = 0.046, below \u03b1 = 0.05, so reject H\u2080.",
         body=["The standard error is 15/5 = 3, so z = (106 \u2212 100)/3 = 2.00 and the "
               "two-tailed p is 0.046.",
@@ -5446,7 +5465,7 @@ SPECS["databases"] = dict(
     ),
     ans=dict(
         bignum="FK",
-        panel="documented or enforced",
+        panel="a value with no matching row",
         headline="STUDENTS.class_id is a foreign key to CLASSES.class_id.",
         body=["The database checks every value of class_id against the primary key of "
               "CLASSES, so a student with class_id = 99 and no class 99 is rejected "
@@ -5598,7 +5617,7 @@ SPECS["mathematics"] = dict(
     ),
     ans=dict(
         bignum="5",
-        panel="arrive, bounce, or blow up",
+        panel="the length and the angle",
         headline="c = (3, 4) has length 5.",
         body=["c·a = 10 and |a| = √5, so cos θ = 10 / (5·√5) ≈ 0.894 and θ ≈ 26.6°.",
               "The dot product does the whole job: it gives the projection, the "
@@ -5748,7 +5767,7 @@ SPECS["industrial-ai"] = dict(
     ),
     ans=dict(
         bignum="3×",
-        panel="what the metrics say",
+        panel="a leak or a load",
         headline="Latency up 3× is the symptom, not the cause.",
         body=["Two shapes fit it: memory growing while CPU stays moderate, which points "
               "at a leak, and CPU pinned high with memory flat, which points at load.",
@@ -5876,6 +5895,22 @@ SPECS["programming"] = dict(
                      ("total", "10", "after the last", "ok")],
             "note_text": "Four steps, one accumulator."}},
     ),
+    s3=dict(
+        title="A function is a machine you can test",
+        eyebrow="Scene 4 \u00b7 concept",
+        body=["add(3, 4) returns 7 every time. The same inputs give the same output, and "
+              "that repeatability is what makes a function testable.",
+              "A function that prints instead of returning is harder to test, because the "
+              "result is not a value the program can check."],
+        strip="add(3, 4)  \u2192  7",
+        note="Return a value, then test the value.",
+        panel="the call, the return, the test",
+        fig={"k": "steps", "args": {
+            "steps": [("add(3, 4)", "the call, two inputs"),
+                      ("7", "the one value returned"),
+                      ("7 == 7", "the test the value passes")],
+            "note_text": "Printing leaves nothing to check."}},
+    ),
     q=dict(
         text="What does this program print?  x = 5 / y = x / x = x + 1 / print(y)",
         hint="Follow the names, not the numbers. Which object does y point at after the "
@@ -5891,7 +5926,7 @@ SPECS["programming"] = dict(
     ),
     ans=dict(
         bignum="5",
-        panel="counter and total",
+        panel="three lines, one name moved",
         headline="print(y) shows 5.",
         body=["x = x + 1 builds a new object 6 and moves the name x onto it. y was bound "
               "to the original 5, and nothing moved it.",
@@ -5920,7 +5955,7 @@ SPECS["programming"] = dict(
               ["score 49 and 50", "the second scene's boundary"],
               ["range(1, 5)", "the third scene's loop"],
               ["1, 3, 6, 10", "the totals the lesson prints"],
-              ["add(3, 4) = 7", "the fourth scene's call"]],
+              ["add(3, 4) = 7", "the fourth scene's call, on slide 8"]],
         note="Every value on these slides is one the lesson itself uses.",
     ),
 )
@@ -6037,7 +6072,7 @@ SPECS["excel-charts"] = dict(
     ),
     ans=dict(
         bignum="2",
-        panel="one choice, three pictures",
+        panel="one mean, two shapes",
         headline="Two datasets, one mean, two shapes.",
         body=["A histogram of the same values shows whether they sit together or spread "
               "into a tail, and two datasets with one mean can look completely different.",
@@ -6186,7 +6221,7 @@ SPECS["viz-advanced"] = dict(
     ),
     ans=dict(
         bignum="5",
-        panel="question first, object second",
+        panel="the stage behind the number",
         headline="The dashboard is stage five of five.",
         body=["Check the source and the filters first, then the join. The usual cause is a "
               "filter, a time zone or a join, not the chart.",
@@ -6333,7 +6368,7 @@ SPECS["storytelling"] = dict(
     ),
     ans=dict(
         bignum="158",
-        panel="three parts of one slide",
+        panel="the two counts, side by side",
         headline="158 of 10,000 rows were dropped.",
         body=["Put both counts on the slide: 158 dropped, 9,842 kept. The reader can add "
               "them and see that nothing vanished silently.",
@@ -6341,8 +6376,8 @@ SPECS["storytelling"] = dict(
               "remaining rows cannot tell you. That is the whole story, and it fits on one "
               "slide."],
         fig={"k": "signals", "args": {
-            "rows": [("dropped", "158", "shown", "caution"),
-                     ("kept", "9,842", "shown", "ok")],
+            "rows": [("dropped", "158", "named, not hidden", "caution"),
+                     ("kept", "9,842", "the rows that stayed", "ok")],
             "note_text": "Both counts, on the same slide."}},
     ),
     summary=[
@@ -6482,7 +6517,7 @@ SPECS["scripting"] = dict(
     ),
     ans=dict(
         bignum="3",
-        panel="three counts, three failures",
+        panel="the counts, read in order",
         headline="Three counts make a run auditable.",
         body=["Log rows in, rows out and rows rejected, to a file. If rows in is zero the "
               "input was missing; if rows out is zero with rows in above zero, the run "
@@ -6628,7 +6663,7 @@ SPECS["regex"] = dict(
     ),
     ans=dict(
         bignum="^$",
-        panel="filter or parse",
+        panel="the pattern, anchored",
         headline="Two anchors, one character class.",
         body=["^[0-9]{3}$ accepts exactly three digits and nothing else. Test it on 1234 "
               "first: the unanchored version accepts it, and the anchored one does not.",
@@ -7225,7 +7260,7 @@ SPECS["linear-algebra"] = dict(
     ),
     ans=dict(
         bignum="0",
-        panel="the unit square and its image",
+        panel="a zero dot product",
         headline="c \u00b7 d = 0, so the two vectors are perpendicular.",
         body=["3\u00b7(\u22122) + 2\u00b73 = \u22126 + 6 = 0, and a zero dot product is "
               "a right angle.",
@@ -7554,7 +7589,8 @@ def build(lesson, spec, out):
     if spec.get("s3"):
         c3 = spec["s3"]
         sl = blank(prs)
-        head(sl, "Scene 3 \u00b7 concept", scenes[2]["title"]["en"])
+        head(sl, c3.get("eyebrow", "Scene 3 \u00b7 concept"),
+             c3.get("title") or scenes[2]["title"]["en"])
         para(sl, Inches(1.9), c3["body"], size=17, h=Inches(2.35))
         if c3.get("chips"):
             chips_row(sl, Inches(4.42), c3["chips"],
