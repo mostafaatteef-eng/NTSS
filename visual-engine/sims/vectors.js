@@ -73,24 +73,37 @@
     const bhAt = (deg) => { const r = (deg * Math.PI) / 180; return BW * Math.abs(Math.sin(r)) + BH * Math.abs(Math.cos(r)); };
     const ratio = (deg) => (bwAt(deg) * bhAt(deg)) / (BW * BH);
 
+    /* Two canvases without redrawing the diagram twice: on a phone the same
+       geometry is drawn inside a scaled group, so every label grows with the
+       frame instead of shrinking to 5px at a 262px host. */
+    const COMPACT_K = 1.6;
+    let ro = null;
     function draw() {
-      const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "vectors in the plane" });
+      const compact = host.clientWidth > 0 && host.clientWidth < 380;
+      /* the wide frame is capped at 360px tall by the stylesheet, which shrank a
+         13-unit label to 10.2px: the wide type is set 1.35x so it clears 11px */
+      const fs = (n) => (compact ? n : n * 1.35);
+      const k = compact ? COMPACT_K : 1;
+      const svg = S.svg({ viewBox: `0 0 ${W / k} ${H / k}`, label: "vectors in the plane" });
       svg.classList.add("vl-figure");
-      svg.appendChild(S.defs({ ink: "var(--c-ink-3)", teal: "var(--c-teal)", blue: "var(--v-2)", gold: "var(--c-gold-600)", violet: "var(--v-4)" }));
+      const layer = S.el("g", k === 1 ? {} : { transform: `scale(${k})` });
+      /* children go into the layer, which carries the compact scale */
+      svg.appendChild(layer);
+      layer.appendChild(S.defs({ ink: "var(--c-ink-3)", teal: "var(--c-teal)", blue: "var(--v-2)", gold: "var(--c-gold-600)", violet: "var(--v-4)" }));
 
       thetaField.style.display = mode === "rotate" ? "" : "none";
       ["ax", "ay", "bx", "by"].forEach((id) => { ctrls.querySelector("#v-" + id).disabled = mode === "rotate"; });
 
       /* grid */
       for (let i = -6; i <= 6; i++) {
-        svg.appendChild(S.line(ox + i * unit, 20, ox + i * unit, H - 20, { stroke: i === 0 ? "var(--v-axis)" : "var(--v-grid)", "stroke-width": i === 0 ? 1.5 : 1 }));
-        svg.appendChild(S.line(20, oy + i * unit, W - 20, oy + i * unit, { stroke: i === 0 ? "var(--v-axis)" : "var(--v-grid)", "stroke-width": i === 0 ? 1.5 : 1 }));
+        layer.appendChild(S.line(ox + i * unit, 20, ox + i * unit, H - 20, { stroke: i === 0 ? "var(--v-axis)" : "var(--v-grid)", "stroke-width": i === 0 ? 1.5 : 1 }));
+        layer.appendChild(S.line(20, oy + i * unit, W - 20, oy + i * unit, { stroke: i === 0 ? "var(--v-axis)" : "var(--v-grid)", "stroke-width": i === 0 ? 1.5 : 1 }));
       }
       const P = (v) => [ox + v[0] * unit, oy - v[1] * unit];
       const drawVec = (v, color, label, dash) => {
         const [x, y] = P(v);
-        svg.appendChild(S.line(ox, oy, x, y, { stroke: color, "stroke-width": 3.5, "stroke-linecap": "round", "stroke-dasharray": dash || null, "marker-end": "url(#vl-arrow-teal)" }));
-        if (label) svg.appendChild(S.text(label, { x: x + (v[0] >= 0 ? 10 : -10), y: y + (v[1] >= 0 ? -10 : 16), "text-anchor": v[0] >= 0 ? "start" : "end", "font-size": 13, "font-weight": 900, fill: color, "font-family": "var(--font-mono)" }));
+        layer.appendChild(S.line(ox, oy, x, y, { stroke: color, "stroke-width": 3.5, "stroke-linecap": "round", "stroke-dasharray": dash || null, "marker-end": "url(#vl-arrow-teal)" }));
+        if (label) layer.appendChild(S.text(label, { x: x + (v[0] >= 0 ? 10 : -10), y: y + (v[1] >= 0 ? -10 : 16), "text-anchor": v[0] >= 0 ? "start" : "end", "font-size": fs(13), "font-weight": 900, fill: color, "font-family": "var(--font-mono)" }));
       };
 
       const sum = M.vAdd(a, b);
@@ -103,20 +116,20 @@
         drawVec(b, "var(--v-2)", "b");
         /* parallelogram */
         const [ax, ay] = P(a), [bx, by] = P(b), [sx, sy] = P(sum);
-        svg.appendChild(S.line(ax, ay, sx, sy, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5", opacity: .8 }));
-        svg.appendChild(S.line(bx, by, sx, sy, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5", opacity: .8 }));
-        svg.appendChild(S.line(ox, oy, sx, sy, { stroke: "var(--v-3)", "stroke-width": 4, "stroke-linecap": "round", "marker-end": "url(#vl-arrow-gold)" }));
-        svg.appendChild(S.text("a + b", { x: sx + 10, y: sy - 10, "font-size": 13, "font-weight": 900, fill: "var(--v-3)", "font-family": "var(--font-mono)" }));
+        layer.appendChild(S.line(ax, ay, sx, sy, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5", opacity: .8 }));
+        layer.appendChild(S.line(bx, by, sx, sy, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5", opacity: .8 }));
+        layer.appendChild(S.line(ox, oy, sx, sy, { stroke: "var(--v-3)", "stroke-width": 4, "stroke-linecap": "round", "marker-end": "url(#vl-arrow-gold)" }));
+        layer.appendChild(S.text("a + b", { x: sx + 10, y: sy - 10, "font-size": fs(13), "font-weight": 900, fill: "var(--v-3)", "font-family": "var(--font-mono)" }));
       } else if (mode === "dot") {
         drawVec(a, "var(--c-teal)", "a");
         drawVec(b, "var(--v-2)", "b");
         /* projection of a on b */
         const [px, py] = P(proj);
-        svg.appendChild(S.line(px, py, P(a)[0], P(a)[1], { stroke: "var(--v-4)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }));
-        svg.appendChild(S.circle(px, py, 5, { fill: "var(--v-4)" }));
-        svg.appendChild(S.text("proj", { x: px + 8, y: py + 16, "font-size": 11, "font-weight": 800, fill: "var(--v-4)", "font-family": "var(--font-mono)" }));
-        svg.appendChild(S.rect(16, 16, 176, 30, { rx: 8, fill: "var(--c-surface-3)", stroke: "var(--c-line)" }));
-        svg.appendChild(S.text("a·b = " + M.round(dot, 2), { x: 26, y: 36, "font-size": 13, "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
+        layer.appendChild(S.line(px, py, P(a)[0], P(a)[1], { stroke: "var(--v-4)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }));
+        layer.appendChild(S.circle(px, py, 5, { fill: "var(--v-4)" }));
+        layer.appendChild(S.text("proj", { x: px + 8, y: py + 16, "font-size": fs(11), "font-weight": 800, fill: "var(--v-4)", "font-family": "var(--font-mono)" }));
+        layer.appendChild(S.rect(16, 16, 176, 30, { rx: 8, fill: "var(--c-surface-3)", stroke: "var(--c-line)" }));
+        layer.appendChild(S.text("a·b = " + M.round(dot, 2), { x: 26, y: 36, "font-size": fs(13), "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
       } else if (mode === "rotate") {
         const th = (theta * Math.PI) / 180, c = Math.cos(th), sn = Math.sin(th);
         const hw = BW / 2, hh = BH / 2;
@@ -124,22 +137,22 @@
         const scr = (v) => [ox + v[0], oy - v[1]];
         const bw = BW * Math.abs(c) + BH * Math.abs(sn);
         const bh = BW * Math.abs(sn) + BH * Math.abs(c);
-        svg.appendChild(S.circle(ox, oy, BDIAG, { fill: "none", stroke: "var(--v-grid)", "stroke-width": 1.5, "stroke-dasharray": "3 5" }));
-        svg.appendChild(S.text(L("مسار الركنة", "a corner's path"), { x: ox + BDIAG * 0.72, y: oy - BDIAG * 0.72 - 6, "font-size": 11, fill: "var(--c-ink-3)", "text-anchor": "middle" }));
+        layer.appendChild(S.circle(ox, oy, BDIAG, { fill: "none", stroke: "var(--v-grid)", "stroke-width": 1.5, "stroke-dasharray": "3 5" }));
+        layer.appendChild(S.text(L("مسار الركنة", "a corner's path"), { x: ox + BDIAG * 0.72, y: oy - BDIAG * 0.72 - 6, "font-size": fs(11), fill: "var(--c-ink-3)", "text-anchor": "middle" }));
         /* the box at theta = 0, faint, so the growth is a comparison */
-        svg.appendChild(S.rect(ox - hw, oy - hh, BW, BH, { fill: "none", stroke: "var(--c-ink-3)", "stroke-width": 1, opacity: .35, "stroke-dasharray": "2 4" }));
-        svg.appendChild(S.text(BW + " × " + BH, { x: ox - hw + 2, y: oy + hh + 15, "font-size": 11, fill: "var(--c-ink-3)", opacity: .75, "font-family": "var(--font-mono)" }));
-        svg.appendChild(S.rect(ox - bw / 2, oy - bh / 2, bw, bh, { fill: "none", stroke: "var(--c-gold-600)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
-        svg.appendChild(S.text(M.round(bw, 0) + " × " + M.round(bh, 0), { x: ox + bw / 2 + 6, y: oy - bh / 2 - 6, "font-size": 11, "font-weight": 800, fill: "var(--c-gold-600)", "font-family": "var(--font-mono)" }));
+        layer.appendChild(S.rect(ox - hw, oy - hh, BW, BH, { fill: "none", stroke: "var(--c-ink-3)", "stroke-width": 1, opacity: .35, "stroke-dasharray": "2 4" }));
+        layer.appendChild(S.text(BW + " × " + BH, { x: ox - hw + 2, y: oy + hh + 15, "font-size": fs(11), fill: "var(--c-ink-3)", opacity: .75, "font-family": "var(--font-mono)" }));
+        layer.appendChild(S.rect(ox - bw / 2, oy - bh / 2, bw, bh, { fill: "none", stroke: "var(--c-gold-600)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
+        layer.appendChild(S.text(M.round(bw, 0) + " × " + M.round(bh, 0), { x: ox + bw / 2 + 6, y: oy - bh / 2 - 6, "font-size": fs(11), "font-weight": 800, fill: "var(--c-gold-600)", "font-family": "var(--font-mono)" }));
         const poly = corners.map((v) => scr(v));
-        svg.appendChild(S.path("M" + poly.map((q) => q[0] + "," + q[1]).join(" L") + " Z", { fill: "color-mix(in srgb, var(--c-teal) 12%, transparent)", stroke: "var(--c-teal)", "stroke-width": 3 }));
-        svg.appendChild(S.circle(poly[1][0], poly[1][1], 5, { fill: "var(--v-4)" }));
+        layer.appendChild(S.path("M" + poly.map((q) => q[0] + "," + q[1]).join(" L") + " Z", { fill: "color-mix(in srgb, var(--c-teal) 12%, transparent)", stroke: "var(--c-teal)", "stroke-width": 3 }));
+        layer.appendChild(S.circle(poly[1][0], poly[1][1], 5, { fill: "var(--v-4)" }));
         const t = 14, u1 = [c, -sn], u2 = [sn, c], p0 = poly[1];
-        svg.appendChild(S.path("M" + (p0[0] - u1[0] * t) + "," + (p0[1] - u1[1] * t) + " L" + (p0[0] - u1[0] * t - u2[0] * t) + "," + (p0[1] - u1[1] * t - u2[1] * t) + " L" + (p0[0] - u2[0] * t) + "," + (p0[1] - u2[1] * t), { fill: "none", stroke: "var(--c-teal)", "stroke-width": 1.5, opacity: .8 }));
+        layer.appendChild(S.path("M" + (p0[0] - u1[0] * t) + "," + (p0[1] - u1[1] * t) + " L" + (p0[0] - u1[0] * t - u2[0] * t) + "," + (p0[1] - u1[1] * t - u2[1] * t) + " L" + (p0[0] - u2[0] * t) + "," + (p0[1] - u2[1] * t), { fill: "none", stroke: "var(--c-teal)", "stroke-width": 1.5, opacity: .8 }));
         /* area = WH + (W²+H²)/2 · sin 2θ, so the peak is at 45 and 135 for any W,H */
         const maxRatio = 1 + (BW * BW + BH * BH) / (2 * BW * BH);
         const isMax = Math.abs(theta - 45) < 1 || Math.abs(theta - 135) < 1;
-        svg.appendChild(S.text(L("أقصى صندوق عند 45° و135°: " + M.round(maxRatio, 2) + "×", "widest box at 45° and 135°: " + M.round(maxRatio, 2) + "×"), { x: 16, y: 26, "font-size": 12, "font-weight": isMax ? 900 : 400, fill: isMax ? "var(--c-gold-600)" : "var(--c-ink-3)" }));
+        layer.appendChild(S.text(L("أقصى صندوق عند 45° و135°: " + M.round(maxRatio, 2) + "×", "widest box at 45° and 135°: " + M.round(maxRatio, 2) + "×"), { x: 16, y: 26, "font-size": fs(12), "font-weight": isMax ? 900 : 400, fill: isMax ? "var(--c-gold-600)" : "var(--c-ink-3)" }));
       } else {
         drawVec(a, "var(--c-teal)", "a");
         drawVec(b, "var(--v-2)", "b");
@@ -149,9 +162,9 @@
         const a1 = Math.atan2(ay - oy, ax - ox), a2 = Math.atan2(by - oy, bx - ox);
         const large = Math.abs(a1 - a2) > Math.PI ? 1 : 0;
         const sweep = a2 > a1 ? 1 : 0;
-        svg.appendChild(S.path(`M${ox + r * Math.cos(a1)},${oy + r * Math.sin(a1)} A${r},${r} 0 ${large} ${sweep} ${ox + r * Math.cos(a2)},${oy + r * Math.sin(a2)}`,
+        layer.appendChild(S.path(`M${ox + r * Math.cos(a1)},${oy + r * Math.sin(a1)} A${r},${r} 0 ${large} ${sweep} ${ox + r * Math.cos(a2)},${oy + r * Math.sin(a2)}`,
           { fill: "none", stroke: "var(--c-gold-600)", "stroke-width": 3 }));
-        svg.appendChild(S.text(isFinite(ang) ? M.round(ang, 1) + "°" : "—", { x: ox + r * 1.35, y: oy - r * 1.35, "font-size": 14, "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
+        layer.appendChild(S.text(isFinite(ang) ? M.round(ang, 1) + "°" : "—", { x: ox + r * 1.35, y: oy - r * 1.35, "font-size": fs(14), "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
       }
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
