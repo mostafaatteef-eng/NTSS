@@ -109,7 +109,7 @@
       /* the label follows the page language: an English-only caption in an
          Arabic scene is the same defect as an image-only legend */
       svg.appendChild(S.text(L("الميل = ", "slope = ") + "\u200E" + M.round(slope, 2), {
-        x: X(cur.w) + (slopeRight ? -12 : 12), y: Y(cur.loss) + 20,
+        x: X(cur.w) + (slopeRight ? -16 : 16), y: Y(cur.loss) + V.f * 2.1,
         "text-anchor": slopeRight ? "end" : "start",
         "font-size": F, "font-weight": 800, fill: "var(--c-critical)",
         "font-family": api.lang === "ar" ? "var(--font-ui)" : "var(--font-mono)",
