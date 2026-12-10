@@ -12,6 +12,11 @@
        sides cannot change; only the axis-aligned box around it does. */
     const BW = 160, BH = 120, BDIAG = Math.hypot(BW / 2, BH / 2);
     let theta = 0;
+    /* Steps of the addition picture, revealed one at a time by the motion
+       layer: 0 axes only, 1 + a, 2 + b, 3 + parallelogram, 4 + the sum.
+       A scene that is not being played shows everything at once. */
+    const LAST = 4;
+    let step = LAST, motion = null;
 
     const root = document.createElement("div");
     root.style.cssText = "width:100%;display:grid;gap:12px";
@@ -129,14 +134,18 @@
       const proj = M.vProject(a, b);
 
       if (mode === "add") {
-        drawVec(a, "var(--c-teal)", "a");
-        drawVec(b, "var(--v-2)", "b");
+        if (step >= 1) drawVec(a, "var(--c-teal)", "a");
+        if (step >= 2) drawVec(b, "var(--v-2)", "b");
         /* parallelogram */
         const [ax, ay] = P(a), [bx, by] = P(b), [sx, sy] = P(sum);
-        layer.appendChild(S.line(ax, ay, sx, sy, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5", opacity: .8 }));
-        layer.appendChild(S.line(bx, by, sx, sy, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5", opacity: .8 }));
-        layer.appendChild(S.line(ox, oy, sx, sy, { stroke: "var(--v-3)", "stroke-width": 4, "stroke-linecap": "round", "marker-end": "url(#vl-arrow-gold)" }));
-        layer.appendChild(S.text("a + b", { x: sx + 10, y: sy - 10, "font-size": fs(13), "font-weight": 900, fill: "var(--v-3)", "font-family": "var(--font-mono)" }));
+        if (step >= 3) {
+          layer.appendChild(S.line(ax, ay, sx, sy, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5", opacity: .8 }));
+          layer.appendChild(S.line(bx, by, sx, sy, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5", opacity: .8 }));
+        }
+        if (step >= 4) {
+          layer.appendChild(S.line(ox, oy, sx, sy, { stroke: "var(--v-3)", "stroke-width": 4, "stroke-linecap": "round", "marker-end": "url(#vl-arrow-gold)" }));
+          layer.appendChild(S.text("a + b", { x: sx + 10, y: sy - 10, "font-size": fs(13), "font-weight": 900, fill: "var(--v-3)", "font-family": "var(--font-mono)" }));
+        }
       } else if (mode === "dot") {
         drawVec(a, "var(--c-teal)", "a");
         drawVec(b, "var(--v-2)", "b");
@@ -186,6 +195,20 @@
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
 
+      /* One player per mounted sim: created on the first draw, kept across
+         redraws, removed when the sim is destroyed or the mode changes. */
+      const wantMotion = mode === "add";
+      if (wantMotion && !motion && window.VL && window.VL.motion) {
+        const holder = document.createElement("div");
+        root.appendChild(holder);
+        motion = window.VL.motion.player(holder, {
+          lang: api.lang, count: LAST + 1, start: step,
+          onStep: (i) => { step = i; draw(); },
+        });
+      } else if (!wantMotion && motion) {
+        motion.destroy(); motion = null; step = LAST;
+      }
+
       readouts.innerHTML = "";
       const add = (l, v) => { const d = document.createElement("div"); d.className = "vl-readout"; d.innerHTML = "<small>" + l + "</small><b>" + v + "</b>"; readouts.appendChild(d); };
       if (mode === "rotate") {
@@ -225,6 +248,6 @@
       api.caption(cap[0], cap[1]);
     }
     draw();
-    return { start() {}, pause() {}, reset() { a = [3, 1]; b = [1, 3]; mode = "add"; theta = 0; const ti = ctrls.querySelector("#v-theta"); if (ti) { ti.value = "0"; ctrls.querySelector("#v-thetao").textContent = "0°"; } draw(); }, destroy() { figWrap.innerHTML = ""; } };
+    return { start() {}, pause() {}, reset() { a = [3, 1]; b = [1, 3]; mode = "add"; theta = 0; const ti = ctrls.querySelector("#v-theta"); if (ti) { ti.value = "0"; ctrls.querySelector("#v-thetao").textContent = "0°"; } draw(); }, destroy() { if (motion) { motion.destroy(); motion = null; } figWrap.innerHTML = ""; } };
   });
 })();
