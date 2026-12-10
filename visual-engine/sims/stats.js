@@ -253,6 +253,16 @@
         }
       }
 
+      /* the critical region keeps an outline: the gold tail is drawn over it,
+         and a fill alone disappeared under the observed-p shading */
+      for (const side of [-1, 1]) {
+        const pts = [];
+        const from = side < 0 ? -4 : ZCRIT, to = side < 0 ? -ZCRIT : 4;
+        for (let t = from; t <= to + 1e-9; t += 0.05) pts.push(`${X(t)},${Y(t)}`);
+        pts.push(`${X(to)},${baseY}`, `${X(from)},${baseY}`);
+        svg.appendChild(S.el("polygon", { points: pts.join(" "), fill: "none", stroke: "var(--c-critical)", "stroke-width": 1.5 }));
+      }
+
       /* curve */
       const curve = [];
       for (let t = zMin; t <= zMax; t += 0.02) curve.push(`${X(t)},${Y(t)}`);
@@ -264,7 +274,7 @@
         svg.appendChild(S.line(X(t), baseY, X(t), baseY + 5, { stroke: "var(--v-axis)" }));
         svg.appendChild(S.text(String(t), { x: X(t), y: baseY + V.fAxis + 7, "text-anchor": "middle", "font-size": V.fAxis, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
       }
-      svg.appendChild(S.biText("قيم z", "z values", { x: W - padR, y: baseY + V.fAxis + 22, "text-anchor": "end", "font-size": V.fAxis, fill: "var(--v-axis)" }));
+      svg.appendChild(S.biText("قيم z", "z values", { x: padL, y: baseY + V.fAxis + 22, "text-anchor": "start", "font-size": V.fAxis, fill: "var(--v-axis)" }));
 
       /* critical lines */
       for (const side of [-1, 1]) {
