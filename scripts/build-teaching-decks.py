@@ -5481,6 +5481,159 @@ SPECS["databases"] = dict(
 )
 
 
+SPECS["mathematics"] = dict(
+    objectives=[
+        ("A vector is a length and a direction",
+         "a = (2, 1) and b = (−1, 2) are perpendicular because a·b = 0. The dot "
+         "product is the test."),
+        ("The dot product gives the angle",
+         "a + b is the diagonal, (a·b)/|b| is the projection, and cos θ = "
+         "(a·b)/(|a||b|)."),
+        ("The learning rate decides the ending",
+         "On f(w) = (w − 3)² the error shrinks, bounces or explodes depending on the "
+         "rate you pick."),
+    ],
+    s1=dict(
+        body=["A vector carries a length and a direction. The dot product measures how "
+              "much two of them point the same way: positive, zero or negative.",
+              "A matrix is a transformation of the plane, and its determinant says how "
+              "much area it scales. Zero determinant flattens the plane onto a line."],
+        chips=["length", "direction", "dot product"],
+        chip_size=9, chip_w=1.62,
+        note="Zero dot product is the algebra of 'perpendicular'.",
+        panel="the sign of a·b",
+        fig={"k": "steps", "args": {
+            "steps": [("a·b > 0", "they point the same way"),
+                      ("a·b = 0", "perpendicular"),
+                      ("a·b < 0", "they point opposite")],
+            "note_text": "One number, three cases."}},
+    ),
+    ex1=dict(
+        title="Two vectors, five numbers",
+        intro=["a = (2, 1) and b = (−1, 2). Every value below is computed from those "
+               "four components, so you can redo any of them by hand."],
+        rows=[["what", "value", "why"],
+              ["a · b", "0", "perpendicular"],
+              ["|a| and |b|", "√5", "about 2.236"],
+              ["cos θ", "0", "θ = 90°"],
+              ["a + b", "(1, 3)", "the diagonal"],
+              ["projection", "0", "a·b / |b|"]],
+        cols=_cols(1.5, 1.5, 2.0),
+        body_font=BODY,
+        foot="Both vectors have the same length √5, so the angle depends only on "
+             "a·b = 0.",
+        panel="which number answers what",
+        fig={"k": "steps", "args": {
+            "steps": [("a·b", "the sign gives the angle's side"),
+                      ("|a| and |b|", "the scale"),
+                      ("cos θ", "the angle itself")],
+            "note_text": "The dot product alone already says 90°."}},
+    ),
+    mistake=dict(
+        title="A rate that overshoots is arithmetic",
+        body=["Each step multiplies the error by (1 − 2·lr). At lr = 1.0 that factor is "
+              "−1, so w goes −2, 8, −2 forever. Above 1.0 the factor is larger than 1 "
+              "in size and the steps grow.",
+              "For this quadratic the exact rule is 0 < lr < 1. Overshoot is not a bug "
+              "in the code; it is the arithmetic of a rate that is too large."],
+        chips=[("bounces", "caution"), ("diverges", "caution")],
+        side=["At lr = 1.0.", "Above 1.0."],
+        panel="what each rate does",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["w bouncing", "−2, 8, −2"],
+            "cause": "lr = 1.0, so the error flips sign every step.",
+            "check": "the check: compute 1 − 2·lr",
+            "note_text": "Overshoot is arithmetic, not a bug in the code."}},
+    ),
+    s2=dict(
+        body=["a + b is the diagonal of the parallelogram built on a and b. The "
+              "projection of a on b has length (a·b)/|b|, which is exactly what the dot "
+              "product measures.",
+              "The angle comes from cos θ = (a·b)/(|a||b|). When either vector is zero "
+              "the angle is undefined, and the panel says so instead of printing 0°."],
+        strip="cos θ = (a·b) / (|a||b|)",
+        note="Keep the formula next to the drawing; the drawing alone can hide a sign error.",
+        panel="three things one formula gives",
+        fig={"k": "steps", "args": {
+            "steps": [("a + b", "the diagonal"),
+                      ("(a·b) / |b|", "the projection"),
+                      ("cos θ", "the angle")],
+            "note_text": "A zero vector leaves the angle undefined."}},
+    ),
+    ex2=dict(
+        title="The same curve, five rates",
+        intro=["Start at w = −2 on f(w) = (w − 3)² and take 24 steps. Each step "
+               "multiplies the error by (1 − 2·lr)."],
+        rows=[["rate", "error ×", "w after 24 steps"],
+              ["0.1", "0.8", "2.976"],
+              ["0.4", "0.2", "3.000"],
+              ["0.5", "0", "3.000"],
+              ["1.0", "−1", "−2.000"],
+              ["1.2", "−1.4", "−1.6×10⁴"]],
+        cols=_cols(1.3, 1.6, 2.2),
+        body_font=BODY,
+        foot="w = 3 + e. The rates are illustrative; w is computed from the scene's own "
+             "rule, starting from w = −2.",
+        panel="arrive, bounce, or blow up",
+        fig={"k": "signals", "args": {
+            "rows": [("rate 0.5", "arrives", "one step", "ok"),
+                     ("rate 1.0", "bounces", "forever", "caution")],
+            "note_text": "Two rates, two different endings."}},
+    ),
+    q=dict(
+        text="c = 2a + b, with a = (2, 1) and b = (−1, 2). Write c, its length, and the "
+             "angle between c and a.",
+        hint="Build c first, then take the dot product c·a. The lengths come from the "
+             "components.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["c = 2a + b", ""],
+                   ["|c|", ""],
+                   ["c · a", ""],
+                   ["cos θ", ""],
+                   ["θ", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="a and b are the lesson's own vectors; c is built from them, so every value "
+             "is exact.",
+    ),
+    ans=dict(
+        bignum="5",
+        panel="arrive, bounce, or blow up",
+        headline="c = (3, 4) has length 5.",
+        body=["c·a = 10 and |a| = √5, so cos θ = 10 / (5·√5) ≈ 0.894 and θ ≈ 26.6°.",
+              "The dot product does the whole job: it gives the projection, the "
+              "projection gives the angle, and its sign says which side you are on."],
+        fig={"k": "steps", "args": {
+            "steps": [("c = 2a + b", "(3, 4)"),
+                      ("|c|", "5"),
+                      ("cos θ", "≈ 0.894"),
+                      ("θ", "≈ 26.6°")],
+            "note_text": "Every value follows from the scene's a and b."}},
+    ),
+    summary=[
+        ("The dot product is the test.",
+         "Positive means the same way, zero means perpendicular, negative means opposite. "
+         "It also gives the projection and the angle."),
+        ("A step moves against the slope.",
+         "The size of the move is the learning rate times the slope, and each step "
+         "multiplies the error by (1 − 2·lr) on this curve."),
+        ("The rate decides the ending.",
+         "0 < lr < 1 arrives here, lr = 1.0 bounces forever, and above 1.0 the steps "
+         "grow."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["a = (2, 1), b = (−1, 2)", "the first scene's own vectors"],
+              ["f(w) = (w − 3)², w = −2", "the third scene's curve and starting point"],
+              ["rates 0.1, 0.4, 0.5, 1.2", "illustrative; w computed from the scene's rule"],
+              ["0 < lr < 1", "the lesson's own statement for this quadratic"]],
+        note="The lesson cites the dot product, the projection and the update rule "
+             "w ← w − lr · gradient.",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
@@ -6167,6 +6320,10 @@ def build(lesson, spec, out):
         code, course = [x.strip() for x in _cur.split("—", 1)]
     else:
         code, course = "", _cur.strip()
+    _dom = lesson["domain"]["en"].upper()
+    _grade_lbl = lesson["grade"]["en"].upper()
+    if _grade_lbl.endswith(_dom):
+        _grade_lbl = _grade_lbl[: -len(_dom)].rstrip(" \u00b7").strip()
 
     def chrome(slide, n):
         rect(slide, M, Inches(6.85), W - 2 * M, Inches(0.012), fill=LINE)
@@ -6252,8 +6409,7 @@ def build(lesson, spec, out):
     rect(sl, 0, 0, Inches(0.22), H, fill=TEAL)
     text(sl, Inches(0.95), Inches(1.35), Inches(11.2), Inches(0.3),
          [(code + "  ·  " if code else "")
-          + lesson["domain"]["en"].upper() + "  ·  "
-          + lesson["grade"]["en"].upper()], size=12, color=TEAL, bold=True,
+          + _dom + ("  ·  " + _grade_lbl if _grade_lbl else "")], size=12, color=TEAL, bold=True,
          font=MONO)
     text(sl, Inches(0.95), Inches(1.85), Inches(11.4), Inches(1.6),
          spec.get("cover_title") or [lesson["title"]["en"]], size=48, color=INK,
