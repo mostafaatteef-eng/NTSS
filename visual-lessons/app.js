@@ -50,8 +50,8 @@
        11+ with a singular, and writes the number in Arabic-Indic digits. */
     const total = D.lessons.length;
     const arTotal = total.toLocaleString("ar-EG");
-    const titleEn = total + " reference lessons, one visual language";
-    const titleAr = (total <= 10 ? arTotal + " دروس مرجعية بلغة بصرية واحدة" : arTotal + " درس مرجعي بلغة بصرية واحدة");
+    const titleEn = total + " lessons, one visual language";
+    const titleAr = (total <= 10 ? arTotal + " دروس بلغة بصرية واحدة" : arTotal + " درس بلغة بصرية واحدة");
     app.innerHTML =
       '<header class="vl-lesson__head"><div><span class="vl-eyebrow" data-lang="en">Visual learning system · reference lessons</span>' +
       '<span class="vl-eyebrow" data-lang="ar">نظام التعلّم البصري · دروس مرجعية</span>' +
