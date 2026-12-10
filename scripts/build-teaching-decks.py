@@ -1982,6 +1982,158 @@ SPECS["ai-metrics"] = dict(
 )
 
 
+SPECS["ai-monitor-tools"] = dict(
+    objectives=[
+        ("Say what each signal answers",
+         "A metric says something is wrong, a trace says where the time went, and a "
+         "log says what that step reported."),
+        ("Read them in that order",
+         "Notice with the metric, locate with the trace, explain with the log."),
+        ("Read the plan before the index",
+         "Use the query plan to find the expensive step, and index only the step the "
+         "plan names."),
+    ],
+    s1=dict(
+        body=["A metric is a measurement taken while the system runs, a trace is the "
+              "path one request took through the application, and a log is what each "
+              "step wrote down.",
+              "They answer different questions. The metric notices that something is "
+              "wrong, the trace locates the step that took the time, and the log says "
+              "what that step was doing."],
+        chips=["metric", "log", "trace"],
+        strip="notice, then locate, then explain",
+        note="An alert is evidence of a symptom, not of a cause.",
+        panel="three signals, one request",
+        fig={"k": "signals", "args": {
+            "rows": [("metric", "slow", "is anything wrong?", "ink"),
+                     ("trace", "820 ms", "which step took the time?", "ok"),
+                     ("log", "timeout", "what did that step report?", "caution")],
+            "note_text": "All three describe the same request, and each answers one "
+                         "question."}},
+    ),
+    ex1=dict(
+        title="One slow request, read in order",
+        intro=["The metric says the response is slow. The trace names the step that "
+               "took the 820 ms, and the log says the database timed out at that step."],
+        rows=[["order", "signal", "the question", "this request"],
+              ["1", "metric", "is it wrong?", "yes, slow"],
+              ["2", "trace", "which step?", "checkout"],
+              ["3", "log", "what it said?", "db timeout"]],
+        cols=_cols(0.9, 1.1, 1.9, 1.8),
+        foot="Three signals, one request: the alert named the symptom and the other "
+             "two named the step and the reason.",
+        note="Illustrative: the request, the step and the timeout are the lesson's own "
+             "scene, read as one record.",
+        panel="the step and the threshold",
+        fig={"k": "bars", "args": {
+            "rows": [["checkout step", 820, "ink"],
+                     ["latency threshold", 300, "caution"]],
+            "vmax": 900, "unit": "", "caption": "milliseconds",
+            "note_text": "820 ms is the step the trace named; 300 ms is the database "
+                         "threshold the scene reports."}},
+    ),
+    mistake=dict(
+        title="Treating the alert as the diagnosis",
+        body=["An alert says a threshold was crossed. It does not say which step was "
+              "slow, and it does not say why, so acting on it alone changes a number "
+              "nobody has explained.",
+              "The metric is the start of the reading, not the end of it: the trace and "
+              "the log are what turn a symptom into a cause."],
+        chips=[("alert as diagnosis", "caution"), ("alert as a start", "ok")],
+        side=["A number moved.", "Nothing was found."],
+        panel="what the alert can and cannot say",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["latency over 300 ms", "no step named", "no reason given"],
+            "cause": "Not in the alert.",
+            "check": "the trace names the step; the log names the reason",
+            "note_text": "An alert is evidence of a symptom, not of a cause."}},
+    ),
+    s2=dict(
+        body=["The database is the slow part often enough that latency crossing a "
+              "threshold there shows up before the page slows for people.",
+              "A query that scans a table gets slower as the table grows, so a latency "
+              "that creeps up every week is a signal about data size. Read the plan "
+              "before adding an index: the plan shows which step is expensive, and the "
+              "index may not touch that step."],
+        chips=["the table", "the plan", "the index"],
+        note="Measure first, index second.",
+        panel="the questions the plan answers",
+        fig={"k": "signals", "args": {
+            "rows": [("a scan", "all rows", "how many rows does the query touch?", "ink"),
+                     ("a sort", "in memory", "which step holds the time?", "caution"),
+                     ("the plan", "says so", "is the index going to help?", "ok")],
+            "note_text": "The plan answers all three before you change anything."}},
+    ),
+    ex2=dict(
+        title="From a plan to one index",
+        intro=["Each line of the plan is a step with a cost. The expensive one is the "
+               "only step an index can change."],
+        rows=[["step", "what it does", "what you do next"],
+              ["scan", "reads every row", "count the rows"],
+              ["filter", "after the scan", "index its column"],
+              ["sort", "sorts in memory", "check the sort"]],
+        cols=_cols(1.3, 2.0, 2.2),
+        foot="An index on the filter column turns the scan into a lookup; the sort key "
+             "is a separate decision.",
+        note="Illustrative: this plan is the common shape, not a plan taken from one "
+             "database.",
+        panel="what the checks leave standing",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["latency climbs", "table keeps growing"],
+            "cause": "The query scans the whole table.",
+            "check": "read the plan: if the scan is the expensive step, index its filter",
+            "note_text": "Measure first, index second."}},
+    ),
+    q=dict(
+        text="A checkout request takes 820 ms and the trace puts 600 ms of it in one "
+             "database step. The threshold is 300 ms. How far over the threshold is the "
+             "request, and what share of it is the database step?",
+        hint="820 − 300 = 520 ms over. 600 ÷ 820 = 0.73.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["820 − 300", ""],
+                   ["600 ÷ 820", ""], ["the step, in ms over threshold", ""]],
+        work_cols=_cols(2.3, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="520",
+        headline="ms over the threshold, and 73% of the request sits in the one step the "
+                 "trace named.",
+        body=["820 − 300 = 520, so the request is more than a threshold and a half over. "
+              "600 ÷ 820 = 0.73, so the database step is where the time is.",
+              "That is the point where the log becomes useful: the trace says which "
+              "step, and the log says what that step was waiting for."],
+        fig={"k": "bars", "args": {
+            "rows": [["the database step", 600, "ink"],
+                     ["the rest of the request", 220, "ok"]],
+            "vmax": 700, "unit": "", "caption": "milliseconds of the 820",
+            "note_text": "The two bars are the question's own 820 ms, split by the "
+                         "trace."}},
+    ),
+    summary=[
+        ("Each signal answers one question.",
+         "A metric notices, a trace locates the step, and a log says what that step "
+         "reported."),
+        ("Read them in order, not one alone.",
+         "The alert that latency crossed 300 ms is a symptom. The step and the reason "
+         "come from the other two signals."),
+        ("Measure first, index second.",
+         "A plan that scans gets slower as the table grows. Index the step the plan "
+         "names, not the table in general."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["820 ms and the timeout", "the lesson's own trace and log"],
+              ["300 ms", "the latency threshold in the lesson's database scene"],
+              ["600 and 220 ms", "the question's own split of the 820 ms"],
+              ["520 ms and 73%", "820 − 300, and 600 ÷ 820"]],
+        note="Sources: OpenTelemetry — Signals, opentelemetry.io/docs/concepts/signals/; "
+             "PostgreSQL — Using EXPLAIN, postgresql.org/docs/current/using-explain.html.",
+    ),
+)
+
+
 def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
