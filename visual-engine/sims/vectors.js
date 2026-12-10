@@ -16,6 +16,9 @@
        layer: 0 axes only, 1 + a, 2 + b, 3 + parallelogram, 4 + the sum.
        A scene that is not being played shows everything at once. */
     const LAST = 4;
+    /* Where each step starts in the spoken caption, in speech order. The
+       motion layer moves to the step whose word is being spoken. */
+    const MARKS = [{ at: "a", step: 1 }, { at: "b", step: 2 }, { at: "متوازي", step: 3 }, { at: "الأضلاع", step: 4 }];
     let step = LAST, motion = null;
 
     const root = document.createElement("div");
@@ -246,6 +249,9 @@
                 "The angle between the vectors is " + (isFinite(ang) ? M.round(ang, 1) + "°" : "undefined") + ", computed from cos θ = (a·b) / (|a||b|)."],
       }[mode];
       api.caption(cap[0], cap[1]);
+      /* Highlight follows the running narration when there is one; the timer
+         stays the fallback for browsers with no speech. */
+      if (motion && mode === "add") { motion.setSpeech(cap[0], MARKS); motion.follow(); }
     }
     draw();
     return { start() {}, pause() {}, reset() { a = [3, 1]; b = [1, 3]; mode = "add"; theta = 0; const ti = ctrls.querySelector("#v-theta"); if (ti) { ti.value = "0"; ctrls.querySelector("#v-thetao").textContent = "0°"; } draw(); }, destroy() { if (motion) { motion.destroy(); motion = null; } figWrap.innerHTML = ""; } };

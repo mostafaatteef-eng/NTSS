@@ -23,6 +23,16 @@
     current = null;
   }
 
+  /* Anything that needs to follow the running narration (the motion layer
+     highlights the part being spoken) subscribes here instead of guessing a
+     timeline. Subscribers get the real boundary events, word by word. */
+  const subs = new Set();
+  function subscribe(fn) {
+    subs.add(fn);
+    return () => subs.delete(fn);
+  }
+  const notify = (index, word, text) => { subs.forEach((fn) => { try { fn(index, word, text); } catch (_) {} }); };
+
   /* speak(text, {lang, onWord(index, word), onEnd}) */
   function speak(text, opts) {
     const o = opts || {};
@@ -37,11 +47,11 @@
     let chars = 0;
     u.onboundary = (e) => {
       if (e.name && e.name !== "word") return;
-      if (o.onWord) {
-        const upto = text.slice(0, e.charIndex + (e.charLength || 0));
-        const words = upto.trim().split(/\s+/);
-        o.onWord(words.length - 1, words[words.length - 1]);
-      }
+      const upto = text.slice(0, e.charIndex + (e.charLength || 0));
+      const words = upto.trim().split(/\s+/);
+      const idx = words.length - 1;
+      if (o.onWord) o.onWord(idx, words[idx]);
+      notify(idx, words[idx], text);
     };
     u.onend = () => { current = null; if (o.onEnd) o.onEnd("end"); };
     u.onerror = (e) => { current = null; if (o.onEnd) o.onEnd(e && e.error ? e.error : "error"); };
@@ -51,5 +61,5 @@
   }
 
   global.VL = global.VL || {};
-  global.VL.narration = { supported, voiceFor, speak, stop, get speaking() { return !!current; } };
+  global.VL.narration = { supported, voiceFor, speak, stop, subscribe, get speaking() { return !!current; } };
 })(window);

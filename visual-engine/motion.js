@@ -27,10 +27,29 @@
     reduced: { ar: "الحركة التلقائية متوقفة حسب إعداد جهازك.", en: "Auto-play is off because your device asks for reduced motion." },
   };
   const L = (lang, k) => (lang === "ar" ? T[k].ar : T[k].en);
+  /* Four words plus a counter do not fit on one 262px row, and wrapping the
+     transport controls onto two lines is worse than a symbol: the compact row
+     keeps the glyph and carries the word as aria-label and title. */
+  const GLYPH = { play: "\u25B6", pause: "\u23F8", restart: "\u21BA", prev: "\u2039", next: "\u203A" };
 
   /* Latin digits and a slash in an Arabic row get reordered by the bidi
      algorithm, so the counter is wrapped in an LTR isolate. */
   const counter = (i, n) => "\u2066" + (i + 1) + " / " + n + "\u2069";
+
+  /* marks: [{ at: "<word that starts this step>", step: n }] in speech order.
+     The caption is split on whitespace exactly the way the boundary handler
+     counts words, so a word index from the browser lands on the same token. */
+  function wordIndex(text, needle) {
+    const words = String(text || "").trim().split(/\s+/);
+    const target = String(needle).trim();
+    for (let i = 0; i < words.length; i++) if (words[i].indexOf(target) >= 0) return i;
+    return -1;
+  }
+  function stepForWord(marks, index) {
+    let step = marks.length ? marks[0].step : 0;
+    for (const m of marks) if (m.wordIndex >= 0 && index >= m.wordIndex) step = m.step;
+    return step;
+  }
 
   function player(host, opts) {
     const lang = opts.lang === "ar" ? "ar" : "en";
@@ -47,12 +66,16 @@
     wrap.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
     wrap.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;margin:10px auto 0;max-width:460px";
 
+    const compact = opts.compact != null ? !!opts.compact : (host.clientWidth > 0 && host.clientWidth < 380);
     const btn = (key, onClick) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "vl-chip";
-      b.style.cssText = "font-size:12px;min-height:34px;padding:6px 12px";
-      b.textContent = L(lang, key);
+      b.style.cssText = "font-size:12px;min-height:34px;padding:6px " + (compact ? "10px" : "12px") + ";min-width:34px";
+      b.dataset.key = key;
+      b.setAttribute("aria-label", L(lang, key));
+      b.title = L(lang, key);
+      b.textContent = compact ? GLYPH[key] : L(lang, key);
       b.addEventListener("click", onClick);
       return b;
     };
@@ -77,7 +100,10 @@
       out.textContent = counter(index, count);
       prevBtn.disabled = index <= 0;
       nextBtn.disabled = index >= count - 1;
-      playBtn.textContent = L(lang, playing ? "pause" : "play");
+      const pk = playing ? "pause" : "play";
+      playBtn.textContent = compact ? GLYPH[pk] : L(lang, pk);
+      playBtn.setAttribute("aria-label", L(lang, pk));
+      playBtn.title = L(lang, pk);
       playBtn.setAttribute("aria-pressed", String(playing));
     }
 
@@ -113,6 +139,28 @@
       paint();
     }
 
+    /* Follow the running narration instead of a clock: the step changes when
+       the word that introduces it is actually spoken, and the timer stays off. */
+    let unsub = null;
+    let marks = [];
+    function setSpeech(caption, given) {
+      /* Declared in speech order, and kept that way: sorting by index would
+         reorder steps the author deliberately placed out of sentence order. */
+      marks = (given || []).map((m) => ({ step: m.step, wordIndex: wordIndex(caption, m.at) }));
+      return marks;
+    }
+    function follow() {
+      if (unsub || !(window.VL && window.VL.narration && window.VL.narration.subscribe)) return false;
+      unsub = window.VL.narration.subscribe((index) => {
+        if (destroyed || !marks.length) return;
+        const want = stepForWord(marks, index);
+        if (timer) { clearTimeout(timer); timer = null; }
+        playing = false;
+        go(want);
+      });
+      return true;
+    }
+
     function onVisibility() {
       if (document.hidden) pause();
     }
@@ -132,11 +180,15 @@
       get index() { return index; },
       get playing() { return playing; },
       get reduced() { return reduced; },
+      get marks() { return marks; },
+      setSpeech,
+      follow,
       destroy() {
         destroyed = true;
         playing = false;
         if (timer) { clearTimeout(timer); timer = null; }
         document.removeEventListener("visibilitychange", onVisibility);
+        if (unsub) { unsub(); unsub = null; }
         if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
         if (note.parentNode) note.parentNode.removeChild(note);
       },
@@ -144,5 +196,5 @@
   }
 
   window.VL = window.VL || {};
-  window.VL.motion = { player };
+  window.VL.motion = { player, wordIndex, stepForWord };
 })();
