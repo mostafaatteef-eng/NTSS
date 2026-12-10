@@ -7721,6 +7721,313 @@ SPECS["algorithms"] = dict(
     ),
 )
 
+
+SPECS["data-modeling"] = dict(
+    objectives=[
+        ("Name the entities first",
+         "Students, courses and the enrolment between them come from the domain, not "
+         "from the screen you will build later."),
+        ("Give a many-to-many its own table",
+         "A list of courses inside a student row breaks every count you will ask for."),
+        ("Draw the keys on the diagram",
+         "A primary key that is unique and never null, and a foreign key that promises "
+         "the row it points at exists."),
+    ],
+    s1=dict(
+        body=["Start from the kinds of thing the school talks about: a student, a course, "
+              "and the enrolment that puts one on the other. Each kind becomes a table, "
+              "and each attribute belongs to exactly one of them.",
+              "A column that describes two things at once is the first sign the model is "
+              "wrong. The enrolment is not an attribute of the student and it is not an "
+              "attribute of the course, so it needs a table of its own."],
+        strip="one table per kind of thing",
+        note="If you cannot name the entity, you cannot name its table.",
+        panel="three tables, one pair table",
+        fig={"k": "steps", "args": {
+            "steps": [["students", "one row per student"],
+                      ["courses", "one row per course"],
+                      ["enrolments", "one row per student on a course"]],
+            "gate": 2}},
+    ),
+    ex1=dict(
+        title="Three tables, and what a row means",
+        intro=["The example is small on purpose: three students, two courses, and the "
+               "enrolments that pair them."],
+        rows=[["table", "one row is", "rows here"],
+              ["students", "a student", "3"],
+              ["courses", "a course", "2"],
+              ["enrolments", "one pair", "4"]],
+        cols=_cols(1.9, 2.0, 1.4),
+        foot="Four enrolments for three students and two courses: the pair table is the "
+             "only place the two meet, and one student can hold two rows in it.",
+        note="Illustrative example, not the lesson's own data.",
+        panel="the pairs, not the students",
+        fig={"k": "bars", "args": {
+            "rows": [["students", 3, "ok"], ["courses", 2, "ok"],
+                     ["enrolments", 4, "ink"]],
+            "vmax": 4, "unit": "",
+            "note_text": "Four enrolments is a count of pairs, not a count of "
+                         "students."}},
+    ),
+    mistake=dict(
+        title="A list stored inside a row",
+        body=["The shortcut is a column called courses that holds two or three names "
+              "separated by commas. It fits the screen you are building today and it "
+              "breaks every question you will ask tomorrow.",
+              "You cannot count enrolments, you cannot add a second course without "
+              "editing text, and you cannot make the course name agree with the courses "
+              "table. The pair table costs one more table and answers all three."],
+        chips=[("a pair table", "ok"), ("a comma list", "caution")],
+        side=["One row per pair.",
+              "One cell, many values."],
+        panel="a list inside a row",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["one cell, two names", "no count of pairs", "no foreign key"],
+            "cause": "A list stored in a column instead of a pair table.",
+            "check": "Ask of every column: does this cell hold exactly one value?",
+            "note_text": "The list looks tidy until the first question that has to "
+                         "count."}},
+    ),
+    s2=dict(
+        body=["A key is what makes a row a fact rather than one copy of a fact. A "
+              "primary key is unique and never null; a natural key such as an email "
+              "address can change, and a surrogate id does not.",
+              "A foreign key is a promise that the row it points at exists. Without it "
+              "the database will hold an enrolment for a course that was deleted, and "
+              "nothing will complain until a report cannot add up."],
+        strip="unique, never null, and drawn on the diagram",
+        note="Draw the keys on the diagram, or the diagram is a sketch.",
+        panel="the keys on the diagram",
+        fig={"k": "steps", "args": {
+            "steps": [["students", "student_id is the primary key"],
+                      ["courses", "course_id is the primary key"],
+                      ["enrolments", "student_id + course_id, both foreign keys"]]}},
+    ),
+    ex2=dict(
+        title="The keys, and the rule each one carries",
+        intro=["The pair table's key is the pair itself, which is also what stops the "
+               "same enrolment being written twice."],
+        rows=[["table", "key", "kind"],
+              ["students", "student_id", "surrogate"],
+              ["courses", "course_id", "surrogate"],
+              ["enrolments", "student_id + course_id", "composite"]],
+        cols=_cols(1.5, 2.6, 1.6),
+        foot="Both surrogate keys are unique and never null. The pair table's composite "
+             "key makes the same enrolment impossible to write twice, and its two parts "
+             "are foreign keys, so an orphan row cannot be kept.",
+        panel="one key per row",
+        fig={"k": "steps", "args": {
+            "steps": [["primary key", "unique and never null"],
+                      ["foreign key", "points at a row that exists"],
+                      ["composite key", "the pair is the fact"]],
+            "gate": 2}},
+    ),
+    q=dict(
+        text="A school has 30 students and 4 classes, and every student may join any "
+             "class. Each student joins 2 classes. How many rows does the pair table "
+             "hold, and how many rows does the student table hold?",
+        hint="The pair table holds one row per student per class joined.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["students", "30"], ["classes", "4"],
+                   ["classes per student", "2"], ["rows in the pair table", ""],
+                   ["rows in the student table", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="60",
+        panel="sixty pairs, one table",
+        headline="is the pair table: 30 students times 2 classes each, and the student "
+                 "table stays at 30 rows.",
+        body=["30 \u00d7 2 = 60, so the pair table holds 60 rows and the student table "
+              "holds 30. Putting the classes inside the student row would have stored a "
+              "list in one cell and made the count of pairs impossible.",
+              "The 4 classes are 4 rows in the courses table, whatever the number of "
+              "students who join them."],
+        fig={"k": "bars", "args": {
+            "rows": [["students", 30, "ok"], ["classes", 4, "ok"],
+                     ["enrolments", 60, "ink"]],
+            "vmax": 60, "unit": "",
+            "note_text": "60 pairs from 30 students and 4 classes: the pair table is "
+                         "where the two meet."}},
+    ),
+    summary=[
+        ("The domain names the tables.",
+         "A student, a course and an enrolment: each is one kind of thing, and each "
+         "attribute belongs to exactly one of them."),
+        ("A many-to-many gets its own table.",
+         "The pair table holds one row per pair, and it is the only place the two kinds "
+         "of thing meet."),
+        ("Keys are part of the model.",
+         "A primary key is unique and never null, and a foreign key promises the row it "
+         "points at exists."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["3 students, 2 courses, 4 enrolments", "illustrative, said so on the "
+               "slide"],
+              ["30 students, 4 classes, 2 each", "the question's own numbers"],
+              ["60 rows", "30 \u00d7 2"]],
+        note="Sources: PostgreSQL Documentation - Data definition.",
+    ),
+)
+
+SPECS["normalization"] = dict(
+    objectives=[
+        ("Find the fact written twice",
+         "A course name in every enrolment row is one fact stored many times, and it "
+         "will drift."),
+        ("Say each fact once",
+         "One value per cell, and every non-key column depending on the whole key."),
+        ("Pay for it with a join",
+         "Splitting the table means a join to read it back, and that is the price of one "
+         "source of truth."),
+    ],
+    s1=dict(
+        body=["A course name stored in every enrolment row is one fact written four "
+              "times. The day somebody fixes a typo in one row and not the others, the "
+              "table holds two answers to the same question and nothing says which is "
+              "right.",
+              "First normal form is one value per cell: no lists inside a column. Second "
+              "normal form is that every non-key column depends on the whole key, not "
+              "part of it, which is what a pair table breaks when it carries the course "
+              "name."],
+        strip="one value per cell, and one fact per table",
+        note="If a fact can be updated in two places, it will be updated in one.",
+        panel="the same name, four times",
+        fig={"k": "signals", "args": {
+            "rows": [["course name", "4 copies", "which one is right?", "caution"],
+                     ["enrolments", "4 rows", "one pair each", "ok"]],
+            "note_text": "Illustrative: four enrolment rows carrying the same course "
+                         "name."}},
+    ),
+    ex1=dict(
+        title="Four rows, one fact, two versions",
+        intro=["The table looks fine until you read the third row. One edit in one row "
+               "made two versions of one course."],
+        rows=[["row", "course_id", "course name", "teacher"],
+              ["1", "C1", "Algebra I", "Hassan"],
+              ["2", "C1", "Algebra I", "Hassan"],
+              ["3", "C1", "Algebra 1", "Hassan"],
+              ["4", "C2", "Geometry", "Fahmy"]],
+        cols=_cols(0.8, 1.3, 1.9, 1.5),
+        foot="Three rows say Algebra I and one says Algebra 1, so a query grouping by "
+             "course name now returns two courses where the school has one.",
+        note="Illustrative example, not the lesson's own data.",
+        panel="one fact, two versions",
+        fig={"k": "steps", "args": {
+            "steps": [["one fact", "the course name"],
+                      ["one place", "the courses table"],
+                      ["one edit", "and nothing to drift"]]}},
+    ),
+    mistake=dict(
+        title="Denormalising without a reason",
+        body=["Duplicating a column is a real technique, and it is a guess when nobody "
+              "measured the join it avoids. The cost you are trying to save is a query "
+              "you have not timed.",
+              "Normalise until the anomalies are gone, then measure the read, and only "
+              "then copy a fact on purpose, with a note that says which query it "
+              "serves."],
+        chips=[("measured", "ok"), ("guessed", "caution")],
+        side=["A query was timed.",
+              "A feeling about speed."],
+        panel="two copies, one answer",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["the same name twice", "two answers", "no tie-breaker"],
+            "cause": "A fact stored in two tables with no rule about which one wins.",
+            "check": "Ask: can this fact be updated in two places?",
+            "note_text": "Two copies are only safe when one of them is read-only and "
+                         "rebuilt."}},
+    ),
+    s2=dict(
+        body=["Splitting the table means a join to read it back. That cost is "
+              "predictable: the database plans it, and the same query costs the same "
+              "every time it runs.",
+              "Duplicated data drifts in ways you find months later, in a report that "
+              "does not add up. Write the query you need before you split the table, so "
+              "you know what the join will look like."],
+        strip="split first, then measure the join",
+        note="Normalise until the anomalies are gone, then measure.",
+        panel="what the join costs",
+        fig={"k": "bars", "args": {
+            "rows": [["copies, one wide table", 4, "caution"],
+                     ["copies, normalised", 2, "ok"]],
+            "vmax": 4, "unit": "",
+            "note_text": "Illustrative: four enrolments over two courses store the "
+                         "course name twice more than needed."}},
+    ),
+    ex2=dict(
+        title="What the split saves and what it costs",
+        intro=["Four enrolments over two courses, read as one wide table and as two "
+               "normalised tables."],
+        rows=[["measure", "one wide table", "two tables"],
+              ["rows to store", "4", "2 + 4"],
+              ["copies of the course name", "4", "2"],
+              ["copies of the teacher", "4", "2"],
+              ["joins to read it back", "none", "one"]],
+        cols=_cols(2.2, 1.7, 1.5),
+        foot="The wide table writes the course name and the teacher twice more than it "
+             "has to; the split writes each once and pays for it with one join.",
+        note="Illustrative example, not the lesson's own data.",
+        panel="the copies and the join",
+        fig={"k": "bars", "args": {
+            "rows": [["copies, wide table", 4, "caution"],
+                     ["copies, normalised", 2, "ok"]],
+            "vmax": 4, "unit": "",
+            "note_text": "Two copies fewer, and one join more."}},
+    ),
+    q=dict(
+        text="A course runs 6 times with 25 enrolments each. The wide table repeats the "
+             "course name in every enrolment row. How many copies of the course name are "
+             "stored, and how many after normalising?",
+        hint="Wide table: one copy per enrolment row. Normalised: one copy per course.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["runs", "6"],
+                   ["enrolments per run", "25"], ["enrolment rows", ""],
+                   ["copies, wide table", ""], ["copies, normalised", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="150",
+        panel="one copy instead of 150",
+        headline="is the course name copied once per enrolment: 6 runs of 25 rows, "
+                 "against 6 copies after normalising.",
+        body=["6 \u00d7 25 = 150 enrolment rows, so the wide table stores the course "
+              "name 150 times. The normalised pair stores it once per course, which is "
+              "6 times, and reads it back with a join.",
+              "One edit in the courses table then reaches every one of the 150 rows, "
+              "which is the whole point: there is only one place the name can be "
+              "wrong."],
+        fig={"k": "bars", "args": {
+            "rows": [["copies, wide table", 150, "caution"],
+                     ["copies, normalised", 6, "ok"]],
+            "vmax": 150, "unit": "",
+            "note_text": "150 copies against 6, and one edit instead of 150."}},
+    ),
+    summary=[
+        ("A repeated fact will drift.",
+         "Four enrolment rows carrying the course name became two versions of one course "
+         "after a single edit."),
+        ("Say each fact once.",
+         "One value per cell, and every non-key column depends on the whole key, which is "
+         "what the courses table gives you."),
+        ("The join is the price.",
+         "150 copies become 6 and one join. Measure the join before you copy a fact back "
+         "on purpose."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["4 enrolment rows, 2 courses", "illustrative, said so on the slide"],
+              ["6 runs of 25 enrolments", "the question's own numbers"],
+              ["150 and 6", "6 \u00d7 25, and one copy per course"]],
+        note="Sources: Wikipedia - Database normalization; PostgreSQL Documentation - "
+             "SELECT.",
+    ),
+)
+
 def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
