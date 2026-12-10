@@ -56,8 +56,8 @@ TEACHING = {
     "ai-transform": dict(
         objectives=[
             ("Scale a box with its image",
-             "Multiply x, y, width and height by the same factor, and show the "
-             "arithmetic for a half-size resize."),
+             "Multiply x, y, width and height by the same factor, and work out "
+             "the arithmetic for a half-size resize."),
             ("Catch a stale label",
              "Say exactly what a box covers when the image is resized and the "
              "box is left alone."),
@@ -69,7 +69,7 @@ TEACHING = {
             "factor s and all four numbers multiply by that same s.",
             "The box is attached to the pixels, not to the screen. That is why it "
             "keeps its place on the object: every part of the object moved by s, "
-            "so every part of the box moves by s too.",
+            "so every part of the box has to move by the same s.",
         ],
         example_one=[
             "The image loses half its width and half its height, so the factor is "
@@ -80,7 +80,7 @@ TEACHING = {
             "[120, 80, 160, 120]. That box is twice as wide and twice as tall as "
             "it should be, and its corner sits twice as far from the top-left.",
             "It still fits inside the image, and that is what makes the mistake "
-            "quiet: the label looks fine and covers the wrong pixels.",
+            "hard to see: the label looks fine but covers the wrong pixels.",
         ],
         concept_two=[
             "A rotation turns every corner around the centre of the object. The "
@@ -91,8 +91,9 @@ TEACHING = {
             "held it straight.",
         ],
         example_two=[
-            "A square of side 300 turned by 30 degrees needs a box that holds the "
-            "tilted corners. The box grows on both sides, so it is 410 by 410.",
+            "A square with a side of 300 turned by 30 degrees needs a box that "
+            "holds its tilted corners. The box grows on both sides, so it is "
+            "410 by 410.",
         ],
         example_two_area=(
             "The area goes from 90,000 to about 168,000 square pixels: the box "
@@ -101,23 +102,23 @@ TEACHING = {
             "300 is the side length chosen for this example; the formula gives "
             "the factor 1.366 for any square at 30°."),
         question=("The same square is rotated 30 degrees, then the whole image is "
-                  "resized to half. The box you drew after the rotation is 410 "
-                  "wide. What is its width on the final image, and why?"),
+                  "resized to half its size. The box you drew after the rotation "
+                  "is 410 wide. What is its width on the final image, and why?"),
         hint="Two operations, two rules. Which one changes the angle?",
         answer=("Halving the image multiplies every length by 0.5, so 410 × 0.5 = "
                 "205. The box stays square, 205 by 205, because a uniform resize "
-                "does not change the 30° angle. Rotate first or resize first, the "
-                "width comes out the same: 0.5 × 300 × 1.366."),
+                "does not change the 30° angle. Whether you rotate first or resize "
+                "first, the width comes out the same: 0.5 × 300 × 1.366."),
         summary=[
             ("One factor, four numbers.",
              "x, y, width and height all multiply by s, so the box stays on the "
              "object it belongs to."),
             ("A stale box is a wrong label.",
-             "Left at [120, 80, 160, 120] on a half-size image it covers 19,200 "
+             "Left at [120, 80, 160, 120] on a half-size image, it covers 19,200 "
              "square pixels instead of 4,800, and it still looks inside the frame."),
             ("Rotation is not a resize.",
-             "The side stays 300, the corners move on a circle, and the "
-             "axis-aligned box grows to 410 at 30 degrees."),
+             "The side stays 300 pixels long, the corners move on a circle, and "
+             "the axis-aligned box grows to 410 at 30 degrees."),
         ],
     )
 }
@@ -354,7 +355,7 @@ def build(lesson, out):
 
     # ---- 2. objectives -----------------------------------------------------
     sl = blank(prs)
-    head(sl, "This lesson", "By the end you can")
+    head(sl, "This lesson", "By the end of this lesson you can")
     y = Inches(2.15)
     for i, (title, detail) in enumerate(copy["objectives"], 1):
         chip(sl, M, y + Inches(0.04), Inches(0.52), Inches(0.52), str(i), size=18)
@@ -374,7 +375,7 @@ def build(lesson, out):
         chip(sl, M + Inches(1.44) * i, Inches(4.5), Inches(1.3), Inches(0.62), eq,
              size=13)
     text(sl, M, Inches(5.35), Inches(5.7), Inches(0.7),
-         ["One factor, four numbers. Nothing else in the box moves."], size=14,
+         ["Four numbers, one factor. Nothing else changes."], size=14,
          color=INK_3, spacing=1.3)
 
     px, py, pw, ph = Inches(7.0), Inches(1.35), Inches(5.5), Inches(4.9)
@@ -405,7 +406,7 @@ def build(lesson, out):
          "%d × %d  →  %d × %d" % (iw0, ih0, iw1, ih1))
     text(sl, M, Inches(1.85), Inches(5.7), Inches(1.1), copy["example_one"],
          size=16, color=INK_2, spacing=1.3)
-    rows = [["", "before", "× %.1f" % s, "after"]]
+    rows = [["number", "before", "× %.1f" % s, "after"]]
     for label, before, after in (("x", g["pos0"][0], g["pos1"][0]),
                                  ("y", g["pos0"][1], g["pos1"][1]),
                                  ("width", g["size0"][0], g["size1"][0]),
