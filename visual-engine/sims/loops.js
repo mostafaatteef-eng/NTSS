@@ -97,10 +97,10 @@
       add(L("خلصت", "finished"), exit ? "True" : "False");
 
       const ar = st.phase === "init" ? "قبل الحلقة: total = 0. مفيش أي دورة لسه."
-        : st.phase === "done" ? "خلص الـ range بعد ٤ دورات، فالحلقة قفلت وtotal = 10."
+        : st.phase === "done" ? "خلص الـ range بعد " + VALUES.length + " دورات، فالحلقة قفلت وtotal = " + st.total + "."
         : "الدورة " + k + ": i = " + st.i + "، فـ total = " + st.total + "، وفيه عنصر تالي فبنكمل.";
       const en = st.phase === "init" ? "Before the loop: total = 0. No iteration has run yet."
-        : st.phase === "done" ? "The range is exhausted after 4 iterations, so the loop exits with total = 10."
+        : st.phase === "done" ? "The range is exhausted after " + VALUES.length + " iterations, so the loop exits with total = " + st.total + "."
         : "Iteration " + k + ": i = " + st.i + ", so total = " + st.total + ", and another item exists, so the loop repeats.";
       api.caption(ar, en);
     }

@@ -100,7 +100,10 @@
       if (m.cpu > 80) outOfBand.push(["cpu", m.cpu + "%"]);
       const symptom = outOfBand.length ? outOfBand[0] : null;
       const causeKey = m.cause === "memory" ? "memory" : m.cause === "cpu" ? "cpu" : m.cause === "load" ? "latency" : null;
-      if (symptom) svg.appendChild(S.path("M478," + (rowY[symptom[0]] - 4) + " l6,10 h-12 z", { fill: "var(--c-ink)" }));
+      /* two columns, not one: the triangle sits in the gutter left of the panel
+         and the square just inside it, so a row that is both symptom and cause
+         still reads as two marks (they were overlapping at x 472-484). */
+      if (symptom) svg.appendChild(S.path("M462," + (rowY[symptom[0]] - 4) + " l6,10 h-12 z", { fill: "var(--c-ink)" }));
       /* rx: 0 is load-bearing: S.rect defaults to rx 10, and on an 8×8 box that
          rounds a square into a dot, which erases the shape distinction. */
       if (causeKey) svg.appendChild(S.rect(474, rowY[causeKey] - 4, 8, 8, { rx: 0, fill: "var(--c-ink)" }));

@@ -22,8 +22,12 @@
   ];
 
   E.register("memory", function (host, api) {
+    const L = (ar, en) => (api.lang === "ar" ? ar : en);
     const W = 760;
-    let step = 1;
+    /* step 0 is the state before the program runs: the namespace is empty, and
+       the caption says the thing the scene exists to say. Starting at 1 hid it
+       behind the back button. */
+    let step = 0;
 
     const root = document.createElement("div");
     root.className = "vl-sim vl-sim--memory";
@@ -105,6 +109,9 @@
       add("x", nameKeys.includes("x") ? st.names.x : "—");
       add("y", nameKeys.includes("y") ? st.names.y : "—");
       add("x is y", nameKeys.includes("y") ? (st.names.x === st.names.y && st.names.x !== undefined ? "True" : "False") : "—", step === 2 ? "ok" : "");
+      /* the count is read off the state, so "x + 1 built a new object" is a
+         number on screen and not only an arrow. */
+      add(L("الكائنات", "objects"), st.objects.length);
       add("output", st.out || "—");
 
       api.caption(step === 0 ? "الاسم مش صندوق — الاسم لافتة بتشاور على كائن." : PROGRAM[step - 1].ar,
@@ -116,7 +123,7 @@
     draw();
 
     return {
-      start() {}, pause() {}, reset() { step = 1; draw(); },
+      start() {}, pause() {}, reset() { step = 0; draw(); },
       step: stepForward, back: stepBack,
       get canBack() { return step > 0; },
       get canStep() { return step < STATES.length - 1; },

@@ -6,6 +6,7 @@
   const S = window.VL.svg, E = window.VL.engine;
 
   E.register("flow", function (host, api) {
+    const L = (ar, en) => (ar && api.lang === "ar" ? ar : en);
     const W = 720, H = 366;
     let score = 72;
 
@@ -55,6 +56,15 @@
       svg.appendChild(S.arrow(cx + dw / 2, cy + 20, bx - 6, fy, { stroke: !pass ? "var(--c-critical)" : "var(--c-line-strong)", width: !pass ? 3 : 1.6 }));
       svg.appendChild(S.text("True", { x: cx + 128, y: cy - 44, "font-size": 12, "font-weight": 800, fill: pass ? "var(--c-positive)" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
       svg.appendChild(S.text("False", { x: cx + 128, y: cy + 56, "font-size": 12, "font-weight": 800, fill: !pass ? "var(--c-critical)" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
+
+      /* the branch that runs says so in words and carries a filled triangle, so
+         the reading does not depend on the colour of the box. */
+      const tag = (x, y, on, ar, en) => {
+        if (on) svg.appendChild(S.path("M" + x + "," + (y - 7) + " l9,7 h-9 z", { fill: "var(--c-ink)" }));
+        svg.appendChild(S.text(L(ar, en), { x: x + (on ? 13 : 0), y, "font-size": 11.5, "font-weight": 800, fill: on ? "var(--c-ink)" : "var(--c-ink-3)" }));
+      };
+      tag(bx + 4, ty + 46, pass, "اتنفّذ", "ran");
+      tag(bx + 4, fy + 46, !pass, "اتنفّذ", "ran");
 
       /* value badge */
       svg.appendChild(S.rect(cx - 42, cy - dh / 2 - 46, 84, 30, { rx: 15, fill: "var(--c-teal)" }));
