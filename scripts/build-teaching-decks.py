@@ -6495,8 +6495,9 @@ SPECS["scripting"] = dict(
         foot="The lesson's own list: rows in, rows out, rows rejected.",
         panel="three counts, three failures",
         fig={"k": "signals", "args": {
-            "rows": [("rows in", "input", "proved", "ink"),
-                     ("rows out", "output", "proved", "ok")],
+            "rows": [("rows in", "input", "catches a missing file", "ink"),
+                     ("rows out", "output", "catches a truncation", "ink"),
+                     ("rows rejected", "refused", "catches a strict rule", "ok")],
             "note_text": "One count hides the other failures."}},
     ),
     q=dict(
@@ -6662,7 +6663,7 @@ SPECS["regex"] = dict(
         foot="The anchored pattern on the fourth slide is the lesson's own example.",
     ),
     ans=dict(
-        bignum="^$",
+        bignum="^[0-9]{3}$",
         panel="the pattern, anchored",
         headline="Two anchors, one character class.",
         body=["^[0-9]{3}$ accepts exactly three digits and nothing else. Test it on 1234 "
@@ -6690,7 +6691,7 @@ SPECS["regex"] = dict(
         title="Where these numbers come from",
         rows=[["Number", "Where it comes from"],
               ["99.9%", "the lesson's own threshold for a filter"],
-              ["123 and 1234", "this slide's illustration of the anchors"],
+              ["123 and 1234", "slide 4's own test values"],
               ["no data values", "the lesson makes no claims about a dataset"]],
         note="The lesson cites anchoring, the count of rejections, and parsers for nested "
              "structures.",
@@ -7646,7 +7647,13 @@ def build(lesson, spec, out):
     text(sl, Inches(0.95), Inches(1.05), Inches(8.0), Inches(0.3), ['ANSWER'],
          size=12, color=TEAL, bold=True, font=MONO)
     big = an['bignum']
-    size = 96 if len(big) <= 3 else 76
+    if len(big) <= 3:
+        size = 96
+    elif len(big) <= 6:
+        size = 76
+    else:
+        # a whole pattern as the answer: small enough to stay inside 2.85 in
+        size = 32
     # Mono cells centre the dot, which leaves a visible gap in "0.88"; keep mono
     # for whole numbers and use the body face once a decimal point is in play.
     text(sl, Inches(0.95), Inches(1.35), Inches(2.85), Inches(1.5), [big],
