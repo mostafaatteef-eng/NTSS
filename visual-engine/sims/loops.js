@@ -21,10 +21,10 @@
     const VARIANTS = {
       wide: { W: 720, H: 366, cx: 250, cy: 200, r: 112, tickR: 142, tickDot: 15, fCenter: 44, fCap: 14, fTick: 13,
               cardX: 440, cardW: 230, totalY: 96, exitY: 210, cardH: 92, fCard: 14, fVal: 34, fVerdict: 18, labelDy: 30, valueDy: 70, questDy: 30, verdictDy: 66,
-              yesFrom: [440, 254], yesTo: [290, 240], outFrom: [146, 160], outTo: [70, 160] },
+              yesFrom: [440, 254], yesTo: [344, 290], outFrom: [146, 160], outTo: [70, 160] },
       compact: { W: 340, H: 412, cx: 170, cy: 104, r: 74, tickR: 94, tickDot: 11, fCenter: 34, fCap: 17, fTick: 16,
               cardX: 14, cardW: 258, totalY: 216, exitY: 306, cardH: 96, fCard: 16, fVal: 26, fVerdict: 17, labelDy: 26, valueDy: 58, questDy: 42, verdictDy: 82,
-              yesFrom: [308, 350], yesTo: [258, 176], outFrom: [101, 78], outTo: [52, 78] },
+              yesFrom: [308, 350], yesTo: [246, 186], outFrom: [101, 78], outTo: [52, 78] },
     };
     let k = 0;
 
@@ -99,7 +99,9 @@
          would say "go round again", so it leaves the ring instead. */
       /* it leaves above the 180° tick, not through it */
       if (exit) svg.appendChild(S.arrow(V.outFrom[0], V.outFrom[1], V.outTo[0], V.outTo[1], { stroke: "var(--c-positive)", width: 2.5 }));
-      else svg.appendChild(S.arrow(V.yesFrom[0], V.yesFrom[1], V.yesTo[0], V.yesTo[1], { stroke: "var(--c-ink-3)", dash: "5 5", bow: -0.12 }));
+      /* the head stops outside the ring's outer stroke (r + 7), so it points at
+         the loop from outside instead of landing on the stroke or the centre text */
+      else svg.appendChild(S.arrow(V.yesFrom[0], V.yesFrom[1], V.yesTo[0], V.yesTo[1], { stroke: "var(--c-ink-3)", dash: "5 5" }));
 
       figWrap.innerHTML = "";
       figWrap.appendChild(svg);
