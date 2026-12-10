@@ -30,7 +30,15 @@
   /* Four words plus a counter do not fit on one 262px row, and wrapping the
      transport controls onto two lines is worse than a symbol: the compact row
      keeps the glyph and carries the word as aria-label and title. */
-  const GLYPH = { play: "\u25B6", pause: "\u23F8", restart: "\u21BA", prev: "\u2039", next: "\u203A" };
+  /* The arrows follow the reading direction, not the Latin convention: in a
+     right-to-left row "next" is the left arrow. Play and pause never flip. */
+  const glyphs = (lang) => ({
+    play: "\u25B6",
+    pause: "\u23F8",
+    restart: "\u21BA",
+    prev: lang === "ar" ? "\u203A" : "\u2039",
+    next: lang === "ar" ? "\u2039" : "\u203A",
+  });
 
   /* Latin digits and a slash in an Arabic row get reordered by the bidi
      algorithm, so the counter is wrapped in an LTR isolate. */
@@ -64,14 +72,17 @@
     const wrap = document.createElement("div");
     wrap.className = "vl-motion";
     wrap.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    wrap.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;margin:10px auto 0;max-width:460px";
+    wrap.style.cssText = "display:flex;flex-wrap:nowrap;align-items:center;gap:6px;justify-content:center;margin:10px auto 0;max-width:460px";
 
     const compact = opts.compact != null ? !!opts.compact : (host.clientWidth > 0 && host.clientWidth < 380);
+    const GLYPH = glyphs(lang);
     const btn = (key, onClick) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "vl-chip";
-      b.style.cssText = "font-size:12px;min-height:34px;padding:6px " + (compact ? "10px" : "12px") + ";min-width:34px";
+      /* 40px targets: at 262px the row fits because the gaps and the counter
+         shrank, not because the buttons did. */
+      b.style.cssText = "font-size:12px;min-height:40px;padding:8px " + (compact ? "8px" : "12px") + ";min-width:40px";
       b.dataset.key = key;
       b.setAttribute("aria-label", L(lang, key));
       b.title = L(lang, key);
@@ -81,7 +92,7 @@
     };
 
     const out = document.createElement("span");
-    out.style.cssText = "font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--c-ink-2);min-width:56px;text-align:center";
+    out.style.cssText = "font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--c-ink-2);min-width:44px;text-align:center";
 
     const playBtn = btn("play", () => (playing ? pause() : play()));
     const restartBtn = btn("restart", () => { go(0); play(); });
