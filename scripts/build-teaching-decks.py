@@ -2287,6 +2287,159 @@ SPECS["ai-activity"] = dict(
 )
 
 
+SPECS["ai-backup"] = dict(
+    objectives=[
+        ("Prove a backup with a restore",
+         "48,120 rows in the backup and 48,120 after the restore is the only evidence "
+         "that the backup works."),
+        ("Quote the time it actually took",
+         "A restore that took 18 minutes in a separate environment is the recovery "
+         "window you can promise, not the one you hoped for."),
+        ("Change one thing per measurement",
+         "Measure the query, change one thing, measure again: two changes leave you not "
+         "knowing which one helped."),
+    ],
+    s1=dict(
+        body=["A backup you never restored is a file with an unknown content, and the "
+              "day you need it is the worst day to find out.",
+              "Restore somewhere separate, count what came back, and write down the "
+              "time it took. The scene's restore returned 48,120 rows against 48,120 in "
+              "the backup, and took 18 minutes: that time is your real recovery window."],
+        chips=["the backup", "the restore", "the count"],
+        strip="a backup is a promise, and the restore is the test",
+        note="18 minutes is the number you can quote in a recovery plan.",
+        panel="rows in and rows out",
+        fig={"k": "bars", "args": {
+            "rows": [["in the backup", 48120, "ink"], ["after restore", 48120, "ok"]],
+            "vmax": 60000, "unit": "", "caption": "rows",
+            "note_text": "The scene's own count, before and after: equal is the proof."}},
+    ),
+    ex1=dict(
+        title="The restore test, written down",
+        intro=["A file that opens is not a restore. The count is the whole test, and the "
+               "time it took is what you tell people when they ask how long a recovery "
+               "needs."],
+        rows=[["what you record", "this restore", "passes when"],
+              ["rows in the backup", "48,120", "it is a number"],
+              ["rows after restore", "48,120", "it matches"],
+              ["difference", "0", "it is zero"],
+              ["time taken", "18 minutes", "it is recorded"]],
+        cols=_cols(2.0, 1.5, 2.2),
+        foot="18 minutes in a separate environment is the recovery window to quote, not "
+             "the length of the backup job.",
+        note="Illustrative: the counts and the 18 minutes are the lesson's own restore; "
+             "the rows are the order to run the test in.",
+        panel="the four steps",
+        fig={"k": "steps", "args": {
+            "steps": [("create", "the backup runs on its schedule"),
+                      ("restore", "into a separate environment"),
+                      ("count", "48,120 rows against 48,120"),
+                      ("compare", "any difference fails the test")],
+            "gate": 2,
+            "note_text": "The count is the test; the 18 minutes is the window."}},
+    ),
+    mistake=dict(
+        title="Trusting a backup nobody restored",
+        body=["The job reported success every night for months. Success there means the "
+              "copy was written, not that the copy can be read back into a working "
+              "database.",
+              "A backup that stopped running three weeks ago looks exactly like one that "
+              "worked, which is why the restore test belongs on a schedule of its own."],
+        chips=[("a file exists", "caution"), ("a restore was counted", "ok")],
+        side=["The job ran nightly.", "Nobody ever opened it."],
+        panel="what the job can and cannot say",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["backup job: green", "last restore: never"],
+            "cause": "Unknown until a restore runs.",
+            "check": "the check: restore it, then count the rows",
+            "note_text": "A green job is evidence of a copy, not of a recovery."}},
+    ),
+    s2=dict(
+        body=["Measure the query, change one thing, measure again. The second number is "
+              "the only evidence the change helped, and it is only comparable if the "
+              "data, the query and the machine stayed the same.",
+              "Change one thing per run: two changes and a faster query still leave you "
+              "not knowing which one did it. The restore test belongs on a schedule for "
+              "the same reason."],
+        chips=["measure", "change", "measure"],
+        note="Before and after, measured the same way.",
+        panel="what a schedule buys you",
+        fig={"k": "signals", "args": {
+            "rows": [("a run", "nightly", "the backup keeps happening", "ok"),
+                     ("a restore", "weekly", "the backup still works", "ink"),
+                     ("a quiet job", "3 weeks", "looks like a working one", "caution")],
+            "note_text": "The scene's own warning: three weeks of silence looks like "
+                         "success."}},
+    ),
+    ex2=dict(
+        title="One change, one measurement",
+        intro=["Each run answers one question. Everything except the thing you are "
+               "testing has to stay the same, or the second number means nothing."],
+        rows=[["run", "what changes", "kept fixed"],
+              ["first", "nothing", "everything else"],
+              ["second", "one index", "everything else"],
+              ["third", "one setting", "everything else"]],
+        cols=_cols(1.1, 2.0, 2.2),
+        foot="Two changes in one run and a faster query leave the cause unknown: the run "
+             "measured the pair, not either one.",
+        note="Illustrative: the runs are the method, not a measured result.",
+        panel="the loop",
+        fig={"k": "steps", "args": {
+            "steps": [("measure", "write the number down"),
+                      ("change one thing", "an index, or one setting"),
+                      ("measure again", "same query, same data"),
+                      ("keep both numbers", "the pair is the evidence")],
+            "gate": 1,
+            "note_text": "One change per run, or the second number explains nothing."}},
+    ),
+    q=dict(
+        text="A backup holds 48,120 rows and the restore returns 47,900. How many rows are "
+             "missing, and what share of the backup is that?",
+        hint="48,120 − 47,900 = 220. 220 ÷ 48,120 = 0.0046.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["48,120 − 47,900", ""],
+                   ["220 ÷ 48,120", ""], ["does this restore pass?", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="220",
+        headline="rows short, which is 0.46% of the backup: the count is the only thing "
+                 "that finds them.",
+        body=["48,120 − 47,900 = 220 and 220 ÷ 48,120 = 0.0046, so a fifth of a percent "
+              "of the data is gone.",
+              "The two bars below look identical, and that is the point: a restore that "
+              "returns a different count fails the test even when nothing looks wrong."],
+        fig={"k": "bars", "args": {
+            "rows": [["in the backup", 48120, "ink"], ["after restore", 47900, "ok"]],
+            "vmax": 48120, "unit": "", "caption": "rows",
+            "note_text": "Drawn from the question's own two counts; the 220-row gap is "
+                         "0.46% of the bar."}},
+    ),
+    summary=[
+        ("A backup is proved by a restore.",
+         "48,120 rows in and 48,120 rows out is the evidence. A job that reports success "
+         "only says the copy was written."),
+        ("Quote the time it actually took.",
+         "18 minutes in a separate environment is the recovery window. The length of the "
+         "backup job is not."),
+        ("One change, one measurement.",
+         "Measure, change one thing, measure again. Two changes in one run leave the "
+         "cause unknown."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["48,120 rows", "the lesson's own backup and restore count"],
+              ["18 minutes", "the restore time the scene reports"],
+              ["47,900 rows", "the question's own premise, not a measured restore"],
+              ["220 and 0.46%", "48,120 − 47,900, and 220 ÷ 48,120"]],
+        note="Sources: PostgreSQL — Backup and Restore, "
+             "postgresql.org/docs/current/backup.html.",
+    ),
+)
+
+
 def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
