@@ -83,7 +83,8 @@
 
       /* the dashed arrow is the "yes, next" edge; once the loop has exited it
          would say "go round again", so it leaves the ring instead. */
-      if (exit) svg.appendChild(S.arrow(cx - r + 6, cy, cx - r - 70, cy, { stroke: "var(--c-positive)", width: 2.5 }));
+      /* it leaves above the 180° tick, not through it */
+      if (exit) svg.appendChild(S.arrow(cx - 104, cy - 40, cx - 180, cy - 40, { stroke: "var(--c-positive)", width: 2.5 }));
       else svg.appendChild(S.arrow(440, 254, cx + 40, cy + 40, { stroke: "var(--c-ink-3)", dash: "5 5", bow: -0.12 }));
 
       figWrap.innerHTML = "";
