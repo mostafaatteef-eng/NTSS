@@ -22,6 +22,9 @@
        ("(4 ,4)"): the comma and the space swap sides. An LTR isolate keeps the
        pair written the way the cards and the caption say it. */
     const pair = (v) => "\u2066(" + v.join(", ") + ")\u2069";
+    /* Whole expressions, not just their numbers: in an Arabic sentence the
+       bidi algorithm turns "a + b = (4, 4)" into "b = (4, 4) ,a". */
+    const ltr = (t) => "\u2066" + t + "\u2069";
     chips.innerHTML = [["add", L("جمع a + b", "a + b")], ["dot", L("الضرب النقطي", "dot product")], ["angle", L("الزاوية", "angle")], ["rotate", L("الدوران", "rotation")]]
       .map(([k, l]) => '<button class="vl-chip" data-mode="' + k + '" aria-pressed="' + (k === mode) + '">' + l + "</button>").join("");
     const figWrap = document.createElement("div");
@@ -208,15 +211,15 @@
       }
 
       const capRotate = [
-        "عند θ = " + theta + "° الصندوق الموازي بقى " + M.round(bwAt(theta), 0) + " × " + M.round(bhAt(theta), 0) + "، أي " + ratio(theta).toFixed(2) + "× من مساحته الأصلية. الأضلاع نفسها ما اتغيّرتش.",
+        "عند " + ltr("θ = " + theta + "°") + " الصندوق الموازي بقى " + ltr(M.round(bwAt(theta), 0) + " × " + M.round(bhAt(theta), 0)) + "، أي " + ltr(ratio(theta).toFixed(2) + "×") + " من مساحته الأصلية. الأضلاع نفسها ما اتغيّرتش.",
         "At θ = " + theta + "° the axis-aligned box is " + M.round(bwAt(theta), 0) + " × " + M.round(bhAt(theta), 0) + ", " + ratio(theta).toFixed(2) + "× of its original area. The sides themselves did not change.",
       ];
       const cap = mode === "rotate" ? capRotate : {
-        add: ["جمع المتجهين: من طرف a نرسم b، والناتج هو القطر في متوازي الأضلاع. a + b = (" + sum.join(", ") + ").",
+        add: ["جمع المتجهين: من طرف a نرسم b، والناتج هو القطر في متوازي الأضلاع. " + ltr("a + b = (" + sum.join(", ") + ")") + ".",
               "Vector addition: lay b at the tip of a; the sum is the diagonal of the parallelogram. a + b = (" + sum.join(", ") + ")."],
-        dot: ["الضرب النقطي a·b = " + dot + ". لو موجب فالمتجهان بينهم زاوية حادة، ولو صفر فمتعامدان، ولو سالب فالزاوية منفرجة.",
+        dot: ["الضرب النقطي " + ltr("a·b = " + dot) + ". لو موجب فالمتجهان بينهم زاوية حادة، ولو صفر فمتعامدان، ولو سالب فالزاوية منفرجة.",
               "The dot product a·b = " + dot + ". Positive means an acute angle, zero means perpendicular, negative means obtuse."],
-        angle: ["الزاوية بين المتجهين " + (isFinite(ang) ? M.round(ang, 1) + "°" : "غير معرّفة") + "، محسوبة من cos θ = (a·b) / (|a||b|).",
+        angle: ["الزاوية بين المتجهين " + (isFinite(ang) ? ltr(M.round(ang, 1) + "°") : "غير معرّفة") + "، محسوبة من " + ltr("cos θ = (a·b) / (|a||b|)") + ".",
                 "The angle between the vectors is " + (isFinite(ang) ? M.round(ang, 1) + "°" : "undefined") + ", computed from cos θ = (a·b) / (|a||b|)."],
       }[mode];
       api.caption(cap[0], cap[1]);
