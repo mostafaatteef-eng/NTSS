@@ -31,7 +31,7 @@ from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
 from pptx.enum.dml import MSO_LINE_DASH_STYLE
 from pptx.oxml.ns import qn
 
@@ -3757,6 +3757,307 @@ SPECS["logic-sets"] = dict(
 )
 
 
+def _strip_theme_style(prs):
+    """Drop the inherited theme style (its effectRef carries a soft shadow that
+    LibreOffice paints even when spPr holds an empty effectLst)."""
+    for sl in prs.slides:
+        for sh in sl.shapes:
+            el = sh._element
+            for st in el.findall(qn("p:style")):
+                el.remove(st)
+            spPr = el.find(qn("p:spPr"))
+            if spPr is None:
+                continue
+            if spPr.find(qn("a:effectLst")) is None:
+                spPr.append(spPr.makeelement(qn("a:effectLst"), {}))
+
+
+def _seg(sl, x1, y1, x2, y2, color=TEAL, w=2.25, head=False):
+    ln = sl.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, int(x1), int(y1),
+                                 int(x2), int(y2))
+    ln.line.color.rgb = color
+    ln.line.width = Pt(w)
+    ln.shadow.inherit = False
+    if head:
+        lnPr = ln.line._get_or_add_ln()
+        lnPr.append(lnPr.makeelement(qn("a:tailEnd"), {"type": "triangle",
+                                                       "w": "med", "len": "med"}))
+    return ln
+
+
+def _plane(sl, ox, oy, unit, xmin, xmax, ymin, ymax):
+    for x in range(int(math.ceil(xmin)), int(math.floor(xmax)) + 1):
+        _seg(sl, ox + x * unit, oy - ymin * unit, ox + x * unit,
+             oy - ymax * unit, color=LINE, w=0.75)
+    for y in range(int(math.ceil(ymin)), int(math.floor(ymax)) + 1):
+        _seg(sl, ox + xmin * unit, oy - y * unit, ox + xmax * unit,
+             oy - y * unit, color=LINE, w=0.75)
+    _seg(sl, ox + xmin * unit, oy, ox + xmax * unit, oy, color=INK_3, w=1.0)
+    _seg(sl, ox, oy - ymin * unit, ox, oy - ymax * unit, color=INK_3, w=1.0)
+
+
+def _fit(px, py, pw, ph, xmin, xmax, ymin, ymax):
+    unit = min((pw - Inches(1.0)) / float(xmax - xmin),
+               (ph - Inches(2.45)) / float(ymax - ymin))
+    ox = px + Inches(0.5) - xmin * unit
+    oy = py + Inches(0.95) + ymax * unit
+    return unit, ox, oy
+
+
+def fig_vectors(sl, px, py, pw, ph, va=(2, 1), vb=(-1, 2)):
+    """Two vectors on a grid at the numbers' own scale, with the right angle
+    between them drawn: a . b is computed here, never typed in."""
+    va = tuple(va)
+    vb = tuple(vb)
+    xs = [0, va[0], vb[0]]
+    ys = [0, va[1], vb[1]]
+    xmin, xmax = min(xs) - 1.0, max(xs) + 1.0
+    ymin, ymax = min(ys) - 1.0, max(ys) + 1.0
+    unit, ox, oy = _fit(px, py, pw, ph, xmin, xmax, ymin, ymax)
+    _plane(sl, ox, oy, unit, xmin, xmax, ymin, ymax)
+    dot = va[0] * vb[0] + va[1] * vb[1]
+    na = math.hypot(*va)
+    nb = math.hypot(*vb)
+    ua = (va[0] / na, va[1] / na)
+    ub = (vb[0] / nb, vb[1] / nb)
+    k = unit * 0.34
+    p1 = (ox + ua[0] * k, oy - ua[1] * k)
+    p2 = (ox + (ua[0] + ub[0]) * k, oy - (ua[1] + ub[1]) * k)
+    p3 = (ox + ub[0] * k, oy - ub[1] * k)
+    _seg(sl, p1[0], p1[1], p2[0], p2[1], color=INK_3, w=1.0)
+    _seg(sl, p2[0], p2[1], p3[0], p3[1], color=INK_3, w=1.0)
+    _seg(sl, ox, oy, ox + va[0] * unit, oy - va[1] * unit, color=TEAL, w=2.5,
+         head=True)
+    _seg(sl, ox, oy, ox + vb[0] * unit, oy - vb[1] * unit, color=CAUTION, w=2.5,
+         head=True)
+    lw = Inches(1.45)
+    lax = ox + va[0] * unit + Inches(0.08)
+    if lax + lw > px + pw - Inches(0.2):
+        lax = ox + va[0] * unit - lw - Inches(0.08)
+    lay = oy - va[1] * unit - Inches(0.30)
+    lbx = ox + vb[0] * unit - lw - Inches(0.06)
+    if lbx < px + Inches(0.45):
+        lbx = ox + vb[0] * unit + Inches(0.08)
+    lby = oy - vb[1] * unit - Inches(0.30)
+    for (lx, ly, txt, col) in ((lax, lay, "a = (%d, %d)" % va, TEAL),
+                               (lbx, lby, "b = (%d, %d)" % vb, CAUTION)):
+        lx = max(px + Inches(0.45), min(lx, px + pw - lw - Inches(0.2)))
+        ly = max(py + Inches(0.55), ly)
+        mono_label(sl, lx, ly, lw, txt, size=10, color=col)
+    gy = py + ph - Inches(0.95)
+    mono_label(sl, px + Inches(0.5), gy, pw - Inches(1.0),
+               "a \u00b7 b = %d\u00b7%d + %d\u00b7%d = %d"
+               % (va[0], vb[0], va[1], vb[1], dot), size=10, color=INK)
+    mono_label(sl, px + Inches(0.5), gy + Inches(0.28), pw - Inches(1.0),
+               "one grid step = 1, so the arrows are the vectors themselves",
+               size=9, color=INK_3, bold=False)
+
+
+FIGURES["vectors"] = fig_vectors
+SCALED.add("vectors")
+
+
+def fig_area(sl, px, py, pw, ph, m=(2, 1, 0, 3)):
+    """The unit square and the parallelogram a matrix makes of it, on one grid:
+    the area printed is the shoelace area of the drawn corners, and the
+    determinant printed beside it is computed from the same four entries."""
+    a, b, c, d = m
+    base = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+    img = [(a * x + b * y, c * x + d * y) for x, y in base]
+
+    def shoelace(pts):
+        s = 0.0
+        for i in range(len(pts)):
+            x1, y1 = pts[i]
+            x2, y2 = pts[(i + 1) % len(pts)]
+            s += x1 * y2 - x2 * y1
+        return abs(s) / 2.0
+
+    area = shoelace(img)
+    det = a * d - b * c
+    xmin = min(p[0] for p in img + base) - 0.8
+    xmax = max(p[0] for p in img + base) + 0.8
+    ymin = min(p[1] for p in img + base) - 0.8
+    ymax = max(p[1] for p in img + base) + 0.8
+    unit, ox, oy = _fit(px, py, pw, ph, xmin, xmax, ymin, ymax)
+    _plane(sl, ox, oy, unit, xmin, xmax, ymin, ymax)
+    pts = [(int(ox + x * unit), int(oy - y * unit)) for x, y in img]
+    builder = sl.shapes.build_freeform(pts[0][0], pts[0][1], scale=1.0)
+    builder.add_line_segments(pts[1:], close=True)
+    par = builder.convert_to_shape()
+    par.fill.solid()
+    par.fill.fore_color.rgb = TURQ_100
+    par.line.color.rgb = TEAL
+    par.line.width = Pt(2.0)
+    par.shadow.inherit = False
+    sq = [(int(ox + x * unit), int(oy - y * unit)) for x, y in base]
+    builder = sl.shapes.build_freeform(sq[0][0], sq[0][1], scale=1.0)
+    builder.add_line_segments(sq[1:], close=True)
+    unit_sq = builder.convert_to_shape()
+    unit_sq.fill.solid()
+    unit_sq.fill.fore_color.rgb = CAUTION_100
+    unit_sq.line.color.rgb = CAUTION
+    unit_sq.line.width = Pt(1.5)
+    unit_sq.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+    unit_sq.shadow.inherit = False
+    ly = py + ph - Inches(1.62)
+    for (col, txt) in ((CAUTION, "the unit square: area 1"),
+                       (TEAL, "its image: area %s" % format(area, "g"))):
+        rect(sl, px + Inches(0.5), ly + Inches(0.05), Inches(0.16),
+             Inches(0.16), fill=col, line=None)
+        mono_label(sl, px + Inches(0.92), ly - Inches(0.02), pw - Inches(1.4),
+                   txt, size=9,
+                   color=col, bold=False)
+        ly += Inches(0.28)
+    gy = py + ph - Inches(0.95)
+    mono_label(sl, px + Inches(0.5), gy, pw - Inches(1.0),
+               "det = %d\u00b7%d \u2212 %d\u00b7%d = %s"
+               % (a, d, b, c, format(det, "g")), size=10, color=INK)
+    mono_label(sl, px + Inches(0.5), gy + Inches(0.28), pw - Inches(1.0),
+               "the drawn parallelogram has area %s: the same number"
+               % format(area, "g"), size=9, color=INK_3, bold=False)
+
+
+FIGURES["area"] = fig_area
+SCALED.add("area")
+
+
+SPECS["linear-algebra"] = dict(
+    objectives=[
+        ("Read a dot product",
+         "Multiply matching components and add them: 2\u00b7(\u22121) + 1\u00b72 = 0, "
+         "so the two vectors meet at a right angle."),
+        ("Use it as a similarity score",
+         "It is large and positive when the vectors agree in direction, which is why "
+         "embeddings with a high dot product are treated as related."),
+        ("Read a determinant as an area scale",
+         "det(A) = 6 multiplies every area by 6, and a determinant of zero loses a "
+         "dimension so the matrix cannot be inverted."),
+    ],
+    s1=dict(
+        body=["The dot product multiplies matching components and adds them: it is "
+              "large and positive when the vectors agree in direction.",
+              "In AI this is a similarity score: embeddings with a high dot product "
+              "are treated as related."],
+        chips=["multiply, then add", "zero: perpendicular", "a similarity score"],
+        chip_size=9, chip_w=1.62,
+        note="A dot product of zero is information, not a failure.",
+        panel="two vectors on one grid",
+        fig={"k": "vectors", "args": {"va": (2, 1), "vb": (-1, 2)}},
+    ),
+    ex1=dict(
+        title="Zero is an answer",
+        intro=["Matching components, one pair at a time, then one addition. The order "
+               "matters more than the arithmetic."],
+        rows=[["step", "the working", "value"],
+              ["match x", "2 \u00b7 (\u22121)", "\u22122"],
+              ["match y", "1 \u00b7 2", "2"],
+              ["add them", "\u22122 + 2", "0"],
+              ["read it as", "a right angle", "not related"]],
+        cols=_cols(1.6, 2.0, 1.5),
+        foot="Zero is information: the two vectors agree on nothing, and that is what "
+             "a right angle means.",
+        panel="what zero says",
+        fig={"k": "signals", "args": {
+            "rows": [("a \u00b7 b", "0", "perpendicular", "ok"),
+                     ("both nonzero", "0", "still a right angle", "ink")],
+            "note_text": "A zero dot product never means a broken vector."}},
+    ),
+    mistake=dict(
+        title="Reading the drawing, not the calculation",
+        body=["A sketch shows the relation: these arrows look perpendicular, and that "
+              "parallelogram looks about six times the square.",
+              "Only the arithmetic gives the exact number. The drawing suggests zero "
+              "and six; the calculation is what proves them."],
+        chips=[("a sketch", "caution"), ("the arithmetic", "ok")],
+        side=["A relation.", "The exact number."],
+        panel="what each one gives you",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["arrows that look", "square to the eye"],
+            "cause": "Only the calculation gives the number.",
+            "check": "the check: compute a \u00b7 b and det(A)",
+            "note_text": "A drawing shows a relation; the calculation fixes the value."}},
+    ),
+    s2=dict(
+        body=["det(A) = 2\u00b73 \u2212 1\u00b70 = 6, so the transformation multiplies "
+              "every area by 6 and never collapses it to a line.",
+              "A determinant of zero means the matrix loses a dimension: two different "
+              "inputs land on the same output, so it cannot be inverted."],
+        strip="read the determinant as a scale factor on area",
+        note="The unit square is the measuring stick: whatever happens to it happens "
+             "to every area.",
+        panel="the unit square and its image",
+        fig={"k": "area", "args": {"m": (2, 1, 0, 3)}},
+    ),
+    ex2=dict(
+        title="One matrix, one scale factor",
+        intro=["The determinant is one number that answers a question about every "
+               "area the matrix touches."],
+        rows=[["question", "the answer", "why"],
+              ["det(A)", "2\u00b73 \u2212 1\u00b70", "= 6"],
+              ["every area", "\u00d7 6", "the scale factor"],
+              ["det = 0", "flat, not solid", "a dimension lost"],
+              ["can it be inverted?", "only if det \u2260 0", "no unique output"]],
+        cols=_cols(1.7, 2.1, 2.6),
+        foot="A determinant of zero sends two different inputs to the same output, so "
+             "no inverse can tell them apart.",
+        panel="what the number decides",
+        fig={"k": "signals", "args": {
+            "rows": [("det(A)", "6", "every area \u00d7 6", "ok"),
+                     ("det = 0", "0", "a dimension lost", "caution")],
+            "note_text": "Both readings come from the same four entries."}},
+    ),
+    q=dict(
+        text="Take c = (3, 2) and d = (\u22122, 3), then B = [[4, 1], [0, 2]]. Write "
+             "c \u00b7 d, write det(B), and say what B does to area.",
+        hint="Match components first, then add. For the determinant, cross-multiply "
+             "and subtract.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["c \u00b7 d", ""],
+                   ["det(B)", ""],
+                   ["what it does to area", ""],
+                   ["are c and d perpendicular?", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="c, d and B are this question's own numbers, chosen so both answers come "
+             "out exact.",
+    ),
+    ans=dict(
+        bignum="0",
+        panel="the unit square and its image",
+        headline="c \u00b7 d = 0, so the two vectors are perpendicular.",
+        body=["3\u00b7(\u22122) + 2\u00b73 = \u22126 + 6 = 0, and a zero dot product is "
+              "a right angle.",
+              "det(B) = 4\u00b72 \u2212 1\u00b70 = 8, so every area is multiplied by 8. "
+              "The square of area 1 beside you becomes the parallelogram of area 8."],
+        fig={"k": "area", "args": {"m": (4, 1, 0, 2)}},
+    ),
+    summary=[
+        ("A dot product is agreement, measured.",
+         "Multiply matching components and add: 2\u00b7(\u22121) + 1\u00b72 = 0 means "
+         "perpendicular, and a high score means related."),
+        ("Zero is information.",
+         "A zero dot product says the vectors share no direction, which is a result "
+         "and not a failure."),
+        ("A determinant is an area scale.",
+         "det(A) = 6 multiplies every area by 6, and det = 0 loses a dimension so the "
+         "matrix has no inverse."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["a = (2, 1), b = (\u22121, 2)", "the caption of the lesson's first scene"],
+              ["a \u00b7 b = 0", "the same caption, worked out"],
+              ["A = [[2, 1], [0, 3]]", "the caption's 2\u00b73 \u2212 1\u00b70 = 6"],
+              ["area 6", "the shoelace area of the parallelogram the deck draws, "
+                         "computed at build time"],
+              ["c, d and B in the question", "illustrative, and said so on the slide"],
+              ["det(B) = 8", "the question's own matrix, worked out"]],
+        note="Sources: Strang, Linear Algebra (MIT 18.06), Lecture 1.",
+    ),
+)
+
+
 def fig_resize_box(sl, px, py, pw, ph):
     """Both frames at one scale: the box keeps its place on the object because
     every one of x, y, width and height is multiplied by the same 0.5."""
@@ -3998,10 +4299,11 @@ def build(lesson, spec, out):
              mk["side"], size=15, color=INK_3, spacing=1.35)
     else:
         for i, (label, kind) in enumerate(mk["chips"]):
-            badge(sl, M, Inches(4.95) + Inches(0.6) * i, Inches(3.2),
-                  Inches(0.5), label, kind, size=12)
-        text(sl, M + Inches(3.4), Inches(4.95), Inches(2.3), Inches(1.2),
-             mk["side"], size=15, color=INK_3, spacing=1.35)
+            cy = Inches(4.95) + Inches(0.6) * i
+            badge(sl, M, cy, Inches(3.2), Inches(0.5), label, kind, size=12)
+            if i < len(mk["side"]):
+                text(sl, M + Inches(3.4), cy + Inches(0.09), Inches(2.4),
+                     Inches(0.4), [mk["side"][i]], size=15, color=INK_3)
     panel_box(sl, mk["panel"], mk["fig"])
     nxt(sl)
 
@@ -4147,6 +4449,7 @@ def build(lesson, spec, out):
           'in PowerPoint.'], size=12, color=INK_3)
     nxt(sl)
 
+    _strip_theme_style(prs)
     prs.save(out)
     return total
 
