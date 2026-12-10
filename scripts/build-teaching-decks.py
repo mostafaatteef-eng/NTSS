@@ -5332,6 +5332,159 @@ SPECS["statistics"] = dict(
 )
 
 
+SPECS["databases"] = dict(
+    objectives=[
+        ("Keys make the link real",
+         "STUDENTS.class_id points at CLASSES.class_id, and the database enforces "
+         "that. A drawn line does not."),
+        ("Read a query as a pipeline",
+         "FROM and JOIN, then WHERE keeps rows, GROUP BY collapses them, ORDER BY "
+         "sorts the result."),
+        ("Normalisation is dependencies",
+         "1NF atomic cells, 2NF no dependence on part of a key, 3NF no dependence "
+         "between non-key columns."),
+    ],
+    s1=dict(
+        body=["A primary key uniquely identifies a row. A foreign key stores another "
+              "table's primary key value, and that is what makes the link between two "
+              "boxes real.",
+              "Drawing a line between the boxes is documentation. The foreign key is "
+              "the constraint the database enforces, so a row cannot point at nothing."],
+        chips=["primary key", "foreign key", "enforced"],
+        chip_size=9, chip_w=1.62,
+        note="If the key is missing, the diagram is a wish.",
+        panel="what makes a link real",
+        fig={"k": "steps", "args": {
+            "steps": [("a primary key", "uniquely identifies a row"),
+                      ("a foreign key", "stores another table's key"),
+                      ("the key enforces it", "a drawn line does not")],
+            "gate": 2,
+            "note_text": "The constraint, not the line, is the link."}},
+    ),
+    ex1=dict(
+        title="Three keys in one small schema",
+        intro=["Two tables and a junction. Every arrow below is a key you can name in "
+               "the schema, not a line on a drawing."],
+        rows=[["from", "to", "what it is"],
+              ["STUDENTS.class_id", "CLASSES", "foreign key"],
+              ["ENROLLMENTS", "STUDENTS", "foreign key"],
+              ["ENROLLMENTS", "both tables", "composite key"]],
+        cols=_cols(2.2, 2.0, 1.5),
+        body_font=BODY,
+        foot="ENROLLMENTS has a composite primary key of (student_id, class_id, term): "
+             "no single column is unique on its own.",
+        panel="documented or enforced",
+        fig={"k": "steps", "args": {
+            "steps": [("a drawn line", "documents the link"),
+                      ("a foreign key", "enforces it")],
+            "gate": 1,
+            "note_text": "Only one of them can refuse a row."}},
+    ),
+    mistake=dict(
+        title="Splitting a table is not normalising",
+        body=["One teacher name stored on every student row is a transitive "
+              "dependency: the name depends on the teacher, not on the student.",
+              "1NF is one atomic value per cell. 2NF is no non-key column depending on "
+              "part of a composite key. 3NF is no non-key column depending on another "
+              "non-key column. If you cannot name the dependency, it is not normalised."],
+        chips=[("split in two", "caution"), ("dependency named", "ok")],
+        side=["A shape.", "A reason."],
+        panel="what each one proves",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["a table split", "into two tables"],
+            "cause": "The dependency was never named.",
+            "check": "the check: name what each column depends on",
+            "note_text": "Normalisation is about dependencies, not shapes."}},
+    ),
+    s2=dict(
+        body=["ENROLLMENTS is not decoration: it is the only place the relationship "
+              "can be stored. Its primary key is (student_id, class_id, term), and no "
+              "single column is unique on its own.",
+              "Both of its columns are also foreign keys, which is how one many-to-many "
+              "relationship becomes two one-to-many relationships."],
+        strip="(student_id, class_id, term)",
+        note="A junction table is not decoration: it is the only place the relationship can be stored.",
+        panel="how one becomes two",
+        fig={"k": "steps", "args": {
+            "steps": [("many-to-many", "students and classes"),
+                      ("a junction table", "ENROLLMENTS"),
+                      ("two foreign keys", "two one-to-many links")],
+            "gate": 2,
+            "note_text": "The relationship is stored in the junction row, nowhere else."}},
+    ),
+    ex2=dict(
+        title="One query, five readings",
+        intro=["Read the query as a pipeline: each clause takes the rows the one before "
+               "left. SQL's order is FROM/JOIN, WHERE, GROUP BY, ORDER BY."],
+        rows=[["the clause", "what it does to the rows"],
+              ["FROM / JOIN", "brings the rows and their columns"],
+              ["WHERE", "keeps rows that match"],
+              ["GROUP BY", "collapses to one row per group"],
+              ["ORDER BY", "sorts the result"]],
+        cols=_cols(1.8, 3.9),
+        body_font=BODY,
+        foot="The result table comes from running the clauses, so the row count you see "
+             "is the real count, not a guess.",
+        panel="one clause at a time",
+        fig={"k": "signals", "args": {
+            "rows": [("WHERE", "rows", "kept", "ink"),
+                     ("JOIN", "columns", "added", "ok")],
+            "note_text": "One changes the rows, the other the columns."}},
+    ),
+    q=dict(
+        text="STUDENTS has class_id pointing at CLASSES.class_id. Write the foreign key, "
+             "then say what the database refuses when you insert a student with "
+             "class_id = 99 and no class 99 exists.",
+        hint="Name both sides of the key first, then think about what the constraint "
+             "checks on insert.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["the primary key of CLASSES", ""],
+                   ["the foreign key", ""],
+                   ["what it enforces", ""],
+                   ["what the insert fails with", ""],
+                   ["what a drawn line enforces", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="STUDENTS.class_id and CLASSES.class_id come from the lesson's own scene.",
+    ),
+    ans=dict(
+        bignum="FK",
+        panel="documented or enforced",
+        headline="STUDENTS.class_id is a foreign key to CLASSES.class_id.",
+        body=["The database checks every value of class_id against the primary key of "
+              "CLASSES, so a student with class_id = 99 and no class 99 is rejected "
+              "instead of stored.",
+              "A line between two boxes documents the link. Only the key enforces it, "
+              "which is why a diagram on its own is a wish."],
+        fig={"k": "steps", "args": {
+            "steps": [("the insert", "class_id = 99"), ("the check", "no class 99"),
+                      ("the result", "rejected")],
+            "gate": 2,
+            "note_text": "The database, not the drawing, refuses the row."}},
+    ),
+    summary=[
+        ("Keys, not lines.",
+         "A primary key identifies a row and a foreign key stores another table's key, "
+         "so the database can enforce the link."),
+        ("A query is a pipeline.",
+         "FROM and JOIN, then WHERE keeps rows, GROUP BY collapses them, ORDER BY "
+         "sorts: each clause takes a row set and returns one."),
+        ("Normalisation is dependencies.",
+         "1NF atomic cells, 2NF nothing depending on part of a key, 3NF nothing "
+         "depending on another non-key column."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["no numeric results", "the lesson is about keys, clauses and dependencies"],
+              ["(student_id, class_id, term)", "the composite key named in the second scene"],
+              ["1NF / 2NF / 3NF", "the definitions in the fourth scene"]],
+        note="The lesson cites the relational model, SQL clause order and the three "
+             "normal forms.",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
