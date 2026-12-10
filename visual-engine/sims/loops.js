@@ -14,8 +14,18 @@
 
   E.register("loops", function (host, api) {
     const L = (ar, en) => (api.lang === "ar" ? ar : en);
-    /* 366, not 352: the bottom iteration tick reaches y = 357 and was clipped. */
-    const W = 720, H = 366;
+    /* two canvases. The wide one keeps the ring beside the two cards; the phone
+       stacks the ring above them and gives the "yes" edge the right margin, so
+       nothing is drawn across a card. 366, not 352: the bottom tick reaches
+       y = 357 and was clipped. */
+    const VARIANTS = {
+      wide: { W: 720, H: 366, cx: 250, cy: 200, r: 112, tickR: 142, tickDot: 15, fCenter: 44, fCap: 14, fTick: 13,
+              cardX: 440, cardW: 230, totalY: 96, exitY: 210, cardH: 92, fCard: 14, fVal: 34, fVerdict: 18,
+              yesFrom: [440, 254], yesTo: [290, 240], outFrom: [146, 160], outTo: [70, 160] },
+      compact: { W: 340, H: 396, cx: 170, cy: 118, r: 74, tickR: 96, tickDot: 11, fCenter: 34, fCap: 17, fTick: 16,
+              cardX: 14, cardW: 258, totalY: 226, exitY: 300, cardH: 64, fCard: 16, fVal: 26, fVerdict: 17,
+              yesFrom: [282, 334], yesTo: [240, 200], outFrom: [101, 78], outTo: [52, 78] },
+    };
     let k = 0;
 
     const root = document.createElement("div");
@@ -34,7 +44,10 @@
     const RANGE = "range(" + VALUES[0] + ", " + (VALUES[VALUES.length - 1] + 1) + ")";
     const LINES = ["total = 0", "for i in " + RANGE + ":", "    total += i", "print(total)"];
 
+    let ro = null;
     function draw() {
+      const V = host.clientWidth > 0 && host.clientWidth < 380 ? VARIANTS.compact : VARIANTS.wide;
+      const W = V.W, H = V.H;
       const st = TRACE[k];
       const active = st.phase === "init" ? 0 : st.phase === "done" ? 3 : 2;
       code.innerHTML = LINES.map((ln, i) =>
@@ -46,7 +59,7 @@
       svg.appendChild(S.defs({ ink: "var(--c-teal)" }));
 
       /* loop ring */
-      const cx = 250, cy = 200, r = 112;
+      const cx = V.cx, cy = V.cy, r = V.r;
       svg.appendChild(S.circle(cx, cy, r, { fill: "none", stroke: "var(--c-line)", "stroke-width": 14 }));
       const progress = st.phase === "init" ? 0 : st.phase === "done" ? 1 : (k / VALUES.length);
       const circ = 2 * Math.PI * r;
@@ -56,37 +69,37 @@
         transform: `rotate(-90 ${cx} ${cy})`,
       }));
 
-      svg.appendChild(S.text(st.i === null ? "—" : String(st.i), { x: cx, y: cy + 4, "text-anchor": "middle", "font-size": 44, "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
-      svg.appendChild(S.biText("i الحالية", "current i", { x: cx, y: cy + 34, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "var(--c-ink-3)" }));
+      svg.appendChild(S.text(st.i === null ? "—" : String(st.i), { x: cx, y: cy + V.fCenter * 0.1, "text-anchor": "middle", "font-size": V.fCenter, "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.biText("i الحالية", "current i", { x: cx, y: cy + V.fCenter * 0.78, "text-anchor": "middle", "font-size": V.fCap, "font-weight": 700, fill: "var(--c-ink-3)" }));
 
       /* iteration ticks */
       VALUES.forEach((v, idx) => {
         const ang = -Math.PI / 2 + (idx / VALUES.length) * 2 * Math.PI;
-        const x = cx + Math.cos(ang) * (r + 30), y = cy + Math.sin(ang) * (r + 30);
+        const x = cx + Math.cos(ang) * V.tickR, y = cy + Math.sin(ang) * V.tickR;
         const done = k > idx + 1 || st.phase === "done";
         const now = k === idx + 1;
-        svg.appendChild(S.circle(x, y, 15, { fill: now ? "var(--c-gold)" : done ? "var(--c-turquoise)" : "var(--c-surface)", stroke: "var(--c-line-strong)", "stroke-width": 1.5 }));
-        svg.appendChild(S.text(String(v), { x, y: y + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: now || done ? "#fff" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
+        svg.appendChild(S.circle(x, y, V.tickDot, { fill: now ? "var(--c-gold)" : done ? "var(--c-turquoise)" : "var(--c-surface)", stroke: "var(--c-line-strong)", "stroke-width": 1.5 }));
+        svg.appendChild(S.text(String(v), { x, y: y + V.fTick * 0.35, "text-anchor": "middle", "font-size": V.fTick, "font-weight": 800, fill: now || done ? "#fff" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
       });
 
       /* accumulator */
-      svg.appendChild(S.rect(440, 96, 230, 92, { rx: 16, fill: "var(--c-turquoise-100)", stroke: "var(--c-turquoise)" }));
-      svg.appendChild(S.text("total", { x: 460, y: 126, "font-size": 12, "font-weight": 800, fill: "var(--c-teal)", "font-family": "var(--font-mono)" }));
-      svg.appendChild(S.text(String(st.total), { x: 460, y: 166, "font-size": 34, "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.rect(V.cardX, V.totalY, V.cardW, V.cardH, { rx: 16, fill: "var(--c-turquoise-100)", stroke: "var(--c-turquoise)" }));
+      svg.appendChild(S.text("total", { x: V.cardX + 20, y: V.totalY + V.cardH * 0.33, "font-size": V.fCard, "font-weight": 800, fill: "var(--c-teal)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.text(String(st.total), { x: V.cardX + 20, y: V.totalY + V.cardH * 0.76, "font-size": V.fVal, "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
 
       /* exit condition */
       const exit = st.phase === "done";
-      svg.appendChild(S.rect(440, 210, 230, 92, { rx: 16, fill: exit ? "var(--c-positive-100)" : "var(--c-surface)", stroke: exit ? "var(--c-positive)" : "var(--c-line-strong)", "stroke-width": exit ? 2 : 1.5 }));
-      svg.appendChild(S.biText("فيه عنصر تالي؟", "another item in " + RANGE + "?", { x: 460, y: 240, "font-size": 11, "font-weight": 700, fill: "var(--c-ink-3)" }));
+      svg.appendChild(S.rect(V.cardX, V.exitY, V.cardW, V.cardH, { rx: 16, fill: exit ? "var(--c-positive-100)" : "var(--c-surface)", stroke: exit ? "var(--c-positive)" : "var(--c-line-strong)", "stroke-width": exit ? 2 : 1.5 }));
+      svg.appendChild(S.biText("فيه عنصر تالي؟", "another item in " + RANGE + "?", { x: V.cardX + 20, y: V.exitY + V.cardH * 0.33, "font-size": V.fCard, "font-weight": 700, fill: "var(--c-ink-3)" }));
       /* in Arabic the line reads right to left, so the arrow points left or it
          reads "exit → no". */
-      svg.appendChild(S.text(exit ? L("لأ ← اخرج", "no → exit") : L("أيوه ← كمّل", "yes → next"), { x: 460, y: 276, "font-size": 18, "font-weight": 900, fill: exit ? "var(--c-positive)" : "var(--c-ink)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.text(exit ? L("لأ ← اخرج", "no → exit") : L("أيوه ← كمّل", "yes → next"), { x: V.cardX + 20, y: V.exitY + V.cardH * 0.78, "font-size": V.fVerdict, "font-weight": 900, fill: exit ? "var(--c-positive)" : "var(--c-ink)", "font-family": api.lang === "ar" ? "var(--font-ui)" : "var(--font-mono)" }));
 
       /* the dashed arrow is the "yes, next" edge; once the loop has exited it
          would say "go round again", so it leaves the ring instead. */
       /* it leaves above the 180° tick, not through it */
-      if (exit) svg.appendChild(S.arrow(cx - 104, cy - 40, cx - 180, cy - 40, { stroke: "var(--c-positive)", width: 2.5 }));
-      else svg.appendChild(S.arrow(440, 254, cx + 40, cy + 40, { stroke: "var(--c-ink-3)", dash: "5 5", bow: -0.12 }));
+      if (exit) svg.appendChild(S.arrow(V.outFrom[0], V.outFrom[1], V.outTo[0], V.outTo[1], { stroke: "var(--c-positive)", width: 2.5 }));
+      else svg.appendChild(S.arrow(V.yesFrom[0], V.yesFrom[1], V.yesTo[0], V.yesTo[1], { stroke: "var(--c-ink-3)", dash: "5 5", bow: -0.12 }));
 
       figWrap.innerHTML = "";
       figWrap.appendChild(svg);
@@ -113,6 +126,7 @@
       api.caption(ar, en);
     }
     draw();
+    if (typeof ResizeObserver === "function") { ro = new ResizeObserver(() => draw()); ro.observe(host); }
     return {
       start() {}, pause() {},
       step() { if (k < TRACE.length - 1) { k++; draw(); } },
@@ -120,7 +134,7 @@
       reset() { k = 0; draw(); },
       get canStep() { return k < TRACE.length - 1; },
       get canBack() { return k > 0; },
-      destroy() { figWrap.innerHTML = ""; },
+      destroy() { if (ro) { ro.disconnect(); ro = null; } figWrap.innerHTML = ""; },
     };
   });
 })();
