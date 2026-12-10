@@ -8784,7 +8784,8 @@ SPECS["db-security"] = dict(
     ans=dict(
         bignum="2",
         panel="two grants",
-        headline="and the audit query fails: the role was never granted that table.",
+        headline="2 grants, and the audit query fails: the role was never granted that "
+                 "table.",
         body=["One grant for SELECT on orders and one for INSERT on order_lines. The "
               "audit table needs no grant to deny it, because the default is already "
               "no.",
@@ -8966,6 +8967,312 @@ SPECS["db-monitoring"] = dict(
               ["RPO and RTO", "PostgreSQL continuous archiving"]],
         note="Sources: PostgreSQL Documentation - pg_stat_statements, Continuous "
              "Archiving and Point-in-Time Recovery.",
+    ),
+)
+
+_DIST = [12, 13, 14, 15, 60]
+_DIST_MEAN = round(sum(_DIST) / float(len(_DIST)), 1)
+_DIST_SORT = sorted(_DIST)
+_DIST_MEDIAN = float(_DIST_SORT[len(_DIST_SORT) // 2])
+
+SPECS["stats-distributions"] = dict(
+    objectives=[
+        ("Look at the shape first",
+         "A mean and a standard deviation describe a symmetric hump well and a long "
+         "tail badly, so the shape comes before the summary."),
+        ("Know what the mean is",
+         "The mean adds every value, so it is a balance point: one large value moves it "
+         "and nothing else has to change."),
+        ("Know what the median is",
+         "The median counts positions, so the same large value leaves it exactly where "
+         "the middle is."),
+    ],
+    s1=dict(
+        body=["Mean and standard deviation describe centre and spread. On a skewed shape "
+              "the mean is pulled toward the tail, and the spread describes a hump that "
+              "is not there.",
+              "A normal curve is symmetric: mean, median and mode sit together. A skewed "
+              "curve separates them, and the gap between the two numbers is the size of "
+              "the tail."],
+        strip="before you ask for the mean, look at the shape",
+        note="The shape decides which summary is honest.",
+        panel="two shapes, one centre",
+        fig={"k": "steps", "args": {
+            "steps": [["symmetric", "mean, median and mode together"],
+                      ["skewed", "the mean pulled to the tail"],
+                      ["the median", "still at the middle"]],
+            "note_text": "Same centre, different story: the tail is what the mean "
+                         "follows."}},
+    ),
+    ex1=dict(
+        title="The same five values, one of them raised",
+        intro=["Two illustrative sets that differ in one value: the highest goes from 16 "
+               "to 60."],
+        rows=[["the values", "mean", "median"],
+              ["12, 13, 14, 15, 16", "14.0", "14.0"],
+              ["12, 13, 14, 15, 60", "22.8", "14.0"]],
+        cols=_cols(2.6, 1.2, 1.2),
+        foot="One value moved and the mean moved with it, from 14.0 to 22.8. The median "
+             "did not move at all: it still counts three values below and two above, so "
+             "the middle is still 14.",
+        note="Illustrative values; the effect on the two statistics is the lesson's.",
+        panel="one value, two summaries",
+        fig={"k": "markers", "args": {
+            "values": _DIST, "mean": _DIST_MEAN, "median": _DIST_MEDIAN, "vmax": 60,
+            "note_text": "The mean sits at 22.8, the median at 14: the same five "
+                         "values."}},
+    ),
+    mistake=dict(
+        title="Quoting the mean of a long tail",
+        body=["Report the mean income of a street with one mansion on it and the number "
+              "describes nobody: it is the balance point of the values, not the typical "
+              "case.",
+              "That is why income and house prices are reported as medians. A handful of "
+              "very large values would drag a mean away from the case most people live "
+              "in."],
+        chips=[("the mean", "caution"), ("the median", "ok")],
+        side=["Follows the tail.",
+              "Stays at the middle."],
+        panel="which summary to quote",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["mean 22.8", "median 14", "one value 60"],
+            "cause": "A mean over a long tail: the one large value is in the sum and the "
+                     "typical case is not.",
+            "check": "Plot the values. If one side of the hump is long, quote the "
+                     "median.",
+            "note_text": "The mean is a balance point; the median is a position."}},
+    ),
+    s2=dict(
+        body=["The mean adds every value, so one large value moves it. The median counts "
+              "positions, so it does not move until the middle itself changes.",
+              "Both are correct summaries of the same data. The question is which one "
+              "answers what you were asked: a total cost, or a typical case."],
+        strip="one outlier moves the mean, the median stays",
+        note="Ask what the number is for before choosing which one to quote.",
+        panel="the balance point",
+        fig={"k": "steps", "args": {
+            "steps": [["add the values", "a big value counts in full"],
+                      ["divide by n", "the mean moves"],
+                      ["count positions", "the median holds"]],
+            "note_text": "The mean is arithmetic on the values; the median is their "
+                         "order."}},
+    ),
+    ex2=dict(
+        title="What one raised value does to each",
+        intro=["The same change, measured on both statistics."],
+        rows=[["statistic", "before", "after"],
+              ["the mean", "14.0", "22.8"],
+              ["the median", "14.0", "14.0"]],
+        cols=_cols(1.8, 1.4, 1.4),
+        foot="The mean rose by 8.8 and the median did not move. If the report was about "
+             "a typical case, the mean just answered a question nobody asked.",
+        note="Illustrative values from the five-value set.",
+        panel="before and after",
+        fig={"k": "bars", "args": {
+            "rows": [["mean before", 14.0, "ink"], ["mean after", 22.8, "caution"],
+                     ["median before", 14.0, "ok"], ["median after", 14.0, "ok"]],
+            "vmax": 25, "unit": "",
+            "note_text": "One value raised from 16 to 60: the mean moves, the median "
+                         "does not."}},
+    ),
+    q=dict(
+        text="Seven monthly incomes in thousands: 20, 22, 24, 25, 26, 28 and 200. What "
+             "are the mean and the median, and which one would you quote?",
+        hint="The mean is the sum over seven; the median is the fourth value in order.",
+        work_title="work it out here",
+        work_rows=[["the numbers", "your answer"],
+                   ["the total", ""],
+                   ["the mean", ""],
+                   ["the middle value", ""],
+                   ["the median", ""],
+                   ["which to quote", ""]],
+        work_cols=_cols(2.0, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="25",
+        panel="thousand, the median",
+        headline="thousand at the median, against a mean of 49.3: the one income of 200 "
+                 "is a seventh of the sum and none of the typical case.",
+        body=["The seven values add to 345, so the mean is 49.3 thousand. The fourth "
+              "value in order is 25, so the median is 25 thousand.",
+              "Quote the median for a typical case and the mean for a total. The gap "
+              "between 25 and 49.3 is the tail, not a mistake."],
+        fig={"k": "bars", "args": {
+            "rows": [["the median", 25, "ok"], ["the mean", 49.3, "caution"]],
+            "vmax": 50, "unit": "k",
+            "note_text": "25 thousand against 49.3 thousand: the same seven incomes."}},
+    ),
+    summary=[
+        ("The shape comes before the summary.",
+         "A mean and a standard deviation describe a symmetric hump; on a skewed shape "
+         "they describe something that is not there."),
+        ("The mean is a balance point.",
+         "Every value counts in full, so one large value moves it."),
+        ("The median is a position.",
+         "It stays at the middle until the middle changes, which is why income and "
+         "house prices are quoted as medians."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["12, 13, 14, 15, 16 and 60", "illustrative five-value sets"],
+              ["14.0, 22.8 and 14.0", "computed from those values"],
+              ["20 to 200, 345 and 49.3", "the question's own arithmetic"],
+              ["the mean and the median", "NIST/SEMATECH e-Handbook"]],
+        note="Sources: NIST/SEMATECH e-Handbook of Statistical Methods.",
+    ),
+)
+
+
+SPECS["stats-hypothesis"] = dict(
+    objectives=[
+        ("alpha is chosen before you look",
+         "The rejection region is fixed in advance; the p-value is computed afterwards "
+         "from the data, and the two areas are different things."),
+        ("p is not the chance the null is true",
+         "It is the probability of a result at least this extreme if the null were true."),
+        ("The standard error sets the scale",
+         "z is the gap divided by the standard error, so the same gap becomes more "
+         "significant as the sample grows."),
+    ],
+    s1=dict(
+        body=["With alpha = 0.05 the rejection tails start at ±1.96. The observed z = "
+              "2.00 sits beyond them, and its two-tailed area is p = 0.0455, so the "
+              "result falls inside the rejection region.",
+              "The red area is alpha, fixed before the data. The gold area is p, "
+              "computed from the data. One is a decision you made; the other is a "
+              "measurement you took."],
+        strip="alpha is chosen before you look",
+        note="Fix alpha first: choosing it after seeing p is choosing the answer.",
+        panel="two areas, one test",
+        fig={"k": "bars", "args": {
+            "rows": [["alpha", 0.05, "ink"], ["p", 0.0455, "caution"]],
+            "vmax": 0.06, "unit": "",
+            "note_text": "0.05 fixed in advance, 0.0455 measured: p falls just inside "
+                         "alpha."}},
+    ),
+    ex1=dict(
+        title="Where each number comes from",
+        intro=["Four numbers, and the moment each one exists."],
+        rows=[["number", "value", "when"],
+              ["alpha", "0.05", "before the data"],
+              ["critical z", "1.96", "from alpha"],
+              ["observed z", "2.00", "after the data"],
+              ["p", "0.0455", "after the data"]],
+        cols=_cols(1.7, 1.2, 2.1),
+        foot="alpha and the critical value are the test; the observed z and p are the "
+             "result. Mixing the two is how a p-value ends up chosen rather than "
+             "measured.",
+        note="The values are the lesson's own: alpha 0.05, z 2.00, p 0.0455.",
+        panel="the test and the result",
+        fig={"k": "steps", "args": {
+            "steps": [["alpha", "chosen before the data"],
+                      ["critical z", "1.96 for a two-tailed 0.05"],
+                      ["observed z", "2.00 from the sample"],
+                      ["p", "0.0455 from the curve"]],
+            "note_text": "Two of these exist before the data and two after it."}},
+    ),
+    mistake=dict(
+        title="p read as the chance the null is true",
+        body=["p = 0.0455 does not mean a 4.55% chance that the null is true. It means "
+              "that if the null were true, a result this extreme would happen 4.55% of "
+              "the time.",
+              "The null is the assumption the test works inside, not a hypothesis with a "
+              "probability attached. To weigh the two hypotheses you need more than the "
+              "p-value: you need what you believed before."],
+        chips=[("p = 0.0455", "ok"), ("P(null) = 0.0455", "caution")],
+        side=["A property of the data.",
+              "A claim the test cannot make."],
+        panel="what p does not say",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["p = 0.0455", "not a 4.55% chance", "the null is assumed"],
+            "cause": "Reading p as the probability that the null hypothesis is true, "
+                     "which the test never computes.",
+            "check": "Say it out loud: if the null were true, how often this extreme?",
+            "note_text": "p describes the data under the null, not the null under the "
+                         "data."}},
+    ),
+    s2=dict(
+        body=["z = (x̄ - 100) / 3. A sample mean of 106 gives z = 2, and the "
+              "two-tailed p follows from the curve.",
+              "The standard error is σ/√n, so the same difference becomes more "
+              "significant as the sample grows: the gap stays, the ruler shrinks."],
+        strip="a bigger sample makes the same gap more significant",
+        note="z is a gap measured in standard errors, not a gap in the units.",
+        panel="the gap and the ruler",
+        fig={"k": "bars", "args": {
+            "rows": [["sigma", 15, "ink"], ["standard error", 3, "ok"],
+                     ["the gap", 6, "caution"]],
+            "vmax": 15, "unit": "",
+            "note_text": "A gap of 6 is two standard errors of 3, so z = 2."}},
+    ),
+    ex2=dict(
+        title="The same six-point gap, three samples",
+        intro=["The test is fixed at mu = 100 and sigma = 15; only n changes."],
+        rows=[["n", "standard error", "z"],
+              ["9", "5.0", "1.20"],
+              ["25", "3.0", "2.00"],
+              ["100", "1.5", "4.00"]],
+        cols=_cols(1.2, 2.0, 1.4),
+        foot="The gap is six points in all three rows. At n = 9 it is 1.2 standard "
+             "errors and not significant at 0.05; at n = 100 the same six points are four "
+             "standard errors.",
+        note="Computed from mu = 100, sigma = 15 and the three sample sizes.",
+        panel="same gap, smaller ruler",
+        fig={"k": "bars", "args": {
+            "rows": [["n = 9", 1.2, "caution"], ["n = 25", 2.0, "ok"],
+                     ["n = 100", 4.0, "ok"]],
+            "vmax": 4.2, "unit": "",
+            "note_text": "z rises from 1.20 to 4.00 while the gap stays at six points."}},
+    ),
+    q=dict(
+        text="A test is fixed at mu = 100 and sigma = 15, and the sample is n = 36 with a "
+             "mean of 105. What is the standard error, and what is z?",
+        hint="The standard error is sigma over the square root of n.",
+        work_title="work it out here",
+        work_rows=[["the numbers", "your answer"],
+                   ["sigma", "15"],
+                   ["the square root of n", ""],
+                   ["standard error", ""],
+                   ["the gap", ""],
+                   ["z", ""]],
+        work_cols=_cols(2.0, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="2",
+        panel="the z",
+        headline="standard errors: a gap of five points over a standard error of 2.5.",
+        body=["The square root of 36 is 6, so the standard error is 15 / 6 = 2.5. The "
+              "gap is 105 - 100 = 5, and 5 / 2.5 = 2.",
+              "z = 2.00 is the value from the first scene, so this result sits just "
+              "beyond the ±1.96 tails with p = 0.0455."],
+        fig={"k": "bars", "args": {
+            "rows": [["standard error", 2.5, "ok"], ["the gap", 5.0, "caution"],
+                     ["z", 2.0, "ink"]],
+            "vmax": 5, "unit": "",
+            "note_text": "A gap of 5 over a standard error of 2.5 is z = 2."}},
+    ),
+    summary=[
+        ("alpha before, p after.",
+         "The rejection region is your decision and the p-value is your measurement, and "
+         "choosing alpha afterwards chooses the answer."),
+        ("p is about the data, not the null.",
+         "It is the chance of a result this extreme if the null were true, never the "
+         "chance that the null is true."),
+        ("The standard error sets the scale.",
+         "z is the gap over sigma/sqrt(n), so the same gap becomes more significant as "
+         "the sample grows."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["0.05, 1.96 and 0.0455", "the lesson's own test and result"],
+              ["100, 15, 25 and 106", "the lesson's fixed test values"],
+              ["1.20, 2.00 and 4.00", "computed as 6 / (15 / sqrt(n))"],
+              ["z and the standard error", "NIST/SEMATECH e-Handbook"]],
+        note="Sources: NIST/SEMATECH e-Handbook of Statistical Methods.",
     ),
 )
 
