@@ -968,6 +968,9 @@ def fig_bars(sl, px, py, pw, ph, rows=None, vmax=1.0, unit="", note_text=None,
     rows = rows or []
     x0 = px + Inches(2.15)
     span = Inches(2.75)
+    # The value box must end at least 0.25in inside the card, and a long value
+    # shrinks the bar instead of pushing its own box out of the panel.
+    avail = pw - (x0 - px) - Inches(0.12) - Inches(0.25)
     top = py + (Inches(1.35) if caption else Inches(1.05))
     gap = Inches(0.78)
     if caption:
@@ -978,14 +981,18 @@ def fig_bars(sl, px, py, pw, ph, rows=None, vmax=1.0, unit="", note_text=None,
         col, fill = KIND_COL.get(kind, KIND_COL["ink"])
         mono_label(sl, px + Inches(0.4), y + Inches(0.05), Inches(1.7), label,
                    size=10, color=col)
-        rect(sl, x0, y, span, Inches(0.34), fill=SURFACE_3, line=LINE, line_w=0.75)
-        w = int(span * (float(value) / float(vmax)))
+        vtxt = "%s%s" % (format(value, ",") if isinstance(value, int)
+                         else ("%.4f" % value).rstrip("0").rstrip("."), unit)
+        vw = min(Inches(1.45), Inches(0.098 * len(vtxt) + 0.14))
+        bspan = min(span, avail - vw)
+        if bspan < Inches(1.15):
+            bspan = Inches(1.15)
+        rect(sl, x0, y, bspan, Inches(0.34), fill=SURFACE_3, line=LINE, line_w=0.75)
+        w = int(bspan * (float(value) / float(vmax)))
         rect(sl, x0, y, max(w, Inches(0.02)), Inches(0.34), fill=col, line=col,
              line_w=0.75)
-        text(sl, x0 + span + Inches(0.12), y - Inches(0.02), Inches(1.3),
-             Inches(0.3), ["%s%s" % (format(value, ",") if isinstance(value, int)
-                                     else ("%.4f" % value).rstrip("0").rstrip("."),
-                                     unit)],
+        text(sl, x0 + bspan + Inches(0.12), y - Inches(0.02), vw,
+             Inches(0.3), [vtxt],
              size=11, color=INK, bold=True, font=MONO)
     if note_text:
         note(sl, px, py, pw, ph, [note_text])
@@ -8325,6 +8332,324 @@ SPECS["db-design"] = dict(
     ),
 )
 
+
+SPECS["db-keys"] = dict(
+    objectives=[
+        ("Name the row you mean",
+         "A primary key is unique and never null, which is what lets the database "
+         "point at exactly one row."),
+        ("Point at another table's row",
+         "A foreign key holds another table's primary key, so the relationship is "
+         "enforced by the database instead of remembered by people."),
+        ("Decide what a delete does",
+         "Deleting a parent row with children is a decision: refuse, cascade or set "
+         "null. Refusing is the default."),
+    ],
+    s1=dict(
+        body=["A primary key must be unique and never null: it is how the database "
+              "knows which row you mean. Two rows cannot share it, and a row cannot "
+              "leave it empty.",
+              "ENROLLMENTS carries two foreign keys plus the term, so its primary key "
+              "is the three columns together: one student in one class in one term. "
+              "The same student may enrol again, in another class or another term."],
+        strip="one column names the row, another points at a row",
+        note="A table whose rows have no key cannot be updated safely.",
+        panel="two roles in one model",
+        fig={"k": "signals", "args": {
+            "rows": [["students", "student_id", "which student?", "ok"],
+                     ["classes", "class_id", "which class?", "ok"],
+                     ["enrollments", "three columns", "which enrolment?", "caution"]],
+            "note_text": "The first two keys name a row; the third is made of two "
+                         "foreign keys and a term."}},
+    ),
+    ex1=dict(
+        title="Every table needs a name for its rows",
+        intro=["Three tables, and each one has a column set that identifies a row and "
+               "nothing else."],
+        rows=[["table", "the key", "what it identifies"],
+              ["students", "student_id", "one student"],
+              ["classes", "class_id", "one class"],
+              ["enrollments", "three columns", "one enrolment"]],
+        cols=_cols(1.7, 1.9, 1.9),
+        foot="In ENROLLMENTS the key is student_id, class_id and term together: one "
+             "student in one class in one term. student_id and class_id are foreign "
+             "keys there, pointing at the other two tables.",
+        note="The three tables are the lesson's own model.",
+        panel="the key of each table",
+        fig={"k": "steps", "args": {
+            "steps": [["students", "student_id names a student"],
+                      ["classes", "class_id names a class"],
+                      ["enrollments", "three columns name an enrolment"]],
+            "note_text": "Each key answers one question: which row is this?"}},
+    ),
+    mistake=dict(
+        title="A key that is one column short",
+        body=["Take only student_id and class_id as the key of ENROLLMENTS and the "
+              "table accepts the same student in the same class twice, in two terms. "
+              "The rows are different and the key says they are the same.",
+              "The key is the whole sentence: one student, in one class, in one term. "
+              "Drop the term and the sentence loses its time."],
+        chips=[("two columns", "caution"), ("three columns", "ok")],
+        side=["The key that refuses the second term.",
+              "The key that allows it."],
+        panel="what the key lets in",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["same student", "same class", "two terms"],
+            "cause": "A key that leaves out the term, so the second term looks like a "
+                     "duplicate.",
+            "check": "Say the key out loud: one student in one class in one term?",
+            "note_text": "A key is the sentence that describes exactly one row."}},
+    ),
+    s2=dict(
+        body=["A foreign key stops a student row from pointing at a class that does "
+              "not exist: the database refuses the insert, and the relationship stays "
+              "true in the data.",
+              "Deleting a parent row that has children needs a decision: refuse, "
+              "cascade or set null. The default is refuse, and that is usually right, "
+              "because a cascade deletes rows nobody named."],
+        strip="without the foreign key, a relationship is an intention",
+        note="A foreign key is a promise the database can check on every write.",
+        panel="what a delete does",
+        fig={"k": "steps", "args": {
+            "steps": [["insert a child", "the parent must exist"],
+                      ["delete a parent", "refused by default"],
+                      ["or cascade", "the children go too"],
+                      ["or set null", "the child stays, its key empties"]],
+            "note_text": "Refuse is the default because it is the only option that "
+                         "deletes nothing you did not name."}},
+    ),
+    ex2=dict(
+        title="The foreign key refuses what does not fit",
+        intro=["A term's import of 120 enrolment rows, checked on the way in. The "
+               "counts are illustrative; the refusals are the lesson's point."],
+        rows=[["what the row names", "outcome", "rows"],
+              ["a student and a class", "accepted", "105"],
+              ["a class that is missing", "refused", "12"],
+              ["a student that is missing", "refused", "3"]],
+        cols=_cols(2.2, 1.4, 1.2),
+        foot="15 of the 120 rows never landed: the class_id or the student_id they "
+             "named had no parent row, so the foreign key refused them at insert time.",
+        note="Illustrative counts; the refusal rule is the lesson's.",
+        panel="what the key refused",
+        fig={"k": "bars", "args": {
+            "rows": [["accepted", 105, "ok"], ["missing class", 12, "caution"],
+                     ["missing student", 3, "caution"]],
+            "vmax": 120, "unit": "",
+            "note_text": "105 of 120 rows landed; 15 named a parent that is not there."}},
+    ),
+    q=dict(
+        text="An enrolments table holds 300 rows. An insert brings 8: 2 name a missing "
+             "class_id, 1 repeats a student already in that class, 5 are new. How many "
+             "rows afterwards, and which key refused what?",
+        hint="One refusal is about a missing parent row, the other is about a key that "
+             "already exists.",
+        work_title="work it out here",
+        work_rows=[["the insert", "your answer"],
+                   ["rows in the table", "300"],
+                   ["new rows offered", "8"],
+                   ["missing class", ""],
+                   ["already enrolled", ""],
+                   ["rows afterwards", ""]],
+        work_cols=_cols(2.0, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="305",
+        panel="five new rows",
+        headline="land: 2 rows point at a class that does not exist and 1 repeats a key "
+                 "the table already holds.",
+        body=["The foreign key on class_id refused the 2 rows whose parent is missing, "
+              "and the primary key of student_id, class_id and term refused the row that "
+              "was already enrolled. 300 plus 5 is 305.",
+              "Both refusals happen at insert time, before any other row sees the data. "
+              "A check in the application would have to be remembered on every write; "
+              "the keys do not forget."],
+        fig={"k": "bars", "args": {
+            "rows": [["rows before", 300, "ink"], ["new rows", 8, "ok"],
+                     ["landed", 5, "ok"], ["rows afterwards", 305, "ink"]],
+            "vmax": 305, "unit": "",
+            "note_text": "300 rows, 8 offered, 5 landed, 305 afterwards."}},
+    ),
+    summary=[
+        ("A primary key names one row.",
+         "Unique and never null, so the database can point at exactly one row; a "
+         "composite key is several columns acting as one name."),
+        ("A foreign key makes a relationship a fact.",
+         "It holds another table's primary key and refuses a child whose parent does "
+         "not exist."),
+        ("A delete with children is a decision.",
+         "Refuse, cascade or set null: refuse is the default, and cascade deletes rows "
+         "nobody named."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["120, 105, 12 and 3", "illustrative import counts"],
+              ["300, 8, 5 and 305", "the question's own counts"],
+              ["refuse, cascade, set null", "PostgreSQL ON DELETE options"]],
+        note="Sources: PostgreSQL Documentation - Constraints and CREATE TABLE.",
+    ),
+)
+
+
+SPECS["db-views"] = dict(
+    objectives=[
+        ("A view saves the question",
+         "It stores a SELECT, and the clauses run again every time you read it, so the "
+         "rows are always current."),
+        ("A materialized view stores the answer",
+         "Reading it is fast and the rows are stale until someone refreshes it, which "
+         "is a different trade."),
+        ("A trigger is code nobody called",
+         "It fires with the event, it can be disabled, and a constraint cannot, so the "
+         "rule you rely on should be the constraint."),
+    ],
+    s1=dict(
+        body=["A view is a stored SELECT: the definition is saved, the rows are not. "
+              "Every read runs the clauses again on the current data, so a view cannot "
+              "be out of date.",
+              "A materialized view stores the result instead: reading it is fast, and "
+              "it is stale until someone refreshes it. That is the trade: speed for "
+              "freshness."],
+        strip="a view saves typing, not computing",
+        note="If a read is slow, ask whether the work is the query or the rows.",
+        panel="a saved question",
+        fig={"k": "steps", "args": {
+            "steps": [["CREATE VIEW", "the query is stored"],
+                      ["SELECT from it", "the query runs again"],
+                      ["the rows", "whatever is there now"]],
+            "note_text": "The view holds the question; the table holds the answer."}},
+    ),
+    ex1=dict(
+        title="Stored, re-run, or refreshed",
+        intro=["Three things you can read, and what each one does with the clauses."],
+        rows=[["what you read", "the clauses run", "how fresh"],
+              ["a view", "every read", "current rows"],
+              ["a materialized view", "on REFRESH", "stale since then"],
+              ["a table", "never", "as written"]],
+        cols=_cols(1.9, 1.7, 1.9),
+        foot="A view costs the query on every read; a materialized view costs a refresh "
+             "and hides everything written since it; a table costs a write for every "
+             "change and never runs a query you did not send.",
+        note="The three rows are the three objects, not three speeds.",
+        panel="stored or re-run",
+        fig={"k": "signals", "args": {
+            "rows": [["a view", "every read", "current?", "ok"],
+                     ["materialized", "on REFRESH", "stale?", "caution"],
+                     ["a table", "never", "as written", "ink"]],
+            "note_text": "Same rows, three different answers to when the work happens."}},
+    ),
+    mistake=dict(
+        title="A view read as a cache",
+        body=["A view that returned the right rows yesterday returns the right rows "
+              "today, because it re-runs. Reading a slow report and deciding the numbers "
+              "are frozen is the mistake: nothing was stored.",
+              "The cached thing is the materialized view, and it says so in its name. If "
+              "the numbers look old, look for a REFRESH in the job list, not for a bug "
+              "in the query."],
+        chips=[("a view", "ok"), ("materialized", "caution")],
+        side=["Re-runs on every read.",
+              "Stores until someone refreshes."],
+        panel="where the rows come from",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["fast yesterday", "wrong today", "same query"],
+            "cause": "A materialized view nobody refreshed, read as if it were live.",
+            "check": "Read the definition: does it store the rows or re-run them?",
+            "note_text": "A view cannot be stale; a materialized view is stale by "
+                         "default."}},
+    ),
+    s2=dict(
+        body=["The trigger fires with the INSERT, UPDATE or DELETE, and its timing and "
+              "condition decide what the row becomes: BEFORE can change the row, AFTER "
+              "sees it already written.",
+              "A constraint is part of the table and cannot be skipped. A trigger is "
+              "code: it can be disabled, and then the rule it guarded is gone. A "
+              "trigger that writes to a second table runs inside the same transaction, "
+              "so a failure undoes both writes."],
+        strip="a constraint cannot be skipped, a trigger can",
+        note="Write the rule as a constraint whenever the rule can be one.",
+        panel="what fires with the event",
+        fig={"k": "steps", "args": {
+            "steps": [["INSERT", "the row arrives"],
+                      ["BEFORE", "the row can still change"],
+                      ["the row is written", "inside the transaction"],
+                      ["AFTER", "code runs on the new row"],
+                      ["COMMIT", "both writes land, or neither"]],
+            "gate": 3}},
+    ),
+    ex2=dict(
+        title="Timing decides what the trigger can see",
+        intro=["The same trigger body does different work at BEFORE and at AFTER."],
+        rows=[["event", "timing", "what it can change"],
+              ["INSERT", "BEFORE / AFTER", "the row arriving"],
+              ["UPDATE", "BEFORE / AFTER", "the old and new row"],
+              ["DELETE", "BEFORE / AFTER", "the row leaving"],
+              ["TRUNCATE", "BEFORE only", "no row at a time"]],
+        cols=_cols(1.5, 1.8, 2.0),
+        foot="A BEFORE trigger can rewrite the row before it is stored; an AFTER trigger "
+             "can only react to what was stored. Neither runs if it is disabled, and a "
+             "constraint has no such switch.",
+        note="Timing and the disable switch are the lesson's; the table is its shape.",
+        panel="before, after, or never",
+        fig={"k": "signals", "args": {
+            "rows": [["a constraint", "always", "can it be skipped?", "ok"],
+                     ["a trigger", "if enabled", "can it be skipped?", "caution"],
+                     ["a view", "on read", "does it write?", "ink"]],
+            "note_text": "Only one of the three runs whether or not anyone remembers it."}},
+    ),
+    q=dict(
+        text="An UPDATE touches 40 line rows, and an AFTER trigger on lines rewrites "
+             "orders.total each time: 40 writes. Row 31 fails a check. How many "
+             "rewrites survive, and what happens to the UPDATE?",
+        hint="A trigger runs inside the same transaction as the statement that fired it.",
+        work_title="work it out here",
+        work_rows=[["question", "your answer"],
+                   ["lines updated", "40"],
+                   ["trigger writes", ""],
+                   ["the failing row", "row 31"],
+                   ["writes that survive", ""],
+                   ["the UPDATE itself", ""]],
+        work_cols=_cols(2.1, 1.7),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="0",
+        panel="no rewrites survive",
+        headline="and the UPDATE is rolled back with them: the trigger ran inside the "
+                 "same transaction.",
+        body=["All 40 rewrites belong to one transaction. Row 31 fails, the statement "
+              "fails, and the transaction rolls back, so none of the 40 totals is "
+              "stored and the orders table is exactly as it was.",
+              "That is the useful part of the coupling: a second write that fails "
+              "cannot leave the first one counted. It is also the cost: a trigger makes "
+              "every write to the lines table pay for the orders table."],
+        fig={"k": "bars", "args": {
+            "rows": [["lines touched", 40, "ink"], ["trigger writes", 40, "ok"],
+                     ["writes committed", 0, "caution"]],
+            "vmax": 40, "unit": "",
+            "note_text": "40 lines, 40 writes, 0 committed: one transaction, one "
+                         "rollback."}},
+    ),
+    summary=[
+        ("A view re-runs, a materialized view stores.",
+         "One is always current and pays the query on every read; the other is fast and "
+         "stale until a REFRESH."),
+        ("A trigger is code with a timing.",
+         "BEFORE can change the row, AFTER reacts to it, and both run inside the "
+         "transaction that fired them."),
+        ("Prefer the constraint.",
+         "A constraint cannot be disabled; a trigger can, and then the rule it guarded "
+         "is silently gone."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["40 lines, 40 writes, 0 committed", "the question's own counts"],
+              ["BEFORE / AFTER", "PostgreSQL trigger timing"],
+              ["REFRESH", "PostgreSQL materialized views"]],
+        note="Sources: PostgreSQL Documentation - CREATE VIEW, CREATE TRIGGER.",
+    ),
+)
 
 SPECS["indexing"] = dict(
     objectives=[
