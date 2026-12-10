@@ -44,11 +44,11 @@
           diagram: "binary-representation",
           title: { en: "One byte, 256 values", ar: "بايت واحد، 256 قيمة" },
           caption: {
-            en: "Eight switches hold 2⁸ = 256 different patterns, from 0 to 255.",
-            ar: "تمانية مفاتيح بتشيل 2⁸ = 256 شكل مختلف، من 0 لـ255.",
+            en: "Eight switches hold ⁦2⁸ = 256⁩ different patterns, from 0 to 255.",
+            ar: "تمانية مفاتيح بتشيل ⁦2⁸ = 256⁩ شكل مختلف، من 0 لـ255.",
           },
           body: [
-            { en: "10110100 is 128 + 32 + 16 + 4 = 180. The position of each 1 is what carries the value, not the number of ones.", ar: "10110100 بتساوي 128 + 32 + 16 + 4 = 180. مكان كل 1 هو اللي شايل القيمة، مش عدد الوحدات." },
+            { en: "10110100 is ⁦128 + 32 + 16 + 4 = 180⁩. The position of each 1 is what carries the value, not the number of ones.", ar: "10110100 بتساوي ⁦128 + 32 + 16 + 4 = 180⁩. مكان كل 1 هو اللي شايل القيمة، مش عدد الوحدات." },
             { en: "Text is stored as numbers through a table: a capital A is 65 in ASCII. A colour, a pixel and a sound sample are all numbers in the same way.", ar: "النص بيتخزن أرقام من خلال جدول: حرف A الكبير 65 في ASCII. ولون البكسل وعينة الصوت أرقام بنفس الطريقة." },
           ],
           keyline: { en: "A byte cannot hold 256 and 0 at the same time. Overflow is a real limit, not a bug in the language.", ar: "البايت مش بيشيل 256 و0 في نفس الوقت. الحد الأقصى حقيقي، مش عيب في اللغة." },
@@ -59,8 +59,8 @@
           diagram: "variables-memory",
           title: { en: "A name is a label, not a box", ar: "الاسم ليبل، مش صندوق" },
           caption: {
-            en: "The name x points at an object. x = x + 1 builds a new object and moves the name onto it.",
-            ar: "الاسم x بيشاور على كائن. x = x + 1 بينشئ كائن جديد وينقل الاسم عليه.",
+            en: "The name x points at an object. ⁦x = x + 1⁩ builds a new object and moves the name onto it.",
+            ar: "الاسم x بيشاور على كائن. ⁦x = x + 1⁩ بينشئ كائن جديد وينقل الاسم عليه.",
           },
           body: [
             { en: "RAM holds the objects; the program holds names that refer to them. Two names can refer to the same object.", ar: "الرام فيها الكائنات، والبرنامج فيه أسماء بتشاور عليها. ممكن اسمين يشاوروا على نفس الكائن." },
@@ -232,8 +232,8 @@
           diagram: "conditionals",
           title: { en: "A test has two answers", ar: "الاختبار ليه إجابتين" },
           caption: {
-            en: "score &gt;= 50 is true or false. A boundary value like 50 decides which side it lands on.",
-            ar: "score &gt;= 50 إما صح أو غلط. وقيمة الحد زي 50 هي اللي بتحدد ناحية إيه.",
+            en: "⁦score &gt;= 50⁩ is true or false. A boundary value like 50 decides which side it lands on.",
+            ar: "⁦score &gt;= 50⁩ إما صح أو غلط. وقيمة الحد زي 50 هي اللي بتحدد ناحية إيه.",
           },
           body: [
             { en: "AND is true only when both sides are true; OR is true when at least one is; NOT reverses a single answer.", ar: "AND صح لما الاتنين صح، OR صح لما واحد على الأقل صح، وNOT بتقلب إجابة واحدة." },
@@ -279,8 +279,8 @@
           diagram: "vectors-matrices",
           title: { en: "Zero dot product means perpendicular", ar: "حاصل الضرب صفر يعني عمودي" },
           caption: {
-            en: "a·b = 2·(−1) + 1·2 = 0, so the two vectors meet at a right angle.",
-            ar: "a·b = 2·(−1) + 1·2 = 0، فالمتجهين بيتقابلوا بزاوية قائمة.",
+            en: "⁦a·b = 2·(−1) + 1·2 = 0⁩, so the two vectors meet at a right angle.",
+            ar: "⁦a·b = 2·(−1) + 1·2 = 0⁩، فالمتجهين بيتقابلوا بزاوية قائمة.",
           },
           body: [
             { en: "The dot product multiplies matching components and adds them: it is large and positive when the vectors agree in direction.", ar: "الضرب النقطي بيضرب المكوّنات المتقابلة ويجمعها: بيكون كبير وموجب لما المتجهين متوافقين في الاتجاه." },
@@ -298,7 +298,7 @@
             ar: "الرسم بيوضّح العلاقة، والحساب بس هو اللي بيدي الرقم بالظبط.",
           },
           body: [
-            { en: "det(A) = 2·3 − 1·0 = 6, so the transformation multiplies every area by 6 and never collapses it to a line.", ar: "det(A) = 2·3 − 1·0 = 6، فالتحويل بيضرب كل مساحة في 6 ومش بيطبقها على خط." },
+            { en: "⁦det(A) = 2·3 − 1·0 = 6⁩, so the transformation multiplies every area by 6 and never collapses it to a line.", ar: "⁦det(A) = 2·3 − 1·0 = 6⁩، فالتحويل بيضرب كل مساحة في 6 ومش بيطبقها على خط." },
             { en: "A determinant of zero means the matrix loses a dimension: two different inputs land on the same output, so it cannot be inverted.", ar: "المحدد اللي بيساوي صفر معناه إن المصفوفة بتفقد بعد: مدخلين مختلفين بيوصلوا لنفس المخرج، فمفيش معكوس." },
           ],
           keyline: { en: "Read the determinant as a scale factor on area.", ar: "اقرأ المحدد كمعامل تكبير للمساحة." },
@@ -331,7 +331,7 @@
           },
           body: [
             { en: "The tangent touches the curve at exactly one point, so its slope is the rate of change right there — not an average over an interval.", ar: "المماس بيلمس المنحنى في نقطة واحدة بس، فميله هو معدل التغيّر عند النقطة دي، مش متوسط على فترة." },
-            { en: "The same slope can be read from the triangle: rise ÷ run = 1.5 ÷ 1 = 1.5, which matches f'(x) = x/2 at x = 3.", ar: "نفس الميل بيتقرأ من المثلث: الطلوع ÷ المسافة = 1.5 ÷ 1 = 1.5، وده نفس f'(x) = x/2 عند x = 3." },
+            { en: "The same slope can be read from the triangle: rise ÷ run ⁦= 1.5 ÷ 1 = 1.5⁩, which matches ⁦f'(x) = x/2⁩ at x = 3.", ar: "نفس الميل بيتقرأ من المثلث: الطلوع ÷ المسافة ⁦= 1.5 ÷ 1 = 1.5⁩، وده نفس ⁦f'(x) = x/2⁩ عند x = 3." },
           ],
           keyline: { en: "The sign of the slope says which way to move; the size says how far it is worth moving.", ar: "إشارة الميل بتقول تتحرك فين، وحجمه بيقول يستاهل تتحرك قد إيه." },
           source: "OpenStax <i>Calculus Volume 1</i>, §3.1 (Defining the derivative)",

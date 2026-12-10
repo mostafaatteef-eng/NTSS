@@ -288,8 +288,8 @@ window.VL_LESSONS = {
           },
           body: [
             { en: "a + b is the diagonal of the parallelogram built on a and b.", ar: "a + b هو قطر متوازي الأضلاع المبني على a و b." },
-            { en: "The projection of a on b has length (a·b)/|b|. That is exactly what the dot product measures.", ar: "مسقط a على b طوله (a·b)/|b|. وده بالظبط اللي الضرب النقطي بيقيسه." },
-            { en: "The angle comes from cos θ = (a·b)/(|a||b|). When either vector is zero the angle is undefined, and the panel says so instead of printing 0°.", ar: "الزاوية من cos θ = (a·b)/(|a||b|). لو أي متجه صفر فالزاوية غير معرّفة، واللوحة بتقول كده بدل ما تطبع 0°." },
+            { en: "The projection of a on b has length (a·b)/|b|. That is exactly what the dot product measures.", ar: "مسقط a على b طوله ⁦(a·b)/|b|⁩. وده بالظبط اللي الضرب النقطي بيقيسه." },
+            { en: "The angle comes from ⁦cos θ = (a·b)/(|a||b|)⁩. When either vector is zero the angle is undefined, and the panel says so instead of printing 0°.", ar: "الزاوية من ⁦cos θ = (a·b)/(|a||b|)⁩. لو أي متجه صفر فالزاوية غير معرّفة، واللوحة بتقول كده بدل ما تطبع ⁦0°⁩." },
           ],
           keyline: { en: "Keep the formula next to the drawing; the drawing alone can hide a sign error.", ar: "خلي الصيغة جنب الرسم؛ الرسم لوحده بيخفي غلطة إشارة." },
           source: "Dot product, <span dir=\"ltr\">en.wikipedia.org/wiki/Dot_product</span>",
@@ -305,7 +305,7 @@ window.VL_LESSONS = {
           body: [
             { en: "Each step moves against the slope. The size of the move is the learning rate times the slope.", ar: "كل خطوة بتتحرك عكس الميل. وحجم الحركة = معدل التعلّم × الميل." },
             { en: "Small rates arrive slowly. A rate of 1.0 bounces between two points forever. Above 1.0 the steps grow and the method diverges.", ar: "المعدلات الصغيرة بتوصل ببطء. المعدل 1.0 بيتنطط بين نقطتين للأبد. وفوق 1.0 الخطوات بتكبر والطريقة بتباعد." },
-            { en: "For this quadratic the exact rule is 0 < lr < 1, because the update multiplies the error by (1 − 2·lr).", ar: "بالنسبة للمنحنى التربيعي ده القاعدة بالظبط 0 < lr < 1، لأن التحديث بيضرب الخطأ في (1 − 2×lr)." },
+            { en: "For this quadratic the exact rule is ⁦0 < lr < 1⁩, because the update multiplies the error by (1 − 2·lr).", ar: "بالنسبة للمنحنى التربيعي ده القاعدة بالظبط ⁦0 < lr < 1⁩، لأن التحديث بيضرب الخطأ في ⁦(1 − 2×lr)⁩." },
           ],
           keyline: { en: "Overshoot is not a bug in the code; it is the arithmetic of a rate that is too large.", ar: "التجاوز مش عطل في الكود؛ هو حساب معدل كبير زيادة." },
           source: "Gradient descent, <span dir=\"ltr\">en.wikipedia.org/wiki/Gradient_descent</span>",
