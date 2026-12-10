@@ -53,6 +53,29 @@ const OBSERVE = () => {
   for (const r of firstLoad) byType[r.type] = (byType[r.type] || 0) + r.size;
   const heavy = firstLoad.slice().sort((a, b) => b.size - a.size).slice(0, 12);
 
+  /* Lesson rendering: the click-through a student actually performs. */
+  const lesson = await page.evaluate(() => true).then(async () => {
+    const t0 = Date.now();
+    try {
+      await page.getByRole('button', { name: /View subjects/i }).first().click();
+      await page.waitForTimeout(700);
+      await page.getByRole('button', { name: /Explore subject/i }).first().click();
+      await page.waitForTimeout(1200);
+      const tClick = Date.now();
+      await page.locator('#app button').nth(3).click();
+      let seen = false;
+      for (let i = 0; i < 80; i++) {
+        seen = await page.evaluate(() => !!document.querySelector('.explain-card, .ntss-visual-studio, .explain-video'));
+        if (seen) break;
+        await page.waitForTimeout(100);
+      }
+      const after = await page.evaluate(() => ({ nodes: document.querySelectorAll('*').length, longtasks: (window.__perf.longtasks || []).map((t) => t.d).slice(-6), explain: !!window.NTSS_EXPLAIN }));
+      return { lessonAppeared: seen, msToLesson: Date.now() - tClick, domNodes: after.nodes, longTasks: after.longtasks, explanationLoaded: after.explain };
+    } catch (e) {
+      return { error: String(e).slice(0, 200) };
+    }
+  });
+
   /* Repeated visits: heap growth is a symptom, not a verdict. */
   const heaps = [first.heap];
   for (let n = 0; n < 3; n++) {
@@ -78,6 +101,7 @@ const OBSERVE = () => {
     jsHeapMB: heaps[0] ? +(heaps[0] / 1048576).toFixed(1) : null,
     heapAfterRevisitsMB: heaps.slice(1).map((h) => (h ? +(h / 1048576).toFixed(1) : null)),
     pageErrors: errors,
+    lesson,
   };
   if (process.argv.includes('--json')) console.log(JSON.stringify(out, null, 1));
   else {
@@ -87,5 +111,6 @@ const OBSERVE = () => {
     console.log('by type: ' + Object.entries(out.byType).map(([k, v]) => k + ' ' + (v / 1024).toFixed(0) + 'KB').join(', '));
     out.heavy.forEach((r) => console.log('  ' + String((r.size / 1024).toFixed(0)).padStart(5) + ' KB  ' + r.type + '  ' + r.name));
     if (out.pageErrors.length) console.log('page errors: ' + out.pageErrors.join(' | '));
+    console.log('lesson: ' + JSON.stringify(out.lesson));
   }
 })().catch((e) => { console.error(String(e).slice(0, 400)); process.exit(1); });

@@ -74,9 +74,21 @@ Against the baseline: transfer down 31.5% (967 -> 662 KB), JavaScript down 39%
   `all-lessons-qa.mjs`, `assessment-qa.mjs`, `assessment-grader-qa.mjs`,
   `data-analysis-qa.mjs`, `visual-engine-tests.cjs` (123 passed).
 
+## Lesson rendering (scripted click-through)
+
+| Metric | Value |
+|---|---:|
+| Time from clicking a lesson to its content | 146–153 ms |
+| DOM nodes on the lesson screen | 236 |
+| Long tasks during the transition | one, 67 ms |
+| Explanation data | loaded on demand during the open, present by the time the panel renders |
+
+`scripts/perf-baseline.cjs` now performs this click-through on every run, so the figure is
+reproducible rather than a one-off.
+
 ## Not measured yet
 
-- Lesson rendering and simulation performance (needs a scripted click-through to a lesson).
+- Simulation performance (physics sliders, SQL/Python labs).
 - Desktop viewport and a throttled mobile profile (CPU 4× slow, Fast 3G).
 - Lighthouse scores (Lighthouse is not installed in this environment).
 - Field INP: there is no real-user data, so INP is not claimed.
