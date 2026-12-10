@@ -5634,6 +5634,156 @@ SPECS["mathematics"] = dict(
 )
 
 
+SPECS["industrial-ai"] = dict(
+    objectives=[
+        ("A reading is not a decision",
+         "An alert needs a threshold, a time window and a rule for what happens next. "
+         "One odd reading is noise."),
+        ("The label sets the ceiling",
+         "A model cannot be more accurate than its labels. A loose box teaches the "
+         "background, not the shape."),
+        ("Symptom, then cause",
+         "Latency up 3× is a measurement. The cause is whichever metric explains it, "
+         "and you have to prove it."),
+    ],
+    s1=dict(
+        body=["A sensor reports a number. An alert needs three things on top of it: a "
+              "threshold, a time window, and a rule for what happens next.",
+              "One odd reading is noise until it repeats. Predictive maintenance works "
+              "on the trend, not on a single sample."],
+        chips=["threshold", "time window", "the rule"],
+        chip_size=9, chip_w=1.62,
+        note="Write the threshold down. An alert nobody can explain is worse than no alert.",
+        panel="from a number to an alert",
+        fig={"k": "steps", "args": {
+            "steps": [("a sensor", "reports a number"),
+                      ("a threshold", "turns it into a signal"),
+                      ("a time window", "turns the signal into a trend")],
+            "note_text": "One odd reading is noise until it repeats."}},
+    ),
+    ex1=dict(
+        title="Four stages, three things to write down",
+        intro=["The same reading can be noise or an incident. What separates them is "
+               "what you wrote down before the reading arrived."],
+        rows=[["stage", "what it is", "what it needs"],
+              ["a reading", "one number from one sensor", "nothing yet"],
+              ["an alert", "a reading past a threshold", "a threshold you wrote"],
+              ["a trend", "several readings over time", "a time window"],
+              ["a decision", "what happens next", "a rule, and a person"]],
+        cols=_cols(1.5, 2.3, 1.9),
+        body_font=BODY,
+        foot="The lesson gives no thresholds of its own, so this deck prints none: a "
+             "threshold is a number you choose and record.",
+        panel="what each stage adds",
+        fig={"k": "signals", "args": {
+            "rows": [("one reading", "noise", "no alert", "caution"),
+                     ("a repeat", "trend", "a decision", "ok")],
+            "note_text": "The repeat, not the sample, is the signal."}},
+    ),
+    mistake=dict(
+        title="The loudest metric is not the cause",
+        body=["CPU, memory, latency and error rate are measured together. Latency alone "
+              "cannot tell you why it rose: it is the symptom, and the other metrics are "
+              "the evidence.",
+              "Memory that grows while CPU stays moderate points at a leak. CPU pinned "
+              "high points at load. The model here is a teaching model, and its formulas "
+              "are printed in the panel."],
+        chips=[("a leak", "caution"), ("load", "caution")],
+        side=["Memory grows.", "CPU pinned."],
+        panel="two shapes, two causes",
+        fig={"k": "signals", "args": {
+            "rows": [("memory grows", "leak", "CPU moderate", "caution"),
+                     ("CPU pinned", "load", "memory flat", "ink")],
+            "note_text": "Latency alone cannot tell you why it rose."}},
+    ),
+    s2=dict(
+        body=["Model accuracy cannot exceed the quality of its labels. A systematically "
+              "loose box makes the model learn the wrong region: it teaches the "
+              "background, not the shape.",
+              "Review by measuring agreement between annotators. If two people disagree "
+              "on the same box, the instruction is unclear, not the people."],
+        strip="accuracy \u2264 label quality",
+        note="Fix the annotation guide before you collect more data.",
+        panel="tight box, loose box",
+        fig={"k": "steps", "args": {
+            "steps": [("a tight box", "teaches the shape"),
+                      ("a loose box", "teaches the background"),
+                      ("agreement", "measures the label")],
+            "note_text": "The label sets the ceiling, not the model."}},
+    ),
+    ex2=dict(
+        title="Symptom, then the metric that explains it",
+        intro=["Read the symptom first, then the metric that moved with it. The cause "
+               "is the one that explains the symptom, not the loudest one."],
+        rows=[["what you measured", "what it is", "what proves the cause"],
+              ["latency up 3×", "the symptom", "whichever metric moved with it"],
+              ["memory growing", "a leak", "CPU stays moderate"],
+              ["CPU pinned high", "load", "memory stays flat"],
+              ["input drift", "an AI metric", "the inputs changed shape"]],
+        cols=_cols(1.7, 1.5, 2.5),
+        body_font=BODY,
+        foot="An AI system adds two metrics to the usual ones: input drift and prediction "
+             "quality.",
+        panel="what the metrics say",
+        fig={"k": "steps", "args": {
+            "steps": [("the symptom", "latency up 3×"),
+                      ("the evidence", "memory and CPU together"),
+                      ("the cause", "the one that explains it")],
+            "note_text": "Alert on the cause where you can."}},
+    ),
+    q=dict(
+        text="A dashboard shows latency up 3×. Name the two candidate causes from this "
+             "lesson, and the metric you would read to tell them apart.",
+        hint="The lesson gives two shapes: one where memory grows, one where CPU is "
+             "pinned.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["the symptom", ""],
+                   ["cause 1", ""],
+                   ["cause 2", ""],
+                   ["the metric that separates them", ""],
+                   ["what you would record", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="The 3× and the two shapes come from the lesson's own scenes.",
+    ),
+    ans=dict(
+        bignum="3×",
+        panel="what the metrics say",
+        headline="Latency up 3× is the symptom, not the cause.",
+        body=["Two shapes fit it: memory growing while CPU stays moderate, which points "
+              "at a leak, and CPU pinned high with memory flat, which points at load.",
+              "Read memory and CPU together to choose between them, then record what you "
+              "changed. A cause is a claim you have to prove, not a number you read off "
+              "one line."],
+        fig={"k": "signals", "args": {
+            "rows": [("memory grows", "leak", "CPU moderate", "caution"),
+                     ("CPU pinned", "load", "memory flat", "ink")],
+            "note_text": "Two shapes, one symptom."}},
+    ),
+    summary=[
+        ("An alert is written down.",
+         "A threshold, a time window and a rule for what happens next. One odd reading is "
+         "noise until it repeats."),
+        ("The label sets the ceiling.",
+         "Accuracy cannot exceed label quality, and annotator agreement is how you measure "
+         "the label before the model."),
+        ("Symptom, then cause.",
+         "Latency is a measurement. The cause is whichever metric explains it, and you "
+         "prove it by reading the metrics together."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["latency up 3×", "the fourth scene's own example"],
+              ["no thresholds", "the lesson gives none, so this deck prints none"],
+              ["input drift, prediction quality", "the two extra metrics the lesson names"],
+              ["the monitoring model", "a teaching model; its formulas are in the panel"]],
+        note="The lesson cites condition monitoring, inter-annotator agreement and "
+             "concept drift.",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
