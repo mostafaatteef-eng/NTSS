@@ -968,7 +968,7 @@ FIGURES["steps"] = fig_steps
 
 
 def fig_bars(sl, px, py, pw, ph, rows=None, vmax=1.0, unit="", note_text=None,
-             caption=None):
+             caption=None, decimals=None):
     """Horizontal bars drawn from their values: bar length is value / vmax."""
     rows = rows or []
     x0 = px + Inches(2.15)
@@ -986,8 +986,12 @@ def fig_bars(sl, px, py, pw, ph, rows=None, vmax=1.0, unit="", note_text=None,
         col, fill = KIND_COL.get(kind, KIND_COL["ink"])
         mono_label(sl, px + Inches(0.4), y + Inches(0.05), Inches(1.7), label,
                    size=10, color=col)
-        vtxt = "%s%s" % (format(value, ",") if isinstance(value, int)
-                         else ("%.4f" % value).rstrip("0").rstrip("."), unit)
+        if decimals is not None and not isinstance(value, int):
+            _v = ("%." + str(int(decimals)) + "f") % value
+        else:
+            _v = (format(value, ",") if isinstance(value, int)
+                  else ("%.4f" % value).rstrip("0").rstrip("."))
+        vtxt = "%s%s" % (_v, unit)
         vw = min(Inches(1.45), Inches(0.098 * len(vtxt) + 0.14))
         bspan = min(span, avail - vw)
         if bspan < Inches(1.15):
@@ -9816,8 +9820,8 @@ SPECS["programming"] = dict(
               ["51", "true", "pass"]],
         cols=_cols(1.3, 1.7, 1.7),
         foot="49 and 50 are one apart and take different branches, which is why the "
-             "boundary is the case that finds the bug. A test at 80 and a test at 20 both "
-             "pass while the boundary is wrong.",
+             "boundary is the case that finds the bug. Tests at 80 and at 20 both pass even "
+             "when the boundary is wrong.",
         note="The three values are the lesson's own example.",
         panel="the three test values",
         fig={"k": "bars", "args": {
@@ -9962,6 +9966,230 @@ SPECS["programming"] = dict(
               ["add(3, 4) = 7", "the lesson's own function example"]],
         note="Sources: Python 3 Reference - Data model; Python 3 Tutorial - More control "
              "flow tools, Defining functions.",
+    ),
+)
+
+_V5 = [2, 3, 3, 5, 7]
+_V5B = [2, 3, 3, 5, 15]
+
+SPECS["statistics"] = dict(
+    objectives=[
+        ("See the shape first",
+         "A mean and a standard deviation describe a symmetric hump; on a skewed shape "
+         "they describe something that is not there."),
+        ("Know what the mean balances",
+         "The mean is the point where the distances balance, so one raised value moves it "
+         "and the median stays."),
+        ("Run a real z-test",
+         "The standard error is sigma over the square root of n, and z is the gap "
+         "measured in standard errors."),
+        ("Read the decision, not the wish",
+         "alpha is fixed before the data, p is computed from it, and failing to reject H0 "
+         "is not proof that H0 is true."),
+    ],
+    s1=dict(
+        body=["A symmetric, bell-shaped curve is summarised well by the mean and the "
+              "standard deviation. A skewed distribution has a long tail on one side, and "
+              "the mean is dragged toward that tail while the median stays put.",
+              "Never draw a bar chart to explain a relationship that needs a curve, and "
+              "never quote a mean for a shape that hides it. The summary number is a claim "
+              "about the shape."],
+        strip="look at the distribution first",
+        note="The summary number is a claim about the shape, so check the shape first.",
+        panel="the shape, then the number",
+        fig={"k": "steps", "args": {
+            "steps": [["symmetric", "mean and spread describe it"],
+                      ["skewed", "the mean runs to the tail"],
+                      ["the median", "stays at the middle"]],
+            "note_text": "Same data, two summaries: the shape decides which one is "
+                         "honest."}},
+    ),
+    ex1=dict(
+        title="Five values, three summaries",
+        intro=["The lesson's own five values: 2, 3, 3, 5 and 7."],
+        rows=[["statistic", "value", "how it is computed"],
+              ["mean", "4.0", "the sum 20 over 5"],
+              ["median", "3", "third of five in order"],
+              ["standard deviation", "2.0", "sample formula, n - 1"]],
+        cols=_cols(1.9, 1.0, 2.6),
+        foot="The mean is 4.0 and the median is 3, and they differ because the 7 pulls "
+             "the balance point up. The standard deviation uses n - 1, which is the sample "
+             "formula, so it is stated on the panel rather than assumed.",
+        note="The five values and the n - 1 formula are the lesson's.",
+        panel="three numbers, one set",
+        fig={"k": "signals", "args": {
+            "rows": [["mean", "4.0", "where it balances?", "ok"],
+                     ["median", "3.0", "the middle value?", "ok"],
+                     ["sd", "2.0", "how wide is it?", "ink"]],
+            "note_text": "20 over 5, the third value in order, and the spread with n - 1."}},
+    ),
+    s2=dict(
+        body=["With 2, 3, 3, 5, 7 the mean is 4 and the median is 3. The mean is the point "
+              "where the distances balance: the two values below it pull one way and the "
+              "three above pull the other.",
+              "Raise the largest value and the mean climbs steadily while the median "
+              "barely moves. One outlier is enough to move a mean, which is why a skewed "
+              "shape is reported with a median."],
+        strip="one outlier is enough to move a mean",
+        note="The mean balances distances; the median counts positions.",
+        panel="the balance point, at scale",
+        fig={"k": "markers", "args": {
+            "values": _V5, "mean": 4.0, "median": 3.0, "vmax": 8,
+            "note_text": "2, 3, 3, 5, 7 with the mean at 4.0 and the median at 3.0."}},
+    ),
+    ex2=dict(
+        title="Raise the largest value",
+        intro=["The same five values with the 7 raised to 15."],
+        rows=[["the values", "mean", "median"],
+              ["2, 3, 3, 5, 7", "4.0", "3.0"],
+              ["2, 3, 3, 5, 15", "5.6", "3.0"]],
+        cols=_cols(2.6, 1.2, 1.2),
+        foot="The sum went from 20 to 28, so the mean went from 4.0 to 5.6. The median is "
+             "still the third value in order, so it is still 3: one value moved and the "
+             "middle did not.",
+        note="Illustrative change on the lesson's own five values.",
+        panel="the mean moves, the median holds",
+        fig={"k": "bars", "args": {
+            "rows": [["mean before", 4.0, "ink"], ["mean after", 5.6, "caution"],
+                     ["median before", 3.0, "ok"], ["median after", 3.0, "ok"]],
+            "vmax": 6, "unit": "", "decimals": 1,
+            "note_text": "4.0 to 5.6 on the mean, and 3.0 to 3.0 on the median."}},
+    ),
+    s3=dict(
+        body=["One-sample z-test: H0 says mu = 100, with sigma = 15, n = 25 and alpha = "
+              "0.05. The standard error is sigma over the square root of n, so 15 / 5 = 3, "
+              "and z is the gap over that standard error.",
+              "The tails beyond ±1.96 are the rejection regions at alpha = 0.05. A "
+              "p-value is not the probability that H0 is true; it is the probability of "
+              "data this extreme if H0 were true."],
+        strip="z is the gap measured in standard errors",
+        note="alpha and the critical value are the test; z and p are the result.",
+        panel="the test, stated",
+        fig={"k": "steps", "args": {
+            "steps": [["H0: mu = 100", "sigma 15, n 25, alpha 0.05"],
+                      ["standard error", "15 / 5 = 3"],
+                      ["z", "the gap over 3"],
+                      ["|z| beyond 1.96", "reject H0 at 0.05"]]}},
+    ),
+    ex3=dict(
+        title="One sample, worked step by step",
+        intro=["A sample mean of 106 against the same test."],
+        rows=[["step", "the arithmetic"],
+              ["standard error", "15 / 5 = 3"],
+              ["the gap", "106 - 100 = 6"],
+              ["z", "6 / 3 = 2.00"],
+              ["two-tailed p", "0.0455"]],
+        cols=_cols(2.0, 3.2),
+        foot="The gap of six points is two standard errors, so z = 2.00. The two-tailed "
+             "area beyond 2.00 is 0.0455, which is smaller than alpha = 0.05, so this "
+             "sample clears the bar.",
+        note="sigma 15, n 25, mu 100 and the two-tailed p are the lesson's own values.",
+        panel="z against the critical value",
+        fig={"k": "bars", "args": {
+            "rows": [["z", 2.0, "ok"], ["the critical value", 1.96, "ink"]],
+            "vmax": 2.2, "unit": "", "decimals": 2,
+            "note_text": "2.00 against 1.96: the result sits just beyond the bar."}},
+    ),
+    s4=dict(
+        body=["State alpha before you look at the data. Choosing it afterwards turns a "
+              "test into a story, because the threshold was fitted to the result.",
+              "Failing to reject H0 is not proof that H0 is true. It means the data did "
+              "not clear the bar you set, and the bar was your decision, not the data's."],
+        strip="failing to reject H0 is not proof that H0 is true",
+        note="Three numbers and a sentence: alpha, p, and what happens if you are wrong.",
+        panel="the same rule, every time",
+        fig={"k": "steps", "args": {
+            "steps": [["alpha", "chosen before the data"],
+                      ["p", "computed from the data"],
+                      ["the sentence", "what happens if wrong"]]}},
+    ),
+    ex4=dict(
+        title="Three samples, three decisions",
+        intro=["The same test and the same formula: z = (x̄ - 100) / 3, two-tailed p "
+               "at alpha = 0.05."],
+        rows=[["the sample mean", "z", "p", "the decision"],
+              ["106", "2.00", "0.0455", "reject H0"],
+              ["103", "1.00", "0.3173", "keep H0"],
+              ["102", "0.67", "0.5028", "keep H0"]],
+        cols=_cols(1.7, 1.0, 1.2, 1.6),
+        foot="Only the first sample clears alpha. The other two keep H0, which is not the "
+             "same as proving it: the data simply did not clear the bar set at 0.05.",
+        note="Computed with the lesson's formula from the three sample means.",
+        panel="p against the alpha of 0.05",
+        fig={"k": "bars", "args": {
+            "rows": [["p at 106", 0.0455, "ok"], ["p at 103", 0.3173, "caution"],
+                     ["p at 102", 0.5028, "caution"]],
+            "vmax": 0.55, "unit": "", "decimals": 4,
+            "note_text": "Only 0.0455 is under alpha 0.05; the other two are far above "
+                         "it."}},
+    ),
+    mistake=dict(
+        title="p read as the chance H0 is true",
+        body=["p = 0.0455 does not mean a 4.55% chance that H0 is true. It means that if "
+              "H0 were true, data this extreme would happen 4.55% of the time.",
+              "H0 is the assumption the test works inside, not a hypothesis with a "
+              "probability attached. Failing to reject it is not proof of it either: the "
+              "data did not clear the bar, and that is all."],
+        chips=[("p = 0.0455", "ok"), ("P(H0) = 0.0455", "caution")],
+        side=["A property of the data.",
+              "A claim the test cannot make."],
+        panel="what p does not say",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["p = 0.0455", "H0 not proved", "no 4.55% chance"],
+            "cause": "Reading p as the probability that H0 is true, which the test never "
+                     "computes.",
+            "check": "Say it: if H0 were true, how often this extreme?",
+            "note_text": "p describes the data under H0, not H0 under the data."}},
+    ),
+    q=dict(
+        text="The same test again: mu = 100, sigma = 15, n = 25, alpha = 0.05. The sample "
+             "mean is 103. What is z, and what is the decision?",
+        hint="The standard error is still 3; the gap is what changed.",
+        work_title="work it out here",
+        work_rows=[["the question", "your answer"],
+                   ["standard error", "3"],
+                   ["the gap", ""],
+                   ["z", ""],
+                   ["the two-tailed p", ""],
+                   ["the decision", ""]],
+        work_cols=_cols(2.0, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="1.00",
+        panel="the z at a mean of 103",
+        headline="so p = 0.3173 and the test keeps H0: three points did not clear the bar.",
+        body=["The gap is 103 - 100 = 3, and 3 / 3 = 1.00. The two-tailed area beyond 1.00 "
+              "is 0.3173, far above alpha = 0.05.",
+              "Keeping H0 is not proof that mu = 100. It means this sample did not clear "
+              "the bar, and a larger sample would shrink the standard error and give the "
+              "same three points a better chance."],
+        fig={"k": "bars", "args": {
+            "rows": [["z at 103", 1.00, "caution"], ["the critical value", 1.96, "ink"]],
+            "vmax": 2.0, "unit": "", "decimals": 2,
+            "note_text": "1.00 against 1.96: the result stays inside the bar."}},
+    ),
+    summary=[
+        ("The shape comes before the number.",
+         "A mean and a standard deviation describe a symmetric hump; a skewed shape needs "
+         "a median."),
+        ("The mean balances, the median counts.",
+         "One raised value moves the mean from 4.0 to 5.6 and leaves the median at 3."),
+        ("z is a gap in standard errors.",
+         "The standard error is sigma over the square root of n, so 6 points over 3 is "
+         "z = 2.00."),
+        ("alpha before p, and H0 is not proved.",
+         "Failing to reject H0 means the data did not clear the bar you set."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["2, 3, 3, 5, 7 and 4.0 / 3.0", "the lesson's own five values"],
+              ["2, 3, 3, 5, 15 and 5.6", "the same values with the largest raised"],
+              ["100, 15, 25, 1.96 and 0.05", "the lesson's own z-test"],
+              ["2.00, 1.00, 0.67 and their p", "computed as (x - 100) / 3"]],
+        note="Sources: NIST/SEMATECH e-Handbook - Confidence limits for the mean, Measures "
+             "of scale; Z-test (two-tailed critical value 1.96 at alpha 0.05).",
     ),
 )
 
