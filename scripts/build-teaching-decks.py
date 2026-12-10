@@ -8028,6 +8028,303 @@ SPECS["normalization"] = dict(
     ),
 )
 
+
+SPECS["normalization-3nf"] = dict(
+    objectives=[
+        ("Test a column against another",
+         "If changing one non-key column forces a change in another, one of them belongs "
+         "in a different table."),
+        ("Move the dependent pair out",
+         "The zip code and the city go to a table keyed by the zip, and the student row "
+         "keeps only the zip."),
+        ("Prove the query still answers",
+         "Count the rows before and after the split: a normalisation that loses rows is a "
+         "bug."),
+    ],
+    s1=dict(
+        body=["A zip code determines a city, so a student row that stores both holds the "
+              "same fact twice: once in the zip and once in the city beside it. Change "
+              "the city for one zip and every student row in that zip is now wrong except "
+              "the one you edited.",
+              "The test is a question, not a rule to memorise: does changing this column "
+              "force a change in another non-key column? If it does, one of the two "
+              "belongs in another table, keyed by the one that decides."],
+        strip="no non-key column depends on another",
+        note="Every dependency that is not on the key belongs in another table.",
+        panel="the zip carries the city",
+        fig={"k": "steps", "args": {
+            "steps": [["the student row", "zip and city together"],
+                      ["the zip table", "one city per zip"],
+                      ["the student row", "the zip only"]],
+            "gate": 1}},
+    ),
+    ex1=dict(
+        title="Six rows, three zips, one city each",
+        intro=["Six students over three zip codes: the city is a fact about the zip, and "
+               "the wide table writes it once per student."],
+        rows=[["measure", "one wide table", "two tables"],
+              ["rows", "6", "3 + 6"],
+              ["copies of the city", "6", "3"],
+              ["joins to read it", "none", "one"]],
+        cols=_cols(2.2, 1.7, 1.5),
+        foot="Six student rows over three zip codes store the city six times; the zip "
+             "table stores it three times and one join puts the two back together.",
+        note="Illustrative example, not the lesson's own data.",
+        panel="six rows, three zips",
+        fig={"k": "bars", "args": {
+            "rows": [["wide table", 6, "caution"],
+                     ["zip table", 3, "ok"]],
+            "vmax": 6, "unit": "",
+            "note_text": "Three copies instead of six, and one join more."}},
+    ),
+    mistake=dict(
+        title="A column that answers to a column",
+        body=["The third normal form question sounds abstract until you write two rows "
+              "side by side: same zip, two different cities. One of them is wrong and the "
+              "table has no way to say which.",
+              "Splitting the pair costs a join and removes the disagreement entirely. The "
+              "zip decides the city in exactly one place, and a wrong city is then wrong "
+              "for every student in that zip, which is what you want to find."],
+        chips=[("the zip decides", "ok"), ("the row decides", "caution")],
+        side=["One city per zip.",
+              "Two cities per zip."],
+        panel="a column on a column",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["two cities, one zip", "no tie-breaker", "one is wrong"],
+            "cause": "A non-key column depending on another non-key column.",
+            "check": "Ask: does changing this column force a change in that one?",
+            "note_text": "The question is about the data, not about the table's size."}},
+    ),
+    s2=dict(
+        body=["After the split the same question needs a join, and the row count is the "
+              "proof that nothing was lost. Six rows before the split and six rows back "
+              "through the join is the check, and five is a bug.",
+              "Write the question as a query first, then design the tables that answer "
+              "it. The other order produces tables that are tidy and nobody queries."],
+        strip="count the rows before and after",
+        note="A normalisation that loses rows is a bug, not a design.",
+        panel="the join puts the rows back",
+        fig={"k": "bars", "args": {
+            "rows": [["before the split", 6, "ink"],
+                     ["after the join", 6, "ok"]],
+            "vmax": 6, "unit": "",
+            "note_text": "The same six rows come back through the join."}},
+    ),
+    ex2=dict(
+        title="The same answer, read two ways",
+        intro=["The question is the list of students with their city. The split changes "
+               "how it is read, not what it returns."],
+        rows=[["check", "before", "after"],
+              ["rows in the answer", "6", "6"],
+              ["tables read", "1", "2"],
+              ["joins", "0", "1"],
+              ["places the city lives", "6", "3"]],
+        cols=_cols(2.2, 1.7, 1.5),
+        foot="Six rows before and six rows after: the row count is the proof the split "
+             "kept the data, and the join is the price of one place for the city.",
+        note="Illustrative example, not the lesson's own data.",
+        panel="one answer, two reads",
+        fig={"k": "steps", "args": {
+            "steps": [["students", "student_id, zip"],
+                      ["zips", "zip is the key, city beside it"],
+                      ["the query", "join on zip, count the rows"]]}},
+    ),
+    q=dict(
+        text="A student table holds 240 rows over 12 zip codes, and each zip has exactly "
+             "one city. How many copies of a city name does the wide table hold, and how "
+             "many does the zip table hold?",
+        hint="Wide table: one copy per student row. Zip table: one copy per zip code.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["student rows", "240"],
+                   ["zip codes", "12"], ["copies, wide table", ""],
+                   ["copies, zip table", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="240",
+        panel="240 copies, or 12",
+        headline="is the city stored once per student row: 240 rows over 12 zip codes, "
+                 "against 12 copies in the zip table.",
+        body=["The wide table writes the city 240 times, once beside every student. The "
+              "zip table writes it 12 times, once per zip, and a join on the zip code "
+              "puts the two back together.",
+              "The row count is the check that the split is safe: 240 students before, "
+              "240 rows after the join. If it comes back with fewer, the split is the "
+              "bug."],
+        fig={"k": "bars", "args": {
+            "rows": [["wide table", 240, "caution"],
+                     ["zip table", 12, "ok"]],
+            "vmax": 240, "unit": "",
+            "note_text": "240 copies against 12, and one join instead of none."}},
+    ),
+    summary=[
+        ("A column can depend on a column.",
+         "If changing one non-key column forces a change in another, one of them belongs "
+         "in a different table."),
+        ("The deciding column becomes the key.",
+         "The zip code keys the zip table, and the student row keeps only the zip."),
+        ("Count the rows to prove the split.",
+         "240 before and 240 after the join is the check. A normalisation that loses rows "
+         "is a bug."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["6 students, 3 zips", "illustrative, said so on the slide"],
+              ["240 rows, 12 zip codes", "the question's own numbers"],
+              ["240 and 12 copies", "one copy per student row, one per zip"]],
+        note="Sources: Wikipedia - Database normalization; PostgreSQL Documentation - "
+             "SELECT.",
+    ),
+)
+
+SPECS["db-design"] = dict(
+    objectives=[
+        ("Say the relationship both ways",
+         "One student has many enrolments, and each enrolment one student. The many side "
+         "carries the key."),
+        ("Put the key on the many side",
+         "A many-to-many needs a table in between, and a nullable foreign key is a "
+         "relationship that exists only sometimes."),
+        ("Let the database refuse bad rows",
+         "A unique constraint rejects the second duplicate whatever program wrote it, and "
+         "a rule in code alone has exceptions."),
+    ],
+    s1=dict(
+        body=["Write the relationship in both directions before you create a table: one "
+              "student has many enrolments, and each enrolment has one student. The "
+              "second sentence is the one that decides where the foreign key goes.",
+              "A nullable foreign key is a design smell rather than a shortcut: it says "
+              "the relationship exists sometimes, which is usually a different kind of "
+              "thing that deserves its own row."],
+        strip="one-to-many puts the key on the many side",
+        note="Say the relationship out loud in both directions before you draw it.",
+        panel="both directions, out loud",
+        fig={"k": "steps", "args": {
+            "steps": [["one student", "many enrolments"],
+                      ["one enrolment", "one student, one course"],
+                      ["many to many", "a table in between"]],
+            "gate": 1}},
+    ),
+    ex1=dict(
+        title="The same relationship, read both ways",
+        intro=["The example is three students on two courses: the pair table carries both "
+               "foreign keys, so neither side stores a list."],
+        rows=[["relationship", "one way", "the other way"],
+              ["student to enrolment", "one to many", "one student"],
+              ["course to enrolment", "one to many", "one course"]],
+        cols=_cols(1.9, 1.6, 1.9),
+        foot="Both keys sit on the many side, which is the enrolment row: student_id and "
+             "course_id. Nothing in the students table mentions a course.",
+        note="Illustrative example, not the lesson's own data.",
+        panel="the keys on the many side",
+        fig={"k": "bars", "args": {
+            "rows": [["students", 3, "ok"], ["courses", 2, "ok"],
+                     ["enrolments", 4, "ink"]],
+            "vmax": 4, "unit": "",
+            "note_text": "Four enrolment rows carry both keys; the students table carries "
+                         "none."}},
+    ),
+    mistake=dict(
+        title="A relationship that exists sometimes",
+        body=["A nullable student_id on the enrolment row means an enrolment can belong "
+              "to nobody. The query that counts enrolments per student then has to decide "
+              "what to do with the orphans, and every later reader has to make the same "
+              "decision again.",
+              "If an enrolment can exist without a student, it is not an enrolment. Model "
+              "the other thing, give it a name, and let the foreign key be required."],
+        chips=[("required", "ok"), ("sometimes null", "caution")],
+        side=["Every row has one.",
+              "Some rows have none."],
+        panel="the orphan rows",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["the key is null", "no row to point at", "a half pair"],
+            "cause": "A nullable foreign key: the relationship holds only sometimes.",
+            "check": "Ask: does every row have this relationship, or only some?",
+            "note_text": "A required key makes the orphan row impossible to write."}},
+    ),
+    s2=dict(
+        body=["A constraint is the only rule every writer obeys: the script, the manual "
+              "edit and the service that will be written next year. A rule in application "
+              "code holds for the code paths you remembered.",
+              "Check that the constraint fires by inserting a duplicate on purpose and "
+              "watching it fail. An untested constraint is a comment."],
+        strip="let the database refuse the row",
+        note="A rule that lives only in code is a rule with exceptions.",
+        panel="the rule every writer obeys",
+        fig={"k": "steps", "args": {
+            "steps": [["the script", "goes through the database"],
+                      ["the manual edit", "goes through the database"],
+                      ["the next service", "goes through the database"]],
+            "gate": 2}},
+    ),
+    ex2=dict(
+        title="Four constraints, and the row each refuses",
+        intro=["Each one is checked on insert, so the rule holds whoever writes."],
+        rows=[["constraint", "refuses", "test it"],
+              ["primary key", "a second same id", "insert it"],
+              ["unique", "a second same email", "insert it"],
+              ["foreign key", "an orphan row", "insert it"],
+              ["not null", "a row with no value", "insert it"]],
+        cols=_cols(1.7, 2.3, 1.4),
+        foot="Inserting the bad row on purpose is the test: a constraint nobody has seen "
+             "fail is a constraint you are trusting without evidence.",
+        panel="the constraint and its test",
+        fig={"k": "steps", "args": {
+            "steps": [["insert a duplicate", "watch the database refuse it"],
+                      ["insert an orphan", "watch the database refuse it"]]}},
+    ),
+    q=dict(
+        text="A students table holds 500 rows and a unique constraint is about to be "
+             "added to the email column. Three email addresses appear twice. How many "
+             "rows have to be fixed before the constraint can be created?",
+        hint="The constraint refuses the second row of each pair, not the first.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["rows", "500"],
+                   ["emails appearing twice", "3"], ["rows to fix", ""],
+                   ["rows left", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="3",
+        panel="three rows, one per pair",
+        headline="have to be fixed: each pair has one row the constraint will refuse, and "
+                 "the other 497 rows are already unique.",
+        body=["Three emails appear twice, so each pair holds one row the constraint "
+              "refuses: 3 rows to fix, and 500 - 3 = 497 that already pass.",
+              "The fix is a decision, not a delete: merge the pair, rename one, or give "
+              "one a null the constraint allows only if the column is nullable. Whatever "
+              "you choose, the database will then refuse the next duplicate for you."],
+        fig={"k": "bars", "args": {
+            "rows": [["rows that pass", 497, "ok"], ["rows to fix", 3, "caution"]],
+            "vmax": 500, "unit": "",
+            "note_text": "Three rows out of 500 stand between the table and the "
+                         "constraint."}},
+    ),
+    summary=[
+        ("Cardinality decides the shape.",
+         "One student, many enrolments; each enrolment, one student. The key sits on the "
+         "many side."),
+        ("A many-to-many needs a table.",
+         "The pair table carries both foreign keys, and neither side stores a list."),
+        ("Constraints are the rules that hold.",
+         "A unique constraint refuses the second duplicate whoever writes it, so test it "
+         "by inserting one."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["3 students, 2 courses, 4 enrolments", "illustrative, said so on the "
+               "slide"],
+              ["500 rows, 3 duplicate emails", "the question's own numbers"],
+              ["3 and 497", "one row per pair, and 500 - 3"]],
+        note="Sources: PostgreSQL Documentation - Data definition; PostgreSQL "
+             "Documentation - Constraints.",
+    ),
+)
+
 def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
