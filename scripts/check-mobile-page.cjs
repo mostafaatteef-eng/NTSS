@@ -52,7 +52,7 @@ function serve() {
     lessons = await page.evaluate(() => {
       const A = window.VL_LESSONS;
       const arr = Array.isArray(A) ? A : (A && Array.isArray(A.lessons) ? A.lessons : []);
-      return arr.map((l) => ({ id: l.id, key: l.key || "", scenes: l.scenes.map((s) => s.diagram || "") }));
+      return arr.map((l) => ({ id: l.id, key: l.key || "", scenes: l.scenes.map((s) => ({ d: s.diagram || "", sim: s.sim || "" })) }));
     });
 
     for (const l of lessons) {
@@ -65,14 +65,18 @@ function serve() {
             return pos && parseInt(pos.textContent, 10) === n;
           }, { timeout: 4000 }, i + 1);
         }
-        if (!l.scenes[i]) continue;
+        const sc = l.scenes[i];
+        if (!sc.d) continue;
         try {
           await page.waitForFunction(() => {
             const s = document.querySelector("#scene-canvas svg.diagram");
             return s && s.getAttribute("data-file");
           }, { timeout: 4000 });
         } catch (e) {
-          rows.push({ lang, lesson: l.id, key: l.key, scene: i + 1, diagram: l.scenes[i], file: "(none)", minPx: 0, pageOverflow: 0, error: "no svg" });
+          /* A scene can carry a sim and a figure at once. The page draws the sim and
+           * leaves the figure for the merged build, so there is no drawing to measure
+           * here: that is a skip, not a desktop file and not a 0px label. */
+          rows.push({ lang, lesson: l.id, key: l.key, scene: i + 1, diagram: sc.d, file: sc.sim ? "(sim shown)" : "(none)", minPx: 0, pageOverflow: 0, skipped: !!sc.sim, error: sc.sim ? "" : "no svg" });
           continue;
         }
         const m = await page.evaluate(() => {
@@ -90,7 +94,7 @@ function serve() {
             pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
           };
         });
-        rows.push({ lang, lesson: l.id, key: l.key, scene: i + 1, diagram: l.scenes[i], ...m });
+        rows.push({ lang, lesson: l.id, key: l.key, scene: i + 1, diagram: sc.d, ...m });
         seen.set(m.file, (seen.get(m.file) || 0) + 1);
       }
     }
@@ -99,21 +103,23 @@ function serve() {
   await browser.close();
   srv.close();
 
-  const desktop = rows.filter((r) => !/\.mobile\.svg$/.test(r.file));
-  const small = rows.filter((r) => r.minPx < MIN_PX);
+  const measured = rows.filter((r) => !r.skipped);
+  const skipped = rows.filter((r) => r.skipped);
+  const desktop = measured.filter((r) => !/\.mobile\.svg$/.test(r.file));
+  const small = measured.filter((r) => r.minPx < MIN_PX);
   const over = rows.filter((r) => r.pageOverflow > 1);
 
   if (json) {
     console.log(JSON.stringify({ width: WIDTH, langs: LANGS, rows, summary: { scenes: rows.length, desktop, small: small.length, overflow: over.length } }, null, 2));
   } else {
     for (const r of rows) {
-      console.log(`${r.lang}\t${r.key}\t${r.lesson}\ts${r.scene}\t${r.diagram}\t${r.file}\tminPx=${r.minPx}\tsvgW=${r.svgW}\tpageOverflow=${r.pageOverflow}`);
+      console.log(`${r.lang}\t${r.key}\t${r.lesson}\ts${r.scene}\t${r.diagram}\t${r.file}\tminPx=${r.minPx}\tsvgW=${r.svgW}\tpageOverflow=${r.pageOverflow}${r.skipped ? "  skipped: page draws the sim" : ""}`);
     }
     console.log(`files fetched: ${[...seen.entries()].map(([f, n]) => f + " x" + n).join(", ")}`);
     if (desktop.length) console.log(`FAIL desktop file on a ${WIDTH}px page: ${[...new Set(desktop.map((r) => r.lesson + " s" + r.scene + " " + r.file))].join(", ")}`);
     if (small.length) console.log(`FAIL under ${MIN_PX}px: ${small.map((r) => r.lesson + " s" + r.scene + " " + r.minPx + "px").join(", ")}`);
     if (over.length) console.log(`FAIL horizontal overflow: ${over.map((r) => r.lesson + " s" + r.scene + " +" + r.pageOverflow).join(", ")}`);
-    console.log(`page lang=${LANGS.join("+")} width=${WIDTH} scenes=${rows.length} desktopFiles=${desktop.length} underMinPx=${small.length} horizontalOverflow=${over.length}`);
+    console.log(`page lang=${LANGS.join("+")} width=${WIDTH} scenes=${rows.length} measured=${measured.length} simOnlySkipped=${skipped.length} desktopFiles=${desktop.length} underMinPx=${small.length} horizontalOverflow=${over.length}`);
   }
   process.exit(desktop.length || small.length || over.length ? 1 : 0);
 })();

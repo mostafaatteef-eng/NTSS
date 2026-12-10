@@ -859,32 +859,37 @@ ${NOTE("صنّف بحسب الأثر والتكرار والجهد: التعطل
     const c = Math.abs(Math.cos(t)), sn = Math.abs(Math.sin(t));
     return ((BW * c + BH * sn) * (BW * sn + BH * c)) / A0;
   };
-  const X = (d) => 40 + (d / 360) * 480;
-  const Y = (r) => 240 - ((r - 1) / 1.05) * 200;
+  /* The plot keeps a clear band above the peaks and a clear band under the 1.00
+   * rule, so every callout and every label lands in empty space instead of on the
+   * curve: peaks carry their box on the point, troughs hang theirs on a leader. */
+  const PX0 = 78, PX1 = 508, PY0 = 34, PY1 = 246, RT = 2.32, RB = 0.8;
+  const X = (d) => PX0 + (d / 360) * (PX1 - PX0);
+  const Y = (r) => PY0 + ((RT - r) / (RT - RB)) * (PY1 - PY0);
   const curve = [];
   for (let d = 0; d <= 360; d += 5) curve.push(X(d).toFixed(1) + "," + Y(ratio(d)).toFixed(1));
   const peak = ratio(45);
-  /* a 4:3 rectangle turned by the angle, with the box that has to contain it */
-  const mini = (d, lx, ly, box) => {
-    const cx = X(d), cy = Y(ratio(d));
+  /* the 4:3 rectangle turned by d at 1/8 scale, with the box that has to contain it */
+  const mini = (d, cx, cy, box) => {
     const t = (d * Math.PI) / 180;
     const bw = box * Math.abs(Math.cos(t)) + box * 0.75 * Math.abs(Math.sin(t));
     const bh = box * Math.abs(Math.sin(t)) + box * 0.75 * Math.abs(Math.cos(t));
     return `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(cy - bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="none" stroke="${C.gold600}" stroke-width="1" stroke-dasharray="3 2"/>` +
-      `<rect x="${(cx - box / 2).toFixed(1)}" y="${(cy - box * 0.375).toFixed(1)}" width="${box}" height="${(box * 0.75).toFixed(1)}" fill="${C.white}" stroke="${C.teal}" stroke-width="1.2" transform="rotate(${-d} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>` +
-      T(lx, ly, "θ=" + d, { s: 11, mono: true, c: C.ink3 });
+      `<rect x="${(cx - box / 2).toFixed(1)}" y="${(cy - box * 0.375).toFixed(1)}" width="${box}" height="${(box * 0.75).toFixed(1)}" fill="${C.white}" stroke="${C.teal}" stroke-width="1.2" transform="rotate(${-d} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
   };
+  const onPeak = (d) => mini(d, X(d), Y(peak), 20) + T(X(d).toFixed(1), 58, "θ=" + d, { a: "middle", s: 11, mono: true, c: C.ink3 });
+  const onTrough = (d) => LINE(X(d).toFixed(1), Y(1).toFixed(1), X(d).toFixed(1), 224.5, { stroke: C.gold600, sw: 1, dash: "3 2" }) + mini(d, X(d), 232, 20) + T((X(d) + 16).toFixed(1), 236, "θ=" + d, { s: 11, mono: true, c: C.ink3 });
   fig("rotation-box-growth", "الدوران مش تحجيم", "Rotation is not a resize", "ai", `
-${R(40, 40, 480, 200, { fill: C.white, stroke: C.line, rx: 10 })}
-${[1.5, 2.0].map((r) => LINE(40, Y(r).toFixed(1), 520, Y(r).toFixed(1), { stroke: C.line, sw: 1, dash: "4 4" }) + T(34, Y(r).toFixed(1), r.toFixed(1), { a: "end", s: 11, mono: true, c: C.ink3 })).join("")}
-${LINE(40, 240, 520, 240, { stroke: C.gold600, sw: 1.5, dash: "6 4" })}
-${T(34, 240, "1.0", { a: "end", s: 11, mono: true, c: C.ink3 })}
-${[0, 90, 180, 270, 360].map((d) => T(X(d), 258, String(d), { a: "middle", s: 11, mono: true, c: C.ink3 })).join("")}
+${R(40, 30, 480, 220, { fill: C.white, stroke: C.line, rx: 10 })}
+${[1.5, 2.0].map((r) => LINE(PX0, Y(r).toFixed(1), PX1, Y(r).toFixed(1), { stroke: C.line, sw: 1, dash: "4 4" }) + T(72, (Y(r) + 4).toFixed(1), r.toFixed(1), { a: "end", s: 11, mono: true, c: C.ink3 })).join("")}
+${LINE(PX0, Y(1).toFixed(1), PX1, Y(1).toFixed(1), { stroke: C.gold600, sw: 1.5, dash: "6 4" })}
+${T(72, (Y(1) + 4).toFixed(1), "1.0", { a: "end", s: 11, mono: true, c: C.ink3 })}
+${[0, 90, 180, 270, 360].map((d, i) => T(X(d).toFixed(1), 264, String(d), { a: i === 0 ? "start" : i === 4 ? "end" : "middle", s: 11, mono: true, c: C.ink3 })).join("")}
 <polyline points="${curve.join(" ")}" fill="none" stroke="${C.teal}" stroke-width="3" stroke-linejoin="round"/>
-${mini(0, 54, 226, 18)}${mini(45, 174, 68, 18)}${mini(90, 174, 226, 18)}${mini(135, 294, 68, 18)}
-${BI(280, 284, "الزاوية θ", "angle θ", { s: 12, c: C.ink3 })}
-${BI(150, 22, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 12, c: C.ink3 })}
-${BI(430, 232, "لو الدوران كان تحجيم", "if rotation were a resize", { s: 11.5, c: C.ink3 })}
+${onPeak(45)}${onPeak(135)}
+${onTrough(0)}${onTrough(90)}
+${BI(293, 286, "الزاوية θ", "angle θ", { s: 12, c: C.ink3 })}
+${BI(293, 22, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 12, c: C.ink3 })}
+${BI(440, 236, "لو الدوران كان تحجيم", "if rotation were a resize", { s: 11.5, c: C.ink3 })}
 ${NOTE("الركنة بتلف على دايرة، فالضلع مش بيقصر.", "The corner travels on a circle, so the side cannot get shorter.")}
 ${NOTE("الصندوق بيكبر لـ" + peak.toFixed(2) + " ضعف عند 45° وبيرجع 1.00 عند 90°.", "The box grows to " + peak.toFixed(2) + "× at 45° and is back to 1.00× at 90°.")}
 `, 560, 300);
@@ -1554,34 +1559,33 @@ ${BI(150, 276, "المجموع 240 ملاحظة", "240 notes in total", { s: 13,
       const c = Math.abs(Math.cos(t)), sn = Math.abs(Math.sin(t));
       return ((BW * c + BH * sn) * (BW * sn + BH * c)) / A0;
     };
-    const X = (d) => 34 + (d / 360) * 252;
-    const Y = (r) => 190 - ((r - 1) / 1.05) * 154;
+    const PX0 = 58, PX1 = 270, PY0 = 34, PY1 = 252, RT = 2.32, RB = 0.72;
+    const X = (d) => PX0 + (d / 360) * (PX1 - PX0);
+    const Y = (r) => PY0 + ((RT - r) / (RT - RB)) * (PY1 - PY0);
     const curve = [];
     for (let d = 0; d <= 360; d += 5) curve.push(X(d).toFixed(1) + "," + Y(ratio(d)).toFixed(1));
     const peak = ratio(45);
-    const mini = (d, lx, ly, box) => {
-      const cx = X(d), cy = Y(ratio(d));
+    const mini = (d, cx, cy, box) => {
       const t = (d * Math.PI) / 180;
       const bw = box * Math.abs(Math.cos(t)) + box * 0.75 * Math.abs(Math.sin(t));
       const bh = box * Math.abs(Math.sin(t)) + box * 0.75 * Math.abs(Math.cos(t));
       return `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(cy - bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="none" stroke="${C.gold600}" stroke-width="1" stroke-dasharray="3 2"/>` +
-        `<rect x="${(cx - box / 2).toFixed(1)}" y="${(cy - box * 0.375).toFixed(1)}" width="${box}" height="${(box * 0.75).toFixed(1)}" fill="${C.white}" stroke="${C.teal}" stroke-width="1.2" transform="rotate(${-d} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>` +
-        T(lx, ly, "θ=" + d, { s: 13, mono: true, c: C.ink3 });
+        `<rect x="${(cx - box / 2).toFixed(1)}" y="${(cy - box * 0.375).toFixed(1)}" width="${box}" height="${(box * 0.75).toFixed(1)}" fill="${C.white}" stroke="${C.teal}" stroke-width="1.2" transform="rotate(${-d} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
     };
+    const onPeak = (d) => mini(d, X(d), Y(peak), 18) + T(X(d).toFixed(1), 56, "θ=" + d, { a: "middle", s: 13, mono: true, c: C.ink3 });
+    const onTrough = (d) => LINE(X(d).toFixed(1), Y(1).toFixed(1), X(d).toFixed(1), 221, { stroke: C.gold600, sw: 1, dash: "3 2" }) + mini(d, X(d), 227.5, 18) + T((X(d) + 14).toFixed(1), 232, "θ=" + d, { s: 13, mono: true, c: C.ink3 });
     return `
-${R(34, 36, 252, 154, { fill: C.white, stroke: C.line, rx: 10 })}
-${[1.5, 2.0].map((r) => LINE(34, Y(r).toFixed(1), 286, Y(r).toFixed(1), { stroke: C.line, sw: 1, dash: "4 4" }) + T(28, Y(r).toFixed(1), r.toFixed(1), { a: "end", s: 13, mono: true, c: C.ink3 })).join("")}
-${LINE(34, 190, 286, 190, { stroke: C.gold600, sw: 1.5, dash: "6 4" })}
-${T(28, 190, "1.0", { a: "end", s: 13, mono: true, c: C.ink3 })}
-${[0, 90, 180, 270, 360].map((d, i) => T(X(d), 208, String(d), { a: i === 0 ? "start" : i === 4 ? "end" : "middle", s: 13, mono: true, c: C.ink3 })).join("")}
+${R(28, 30, 258, 226, { fill: C.white, stroke: C.line, rx: 10 })}
+${[1.5, 2.0].map((r) => LINE(PX0, Y(r).toFixed(1), PX1, Y(r).toFixed(1), { stroke: C.line, sw: 1, dash: "4 4" }) + T(52, (Y(r) + 4).toFixed(1), r.toFixed(1), { a: "end", s: 13, mono: true, c: C.ink3 })).join("")}
+${LINE(PX0, Y(1).toFixed(1), PX1, Y(1).toFixed(1), { stroke: C.gold600, sw: 1.5, dash: "6 4" })}
+${T(52, (Y(1) + 4).toFixed(1), "1.0", { a: "end", s: 13, mono: true, c: C.ink3 })}
+${[0, 90, 180, 270, 360].map((d, i) => T(X(d).toFixed(1), 268, String(d), { a: i === 0 ? "start" : i === 4 ? "end" : "middle", s: 13, mono: true, c: C.ink3 })).join("")}
 <polyline points="${curve.join(" ")}" fill="none" stroke="${C.teal}" stroke-width="3" stroke-linejoin="round"/>
-${mini(45, 74, 62, 14)}${mini(135, 137, 62, 14)}
-${BI(160, 232, "الزاوية θ", "angle θ", { s: 13, c: C.ink3 })}
-${BI(160, 22, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 13, c: C.ink3 })}
-${LINE(44, 252, 66, 252, { stroke: C.gold600, sw: 1.5, dash: "6 4" })}
-${BI(172, 256, "لو الدوران كان تحجيم", "if rotation were a resize", { s: 13, c: C.ink3 })}
-${BI(160, 282, "θ=0 وθ=90 عند 1.00×", "θ=0 and θ=90 at 1.00×", { s: 13, c: C.ink3 })}
-${BI(160, 302, "θ=45 وθ=135 عند " + peak.toFixed(2) + "×", "θ=45 and θ=135 at " + peak.toFixed(2) + "×", { s: 13, c: C.ink3 })}
+${onPeak(45)}${onPeak(135)}
+${onTrough(0)}${onTrough(90)}
+${BI(164, 292, "الزاوية θ", "angle θ", { s: 13, c: C.ink3 })}
+${BI(150, 20, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 13, c: C.ink3 })}
+${BI(178, 247, "لو الدوران كان تحجيم", "if rotation were a resize", { s: 13, c: C.ink3 })}
 `;
   })() },
 };
