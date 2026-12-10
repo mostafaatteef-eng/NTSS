@@ -53,8 +53,8 @@
     const titleEn = total + " lessons, one visual language";
     const titleAr = (total <= 10 ? arTotal + " دروس بلغة بصرية واحدة" : arTotal + " درس بلغة بصرية واحدة");
     app.innerHTML =
-      '<header class="vl-lesson__head"><div><span class="vl-eyebrow" data-lang="en">Visual learning system · reference lessons</span>' +
-      '<span class="vl-eyebrow" data-lang="ar">نظام التعلّم البصري · دروس مرجعية</span>' +
+      '<header class="vl-lesson__head"><div><span class="vl-eyebrow" data-lang="en">Visual learning system · lessons</span>' +
+      '<span class="vl-eyebrow" data-lang="ar">نظام التعلّم البصري · دروس</span>' +
       '<h1 class="vl-title" data-lang="en">' + titleEn + '</h1>' +
       '<h1 class="vl-title" data-lang="ar">' + titleAr + '</h1>' +
       '<p class="vl-subtitle" data-lang="en">Each lesson explains one idea per scene: a large correct visual, a short explanation, one interaction, then the next scene.</p>' +
@@ -136,7 +136,9 @@
         '<span class="vl-nav__pos" dir="ltr">' + (state.sceneIndex + 1) + " / " + lesson.scenes.length + "</span>" +
         '<span class="vl-nav__spacer"></span>' +
         '<a class="vl-btn vl-btn--ghost" href="?lang=' + state.lang + '">' + t({ en: "All lessons", ar: "كل الدروس" }) + "</a>" +
-        '<button class="vl-btn vl-btn--primary" id="next-scene" type="button">' + t({ en: "Next scene", ar: "المشهد التالي" }) + "</button>" +
+        (state.sceneIndex >= lesson.scenes.length - 1
+          ? '<a class="vl-btn vl-btn--primary" id="finish-lesson" href="?lang=' + state.lang + '">' + t({ en: "Finish lesson", ar: "خلصت الدرس" }) + "</a>"
+          : '<button class="vl-btn vl-btn--primary" id="next-scene" type="button">' + t({ en: "Next scene", ar: "المشهد التالي" }) + "</button>") +
       "</nav>" +
       footer +
       '<div class="vl-source"><span>' + t({ en: "Lesson", ar: "الدرس" }) + ": " + t(lesson.title) + " · " + t(lesson.grade) + "</span>" +
@@ -147,7 +149,8 @@
     mountScene(lesson, scene);
 
     $("#prev-scene").onclick = () => go(state.sceneIndex - 1);
-    $("#next-scene").onclick = () => go(state.sceneIndex + 1);
+    const nextBtn = $("#next-scene");
+    if (nextBtn) nextBtn.onclick = () => go(state.sceneIndex + 1);
     $("#listen").onclick = () => listen(scene);
     document.onkeydown = (e) => {
       if (e.target.matches("input, select, textarea")) return;

@@ -281,3 +281,16 @@ body.vl{
 @media (prefers-reduced-motion:reduce){
   .vl *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+
+/* A primary action rendered as a link (the last scene's finish control) must look and
+   wrap like the button it replaces. */
+a.vl-btn{text-decoration:none}
+a.vl-btn--primary,a.vl-btn--primary:visited{color:#fff}
+.vl-nav .vl-btn{min-width:0}
+@media(max-width:640px){
+  /* the spacer only right-aligns the desktop row; on a phone it pushes the last
+     action off the screen instead of letting the row wrap */
+  .vl-nav__spacer{display:none}
+  .vl-nav{justify-content:space-between}
+  .vl-nav .vl-btn--primary{flex:1 1 auto}
+}
