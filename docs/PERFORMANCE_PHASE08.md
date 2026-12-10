@@ -32,8 +32,13 @@ lessons, downloaded on the landing page before any lesson was opened.
 2. Layout shift: `main#app` reserves the first screen height, and the logo carries its
    intrinsic `width`/`height`, so late content and the late image no longer move the
    footer and navigation.
+3. `question-bank-audit.js` (63 KB) is a teacher review engine. It left the landing page
+   and downloads the first time the teacher review screen opens; the screen shows a
+   reserved block until it arrives.
 
-## After (three runs)
+## After
+
+Step one (lazy explanation data, layout stability), three runs:
 
 | Metric | Run 1 | Run 2 | Run 3 |
 |---|---:|---:|---:|
@@ -44,16 +49,28 @@ lessons, downloaded on the landing page before any lesson was opened.
 | Long tasks | 1 (65 ms) | 1 (107 ms) | 1 (67 ms) |
 | JS heap | 9.5 MB | 9.5 MB | 9.5 MB |
 
-Transfer fell 25% (967 → 725 KB) and JavaScript 31% (782 → 541 KB). CLS fell from 0.21
-to 0.023–0.043, inside the ≤ 0.1 acceptance target. LCP was already under 2.5 s and stays
-there.
+Step two (teacher review engine on demand):
+
+| Metric | Value |
+|---|---:|
+| Requests | 52 |
+| Transferred | 662 KB |
+| JavaScript | 478 KB |
+| LCP | 384 ms |
+| CLS | 0.043 |
+| Page errors | 0 |
+
+Against the baseline: transfer down 31.5% (967 -> 662 KB), JavaScript down 39%
+(782 -> 478 KB), CLS 0.21 -> 0.043 (inside the <= 0.1 target), LCP unchanged at about 0.39 s.
 
 ## Verified after the change
 
 - The explain panel end to end in the browser: `NTSS_EXPLAIN` absent at load, the panel
   returns a placeholder, the file downloads on demand (54 records), the placeholder is
   replaced with the real panel, no page errors, no failed requests.
-- `scripts/performance-qa.mjs` (38 non-blocking scripts, sixteen lazy modules, progressive cache),
+- The teacher review engine: absent at load, `NTSS_LAZY.ensureAudit()` brings it in, and
+  `audit('ai',1,0,0)` then returns a bank with no page errors.
+- `scripts/performance-qa.mjs` (37 non-blocking scripts, sixteen lazy modules, progressive cache),
   `all-lessons-qa.mjs`, `assessment-qa.mjs`, `assessment-grader-qa.mjs`,
   `data-analysis-qa.mjs`, `visual-engine-tests.cjs` (123 passed).
 
@@ -66,6 +83,6 @@ there.
 
 ## Next candidates, in order of size
 
-- `question-bank-audit.js` 63 KB is a teacher-review engine loaded on the landing page.
 - 11 stylesheets, 85 KB, all render-blocking; several belong to screens the landing page never shows.
 - `session-guides.js` 41 KB and `applied-missions.js` 30 KB load before any lesson opens.
+- `app-main.js` 80 KB is the largest remaining script; splitting it by screen is a bigger job.

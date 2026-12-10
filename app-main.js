@@ -334,7 +334,13 @@ function teacherChange(k,v){tq[k]=k==="subject"?v:Number(v);if(k==="subject"){tq
 function teacherNote(i,text){const a=window.NTSS_BANK_AUDIT;const q=a.audit(tq.subject,tq.grade,tq.unit,tq.lesson).items[i];a.mark(tq.subject,tq.grade,tq.unit,tq.lesson,i,q.review.status,text)}
 function teacherMark(i,status){const el=document.getElementById("teacher-review-note-"+i);window.NTSS_BANK_AUDIT.mark(tq.subject,tq.grade,tq.unit,tq.lesson,i,status,el?.value||"");render()}
 function teacherView(){
- const a=window.NTSS_BANK_AUDIT,e=a.escape;
+ const a=window.NTSS_BANK_AUDIT;
+ /* The review engine is a teacher tool; it downloads the first time this screen opens. */
+ if(!a){
+  if(window.NTSS_LAZY&&window.NTSS_LAZY.ensureAudit)window.NTSS_LAZY.ensureAudit().then(()=>render(),()=>render());
+  return '<section class="interactive" aria-busy="true"></section>';
+ }
+ const e=a.escape;
  const select=(label,key,items)=>("<label>"+(label)+"<select "+window.NTSS_EVENTS.bind("change",function(event){teacherChange((key),this.value)},"teacherChange")+">"+(items.map(x=>'<option value="'+e(x[0])+'" '+(String(x[0])===String(tq[key])?'selected':'')+'>'+e(x[1])+'</option>').join(""))+"</select></label>");
  const names={da:"EBDAA_DATA_ANALYSIS_UNITS",math:"EBDAA_MATH_UNITS",en:"EBDAA_ENGLISH_UNITS",ar:"EBDAA_ARABIC_UNITS",de:"EBDAA_GERMAN_UNITS",physics:"EBDAA_PHYSICS_UNITS",business:"EBDAA_BUSINESS_ENGLISH_UNITS",economics:"EBDAA_ECONOMICS_UNITS",civics:"EBDAA_CIVICS_UNITS",social:"EBDAA_SOCIAL_STUDIES_UNITS"};
  const units=tq.subject==="ai"?(tq.grade===1?window.EBDAA_DATA.names.map((title,j)=>({title,sessions:window.EBDAA_DATA.sessions.filter(x=>x.unit===j+1).map(x=>x.title)})):window.EBDAA_GRADES.grades[tq.grade-1].subjects[0].units):(window[names[tq.subject]]?.[tq.grade]||[]);
