@@ -3265,11 +3265,11 @@ SPECS["oop-basics"] = dict(
         intro=["Read the two columns as two different jobs. The class says what a "
                "student is; an object is one particular student."],
         rows=[["", "the class", "an object"],
-              ["what it is", "a description", "one thing made from it"],
-              ["how many", "one", "as many as you make"],
-              ["what it holds", "fields and methods", "its own values"],
-              ["when it exists", "when you write it", "when you call it"]],
-        cols=_cols(1.5, 2.1, 2.1),
+              ["what it is", "a description", "one instance"],
+              ["how many", "one", "many"],
+              ["what it holds", "fields, methods", "its own values"],
+              ["when it exists", "when written", "when you call it"]],
+        cols=_cols(1.4, 1.9, 2.4),
         foot="The class is the same code for every student; the values are what "
              "differ.",
         panel="two jobs, one line of code",
@@ -3300,8 +3300,6 @@ SPECS["oop-basics"] = dict(
               "to each field.",
               "Sorting the list moves references, not the objects themselves, so every "
               "object keeps the values it had."],
-        chips=["order from the list", "meaning from the object", "sort moves names"],
-        chip_size=10, chip_w=1.72,
         strip="a list of students is a list of references",
         note="A collection separates where something is in the list from what it is.",
         panel="what the list holds",
