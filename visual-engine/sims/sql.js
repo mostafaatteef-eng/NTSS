@@ -80,7 +80,7 @@
     hourly: [
       { clause: "SELECT * FROM hourly", spec: { from: "hourly" }, label: "كل ساعات اليوم", labelEn: "every hour of the day", schema: ["hour", "requests", "p95_ms"] },
       { clause: "ORDER BY requests DESC", spec: { from: "hourly", orderBy: { field: "requests", dir: "desc" } }, label: "الساعة الأزحم الأول", labelEn: "the busiest hour first", schema: ["hour", "requests", "p95_ms"] },
-      { clause: "WHERE requests >= 1000", spec: { from: "hourly", where: { field: "requests", op: ">=", value: 1000 } }, label: "الساعات اللي فوق 1000 طلب", labelEn: "hours above 1000 requests", schema: ["hour", "requests", "p95_ms"] },
+      { clause: "WHERE requests >= 1000", spec: { from: "hourly", where: { field: "requests", op: ">=", value: 1000 } }, label: "الساعات اللي 1000 طلب أو أكتر", labelEn: "hours at 1000 requests or more", schema: ["hour", "requests", "p95_ms"] },
       { clause: "ORDER BY p95_ms DESC", spec: { from: "hourly", orderBy: { field: "p95_ms", dir: "desc" } }, label: "أبطأ الساعات الأول", labelEn: "the slowest hours first", schema: ["hour", "requests", "p95_ms"] },
     ],
   };
@@ -196,13 +196,38 @@
       label.className = "vl-eyebrow";
       label.textContent = "result";
       res.appendChild(label);
-      res.appendChild(table(st.clause, schema, out.rows.map((r) => {
-        const o = {}; schema.forEach((c) => { o[c] = r[c]; }); return o;
+      /* the monitoring lesson's last step: the same hours come out in the same
+         order under either sort, so show both ranks side by side instead of
+         asking the student to remember the previous table */
+      const rankStep = mode === "hourly" && k === 3;
+      const byReq = [...TABLES.hourly.rows].sort((x, y) => y.requests - x.requests);
+      const byP95 = [...TABLES.hourly.rows].sort((x, y) => y.p95_ms - x.p95_ms);
+      const rankReq = new Map(byReq.map((r, i) => [r.hour, i + 1]));
+      const rankP95 = new Map(byP95.map((r, i) => [r.hour, i + 1]));
+      const schemaOut = rankStep ? schema.concat(["rank_by_requests", "rank_by_p95"]) : schema;
+      res.appendChild(table(st.clause, schemaOut, out.rows.map((r) => {
+        const o = {}; schema.forEach((c) => { o[c] = r[c]; });
+        if (rankStep) { o.rank_by_requests = rankReq.get(r.hour); o.rank_by_p95 = rankP95.get(r.hour); }
+        return o;
       }), { join: mode === "students" && k >= 2 }));
       const cnt = document.createElement("p");
       cnt.className = "vl-note";
       cnt.textContent = out.rows.length + " " + (out.rows.length === 1 ? "row" : "rows");
       res.appendChild(cnt);
+      if (rankStep) {
+        const top5r = byReq.slice(0, 5).map((r) => r.hour);
+        const top5p = byP95.slice(0, 5).map((r) => r.hour);
+        const same = top5r.join(",") === top5p.join(",");
+        const find = document.createElement("p");
+        find.className = "vl-note";
+        find.style.fontWeight = "700";
+        find.textContent = same
+          ? L("أعلى 5 ساعات هي نفس الساعات وبنفس الترتيب في العمودين: " + top5r.join("، ") + ". الترتيبين بيتّفقوا، وده ارتباط: بيقولك فين تبص، مش إيه اللي سبب إيه.",
+              "The top five hours are the same hours in the same order under both columns: " + top5r.join(", ") + ". The two sorts agree, and that is a correlation: it says where to look, not what caused what.")
+          : L("الترتيبين اختلفوا في أول 5 ساعات: " + top5r.join("، ") + " مقابل " + top5p.join("، ") + ".",
+              "The two sorts disagree in the top five: " + top5r.join(", ") + " against " + top5p.join(", ") + ".");
+        res.appendChild(find);
+      }
 
       note.textContent = mode === "hourly"
         ? L(
