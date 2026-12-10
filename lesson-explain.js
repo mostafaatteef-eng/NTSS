@@ -275,8 +275,36 @@ window.NTSS_EXPLAIN_PANEL=(function(){
  let loadPromise=null,utterance=null;
  function stopAudio(){if(utterance){window.speechSynthesis?.cancel();utterance=null}}
  function loadScience(){if(window.NTSS_SCIENCE_VISUAL)return Promise.resolve();if(!loadPromise)loadPromise=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="science-visuals.js?v=20261210-visual2";script.onload=resolve;script.onerror=()=>{loadPromise=null;script.remove();reject(Error("Visual load failed"))};document.head.append(script)});return loadPromise}
+ /* The explanation data file downloads only when a lesson opens, not with the
+  * landing page. Until it arrives the panel reserves its place, then fills in. */
+ const pendingExplains=new Set();
+ function fillPendingExplains(){
+  if(!window.NTSS_EXPLAIN)return;
+  for(const node of document.querySelectorAll("[data-explain-pending]")){
+   const bits=String(node.dataset.explainPending||"").split(":");
+   if(bits.length!==3)continue;
+   const holder=document.createElement("div");
+   holder.innerHTML=render(Number(bits[0]),Number(bits[1]),Number(bits[2]));
+   const next=holder.firstElementChild;
+   if(next)node.replaceWith(next);else node.removeAttribute("data-explain-pending");
+  }
+  mount(document);
+ }
  function render(g,u0,i0){
-  const record=get(g,u0,i0);if(!record)return soonNotice();
+  const record=get(g,u0,i0);
+  if(!record){
+   const key=g+":"+u0+":"+i0;
+   const lazy=window.NTSS_LAZY;
+   if(!window.NTSS_EXPLAIN&&lazy&&lazy.ensureExplain){
+    if(!pendingExplains.has(key)){
+     pendingExplains.add(key);
+     const settle=()=>{pendingExplains.delete(key);fillPendingExplains()};
+     lazy.ensureExplain().then(settle,settle);
+    }
+    return '<section class="explain-card" data-explain-pending="'+esc(key)+'" aria-busy="true" dir="rtl"></section>';
+   }
+   return soonNotice();
+  }
   const key=g+":"+u0+":"+i0;
   return '<section class="ntss-visual-studio" data-studio-key="'+esc(key)+'" dir="'+(lang()==="ar"?"rtl":"ltr")+'"></section>';
  }

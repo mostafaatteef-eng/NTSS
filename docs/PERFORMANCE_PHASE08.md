@@ -1,0 +1,71 @@
+# Phase 08 — performance baseline and first fixes
+
+All numbers below come from `scripts/perf-baseline.cjs` running in headless Chromium
+(Playwright), viewport 412×915, page served from a local static server, `waitUntil: load`
+plus a 3.5 s settle. LCP and CLS are lab measurements from the page itself, not field data.
+
+## Before
+
+| Metric | Value |
+|---|---:|
+| Network requests (first load) | 54 |
+| Transferred | 967 KB |
+| JavaScript | 782 KB |
+| CSS | 85 KB |
+| Fonts | 63 KB |
+| Document | 35 KB |
+| DOM nodes | 148 |
+| LCP | 392 ms |
+| CLS | 0.21 |
+| Long tasks | 2 (128 ms total, longest 68 ms) |
+| JS heap, landing page | 9.5 MB, unchanged after 3 reloads |
+
+The single heaviest file was `ai-explain.js` at 242 KB — the explanation text of all 54
+lessons, downloaded on the landing page before any lesson was opened.
+
+## Changes
+
+1. `ai-explain.js` left the landing page and now loads when a lesson asks for its
+   explanation (`lazy-features.js` → `ensureExplain`, `lesson-explain.js` fills the panel
+   when the file arrives). The panel reserves its place and fills in, so no wrong
+   "under preparation" notice appears for a lesson that does have content.
+2. Layout shift: `main#app` reserves the first screen height, and the logo carries its
+   intrinsic `width`/`height`, so late content and the late image no longer move the
+   footer and navigation.
+
+## After (three runs)
+
+| Metric | Run 1 | Run 2 | Run 3 |
+|---|---:|---:|---:|
+| Requests | 53 | 53 | 53 |
+| Transferred | 725 KB | 725 KB | 725 KB |
+| LCP | 384 ms | 404 ms | 380 ms |
+| CLS | 0.043 | 0.023 | 0.043 |
+| Long tasks | 1 (65 ms) | 1 (107 ms) | 1 (67 ms) |
+| JS heap | 9.5 MB | 9.5 MB | 9.5 MB |
+
+Transfer fell 25% (967 → 725 KB) and JavaScript 31% (782 → 541 KB). CLS fell from 0.21
+to 0.023–0.043, inside the ≤ 0.1 acceptance target. LCP was already under 2.5 s and stays
+there.
+
+## Verified after the change
+
+- The explain panel end to end in the browser: `NTSS_EXPLAIN` absent at load, the panel
+  returns a placeholder, the file downloads on demand (54 records), the placeholder is
+  replaced with the real panel, no page errors, no failed requests.
+- `scripts/performance-qa.mjs` (38 non-blocking scripts, sixteen lazy modules, progressive cache),
+  `all-lessons-qa.mjs`, `assessment-qa.mjs`, `assessment-grader-qa.mjs`,
+  `data-analysis-qa.mjs`, `visual-engine-tests.cjs` (123 passed).
+
+## Not measured yet
+
+- Lesson rendering and simulation performance (needs a scripted click-through to a lesson).
+- Desktop viewport and a throttled mobile profile (CPU 4× slow, Fast 3G).
+- Lighthouse scores (Lighthouse is not installed in this environment).
+- Field INP: there is no real-user data, so INP is not claimed.
+
+## Next candidates, in order of size
+
+- `question-bank-audit.js` 63 KB is a teacher-review engine loaded on the landing page.
+- 11 stylesheets, 85 KB, all render-blocking; several belong to screens the landing page never shows.
+- `session-guides.js` 41 KB and `applied-missions.js` 30 KB load before any lesson opens.

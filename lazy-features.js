@@ -30,6 +30,7 @@ window.NTSS_LAZY=(function(){
   "business-english":["business-english-curriculum.js?v=20261122-clarity1"],
   "physics-stem":["physics-curriculum.js?v=20261116","physics-special-sims.js?v=20261116-1","physics-visual-lab.js?v=20261116"]
  };
+ const explainFiles=["ai-explain.js?v=20261209-explain1"];
  const ready=new Set(),loading=new Map();
  let pending=null;
  function request(file){
@@ -68,5 +69,7 @@ window.NTSS_LAZY=(function(){
   const files=[...new Set(Object.values(curriculumFiles).flat())];
   return Promise.all(files.filter(file=>!ready.has(file)).map(request)).then(()=>undefined);
  }
- return {ensureStudio,isReady:()=>studioFiles.every(file=>ready.has(file)),ensureSubject,isSubjectReady,ensureCurriculum,isCurriculumReady,ensureAllCurricula,subjectFiles:{...subjectFiles},files:studioFiles.slice()};
+ function ensureExplain(){return Promise.all(explainFiles.filter(file=>!ready.has(file)).map(request)).then(()=>undefined)}
+ function isExplainReady(){return explainFiles.every(file=>ready.has(file))}
+ return {ensureStudio,ensureExplain,isExplainReady,isReady:()=>studioFiles.every(file=>ready.has(file)),ensureSubject,isSubjectReady,ensureCurriculum,isCurriculumReady,ensureAllCurricula,subjectFiles:{...subjectFiles},files:studioFiles.slice()};
 })();
