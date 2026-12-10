@@ -4077,6 +4077,167 @@ FIGURES["grad"] = fig_grad
 SCALED.add("grad")
 
 
+SPECS["files"] = dict(
+    objectives=[
+        ("Open, use, close in that order",
+         "The with block closes the file even when the body raises, so the "
+         "buffer always reaches the disk."),
+        ("Read with the encoding the file was written in",
+         "The same characters take 5 bytes in utf-8 and 4 in latin-1: the "
+         "encoding decides what the bytes mean."),
+        ("Count rows in, rows out, rows rejected",
+         "10,000 in, 9,842 out and 158 rejected adds up; a count you did not "
+         "log is a count you cannot defend."),
+    ],
+    s1=dict(
+        body=["A file is a stream with a position: you open it, the position "
+              "moves as you read or write, and you close it. Bytes you write go "
+              "to a buffer first, and the buffer reaches the disk on close.",
+              "Reading a file you were writing without closing it loses data: "
+              "the buffer has not left memory yet. The with block closes the "
+              "file on the way out, even when the body raises."],
+        chips=["open", "write", "close"],
+        chip_size=10, chip_w=1.35,
+        note="The close is the step that makes the write real.",
+        panel="the order of the steps",
+        fig={"k": "steps", "args": {
+            "steps": [("open", "open(path, encoding=\"utf-8\")"),
+                      ("read or write", "the position moves forward"),
+                      ("close", "the buffer reaches the disk")],
+            "gate": 2,
+            "note_text": "Skip the close and the last bytes stay in memory."}},
+    ),
+    ex1=dict(
+        title="The same text, two encodings",
+        intro=["The characters do not decide the bytes; the encoding does. "
+               "Both rows below are the same four letters."],
+        rows=[["written as", "bytes on disk", "length"],
+              ["caf\u00e9, utf-8", " ".join("%02x" % b for b in
+                                              "caf\u00e9".encode("utf-8")),
+               str(len("caf\u00e9".encode("utf-8")))],
+              ["caf\u00e9, latin-1", " ".join("%02x" % b for b in
+                                                "caf\u00e9".encode("latin-1")),
+               str(len("caf\u00e9".encode("latin-1")))]],
+        cols=_cols(1.7, 2.1, 1.5),
+        foot="Read a utf-8 file as latin-1 and you get two characters where "
+             "there was one: the text is wrong, not just different.",
+        panel="one string, two encodings",
+        fig={"k": "bars", "args": {
+            "rows": [("utf-8", len("caf\u00e9".encode("utf-8")), "ok"),
+                     ("latin-1", len("caf\u00e9".encode("latin-1")), "caution")],
+            "vmax": len("caf\u00e9".encode("utf-8")), "unit": " bytes",
+            "caption": "bar length is the byte count",
+            "note_text": "The same four letters, one byte apart."}},
+    ),
+    mistake=dict(
+        title="Writing and reading without closing",
+        body=["Write to a file, read it back in the same block, and you may "
+              "read the old contents: the new bytes are still in the buffer.",
+              "This is not a bug in the file. It is the order: the write became "
+              "real only when the file closed."],
+        chips=[("buffered", "caution"), ("closed", "ok")],
+        side=["Still in memory.", "On the disk."],
+        panel="what each one leaves behind",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["you read back", "the old bytes"],
+            "cause": "The buffer never reached the disk.",
+            "check": "the check: the file after the with block",
+            "note_text": "The with block closes on the way out, even on error."}},
+    ),
+    s2=dict(
+        body=["A pipeline step has three counts, not one: rows in, rows out and "
+              "rows rejected. 10,000 in, 9,842 out and 158 rejected adds up "
+              "exactly, so no row went missing.",
+              "A step that reports only \"done\" hides the loss. The rejections "
+              "have to be written down with a reason, or the same bad rows come "
+              "back next run."],
+        strip="every row has to land somewhere",
+        note="A count you did not log is a count you cannot defend.",
+        panel="10,000 rows, accounted for",
+        fig={"k": "split", "args": {
+            "parts": [("kept", 9842, "ok"), ("rejected", 158, "caution")],
+            "total": 10000, "label": "10,000 rows in",
+            "note_text": "9,842 + 158 = 10,000: the counts agree, so no row is "
+                         "missing."}},
+    ),
+    ex2=dict(
+        title="The three counts, written down",
+        intro=["One run, logged as three numbers. The sum is the proof that the "
+               "step kept every row or said why it did not."],
+        rows=[["count", "value", "what it means"],
+              ["rows in", "10,000", "read from source"],
+              ["rows out", "9,842", "written to target"],
+              ["rejected", "158", "kept with a reason"],
+              ["out + rejected", "10,000", "equals rows in"]],
+        cols=_cols(1.6, 1.3, 2.4),
+        foot="When the three do not add up, the difference is the number of rows "
+             "a step dropped without saying so.",
+        panel="the three counts",
+        fig={"k": "signals", "args": {
+            "rows": [("rows in", "10,000", "the count you logged", "ink"),
+                     ("rows out", "9,842", "written", "ok"),
+                     ("rejected", "158", "with a reason", "caution")],
+            "note_text": "9,842 + 158 = 10,000, so nothing went missing."}},
+    ),
+    q=dict(
+        text="A nightly run reports 8,000 rows in, 7,000 rows out, and 400 "
+             "rows rejected with a reason. Work out whether the counts add up, "
+             "and name the first thing you would check.",
+        hint="Add the rows that came out to the rows you rejected, then compare "
+             "with the rows that went in.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["rows in", ""],
+                   ["rows out", ""],
+                   ["rejected", ""],
+                   ["out + rejected", ""],
+                   ["rows unaccounted for", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="8,000, 7,000 and 400 are this question's own numbers, chosen so "
+             "the gap comes out exact.",
+    ),
+    ans=dict(
+        bignum="600",
+        panel="8,000 rows, three slices",
+        headline="8,000 \u2212 7,000 \u2212 400 = 600 rows unaccounted for.",
+        body=["The rows that came out and the rows you rejected add up to 7,400, "
+              "which is 600 short of the 8,000 that went in.",
+              "A gap that size is a step that dropped rows without writing a "
+              "rejection: read the reject log, then the step that writes."],
+        fig={"k": "split", "args": {
+            "parts": [("kept", 7000, "ok"), ("rejected", 400, "caution"),
+                      ("missing", 600, "ink")],
+            "total": 8000, "label": "8,000 rows in",
+            "note_text": "7,000 + 400 + 600 = 8,000: the third slice is the rows "
+                         "nobody logged."}},
+    ),
+    summary=[
+        ("A file is a stream, not a variable.",
+         "You open it, the position moves as you read or write, and the close is "
+         "what makes the write real."),
+        ("The encoding decides what the bytes mean.",
+         "The same four letters take 5 bytes in utf-8 and 4 in latin-1; read "
+         "with the wrong one and the text comes out wrong."),
+        ("Count rows in, out and rejected.",
+         "10,000 in, 9,842 out, 158 rejected adds up; a step that reports only "
+         "done is hiding the number that matters."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["10,000 in, 9,842 out, 158 rejected",
+               "the caption of the lesson's second scene"],
+              ["caf\u00e9: 5 bytes utf-8, 4 bytes latin-1",
+               "the string encoded at build time"],
+              ["8,000 / 7,000 / 400 / 600 in the question",
+               "illustrative, and said so on the slide"]],
+        note="Sources: Python 3 Tutorial, Reading and writing files "
+             "(docs.python.org/3/tutorial/inputoutput.html); Kleppmann, "
+             "Designing Data-Intensive Applications, ch. 10.",
+    ),
+)
+
+
 SPECS["calculus-ai"] = dict(
     objectives=[
         ("Read a slope at one point",
