@@ -252,7 +252,7 @@ body.vl{
 .vl-tag{font-size:var(--fs-2xs);font-weight:var(--fw-bold);color:var(--c-teal);background:var(--c-turquoise-100);border-radius:var(--r-pill);padding:4px 10px}
 
 /* ---------- Misc ---------- */
-.vl-note{font-size:var(--fs-2xs);color:var(--c-ink-3);line-height:1.55}
+.vl-note{font-size:var(--fs-2xs);color:var(--c-ink-3);line-height:1.55;overflow-wrap:anywhere}
 /* Model assumptions / formulas under a sim: readable, wrapped, never clipped. */
 .vl-formula{
   font-size:.8125rem;line-height:1.85;color:var(--c-ink-2);

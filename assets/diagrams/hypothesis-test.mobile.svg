@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" role="img" aria-label="The p-value on the curve" class="diagram diagram--hypothesis-test" data-concept="hypothesis-test" data-note-ar="p أصغر من α يعني النتيجة بعيدة عن الفرض الصفري" data-note-en="A p below alpha means the result sits far from the null">
+<title>قيمة p على المنحنى · The p-value on the curve</title>
+<line x1="24" y1="168" x2="276" y2="168" stroke="#DDE7E3" stroke-width="1.4"/>
+<text x="58" y="186" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">-2</text><text x="150" y="186" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">0</text><text x="242" y="186" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">2</text>
+<line x1="58" y1="168" x2="58" y2="153.9623487065711" stroke="#1CA29A" stroke-width="1.2"/><line x1="59.84" y1="168" x2="59.84" y2="152.80535447330263" stroke="#1CA29A" stroke-width="1.2"/><line x1="240.16" y1="168" x2="240.16" y2="152.80535447330263" stroke="#1CA29A" stroke-width="1.2"/><line x1="242" y1="168" x2="242" y2="153.9623487065711" stroke="#1CA29A" stroke-width="1.2"/>
+<line x1="59.84" y1="168" x2="59.84" y2="128" stroke="#B4372F" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="240.16" y1="168" x2="240.16" y2="128" stroke="#B4372F" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="53.84" y="210" direction="ltr" font-size="14" font-weight="700" fill="#B4372F" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">−1.96</text>
+<text x="246.16" y="210" direction="ltr" font-size="14" font-weight="700" fill="#B4372F" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">+1.96</text>
+<line x1="242" y1="168" x2="242" y2="96" stroke="#172E2C" stroke-width="1.6"/>
+<circle cx="242" cy="96" r="4" fill="#172E2C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="250" y="88" direction="ltr" font-size="14" font-weight="800" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">z = 2.00</text>
+<text x="150" y="236" direction="ltr" font-size="14" font-weight="800" fill="#116B65" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">α = 0.05 · p = 0.0455</text>
+</svg>

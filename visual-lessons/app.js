@@ -74,7 +74,10 @@
   /* ---------- diagrams ---------- */
   async function loadDiagram(host, id) {
     try {
-      const res = await fetch("../assets/diagrams/" + id + ".svg");
+      /* narrow screens get the 300-unit variant: same figure, larger text */
+      const narrow = window.matchMedia("(max-width: 720px)").matches;
+      let res = narrow ? await fetch("../assets/diagrams/" + id + ".mobile.svg") : null;
+      if (!res || !res.ok) res = await fetch("../assets/diagrams/" + id + ".svg");
       if (!res.ok) throw new Error(res.status);
       const text = await res.text();
       const doc = new DOMParser().parseFromString(text, "image/svg+xml");
@@ -82,8 +85,26 @@
       svg.removeAttribute("width");
       svg.removeAttribute("height");
       svg.classList.add("vl-figure");
+      /* the drawing keeps numbers and short labels; the sentence that explains
+         it lives in the page so it stays readable when the figure shrinks */
+      const noteAr = svg.getAttribute("data-note-ar") || "";
+      const noteEn = svg.getAttribute("data-note-en") || "";
+      svg.removeAttribute("data-note-ar");
+      svg.removeAttribute("data-note-en");
       host.innerHTML = "";
       host.appendChild(document.importNode(svg, true));
+      const arLines = noteAr ? noteAr.split("\n") : [];
+      const enLines = noteEn ? noteEn.split("\n") : [];
+      const lines = Math.max(arLines.length, enLines.length);
+      for (let i = 0; i < lines; i++) {
+        if (!arLines[i] && !enLines[i]) continue;
+        const p = document.createElement("p");
+        p.className = "vl-figure__note";
+        const a = document.createElement("span"); a.setAttribute("data-lang", "ar"); a.textContent = arLines[i] || "";
+        const e = document.createElement("span"); e.setAttribute("data-lang", "en"); e.textContent = enLines[i] || "";
+        p.appendChild(a); p.appendChild(e);
+        host.appendChild(p);
+      }
       applyLang();
     } catch (e) {
       host.innerHTML = '<p class="vl-empty">Diagram unavailable: ' + id + "</p>";
@@ -242,12 +263,21 @@
   }
 
   /* ---------- narration ---------- */
+  /* narration reads the sentence, not the markup: strip inline tags and
+     entities so the speech and the word highlight show plain text */
+  function plain(html) {
+    return String(html == null ? "" : html)
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/\s+/g, " ").trim();
+  }
+
   function listen(scene) {
     const btn = $("#listen");
     const note = $("#listen-note");
     if (window.VL.narration.speaking) { window.VL.narration.stop(); btn.setAttribute("aria-pressed", "false"); return; }
     if (!window.VL.narration.supported()) { note.textContent = t({ en: "This browser has no speech voice.", ar: "المتصفح ده مفيش فيه صوت نطق." }); return; }
-    const text = t(scene.caption || scene.lead) + " " + scene.body.map((p) => t(p)).join(" ");
+    const text = plain(t(scene.caption || scene.lead)) + " " + scene.body.map((p) => plain(t(p))).join(" ");
     const el = $("#scene-caption");
     const words = text.split(/\s+/).filter(Boolean);
     el.innerHTML = words.map((w) => '<span class="w">' + w.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + "</span>").join(" ");
@@ -261,7 +291,7 @@
       onEnd: () => {
         btn.setAttribute("aria-pressed", "false");
         spans.forEach((s) => { s.dataset.speak = "0"; });
-        el.textContent = t(scene.caption || scene.lead);
+        el.innerHTML = t(scene.caption || scene.lead);
       },
     });
   }

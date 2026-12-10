@@ -1,17 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A conditional" class="diagram diagram--conditionals" data-concept="conditionals">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A conditional" class="diagram diagram--conditionals" data-concept="conditionals" data-note-ar="مسار واحد بس بيتنفّذ، ومفيش تنفيذ جزئي للاتنين" data-note-en="Exactly one branch runs, never a bit of both">
 <title>الشرط · A conditional</title>
 <defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker><marker id="a-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#B4372F"/></marker></defs>
 <rect x="20" y="165" width="90" height="46" rx="23" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
-<text x="65" y="194" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">start</text>
+<text x="65" y="194" direction="ltr" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">start</text>
 <path d="M250,120 L360,188 L250,256 L140,188 Z" fill="#FFD700" opacity=".35" stroke="#D9B800" stroke-width="2"/>
-<text x="250" y="193" font-size="12" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">score &gt;= 50</text>
+<text x="250" y="193" direction="ltr" font-size="12" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">score &gt;= 50</text>
 <path d="M112,188 Q125,188 138,188" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
 <rect x="430" y="110" width="180" height="52" rx="12" fill="#FFFFFF" stroke="#1B8A5A" stroke-width="2"/>
-<text x="520" y="142" font-size="11" font-weight="700" fill="#1B8A5A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">print("pass")</text>
+<text x="520" y="142" direction="ltr" font-size="11" font-weight="700" fill="#1B8A5A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">print("pass")</text>
 <rect x="430" y="230" width="180" height="52" rx="12" fill="#FFFFFF" stroke="#B4372F" stroke-width="2"/>
-<text x="520" y="262" font-size="11" font-weight="700" fill="#B4372F" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">print("fail")</text>
+<text x="520" y="262" direction="ltr" font-size="11" font-weight="700" fill="#B4372F" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">print("fail")</text>
 <path d="M358,170 Q392,153 426,136" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/><path d="M358,206 Q392,231 426,256" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-r)"/>
-<text x="392" y="140" font-size="10" font-weight="700" fill="#1B8A5A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">True</text>
-<text x="392" y="240" font-size="10" font-weight="700" fill="#B4372F" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">False</text>
-<text data-lang="ar" direction="rtl" x="320" y="330" font-size="11" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">مسار واحد بس بيتنفّذ، ومفيش تنفيذ جزئي للاتنين</text><text data-lang="en" direction="ltr" x="320" y="330" font-size="11" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Exactly one branch runs, never a bit of both</text>
+<text x="392" y="140" direction="ltr" font-size="10" font-weight="700" fill="#1B8A5A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">True</text>
+<text x="392" y="240" direction="ltr" font-size="10" font-weight="700" fill="#B4372F" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">False</text>
 </svg>

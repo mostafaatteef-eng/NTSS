@@ -109,14 +109,15 @@ ok("full load is blamed on load, not memory", M.monitorModel({ load: 1, leakMinu
 
 /* ---------- diagram library ---------- */
 const MAN = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "assets", "diagrams", "manifest.json"), "utf8"));
-ok("manifest lists 24 diagrams", MAN.count === 24, MAN.count);
+ok("manifest lists 29 diagrams", MAN.count === 29, MAN.count);
 ok("every manifest figure file exists", MAN.diagrams.every((d) => fs.existsSync(path.join("assets/diagrams", d.id + ".svg"))), MAN.diagrams.length);
 let badSvg = 0, noLang = 0, big = 0;
 for (const d of MAN.diagrams) {
   const file = path.join(__dirname, "..", d.file);
   const svg = fs.readFileSync(file, "utf8");
   if (!svg.startsWith("<svg") || !svg.includes("viewBox")) badSvg++;
-  if (!svg.includes('data-lang="ar"') || !svg.includes('data-lang="en"')) noLang++;
+  const bilingual = (svg.includes('data-lang="ar"') && svg.includes('data-lang="en"')) || (svg.includes('data-note-ar="') && svg.includes('data-note-en="') && !/data-note-ar="" data-note-en=""/.test(svg));
+  if (!bilingual) noLang++;
   if (Buffer.byteLength(svg) > 40 * 1024) big++;
 }
 ok("every diagram file is a real svg with a viewBox", badSvg === 0, badSvg + " bad");
@@ -148,6 +149,39 @@ ok("every scene has a visual, both languages and a source", missing.length === 0
 ok("twenty scenes across five lessons", sceneCount === 20, sceneCount);
 const sims = new Set(L.lessons.flatMap((l) => l.scenes.filter((s) => s.sim).map((s) => s.sim)));
 ok("ten interactive engines are used", sims.size === 10, [...sims].join(","));
+
+/* ---------- every batch file, against the diagram library ---------- */
+const vm = require("node:vm");
+const ctxAll = { window: {} };
+vm.createContext(ctxAll);
+for (const f of ["lesson-data.js", "lesson-data-batch1.js", "lesson-data-batch2.js", "lesson-data-batch3.js", "lesson-data-batch4.js"]) {
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "visual-lessons", f), "utf8"), ctxAll);
+}
+const ALL = ctxAll.window.VL_LESSONS;
+const diagramIds = new Set(MAN.diagrams.map((d) => d.id));
+const simDir = path.join(__dirname, "..", "visual-engine", "sims");
+const simIds = new Set(fs.readdirSync(simDir).flatMap((f) => [...fs.readFileSync(path.join(simDir, f), "utf8").matchAll(/E\.register\("([^"]+)"/g)].map((m) => m[1])));
+const problems = [];
+const seenKeys = new Set();
+for (const l of ALL.lessons) {
+  if (!l.id || !l.title || !l.title.ar || !l.title.en) problems.push("lesson " + (l.id || "?") + " title");
+  if (l.key) {
+    if (seenKeys.has(l.key)) problems.push("duplicate key " + l.key);
+    seenKeys.add(l.key);
+  }
+  for (const s of l.scenes) {
+    const where = l.id + "/" + s.id;
+    if (s.diagram && !diagramIds.has(s.diagram)) problems.push(where + " diagram " + s.diagram);
+    if (s.sim && !simIds.has(s.sim)) problems.push(where + " sim " + s.sim);
+    if (!s.diagram && !s.sim && !s.custom) problems.push(where + " no visual");
+    for (const f of ["title", "caption", "keyline"]) if (!s[f] || !s[f].ar || !s[f].en) problems.push(where + "." + f);
+    if (!Array.isArray(s.body) || s.body.length < 2 || s.body.some((p) => !p.ar || !p.en)) problems.push(where + ".body");
+    if (!s.source) problems.push(where + ".source");
+  }
+}
+ok("every lesson scene resolves to a real diagram or sim", problems.length === 0, problems.slice(0, 6).join(", "));
+ok("45 lessons in total", ALL.lessons.length === 45, ALL.lessons.length);
+ok("40 curriculum keys, none repeated", seenKeys.size === 40, seenKeys.size);
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

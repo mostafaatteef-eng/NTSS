@@ -40,7 +40,7 @@
       /* grid + axis */
       for (let v = 0; v <= xMax; v += 2) {
         svg.appendChild(S.line(X(v), 40, X(v), axisY, { stroke: "var(--v-grid)", "stroke-width": 1 }));
-        svg.appendChild(S.text(String(v), { x: X(v), y: axisY + 20, "text-anchor": "middle", "font-size": 10, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
+        svg.appendChild(S.text(String(v), { x: X(v), y: axisY + 20, "text-anchor": "middle", "font-size": 12, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
       }
       svg.appendChild(S.line(padL, axisY, W - padR, axisY, { stroke: "var(--v-axis)", "stroke-width": 1.5 }));
 
@@ -65,10 +65,10 @@
       readouts.innerHTML = "";
       const add = (l, v) => { const d = document.createElement("div"); d.className = "vl-readout"; d.innerHTML = "<small>" + l + "</small><b>" + v + "</b>"; readouts.appendChild(d); };
       add("n", data.length);
-      add("mean", M.round(m, 2));
-      add("median", med);
-      add("mode", mo === null ? L("لا يوجد", "none") : mo);
-      add("SD (n−1)", M.round(s, 2));
+      add(L("المتوسط", "mean"), M.round(m, 2));
+      add(L("الوسيط", "median"), med);
+      add(L("المنوال", "mode"), mo === null ? L("لا يوجد", "none") : mo);
+      add(L("الانحراف المعياري", "SD (n−1)"), M.round(s, 2));
 
       api.caption(
         "القيمة " + outlier + " شدّت المتوسط لـ " + M.round(m, 2) + " لكن الوسيط فضل " + med + ". المتوسط بيتأثر بالقيم الشاذة، الوسيط أقل تأثرًا.",
@@ -145,9 +145,9 @@
       svg.appendChild(S.line(padL, baseY, W - padR, baseY, { stroke: "var(--v-axis)", "stroke-width": 1.5 }));
       for (let t = -3; t <= 3; t++) {
         svg.appendChild(S.line(X(t), baseY, X(t), baseY + 5, { stroke: "var(--v-axis)" }));
-        svg.appendChild(S.text(String(t), { x: X(t), y: baseY + 19, "text-anchor": "middle", "font-size": 10, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
+        svg.appendChild(S.text(String(t), { x: X(t), y: baseY + 19, "text-anchor": "middle", "font-size": 12, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
       }
-      svg.appendChild(S.biText("قيم z", "z values", { x: W - padR, y: baseY + 34, "text-anchor": "end", "font-size": 10, fill: "var(--v-axis)" }));
+      svg.appendChild(S.biText("قيم z", "z values", { x: W - padR, y: baseY + 34, "text-anchor": "end", "font-size": 12, fill: "var(--v-axis)" }));
 
       /* critical lines */
       for (const side of [-1, 1]) {
@@ -166,13 +166,13 @@
 
       readouts.innerHTML = "";
       const add = (l, v, s) => { const d = document.createElement("div"); d.className = "vl-readout"; if (s) d.dataset.state = s; d.innerHTML = "<small>" + l + "</small><b>" + v + "</b>"; readouts.appendChild(d); };
-      add("SE = σ/√n", SE.toFixed(2));
+      add(L("الخطأ المعياري", "SE = σ/√n"), SE.toFixed(2));
       add("z", z.toFixed(2));
-      add("p (two-tailed)", p < 0.0001 ? "< 0.0001" : p.toFixed(4), reject ? "bad" : "ok");
+      add(L("p (ذيلين)", "p (two-tailed)"), p < 0.0001 ? "< 0.0001" : p.toFixed(4), reject ? "bad" : "ok");
       add(L("القرار", "decision"), reject ? L("ارفض H₀", "reject H₀") : L("لا ترفض H₀", "do not reject H₀"), reject ? "bad" : "ok");
 
       api.caption(
-        "H₀: μ = 100، σ = 15، n = 25 فـ SE = 3. متوسط العينة " + xbar.toFixed(1) + " بيدي z = " + z.toFixed(2) + " وp = " + (p < 0.0001 ? "< 0.0001" : p.toFixed(4)) + "، وده " + (reject ? "أصغر" : "أكبر") + " من α = 0.05، يعني " + (reject ? "بنرفض H₀." : "مش بنرفض H₀."),
+        "H₀: μ = 100، σ = 15، n = 25 فـ SE = 3. متوسط العينة " + xbar.toFixed(1) + " بيدي z = " + z.toFixed(2) + " و p = " + (p < 0.0001 ? "< 0.0001" : p.toFixed(4)) + "، وده " + (reject ? "أصغر" : "أكبر") + " من α = 0.05، يعني " + (reject ? "بنرفض H₀." : "مش بنرفض H₀."),
         "H₀: μ = 100, σ = 15, n = 25, so SE = 3. A sample mean of " + xbar.toFixed(1) + " gives z = " + z.toFixed(2) + " and p = " + (p < 0.0001 ? "< 0.0001" : p.toFixed(4)) + ", which is " + (reject ? "below" : "above") + " α = 0.05, so we " + (reject ? "reject H₀." : "do not reject H₀.")
       );
     }

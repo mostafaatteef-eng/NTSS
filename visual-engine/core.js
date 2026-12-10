@@ -37,6 +37,18 @@
 
   const instance = { current: null, host: null, scene: null };
 
+/* Arabic sentences carry Latin names, symbols and numbers. Left alone, the bidi
+ * algorithm reorders those runs against the Arabic words and a caption like
+ * "H0: mu = 100, sigma = 15 ... z = 2.00" comes out scrambled. Every Latin run is
+ * wrapped in LRI...PDI (U+2066/U+2069) once, here, so every sim is covered. */
+const LTR_CH = "A-Za-z0-9\\u0370-\\u03FF\\u2080-\\u209F";
+const LTR_RUN = new RegExp("[" + LTR_CH + "](?:[" + LTR_CH + "=±%.:/()\\-\\u2212+*^ ]*[" + LTR_CH + "%)\\]])?", "g");
+function isolateLtr(text) {
+  const s = String(text == null ? "" : text);
+  if (s.indexOf("\u2068") !== -1) return s;
+  return s.replace(LTR_RUN, "\u2068$&\u2069");
+}
+
   function mount(host, scene, ctx) {
     unmount();
     if (!host || !scene) return null;
@@ -54,7 +66,7 @@
       reduced: reduced(),
       scene,
       /* a sim reports the sentence that belongs to the current step */
-      caption(textAr, textEn) { if (ctx.onCaption) ctx.onCaption(textAr, textEn); },
+      caption(textAr, textEn) { if (ctx.onCaption) ctx.onCaption(isolateLtr(textAr), textEn); },
       /* a sim highlights a region of the explanation while narrating */
       highlight(selector) { if (ctx.onHighlight) ctx.onHighlight(selector); },
       announce(msg) { if (ctx.onAnnounce) ctx.onAnnounce(msg); },
