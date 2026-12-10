@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 364" role="img" aria-label="Table relationships" class="diagram diagram--database-relationships" data-concept="database-relationships" data-notes="[{&quot;ar&quot;:&quot;المفتاح الخارجي هو اللي بيخلّي العلاقة موجودة فعلًا.&quot;,&quot;en&quot;:&quot;The foreign key is what makes the relationship real.&quot;},{&quot;ar&quot;:&quot;من غير مفتاح خارجي، السطر في STUDENTS مش عارف هو تابع لأي فصل.&quot;,&quot;en&quot;:&quot;Without the foreign key a student row cannot say which class it belongs to.&quot;}]">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 292" role="img" aria-label="Table relationships" class="diagram diagram--database-relationships" data-concept="database-relationships" data-notes="[{&quot;ar&quot;:&quot;المفتاح الخارجي هو اللي بيخلّي العلاقة موجودة فعلًا.&quot;,&quot;en&quot;:&quot;The foreign key is what makes the relationship real.&quot;},{&quot;ar&quot;:&quot;من غير مفتاح خارجي، السطر في STUDENTS مش عارف هو تابع لأي فصل.&quot;,&quot;en&quot;:&quot;Without the foreign key a student row cannot say which class it belongs to.&quot;}]">
 <title>العلاقات بين الجداول · Table relationships</title>
 <defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker></defs>
 <rect x="20" y="14" width="260" height="122" rx="12" fill="#FFFFFF" stroke="#1CA29A" stroke-width="2"/>
@@ -15,5 +15,4 @@
 <text x="34" y="210" direction="ltr" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">CLASSES</text>
 <text x="34" y="244" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">class_id   PK</text>
 <text x="34" y="270" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">teacher</text>
-<rect x="20" y="292" width="260" height="60" rx="12" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5" stroke-dasharray="6 5"/>
 </svg>

@@ -11,7 +11,7 @@
 <text x="400" y="166" direction="ltr" font-size="12" font-weight="800" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">0 → 1 → 3 → 6 → 10</text>
 <rect x="380" y="200" width="220" height="70" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
 <text data-lang="ar" direction="rtl" x="339" y="222" font-size="10" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">شرط الخروج</text><text data-lang="en" direction="ltr" x="339" y="222" font-size="10" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">exit condition</text>
-<text x="400" y="254" direction="ltr" font-size="11" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">no more items → stop</text>
+<text data-lang="ar" direction="rtl" x="400" y="254" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">مفيش عناصر تانية → وقوف</text><text data-lang="en" direction="ltr" x="400" y="254" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">no more items → stop</text>
 <path d="M302,150 Q339,147.5 376,145" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
 <path d="M376,236 Q339,233 302,230" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
 </svg>

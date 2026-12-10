@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 306" role="img" aria-label="A function as a machine" class="diagram diagram--functions" data-concept="functions" data-notes="[{&quot;ar&quot;:&quot;نفس المدخلات بترجع نفس المخرجات، وده اللي بيخليها قابلة للاختبار.&quot;,&quot;en&quot;:&quot;Same inputs return the same output, which is what makes it testable.&quot;}]">
+<title>الدالة كآلة · A function as a machine</title>
+<defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker></defs>
+<rect x="20" y="14" width="260" height="66" rx="12" fill="#FFEAAF" stroke="#D9B800" stroke-width="2"/>
+<text data-lang="ar" direction="rtl" x="150" y="40" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">مدخلات</text><text data-lang="en" direction="ltr" x="150" y="40" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">inputs</text>
+<text x="150" y="66" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">a = 3, b = 4</text>
+<path d="M150,82 Q150,93 150,104" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
+<rect x="20" y="108" width="260" height="92" rx="12" fill="#DFF3F1" stroke="#1CA29A" stroke-width="2.5"/>
+<text x="150" y="136" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">def add(a,b):</text>
+<text x="150" y="160" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">return a + b</text>
+<text data-lang="ar" direction="rtl" x="150" y="188" font-size="13" font-weight="700" fill="#116B65" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الدالة</text><text data-lang="en" direction="ltr" x="150" y="188" font-size="13" font-weight="700" fill="#116B65" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">function</text>
+<path d="M150,202 Q150,213 150,224" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
+<rect x="20" y="228" width="260" height="64" rx="12" fill="#FFFFFF" stroke="#1B8A5A" stroke-width="2"/>
+<text data-lang="ar" direction="rtl" x="150" y="252" font-size="13" font-weight="700" fill="#1B8A5A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">مخرجات</text><text data-lang="en" direction="ltr" x="150" y="252" font-size="13" font-weight="700" fill="#1B8A5A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">output</text>
+<text x="150" y="282" direction="ltr" font-size="16" font-weight="900" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">7</text>
+</svg>

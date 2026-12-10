@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 316" role="img" aria-label="The derivative as a tangent slope" class="diagram diagram--derivative-tangent" data-concept="derivative-tangent" data-notes="[{&quot;ar&quot;:&quot;المماس بيلمس المنحنى عند نقطة واحدة، وميله هو المشتقة عند النقطة دي.&quot;,&quot;en&quot;:&quot;The tangent touches the curve at one point, and its slope is the derivative there.&quot;}]">
+<title>المشتقة والمماس · The derivative as a tangent slope</title>
+<line x1="34" y1="240" x2="288" y2="240" stroke="#DDE7E3" stroke-width="1.5"/>
+<line x1="34" y1="240" x2="34" y2="40" stroke="#DDE7E3" stroke-width="1.5"/>
+<path d="M34.0,235.5 L37.6,236.4 L41.2,237.1 L44.8,237.8 L48.4,238.4 L52.0,238.9 L55.6,239.3 L59.2,239.6 L62.8,239.8 L66.4,240.0 L70.0,240.0 L73.6,240.0 L77.2,239.8 L80.8,239.6 L84.4,239.3 L88.0,238.9 L91.6,238.4 L95.2,237.8 L98.8,237.1 L102.4,236.4 L106.0,235.5 L109.6,234.6 L113.2,233.5 L116.8,232.4 L120.4,231.2 L124.0,229.9 L127.6,228.5 L131.2,227.0 L134.8,225.4 L138.4,223.8 L142.0,222.0 L145.6,220.2 L149.2,218.2 L152.8,216.2 L156.4,214.1 L160.0,211.9 L163.6,209.6 L167.2,207.2 L170.8,204.7 L174.4,202.2 L178.0,199.5 L181.6,196.8 L185.2,193.9 L188.8,191.0 L192.4,188.0 L196.0,184.9 L199.6,181.7 L203.2,178.4 L206.8,175.0 L210.4,171.6 L214.0,168.0 L217.6,164.4 L221.2,160.6 L224.8,156.8 L228.4,152.9 L232.0,148.9 L235.6,144.8 L239.2,140.6 L242.8,136.3 L246.4,132.0 L250.0,127.5 L253.6,123.0 L257.2,118.3 L260.8,113.6 L264.4,108.8 L268.0,103.9 L271.6,98.9 L275.2,93.8 L278.8,88.6 L282.4,83.4 L286.0,78.0" fill="none" stroke="#1CA29A" stroke-width="3"/>
+<line x1="124" y1="240" x2="232" y2="159" stroke="#D9B800" stroke-width="3"/>
+<circle cx="178" cy="199.5" r="6" fill="#D9B800" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="178" y1="199.5" x2="214" y2="199.5" stroke="#5B7572" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="214" y1="199.5" x2="214" y2="172.5" stroke="#5B7572" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="220" y="203.5" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">run 1</text>
+<text x="220" y="168.5" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">rise 1.5</text>
+<text x="170" y="187.5" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">x = 3</text>
+<text x="34" y="34" direction="ltr" font-size="13" font-weight="700" fill="#116B65" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">f(x) = x² / 4</text>
+<text x="34" y="280" direction="ltr" font-size="13" font-weight="800" fill="#D9B800" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">slope f'(3) = 1.5</text>
+</svg>

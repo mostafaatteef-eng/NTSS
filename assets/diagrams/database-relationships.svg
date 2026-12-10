@@ -11,6 +11,4 @@
 <text x="426" y="106" direction="ltr" font-size="10.5" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">class_id   PK</text><text x="426" y="130" direction="ltr" font-size="10.5" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">teacher</text>
 <path d="M234,154 Q315.2,112.8 406,106" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
 <rect x="240" y="190" width="56" height="24" rx="12" fill="#FFD700" stroke="#DDE7E3" stroke-width="1.5"/><text x="268" y="207" direction="ltr" font-size="10" font-weight="900" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">1 : N</text>
-
-<rect x="30" y="285" width="580" height="66" rx="12" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5" stroke-dasharray="6 5"/>
 </svg>
