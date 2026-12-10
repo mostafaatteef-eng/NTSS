@@ -62,8 +62,9 @@ async function liveCheck(browser) {
       for (const t of svg.querySelectorAll("text")) consider(t, "text");
       for (const s of svg.querySelectorAll("rect,circle,ellipse,path,polyline,polygon,line")) consider(s, "shape");
       const sizes = [...svg.querySelectorAll("text")].filter((t) => !hidden(t)).map((t) => parseFloat(getComputedStyle(t).fontSize));
+      const scale = svg.getBoundingClientRect().width / vb.width;
       host.remove();
-      return { usedMobile, W, H, bad, minFont: sizes.length ? Math.min(...sizes) : 0 };
+      return { usedMobile, W, H, bad, minFont: sizes.length ? +Math.min(...sizes).toFixed(1) : 0, minPx: sizes.length ? +(Math.min(...sizes) * scale).toFixed(1) : 0, scale: +scale.toFixed(3) };
     }, id, MARGIN);
     out.push({ id, ...r });
   }
@@ -87,7 +88,7 @@ async function liveCheck(browser) {
     if (json) { console.log(JSON.stringify({ mode: "live", lang: LANG, width: WIDTH, figures: live.length, detail: live }, null, 2)); }
     else {
       for (const r of live) {
-        console.log(`${r.id}${r.usedMobile ? ".mobile" : ""}\tviewBox=${r.W}x${r.H}\ttext/out=${r.bad.filter((b) => b.kind === "text").length}\tshape/out=${r.bad.filter((b) => b.kind === "shape").length}\tminFont=${r.minFont}px`);
+        console.log(`${r.id}${r.usedMobile ? ".mobile" : ""}\tviewBox=${r.W}x${r.H}\ttext/out=${r.bad.filter((b) => b.kind === "text").length}\tshape/out=${r.bad.filter((b) => b.kind === "shape").length}\tminFont=${r.minFont}u\tminPx=${r.minPx}px\tscale=${r.scale}`);
         for (const b of r.bad) console.log(`   ${b.kind} "${b.label}" over=${b.over}`);
       }
       const t = live.reduce((a, r) => a + r.bad.filter((b) => b.kind === "text").length, 0);

@@ -108,6 +108,9 @@
         const p = document.createElement("p");
         p.className = "vl-figure__note";
         const a = document.createElement("span"); a.setAttribute("data-lang", "ar"); a.textContent = arLines[i] || "";
+        /* a note with no Arabic in it is a formula or an English sentence: keep
+           it left-to-right so the RTL paragraph does not reverse its order */
+        if (!/[\u0600-\u06FF]/.test(a.textContent)) a.setAttribute("dir", "ltr");
         const e = document.createElement("span"); e.setAttribute("data-lang", "en"); e.textContent = enLines[i] || "";
         p.appendChild(a); p.appendChild(e);
         host.appendChild(p);

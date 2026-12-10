@@ -672,6 +672,190 @@ ${BI(150, 282, "دخل: 10,000", "in: 10,000", { s: 13 })}
 ${BI(150, 302, "خرج: 9,842", "out: 9,842", { s: 13 })}
 ${BI(150, 322, "اترفض: 158", "rejected: 158", { s: 13, c: C.crit })}
 ` },
+
+  /* --- batch A: the first twelve of the remaining twenty-five --- */
+  "ai-models": { h: 300, body: (() => {
+    const feats = [50, 90, 130, 170], hid = [70, 110, 150];
+    return defs(["t"]) + `
+${feats.map((y) => CIRC(45, y, 14, { fill: C.tur100, stroke: C.tur })).join("")}
+${hid.map((y) => CIRC(140, y, 14, { fill: C.gold, stroke: C.gold600 })).join("")}
+${feats.map((fy) => hid.map((hy) => LINE(59, fy, 126, hy, { stroke: C.line, sw: 1 })).join("")).join("")}
+${BI(45, 200, "خصائص", "features", { s: 13, c: C.ink3 })}
+${R(186, 44, 96, 140, { fill: C.white, stroke: C.teal, sw: 2 })}
+${BI(234, 76, "الموديل", "model", { s: 13, c: C.teal })}
+${T(234, 108, "y = f(x)", { a: "middle", s: 13, mono: true, w: 800 })}
+${T(234, 136, "weights", { a: "middle", s: 13, mono: true, c: C.ink3 })}
+${ARROW(158, 110, 182, 110, { id: "t" })}
+${ARROW(234, 188, 234, 214, { id: "t" })}
+${R(174, 218, 110, 62, { fill: C.tur100, stroke: C.tur })}
+${BI(229, 244, "تنبؤ", "output", { s: 13 })}
+${T(229, 268, "0.91", { a: "middle", s: 14, mono: true, w: 900 })}
+`;
+  })() },
+  "ai-monitoring": { h: 366, body: `
+${R(16, 14, 268, 152, { fill: C.white, stroke: C.line })}
+${T(32, 40, "metrics", { s: 13, mono: true, w: 900, c: C.teal })}
+${[["CPU", 62, C.tur], ["memory", 84, C.tur], ["latency", 41, C.crit], ["errors", 8, C.tur]].map(([n, v, col], i) => {
+  const y = 58 + i * 26;
+  return T(32, y + 14, n, { s: 13, mono: true }) + R(122, y, 116, 13, { rx: 6, fill: C.line }) + R(122, y, 116 * v / 100, 13, { rx: 6, fill: col }) + T(266, y + 13, v + "%", { a: "end", s: 13, mono: true, c: C.ink3 });
+}).join("")}
+${R(16, 180, 268, 84, { fill: C.crit, op: .08, stroke: C.crit })}
+${BI(150, 206, "العَرَض", "symptom", { s: 13, c: C.crit })}
+${T(150, 230, "latency up 3×", { a: "middle", s: 13, mono: true, w: 800 })}
+${BI(150, 252, "مش بالضرورة السبب", "not necessarily the cause", { s: 13, c: C.ink3 })}
+${R(16, 276, 268, 84, { fill: C.tur100, stroke: C.tur })}
+${BI(150, 302, "السبب الجذري", "root cause", { s: 13, c: C.teal })}
+${T(150, 326, "memory leak", { a: "middle", s: 13, mono: true, w: 800 })}
+${BI(150, 348, "الأرقام هي اللي بتفرّق بينهم", "the numbers tell them apart", { s: 13, c: C.ink3 })}
+` },
+  "backup-recovery": { h: 404, body: `
+${R(16, 14, 268, 68, { fill: C.tur100, stroke: C.tur })}
+${BI(150, 40, "RPO", "RPO", { s: 14, c: C.teal })}
+${BI(150, 64, "كام بيانات ممكن نخسرها", "how much data may be lost", { s: 13 })}
+${R(16, 92, 268, 68, { fill: C.cream, stroke: C.gold600 })}
+${BI(150, 118, "RTO", "RTO", { s: 14 })}
+${BI(150, 142, "كام وقت نستحمل نوقف", "how long we can stay down", { s: 13 })}
+${LINE(26, 182, 26, 392, { stroke: C.line, sw: 2 })}
+${[["النسخة الكاملة", "full backup", C.tur], ["تغييرات يومية", "daily changes", C.tur], ["نقطة الاسترجاع", "restore point", C.tur], ["الحادثة", "incident", C.crit], ["الاسترجاع", "recovery", C.pos]].map(([ar, en, col], i) => {
+  const y = 196 + i * 48;
+  return CIRC(26, y, 9, { fill: C.white, stroke: col, sw: 3 }) + BI(170, y + 5, ar, en, { s: 13, c: col });
+}).join("")}
+` },
+  "binary-representation": { h: 222, body: `
+${[128, 64, 32, 16].map((w, i) => R(20 + i * 68, 40, 60, 46, { fill: C.gold, stroke: C.gold600, sw: 1.6 }) + T(50 + i * 68, 72, String(w), { a: "middle", s: 13, mono: true, w: 800 })).join("")}
+${["1", "0", "1", "1"].map((b, i) => T(50 + i * 68, 28, b, { a: "middle", s: 16, w: 900, mono: true, c: b === "1" ? C.teal : C.ink3 })).join("")}
+${[8, 4, 2, 1].map((w, i) => R(20 + i * 68, 122, 60, 46, { fill: C.tur100, stroke: C.tur, sw: 1.6 }) + T(50 + i * 68, 154, String(w), { a: "middle", s: 13, mono: true, w: 800 })).join("")}
+${["0", "1", "0", "0"].map((b, i) => T(50 + i * 68, 110, b, { a: "middle", s: 16, w: 900, mono: true, c: b === "1" ? C.teal : C.ink3 })).join("")}
+${BI(150, 200, "كل خانة وزنها ضعف اللي جنبها", "Each place is worth double the one beside it", { s: 13, c: C.ink3 })}
+` },
+  "computer-systems": { h: 366, body: (() => {
+    const st = (y, ar, en, fill) => R(20, y, 160, 50, { fill, stroke: C.tur, sw: 1.8 }) + BI(100, y + 31, ar, en, { s: 13 });
+    return defs(["t"]) + `
+${st(14, "إدخال", "Input", C.cream)}
+${st(88, "معالجة", "Processing", C.tur100)}
+${R(40, 162, 120, 42, { fill: C.white, stroke: C.ink3, dash: "5 4" })}
+${T(100, 189, "CPU + RAM", { a: "middle", c: C.ink3, mono: true, s: 13 })}
+${st(230, "تخزين", "Storage", C.white)}
+${st(304, "إخراج", "Output", C.cream)}
+${ARROW(100, 64, 100, 86, { id: "t" })}
+${ARROW(100, 138, 100, 160, { id: "t" })}
+${ARROW(100, 204, 100, 228, { id: "t" })}
+${ARROW(100, 280, 100, 302, { id: "t" })}
+${BI(240, 212, "قراءة", "read", { s: 13, c: C.ink3 })}
+${BI(240, 240, "كتابة", "write", { s: 13, c: C.ink3 })}
+${BI(240, 292, "نتيجة", "result", { s: 13, c: C.ink3 })}
+`;
+  })() },
+  "conditionals": { h: 320, body: (() => `
+${defs(["t", "r"])}
+${R(105, 14, 90, 44, { rx: 22, fill: C.white })}
+${T(150, 42, "start", { a: "middle", s: 13, mono: true })}
+${ARROW(150, 58, 150, 96, { id: "t" })}
+<path d="M150,100 L245,152 L150,204 L55,152 Z" fill="${C.gold}" opacity=".35" stroke="${C.gold600}" stroke-width="2"/>
+${T(150, 157, "score >= 50", { a: "middle", s: 13, mono: true, w: 800 })}
+<path d="M245,152 Q288,166 246,206 L226,222" fill="none" stroke="${C.tur}" stroke-width="2" marker-end="url(#a-t)"/>
+${T(214, 212, "True", { a: "middle", s: 13, mono: true, c: C.pos })}
+<path d="M55,152 Q12,166 54,206 L74,222" fill="none" stroke="${C.tur}" stroke-width="2" marker-end="url(#a-t)"/>
+${T(86, 212, "False", { a: "middle", s: 13, mono: true, c: C.crit })}
+${R(160, 226, 120, 50, { fill: C.white, stroke: C.pos, sw: 2 })}
+${T(220, 257, 'print("pass")', { a: "middle", s: 13, mono: true, c: C.pos })}
+${R(20, 226, 120, 50, { fill: C.white, stroke: C.crit, sw: 2 })}
+${T(80, 257, 'print("fail")', { a: "middle", s: 13, mono: true, c: C.crit })}
+`
+  )() },
+  "cpu-memory": { h: 410, body: (() => `
+${defs(["t"])}
+${R(20, 14, 260, 172, { fill: C.tur100, stroke: C.tur, sw: 2 })}
+${T(150, 42, "CPU", { a: "middle", s: 16, w: 900, c: C.teal })}
+${R(40, 56, 220, 34, { fill: C.white, rx: 8 })}${T(150, 79, "Control Unit", { a: "middle", s: 13 })}
+${R(40, 98, 220, 34, { fill: C.white, rx: 8 })}${T(150, 121, "ALU", { a: "middle", s: 13 })}
+${R(40, 140, 220, 34, { fill: C.white, rx: 8 })}${T(150, 163, "Registers", { a: "middle", s: 13 })}
+${BI(150, 202, "سرعة عالية جدًا", "very fast, tiny", { c: C.ink3, s: 13 })}
+${R(20, 216, 260, 78, { fill: C.cream, stroke: C.gold600, sw: 2 })}
+${T(150, 244, "RAM", { a: "middle", s: 16, w: 900, c: C.ink })}
+${BI(150, 266, "مساحة عمل مؤقتة", "working space", { s: 13 })}
+${BI(150, 282, "بتتمسح بالكهربا", "cleared on power off", { s: 13, c: C.ink3 })}
+${R(20, 320, 260, 78, { fill: C.white, stroke: C.beige, sw: 2 })}
+${T(150, 346, "SSD / HDD", { a: "middle", s: 14, w: 900 })}
+${BI(150, 370, "تخزين دائم", "persistent", { s: 13 })}
+${BI(150, 388, "أبطأ بكثير", "much slower", { s: 13, c: C.ink3 })}
+${ARROW(40, 188, 40, 214, { id: "t" })}
+${ARROW(40, 294, 40, 318, { id: "t" })}
+`
+  )() },
+  "data-annotation": { h: 488, body: (() => `
+${R(20, 14, 260, 158, { fill: C.tur100, stroke: C.line })}
+${T(150, 40, "tight · correct", { a: "middle", s: 13, mono: true, c: C.pos })}
+${R(85, 62, 130, 84, { fill: C.white, stroke: C.ink3 })}
+${R(76, 54, 148, 100, { fill: "none", stroke: C.pos, sw: 2.5 })}
+${BI(150, 196, "الإطار الضيق بيعلّم الموديل الشكل", "A tight box teaches the shape", { s: 13, c: C.pos })}
+${R(20, 218, 260, 158, { fill: C.tur100, stroke: C.line })}
+${T(150, 244, "loose · wrong", { a: "middle", s: 13, mono: true, c: C.crit })}
+${R(100, 268, 100, 84, { fill: C.white, stroke: C.ink3 })}
+${R(64, 258, 172, 106, { fill: "none", stroke: C.crit, sw: 2.5, dash: "6 4" })}
+${BI(150, 400, "الإطار الواسع بيعلّمه الخلفية", "A loose box teaches the background", { s: 13, c: C.crit })}
+${R(20, 414, 260, 62, { fill: C.white, stroke: C.line })}
+${BI(150, 438, "جودة الوسم بتحدد", "Annotation quality sets", { s: 13 })}
+${BI(150, 462, "سقف دقة الموديل", "the ceiling on model accuracy", { s: 13 })}
+`
+  )() },
+  "data-flow": { h: 378, body: (() => {
+    const stages = [["جمع", "Collect"], ["تنظيف", "Clean"], ["تحويل", "Transform"], ["تخزين", "Store"], ["تحليل", "Analyse"]];
+    return defs(["t"]) + `
+${stages.map(([ar, en], i) => R(40, 14 + i * 56, 220, 44, { fill: i === 4 ? C.cream : C.white, stroke: C.line }) + BI(150, 42 + i * 56, ar + " (" + en + ")", en, { s: 13 })).join("")}
+${[0, 1, 2, 3].map((i) => ARROW(150, 58 + i * 56, 150, 68 + i * 56, { id: "t" })).join("")}
+${BI(150, 304, "كل خطوة بتقلل الفوضى وبتزيد القيمة", "Each step removes noise and adds value", { s: 13, c: C.ink3 })}
+${R(30, 320, 240, 44, { fill: C.tur100, stroke: C.tur, dash: "6 5" })}
+`;
+  })() },
+  "data-structures": { h: 392, body: `
+${T(20, 26, "Array", { s: 14, w: 900, c: C.teal })}
+${[10, 20, 30, 40].map((v, i) => R(20 + i * 68, 38, 60, 44, { fill: C.tur100, stroke: C.tur }) + T(50 + i * 68, 66, String(v), { a: "middle", s: 14, mono: true, w: 800 }) + T(50 + i * 68, 96, "[" + i + "]", { a: "middle", s: 13, mono: true, c: C.ink3 })).join("")}
+${T(20, 130, "Stack · LIFO", { s: 14, w: 900, c: C.teal })}
+${[0, 1, 2].map((i) => R(20, 142 + i * 38, 120, 32, { fill: i === 0 ? C.gold : C.white, stroke: C.line })).join("")}
+${T(80, 163, "push/pop", { a: "middle", s: 13, mono: true })}
+${T(160, 130, "Queue · FIFO", { s: 14, w: 900, c: C.teal })}
+${[0, 1, 2, 3].map((i) => R(160 + i * 33, 142, 29, 32, { fill: i === 0 ? C.gold : C.white, stroke: C.line })).join("")}
+${T(226, 190, "in → out", { a: "middle", s: 13, mono: true, c: C.ink3 })}
+${T(20, 276, "Tree", { s: 14, w: 900, c: C.teal })}
+${CIRC(90, 310, 18, { fill: C.tur100, stroke: C.tur })}${T(90, 315, "8", { a: "middle", s: 13, mono: true })}
+${CIRC(45, 362, 16, { fill: C.white, stroke: C.line })}${T(45, 367, "3", { a: "middle", s: 13, mono: true })}
+${CIRC(135, 362, 16, { fill: C.white, stroke: C.line })}${T(135, 367, "10", { a: "middle", s: 13, mono: true })}
+${LINE(80, 324, 50, 348, { stroke: C.tur })}${LINE(100, 324, 130, 348, { stroke: C.tur })}
+` },
+  "database-relationships": { h: 364, body: (() => `
+${defs(["t"])}
+${R(20, 14, 260, 122, { fill: C.white, stroke: C.tur, sw: 2 })}
+${R(20, 14, 260, 32, { fill: C.teal, rx: 12 })}
+${T(34, 36, "STUDENTS", { s: 13, mono: true, w: 900, c: C.white })}
+${T(34, 70, "student_id  PK", { s: 13, mono: true })}
+${T(34, 96, "name", { s: 13, mono: true })}
+${T(34, 122, "class_id    FK", { s: 13, mono: true, c: C.teal })}
+${ARROW(150, 138, 150, 184, { id: "t" })}
+${R(170, 148, 80, 26, { rx: 13, fill: C.gold })}
+${T(210, 166, "1 : N", { a: "middle", s: 13, mono: true, w: 900 })}
+${R(20, 188, 260, 92, { fill: C.white, stroke: C.tur, sw: 2 })}
+${R(20, 188, 260, 32, { fill: C.teal, rx: 12 })}
+${T(34, 210, "CLASSES", { s: 13, mono: true, w: 900, c: C.white })}
+${T(34, 244, "class_id   PK", { s: 13, mono: true })}
+${T(34, 270, "teacher", { s: 13, mono: true })}
+${R(20, 292, 260, 60, { fill: C.tur100, stroke: C.tur, dash: "6 5" })}
+`
+  )() },
+  "db-grants": { h: 384, body: (() => {
+    const tables = ["students", "grades", "audit"];
+    const roles = [["teacher", ["SELECT", "UPDATE", "—"]], ["student", ["SELECT", "—", "—"]], ["auditor", ["SELECT", "SELECT", "SELECT"]]];
+    const chip = (x, y, tok) => {
+      const fill = tok === "SELECT" ? C.tur100 : tok === "UPDATE" ? C.cream : C.white;
+      const col = tok === "SELECT" ? C.teal : tok === "UPDATE" ? C.gold600 : C.ink3;
+      return R(x, y, 96, 24, { fill, stroke: C.line, rx: 8 }) + T(x + 48, y + 17, tok, { a: "middle", s: 13, mono: true, w: 800, c: col });
+    };
+    return roles.map(([name, toks], r) => {
+      const y = 14 + r * 122;
+      return T(20, y + 18, name, { s: 14, mono: true, w: 800 }) +
+        tables.map((t, i) => T(24, y + 50 + i * 26, t, { s: 13, mono: true, c: C.ink3 }) + chip(176, y + 34 + i * 26, toks[i])).join("");
+    }).join("");
+  })() },
 };
 
 /* ---------------- write files + manifest ---------------- */
