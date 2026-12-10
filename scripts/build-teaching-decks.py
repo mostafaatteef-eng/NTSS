@@ -3935,6 +3935,295 @@ FIGURES["area"] = fig_area
 SCALED.add("area")
 
 
+def fig_tangent(sl, px, py, pw, ph, x0=3.0):
+    """The curve f(x) = x^2/4, its tangent at x0, and the rise-over-run
+    triangle: the slope printed on the panel is computed here from x0, and the
+    curve and the tangent are drawn from the same function and the same point."""
+    def f(x):
+        return x * x / 4.0
+
+    m = x0 / 2.0
+    y0 = f(x0)
+    xmin, xmax, ymin, ymax = 0, 5, 0, 5
+    gx, gy0 = px + Inches(0.45), py + Inches(0.95)
+    gw, gh = pw - Inches(2.9), ph - Inches(2.05)
+    unit = min(gw / float(xmax - xmin), gh / float(ymax - ymin))
+    ox = gx - xmin * unit
+    oy = gy0 + (gh - (ymax - ymin) * unit) / 2.0 + ymax * unit
+    _plane(sl, ox, oy, unit, xmin, xmax, ymin, ymax)
+    pts = []
+    n = 48
+    for i in range(n + 1):
+        x = xmin + (xmax - xmin) * i / float(n)
+        y = f(x)
+        if y > ymax:
+            break
+        pts.append((int(ox + x * unit), int(oy - y * unit)))
+    builder = sl.shapes.build_freeform(pts[0][0], pts[0][1], scale=1.0)
+    builder.add_line_segments(pts[1:], close=False)
+    curve = builder.convert_to_shape()
+    curve.fill.background()
+    curve.line.color.rgb = TEAL
+    curve.line.width = Pt(2.5)
+    curve.shadow.inherit = False
+    xt1 = x0 - y0 / m
+    xt2 = x0 + 1.0
+    _seg(sl, ox + xt1 * unit, oy - (m * (xt1 - x0) + y0) * unit,
+         ox + xt2 * unit, oy - (m * (xt2 - x0) + y0) * unit, color=CAUTION, w=2.0)
+    px0, py0 = ox + x0 * unit, oy - y0 * unit
+    pxa, pya = ox + xt2 * unit, oy - y0 * unit
+    pxb, pyb = pxa, oy - (y0 + m) * unit
+    _seg(sl, px0, py0, pxa, pya, color=INK_3, w=1.0)
+    _seg(sl, pxa, pya, pxb, pyb, color=INK_3, w=1.0)
+    mono_label(sl, (px0 + pxa) / 2.0 - Inches(0.35), pya + Inches(0.22),
+               Inches(0.9), "run 1", size=9, color=INK_3, bold=False)
+    mono_label(sl, pxa + Inches(0.08), pyb + Inches(0.24), Inches(1.0),
+               "rise %s" % format(m, "g"), size=9, color=INK_3, bold=False)
+    dot = rect(sl, int(px0 - Inches(0.05)), int(py0 - Inches(0.05)),
+               Inches(0.1), Inches(0.1), fill=INK, line=None,
+               shape=MSO_SHAPE.OVAL)
+    dot.shadow.inherit = False
+    mono_label(sl, px0 - Inches(1.12), py0 - Inches(0.86), Inches(1.05),
+               "(%s, %s)" % (format(x0, "g"), format(y0, "g")), size=9,
+               color=INK, bold=False)
+    lx = gx + (xmax - xmin) * unit + Inches(0.3)
+    lw = px + pw - Inches(0.4) - lx
+    ly = gy0 + (gh - Inches(0.86)) / 2.0
+    for (col, txt) in ((TEAL, "curve f(x) = x\u00b2/4"),
+                       (CAUTION, "tangent: slope %s" % format(m, "g"))):
+        rect(sl, lx, ly + Inches(0.05), Inches(0.16), Inches(0.16), fill=col,
+             line=None)
+        mono_label(sl, lx + Inches(0.26), ly, lw - Inches(0.26), txt, size=9,
+                   color=col, bold=False)
+        ly += Inches(0.28)
+    mono_label(sl, px + Inches(0.45), py + ph - Inches(0.95), pw - Inches(0.9),
+               "f'(x) = x/2, so at x = %s the slope is %s"
+               % (format(x0, "g"), format(m, "g")), size=10, color=INK)
+    mono_label(sl, px + Inches(0.45), py + ph - Inches(0.67), pw - Inches(0.9),
+               "rise \u00f7 run = %s \u00f7 1 = %s" % (format(m, "g"),
+                                                        format(m, "g")),
+               size=9, color=INK_3, bold=False)
+
+
+FIGURES["tangent"] = fig_tangent
+SCALED.add("tangent")
+
+
+def fig_grad(sl, px, py, pw, ph, w=(3, 1), eta=0.4):
+    """One partial derivative per weight: the gradient at w and the training
+    step against it, both computed here from w and eta, on one grid whose
+    range is set by the arrows themselves so nothing leaves the card."""
+    g = (w[0] / 2.0, w[1] / 2.0)
+    step = (-eta * g[0], -eta * g[1])
+    xs = [0, w[0], w[0] + g[0], w[0] + step[0]]
+    ys = [0, w[1], w[1] + g[1], w[1] + step[1]]
+    xmin = max(0, int(math.floor(min(xs) - 0.3)))
+    xmax = int(math.ceil(max(xs) + 0.4))
+    ymin = max(0, int(math.floor(min(ys) - 0.3)))
+    ymax = int(math.ceil(max(ys) + 0.4))
+    gx, gy0 = px + Inches(0.45), py + Inches(0.95)
+    gw, gh = pw - Inches(0.9), ph - Inches(2.3)
+    unit = min(gw / float(xmax - xmin), gh / float(ymax - ymin))
+    ox = gx - xmin * unit
+    oy = gy0 + (gh - (ymax - ymin) * unit) / 2.0 + ymax * unit
+    _plane(sl, ox, oy, unit, xmin, xmax, ymin, ymax)
+    wx, wy = ox + w[0] * unit, oy - w[1] * unit
+    _seg(sl, wx, wy, ox + (w[0] + g[0]) * unit, oy - (w[1] + g[1]) * unit,
+         color=CAUTION, w=2.5, head=True)
+    _seg(sl, wx, wy, ox + (w[0] + step[0]) * unit, oy - (w[1] + step[1]) * unit,
+         color=TEAL, w=2.5, head=True)
+    dot = rect(sl, int(wx - Inches(0.05)), int(wy - Inches(0.05)), Inches(0.1),
+               Inches(0.1), fill=INK, line=None, shape=MSO_SHAPE.OVAL)
+    dot.shadow.inherit = False
+    bx0, bx1 = ox + xmin * unit, ox + xmax * unit
+    by0, by1 = oy - ymax * unit, oy - ymin * unit
+
+    def place(x, y, wid, dy):
+        x = max(bx0 + Inches(0.04), min(x, bx1 - wid - Inches(0.04)))
+        y = max(by0 + Inches(0.02), min(y + dy, by1 - Inches(0.26)))
+        return x, y
+
+    lw1 = Inches(1.5)
+    gxp, gyp = place(ox + (w[0] + g[0]) * unit + Inches(0.06),
+                     oy - (w[1] + g[1]) * unit, lw1, -Inches(0.28))
+    mono_label(sl, gxp, gyp, lw1,
+               "gradient (%s, %s)" % (format(g[0], "g"), format(g[1], "g")),
+               size=9, color=CAUTION, bold=False)
+    lw2 = Inches(1.4)
+    sxp, syp = place(ox + (w[0] + step[0]) * unit + Inches(0.06),
+                     oy - (w[1] + step[1]) * unit, lw2, Inches(0.1))
+    mono_label(sl, sxp, syp, lw2,
+               "step (%s, %s)" % (format(step[0], "g"), format(step[1], "g")),
+               size=9, color=TEAL, bold=False)
+    wxp, wyp = place(wx - Inches(0.15), wy, Inches(1.0), Inches(0.13))
+    mono_label(sl, wxp, wyp, Inches(1.0),
+               "w = (%s, %s)" % (format(w[0], "g"), format(w[1], "g")), size=9,
+               color=INK, bold=False)
+    ly = py + ph - Inches(1.12)
+    for (col, txt) in ((CAUTION, "gradient = w \u00f7 2"),
+                       (TEAL, "step = \u2212%s \u00d7 gradient" % format(eta, "g"))):
+        rect(sl, px + Inches(0.45), ly + Inches(0.05), Inches(0.16),
+             Inches(0.16), fill=col, line=None)
+        mono_label(sl, px + Inches(0.71), ly, pw - Inches(1.2), txt, size=9,
+                   color=col, bold=False)
+        ly += Inches(0.28)
+    mono_label(sl, px + Inches(0.45), py + ph - Inches(0.52), pw - Inches(0.9),
+               "w = (%s, %s) is illustrative; slopes follow f'(x) = x/2"
+               % (format(w[0], "g"), format(w[1], "g")), size=9, color=INK_3,
+               bold=False)
+
+
+FIGURES["grad"] = fig_grad
+SCALED.add("grad")
+
+
+SPECS["calculus-ai"] = dict(
+    objectives=[
+        ("Read a slope at one point",
+         "At x = 3 the curve f(x) = x\u00b2/4 has slope 1.5: one step right "
+         "raises the curve by 1.5."),
+        ("Read the same slope off a triangle",
+         "Rise \u00f7 run = 1.5 \u00f7 1 = 1.5, which is what f'(x) = x/2 gives "
+         "at x = 3."),
+        ("Turn many slopes into a gradient",
+         "With several weights the slope becomes a vector, one partial "
+         "derivative per weight, and training steps the other way."),
+    ],
+    s1=dict(
+        body=["The tangent touches the curve at exactly one point, so its slope "
+              "is the rate of change right there, not an average across an "
+              "interval.",
+              "The triangle reads the same number: rise \u00f7 run = 1.5 \u00f7 1 "
+              "= 1.5, which is f'(x) = x/2 at x = 3."],
+        chips=["one point", "rise \u00f7 run", "f'(x) = x/2"],
+        chip_size=9, chip_w=1.62,
+        note="The sign says which way to move; the size says how far it is worth "
+             "moving.",
+        panel="the tangent at x = 3",
+        fig={"k": "tangent", "args": {"x0": 3.0}},
+    ),
+    ex1=dict(
+        title="The triangle and the derivative agree",
+        intro=["One point, one tangent, one triangle you could measure with a "
+               "ruler. Every number here comes from f(x) = x\u00b2/4."],
+        rows=[["step", "the working", "value"],
+              ["the point", "x = 3", "y = 2.25"],
+              ["the slope", "f'(x) = x/2", "1.5"],
+              ["run", "one step right", "1"],
+              ["rise", "1.5 \u00d7 1", "1.5"],
+              ["read it as", "rise \u00f7 run", "1.5"]],
+        cols=_cols(1.6, 2.0, 1.5),
+        foot="The triangle is not a second opinion: it is the same slope, "
+             "measured instead of differentiated.",
+        panel="what the triangle says",
+        fig={"k": "signals", "args": {
+            "rows": [("slope", "1.5", "positive, so it rises", "ok"),
+                     ("run", "1", "one step right", "ink"),
+                     ("rise", "1.5", "1.5 \u00d7 1", "ink")],
+            "note_text": "A positive slope means the curve is going up here."}},
+    ),
+    mistake=dict(
+        title="Reading the tangent as an average",
+        body=["A chord across two points gives an average slope. From x = 2 to "
+              "x = 4 the rise is 3 over a run of 2, which is also 1.5. That "
+              "coincidence is the trap.",
+              "The tangent is the slope at one point. Move the point and the "
+              "number changes: at x = 2 the slope is 1, at x = 4 it is 2."],
+        chips=[("an average", "caution"), ("one point", "ok")],
+        side=["A chord.", "The tangent."],
+        panel="what each one measures",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["a chord gives", "an average"],
+            "cause": "The tangent gives the slope at one point.",
+            "check": "the check: f'(x) = x/2 at x = 3",
+            "note_text": "Same number here, different question."}},
+    ),
+    s2=dict(
+        body=["With several weights the slope becomes a vector: one partial "
+              "derivative per weight. Each component says how fast the loss "
+              "moves when that weight moves and the others stay still.",
+              "The gradient points toward the fastest increase, so training "
+              "steps the other way: the step is the gradient with its sign "
+              "flipped."],
+        strip="each component is a partial derivative",
+        note="A gradient is a list of slopes, not one number.",
+        panel="the gradient at w = (3, 1)",
+        fig={"k": "grad", "args": {"w": (3, 1), "eta": 0.4}},
+    ),
+    ex2=dict(
+        title="Two weights, two slopes",
+        intro=["Take the same curve per weight: L(w1, w2) = (w1\u00b2 + w2\u00b2)/4. "
+               "Each partial derivative is that weight over 2."],
+        rows=[["weight", "partial derivative", "at (3, 1)"],
+              ["w1", "w1 / 2", "1.5"],
+              ["w2", "w2 / 2", "0.5"],
+              ["the gradient", "(1.5, 0.5)", "up and right"],
+              ["one step, \u03b7 = 0.4", "\u22120.4 \u00d7 gradient", "(\u22120.6, \u22120.2)"]],
+        cols=_cols(1.7, 2.1, 1.7),
+        foot="The step is the gradient times a negative number, so training "
+             "moves against the slope, and the larger component moves further.",
+        panel="which way each weight moves",
+        fig={"k": "signals", "args": {
+            "rows": [("w1", "1.5", "step \u22120.6", "ok"),
+                     ("w2", "0.5", "step \u22120.2", "ink")],
+            "note_text": "\u03b7 = 0.4 is this slide's step size."}},
+    ),
+    q=dict(
+        text="Take w = (2, 4). Write the gradient of L, write one step with "
+             "\u03b7 = 0.5, and say which weight moves more.",
+        hint="Differentiate one weight at a time and hold the other still. A "
+             "step is the gradient times a negative number.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["\u2202L/\u2202w1", ""],
+                   ["\u2202L/\u2202w2", ""],
+                   ["the gradient", ""],
+                   ["one step, \u03b7 = 0.5", ""],
+                   ["which weight moves more?", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="w = (2, 4) and \u03b7 = 0.5 are this question's own numbers, chosen "
+             "so both components come out exact.",
+    ),
+    ans=dict(
+        bignum="2\u00d7",
+        panel="the two slopes at w = (2, 4)",
+        headline="\u2207L = (1, 2), so one step with \u03b7 = 0.5 is (\u22120.5, \u22121).",
+        body=["w1 / 2 = 1 and w2 / 2 = 2, so the gradient is (1, 2): the second "
+              "weight has twice the slope of the first.",
+              "One step with \u03b7 = 0.5 is \u22120.5 \u00d7 (1, 2) = (\u22120.5, \u22121), so w2 "
+              "moves twice as far as w1."],
+        fig={"k": "bars", "args": {
+            "rows": [("w1 slope", 1, "ok"), ("w2 slope", 2, "caution")],
+            "vmax": 2, "caption": "bar length is the slope",
+            "note_text": "w2's slope is twice w1's, so its step is twice as "
+                         "long."}},
+    ),
+    summary=[
+        ("A slope is a direction and a size.",
+         "At x = 3 the curve f(x) = x\u00b2/4 has slope 1.5: rise \u00f7 run = "
+         "1.5 \u00f7 1 = 1.5, the same number f'(x) = x/2 gives."),
+        ("The tangent is one point, not an interval.",
+         "A chord averages two points; the tangent measures the rate of change "
+         "right where you stand."),
+        ("Many weights make a gradient.",
+         "One partial derivative per weight, and training steps the other way: "
+         "the step is the gradient times a negative number."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["f(x) = x\u00b2/4, slope 1.5 at x = 3", "the caption of the lesson's first scene"],
+              ["rise \u00f7 run = 1.5 \u00f7 1", "the same caption, worked out"],
+              ["(3, 2.25)", "the curve at x = 3, computed at build time"],
+              ["the chord from x = 2 to x = 4", "the curve at both ends, computed at build time"],
+              ["the gradient (1.5, 0.5) at w = (3, 1)", "one partial derivative per weight, computed at build time"],
+              ["w = (2, 4) and \u03b7 = 0.5 in the question", "illustrative, and said so on the slide"]],
+        note="Sources: OpenStax Calculus Volume 1 \u00a73.1; Goodfellow, Bengio & "
+             "Courville, Deep Learning \u00a74.3.",
+    ),
+)
+
+
 SPECS["linear-algebra"] = dict(
     objectives=[
         ("Read a dot product",
