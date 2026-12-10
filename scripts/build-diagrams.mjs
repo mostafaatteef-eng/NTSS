@@ -558,10 +558,10 @@ ${T(X(zCrit) + 4, 252, "+1.96", { s: 12, mono: true, c: C.crit })}
 ${LINE(X(zObs), 212, X(zObs), Y(pdf(zObs)), { stroke: C.ink, sw: 1.6 })}
 ${CIRC(X(zObs), Y(pdf(zObs)), 5, { fill: C.ink, stroke: C.white, sw: 2 })}
 ${T(X(zObs) + 10, Y(pdf(zObs)) - 24, "z = " + zObs.toFixed(2), { s: 12, mono: true, w: 800 })}
-${BI(X(-2.6), 196, "α/2", "alpha/2", { s: 11.5, c: C.crit })}
-${BI(X(2.6), 196, "α/2", "alpha/2", { s: 11.5, c: C.crit })}
+${BI(X(-2.6), 196, "α/2", "α/2", { s: 11.5, c: C.crit })}
+${BI(X(2.6), 196, "α/2", "α/2", { s: 11.5, c: C.crit })}
 ${T(320, 276, "α = " + alpha.toFixed(2) + "  ·  α/2 = " + (alpha / 2).toFixed(3) + "  ·  p = " + p.toFixed(4), { a: "middle", s: 13, mono: true, w: 800, c: C.teal })}
-${BI(320, 300, "α مجموع الذيلين، وكل ذيل بياخد نصه", "alpha is both tails, and each tail takes half", { s: 11.5, c: C.ink3 })}
+${BI(320, 300, "α مجموع الذيلين، وكل ذيل بياخد نصه", "α covers both tails, and each tail takes half", { s: 11.5, c: C.ink3 })}
 ${NOTE("p أصغر من α يعني النتيجة بعيدة عن الفرض الصفري.", "A p below alpha means the result sits far from the null.")}
 `, 640, 322);
 }
@@ -869,10 +869,10 @@ ${T(X(0), 172, "0", { a: "middle", s: 13, mono: true, c: C.ink3 })}
 ${T(X(2), 172, "2", { a: "middle", s: 13, mono: true, c: C.ink3 })}
 ${T(X(-1.96) - 4, 198, "−1.96", { a: "end", s: 13, mono: true, c: C.crit })}
 ${T(X(1.96) + 4, 198, "+1.96", { s: 13, mono: true, c: C.crit })}
-${BI(44, 126, "α/2", "alpha/2", { s: 13, c: C.crit, w: 800 })}
-${BI(250, 126, "α/2", "alpha/2", { s: 13, c: C.crit, w: 800 })}
+${BI(44, 126, "α/2", "α/2", { s: 13, c: C.crit, w: 800 })}
+${BI(250, 126, "α/2", "α/2", { s: 13, c: C.crit, w: 800 })}
 ${T(150, 226, "α = 0.05 · α/2 = 0.025 · p = 0.0455", { a: "middle", s: 13, mono: true, w: 800, c: C.teal })}
-${BI(150, 250, "α مجموع الذيلين، وكل ذيل بياخد نصه", "alpha is both tails, and each tail takes half", { s: 13, c: C.ink3 })}
+${BI(150, 250, "α مجموع الذيلين، وكل ذيل بياخد نصه", "α covers both tails, and each tail takes half", { s: 13, c: C.ink3 })}
 `;
   })() },
   "distributions": { h: 372, body: `<text data-lang="ar" direction="rtl" x="150" y="26" font-size="13" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">طبيعي (Normal)</text><text data-lang="en" direction="ltr" x="150" y="26" font-size="13" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Normal</text>
