@@ -89,13 +89,27 @@
       bar(svg, 490, 154, 190, "latency ms", m.latency, 600, "", m.latency > 260 ? "var(--c-caution)" : "var(--c-turquoise)");
       bar(svg, 490, 192, 190, "error rate %", m.errorRate, 40, "%", m.errorRate > 0 ? "var(--c-critical)" : "var(--c-turquoise)");
 
+      /* the symptom is read off the readings, not assumed: the first metric that
+         leaves its healthy band, in a fixed order. The marker is a shape plus a
+         word, so it does not depend on colour. */
+      const rowY = { cpu: 78, memory: 116, latency: 154, errors: 192 };
+      const outOfBand = [];
+      if (m.errorRate > 0) outOfBand.push(["errors", m.errorRate + "%"]);
+      if (m.latency > 260) outOfBand.push(["latency", m.latency + " ms"]);
+      if (m.mem > 85) outOfBand.push(["memory", m.mem + "%"]);
+      if (m.cpu > 80) outOfBand.push(["cpu", m.cpu + "%"]);
+      const symptom = outOfBand.length ? outOfBand[0] : null;
+      const causeKey = m.cause === "memory" ? "memory" : m.cause === "cpu" ? "cpu" : m.cause === "load" ? "latency" : null;
+      if (symptom) svg.appendChild(S.path("M478," + (rowY[symptom[0]] - 4) + " l6,10 h-12 z", { fill: "var(--c-ink)" }));
+      if (causeKey) svg.appendChild(S.rect(474, rowY[causeKey] - 4, 8, 8, { fill: "var(--c-ink)" }));
+
       /* symptom vs root cause */
       const causeAr = { none: "مفيش مشكلة", memory: "السبب الجذري: تسريب ذاكرة", cpu: "السبب الجذري: ضغط على المعالج", load: "السبب الجذري: حمل عالي" }[m.cause];
       const causeEn = { none: "no fault", memory: "root cause: memory leak", cpu: "root cause: CPU saturation", load: "root cause: high load" }[m.cause];
       const boxY = 236;
       svg.appendChild(S.rect(486, boxY, 240, 86, { rx: 12, fill: m.cause === "none" ? "var(--c-positive-100)" : "var(--c-caution-100)", stroke: m.cause === "none" ? "var(--c-positive)" : "var(--c-caution)" }));
       svg.appendChild(S.biText("العَرَض", "symptom", { x: 500, y: boxY + 22, "font-size": 9.5, "font-weight": 900, fill: "var(--c-ink-3)", "letter-spacing": .5 }));
-      svg.appendChild(S.text("latency " + m.latency + " ms", { x: 500, y: boxY + 40, "font-size": 11, "font-weight": 800, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.text(symptom ? "▲ " + symptom[1] : L("مفيش عَرَض ظاهر", "no symptom yet"), { x: 500, y: boxY + 40, "font-size": 11, "font-weight": 800, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
       svg.appendChild(S.biText("السبب", "cause", { x: 500, y: boxY + 60, "font-size": 9.5, "font-weight": 900, fill: "var(--c-ink-3)", "letter-spacing": .5 }));
       const causeShort = L(
         { none: "مفيش عطل", memory: "تسريب ذاكرة", cpu: "المعالج مشغول", load: "حمل عالي" }[m.cause],
