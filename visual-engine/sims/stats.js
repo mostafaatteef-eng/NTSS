@@ -130,8 +130,8 @@
         svg.appendChild(S.text(row[0] + " " + row[2] + " " + row[3], { x: W - padR, y: V.topY - 44 + i * (F + 8), "text-anchor": "end", "font-size": F, "font-weight": 800, fill: row[1], "font-family": face }));
       });
       const medRight = X(med) > W * 0.7;
-      svg.appendChild(S.text("◆ " + L("الوسيط", "median") + " " + med, {
-        x: medRight ? X(med) - d - 8 : X(med) + d + 8, y: V.railY + F * 0.36,
+      svg.appendChild(S.text(L("الوسيط", "median") + " " + med, {
+        x: medRight ? X(med) - d - 6 : X(med) + d + 6, y: V.railY - 9,
         "text-anchor": medRight ? "end" : "start", "font-size": F, "font-weight": 800,
         fill: "var(--c-gold-600)", "font-family": face,
       }));
