@@ -2134,6 +2134,159 @@ SPECS["ai-monitor-tools"] = dict(
 )
 
 
+SPECS["ai-activity"] = dict(
+    objectives=[
+        ("Tell a lead from a cause",
+         "2,400 requests at 21:00 and 480 ms of latency in the same hour is a "
+         "correlation: it says where to look, not what caused what."),
+        ("Group before you compare",
+         "Count the requests per hour, then put that table next to the latency table "
+         "for the same hours. A daily total hides the peak."),
+        ("Log the id and the duration",
+         "The request content and any password stay out of the table; an id and a "
+         "duration are what you need to investigate one case."),
+    ],
+    s1=dict(
+        body=["At 21:00 the system serves 2,400 requests in the hour; at midnight it "
+              "serves 120. In the same peak hour latency is 480 ms, against 260 ms when "
+              "it is quiet.",
+              "Both numbers rising in the same hour is a correlation. It tells you "
+              "where to look and says nothing about which one caused the other: the "
+              "mechanism is the next thing to find."],
+        chips=["the hour", "requests", "latency"],
+        strip="rising together is a lead, not a verdict",
+        note="The shape of usage is the first thing to draw, before any cause.",
+        panel="the two hours, in requests",
+        fig={"k": "bars", "args": {
+            "rows": [["00:00", 120, "ok"], ["21:00", 2400, "ink"]],
+            "vmax": 2600, "unit": "", "caption": "requests in one hour",
+            "note_text": "The scene's two hourly counts. Latency in the same two hours "
+                         "is 260 ms and 480 ms."}},
+    ),
+    ex1=dict(
+        title="Two tables, the same two hours",
+        intro=["The peak hour is twenty times busier than midnight, and it is less than "
+               "twice as slow. Both rows come from the lesson's own two counts."],
+        rows=[["hour", "requests", "latency ms", "busier by"],
+              ["00:00", "120", "260", "1"],
+              ["21:00", "2,400", "480", "20"]],
+        cols=_cols(1.1, 1.6, 1.7, 1.5),
+        foot="Requests rose 20 times and latency rose 1.85 times: 2,400 ÷ 120 = 20, "
+             "480 ÷ 260 = 1.85.",
+        note="Illustrative: the hours and their numbers are the lesson's scene; the "
+             "last column is 2,400 ÷ 120.",
+        panel="latency in the same hours",
+        fig={"k": "bars", "args": {
+            "rows": [["00:00", 260, "ok"], ["21:00", 480, "caution"]],
+            "vmax": 520, "unit": "", "caption": "latency in ms",
+            "note_text": "The same two hours as the table, on one scale."}},
+    ),
+    mistake=dict(
+        title="Reading the two lines as one cause",
+        body=["The tables show that requests and latency rise in the same hour. They do "
+              "not show that the requests made the latency rise, and they do not name "
+              "the thing in between.",
+              "A mechanism is what turns the correlation into a cause: connections, "
+              "queue length or CPU measured in that same hour. Until one of them is "
+              "measured, the pair is a lead."],
+        chips=[("rising together = cause", "caution"), ("a mechanism to measure", "ok")],
+        side=["Two lines went up.", "Neither one caused it."],
+        panel="what the two tables can say",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["2,400 requests at 21:00", "480 ms that hour"],
+            "cause": "Not in the two tables.",
+            "check": "the check: connections, queue length or cpu at 21:00",
+            "note_text": "Measure the mechanism in the same hour, not the next day."}},
+    ),
+    s2=dict(
+        body=["Group the requests by hour first, then compare that table with the "
+              "latency table for the same hours. The clauses run on the sample tables in "
+              "the browser, so the counts you see are the counts those rows produce.",
+              "Never log the content of a request or a password. Log an id and a "
+              "duration, and keep the private data out of the table: the aggregate shows "
+              "the shape, the id finds one case."],
+        chips=["an id", "a duration", "no content"],
+        note="Aggregate to see the shape, keep ids to investigate the case.",
+        panel="what goes in the log",
+        fig={"k": "signals", "args": {
+            "rows": [("an id", "req_8821", "which request was it?", "ink"),
+                     ("a duration", "480 ms", "how long did it take?", "ok"),
+                     ("the content", "left out", "what did the user send?", "caution")],
+            "note_text": "An id and a duration answer the question; the content never "
+                         "enters the table."}},
+    ),
+    ex2=dict(
+        title="From the hour to the mechanism",
+        intro=["Each step narrows the question. The third one is what turns a "
+               "correlation into something you can test."],
+        rows=[["step", "what you get", "what it rules in"],
+              ["group by hour", "2,400 at 21:00", "a peak exists"],
+              ["count rows", "120 at 00:00", "a quiet baseline"],
+              ["compare latency", "480 against 260", "a shared hour"],
+              ["name the mechanism", "queue length", "a cause to test"]],
+        cols=_cols(1.9, 2.0, 2.0),
+        foot="The comparison is fair only because both numbers come from the same hour: "
+             "21:00 against 00:00, not the day against the day.",
+        note="Illustrative: the last row names the checks to run, not a cause that was "
+             "found.",
+        panel="the four steps",
+        fig={"k": "steps", "args": {
+            "steps": [("group by hour", "count the requests in each hour"),
+                      ("compare the same hours", "requests beside latency"),
+                      ("measure a mechanism", "connections, queue length, cpu"),
+                      ("test the cause", "remove it and read the hour again")],
+            "gate": 2,
+            "note_text": "The third step is the one that carries the cause."}},
+    ),
+    q=dict(
+        text="At 21:00 the system serves 2,400 requests in the hour with 480 ms of "
+             "latency; at midnight it serves 120 with 260 ms. How many times busier is "
+             "the peak, and by what factor did latency rise?",
+        hint="2,400 ÷ 120 = 20. 480 ÷ 260 = 1.85.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["2,400 ÷ 120", ""],
+                   ["480 ÷ 260", ""], ["which factor is larger", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="20",
+        headline="times the requests, against 1.85 times the latency: the peak is twenty "
+                 "times busier and not twenty times slower.",
+        body=["2,400 ÷ 120 = 20 and 480 ÷ 260 = 1.85, so the load grew far more than "
+              "the latency did.",
+              "That gap is why the pair is a lead and not a cause: something in that "
+              "hour absorbed most of the extra load, and naming it is the next step."],
+        fig={"k": "bars", "args": {
+            "rows": [["latency grew", 1.85, "caution"], ["requests grew", 20, "ink"]],
+            "vmax": 22, "unit": "x", "caption": "times the midnight hour",
+            "note_text": "Both bars are ratios against the same hour, so they share one "
+                         "scale."}},
+    ),
+    summary=[
+        ("Correlation points, a mechanism explains.",
+         "2,400 requests and 480 ms in the same hour says where to look. Connections, "
+         "queue length or CPU in that hour is what names the cause."),
+        ("Group first, compare the same hours.",
+         "A total over the whole day hides the peak. The two tables only mean something "
+         "hour against hour."),
+        ("Log the id and the duration.",
+         "The content of a request and a password never enter the table; an id and a "
+         "duration answer the question."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["2,400 and 120 requests", "the lesson's own hourly counts"],
+              ["480 and 260 ms", "the latency the same scene reports for those hours"],
+              ["20 times", "2,400 ÷ 120"],
+              ["1.85 times", "480 ÷ 260"]],
+        note="Sources: PostgreSQL — Monitoring Database Activity, "
+             "postgresql.org/docs/current/monitoring.html.",
+    ),
+)
+
+
 def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
