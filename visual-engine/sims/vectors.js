@@ -101,6 +101,8 @@
         layer.appendChild(S.line(ox + i * unit, 20, ox + i * unit, H - 20, { stroke: i === 0 ? "var(--v-axis)" : "var(--v-grid)", "stroke-width": i === 0 ? 1.5 : 1 }));
         layer.appendChild(S.line(20, oy + i * unit, W - 20, oy + i * unit, { stroke: i === 0 ? "var(--v-axis)" : "var(--v-grid)", "stroke-width": i === 0 ? 1.5 : 1 }));
       }
+      /* The grid is a unit grid; say so, or the squares are decoration. */
+      layer.appendChild(S.text(L("كل مربع = 1", "each square = 1"), { x: 16, y: H - 12, "font-size": fs(13), fill: "var(--c-ink-3)", "font-family": "var(--font-ui)" }));
       const P = (v) => [ox + v[0] * unit, oy - v[1] * unit];
       const drawVec = (v, color, label, dash) => {
         const [x, y] = P(v);
