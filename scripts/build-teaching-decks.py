@@ -469,7 +469,8 @@ FIGURES = {}
 # no measurement, so they are left out.
 SCALED = {"one_box", "two_boxes", "quality", "answer_share", "export_box",
           "halved", "answer_crop", "iou", "iou_overlap", "answer_iou",
-          "floor", "sample", "sample_bars", "bars", "split", "dots", "markers"}
+          "floor", "sample", "sample_bars", "bars", "split", "dots", "markers",
+          "resize_box", "rotate_box"}
 
 
 def note(sl, px, py, pw, ph, lines, size=12):
@@ -2749,6 +2750,235 @@ SPECS["ai-feedback"] = dict(
              "nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/.",
     ),
 )
+
+
+
+SPECS["ai-transform"] = dict(
+    objectives=[
+        ("Resize scales all four numbers",
+         "A box is x, y, width and height, and a resize multiplies every one of them "
+         "by the same ratio."),
+        ("Check the box against the frame",
+         "A box that sat inside the frame can leave it after a crop, and a box outside "
+         "the frame is a label nobody can use."),
+        ("Give each operation its own rule",
+         "A rotation moves corners around the centre, so an axis-aligned box has to "
+         "grow. The resize rule applied to a rotation looks right and is wrong."),
+    ],
+    s1=dict(
+        body=["Resize multiplies both coordinates and the size by the same ratio, so the "
+              "box keeps its place on the object: 640 \u00d7 480 becomes 320 \u00d7 240, "
+              "and a box at 120,80 with size 160,120 becomes 60,40 with size 80,60.",
+              "Then check the edges. A box that was inside the frame can leave it after a "
+              "crop, and a box outside the frame is a label nobody can use."],
+        chips=["same ratio", "all four numbers", "check the edges"],
+        strip="the box keeps its place on the object",
+        note="Half the image, half every number: 120/640 = 60/320 and 80/480 = 40/240.",
+        panel="the box, halved",
+        fig={"k": "resize_box", "args": {}},
+    ),
+    ex1=dict(
+        title="One ratio, four numbers",
+        intro=["The rule is one multiplication applied to all four numbers. Apply it to "
+               "three of them and the box moves off the object without looking wrong."],
+        rows=[["number", "640\u00d7480", "\u00d7 0.5", "320\u00d7240"],
+              ["x", "120", "60", "60"],
+              ["y", "80", "40", "40"],
+              ["width", "160", "80", "80"],
+              ["height", "120", "60", "60"]],
+        cols=_cols(1.6, 1.9, 1.0, 1.9),
+        foot="All four come from the scene's own box. Halve any three of them and the "
+             "fourth number puts the box somewhere else.",
+        note="Illustrative: the method is the rule, the four numbers are the scene's.",
+        panel="the rule, applied in order",
+        fig={"k": "steps", "args": {
+            "steps": [("read the ratio", "320 / 640 = 0.5"),
+                      ("multiply x and y", "120, 80 \u2192 60, 40"),
+                      ("multiply w and h", "160, 120 \u2192 80, 60"),
+                      ("check the edges", "still inside the frame")],
+            "gate": 3,
+            "note_text": "The last step is the one that catches a box hanging off the "
+                         "frame."}},
+    ),
+    mistake=dict(
+        title="The resize rule on a rotation",
+        body=["Turn the image 30\u00b0 and multiply the box by a ratio: the box looks "
+              "reasonable, sits near the object, and is wrong. A rotation moves each "
+              "corner around the centre, so both coordinates change together and the "
+              "axis-aligned box has to grow.",
+              "Each operation has its own rule. Resize scales, crop shifts x and y and "
+              "leaves the size alone, and a rotation grows the box that contains it."],
+        chips=[("resize rule on a rotation", "caution"), ("its own rule", "ok")],
+        side=["The box looks right.", "The label is wrong."],
+        panel="what the wrong rule leaves behind",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["a turned image", "the box near the object"],
+            "cause": "The rule applied was a resize.",
+            "check": "the check: corners move, the box grows",
+            "note_text": "A plausible box that misses part of the object is a wrong "
+                         "label."}},
+    ),
+    s2=dict(
+        body=["A corner at (x, y) becomes (x cos \u03b8 \u2212 y sin \u03b8, x sin "
+              "\u03b8 + y cos \u03b8) around the centre, so both coordinates change "
+              "together and an axis-aligned box has to grow to still contain the object.",
+              "Crop and rotation each need their own rule. Applying the resize rule to a "
+              "rotation gives a box that looks plausible and is wrong."],
+        chips=["corners move", "box grows", "one rule"],
+        strip="same picture, different geometry, different rule",
+        note="160 \u00d7 120 turned 30\u00b0 needs a box of 199 \u00d7 184, not 160 "
+             "\u00d7 120.",
+        panel="rotation is not a resize",
+        fig={"k": "rotate_box", "args": {}},
+    ),
+    ex2=dict(
+        title="Three operations, three rules",
+        intro=["The image change and the label change have to be the same change. Read "
+               "the operation first, then apply the rule that belongs to it."],
+        rows=[["operation", "what changes", "the rule"],
+              ["resize", "all four numbers", "multiply by ratio"],
+              ["crop", "x and y", "subtract the crop"],
+              ["rotate", "the corners", "the box grows"]],
+        cols=_cols(1.5, 2.1, 2.2),
+        foot="The size stays put in a crop and grows in a rotation. Only a resize touches "
+             "all four numbers.",
+        note="Illustrative: the rules are the method, not a measured result.",
+        panel="which rule belongs to which change",
+        fig={"k": "signals", "args": {
+            "rows": [("resize", "ratio", "all four numbers", "ok"),
+                     ("crop", "shift", "x and y only", "ink"),
+                     ("rotate", "corners", "the box grows", "caution")],
+            "note_text": "One rule per operation; the wrong one still looks plausible."}},
+    ),
+    q=dict(
+        text="A 640 \u00d7 480 image is resized to 320 \u00d7 240. A box sits at 120,80 "
+             "with size 160 \u00d7 120. What are its four numbers after the resize, and "
+             "what is the box's area before and after?",
+        hint="Every number is multiplied by 0.5. Area is width \u00d7 height.",
+        work_title="work it out here",
+        work_rows=[["number", "your answer"], ["x = 120", ""], ["y = 80", ""],
+                   ["width = 160", ""], ["height = 120", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="\u00d7 0.5",
+        headline="all four numbers halve: 120,80 with size 160\u00d7120 becomes 60,40 "
+                 "with size 80\u00d760.",
+        body=["320 / 640 = 0.5 and 240 / 480 = 0.5, one ratio for the frame and the box. "
+              "The box keeps its place because 120/640 = 60/320 and 80/480 = 40/240.",
+              "The area falls to a quarter: 160 \u00d7 120 = 19,200 px\u00b2 becomes "
+              "80 \u00d7 60 = 4,800 px\u00b2, because both sides halve."],
+        fig={"k": "bars", "args": {
+            "rows": [["width", 80, "ink"], ["x", 60, "ok"], ["height", 60, "ink"],
+                     ["y", 40, "caution"]],
+            "vmax": 100, "unit": "", "caption": "the four numbers after \u00d7 0.5",
+            "note_text": "80, 60, 60 and 40 are 160, 120, 120 and 80 halved."}},
+    ),
+    summary=[
+        ("One ratio, four numbers.",
+         "A resize multiplies x, y, width and height by the same 0.5, so the box keeps "
+         "its place on the object."),
+        ("Check the box against the frame.",
+         "A box that sat inside can leave the frame, and a box outside the frame is a "
+         "label nobody can use."),
+        ("Each operation has its own rule.",
+         "A crop shifts x and y, a rotation grows the axis-aligned box, and only a "
+         "resize scales all four numbers."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["640 \u00d7 480, 320 \u00d7 240", "the scene's own resize"],
+              ["120,80 and 160 \u00d7 120", "the box the scene places"],
+              ["60,40 and 80 \u00d7 60", "the scene's own halved box"],
+              ["19,200 and 4,800", "160 \u00d7 120 and 80 \u00d7 60, computed here"],
+              ["199 \u00d7 184 at 30\u00b0",
+               "computed from 160 \u00d7 120; the 30\u00b0 is the slide's own premise"]],
+        note="Sources: PyTorch Vision \u2014 Transforming images and boxes, "
+             "pytorch.org/vision/stable/transforms.html.",
+    ),
+)
+
+
+def fig_resize_box(sl, px, py, pw, ph):
+    """Both frames at one scale: the box keeps its place on the object because
+    every one of x, y, width and height is multiplied by the same 0.5."""
+    IMG_W, IMG_H = 640, 480
+    k = Inches(2.1) / IMG_W
+    fw1, fh1 = int(IMG_W * k), int(IMG_H * k)
+    fw2, fh2 = fw1 // 2, fh1 // 2
+    fx, fy = px + Inches(0.32), py + Inches(1.10)
+    frame(sl, fx, fy, fw1, fh1, label="640 \u00d7 480 px")
+    rect(sl, fx + int(120 * k), fy + int(80 * k), int(160 * k), int(120 * k),
+         fill=TURQ_100, line=TEAL, line_w=2.0)
+    mono_label(sl, fx + int(120 * k), fy + int(80 * k) - Inches(0.24),
+               Inches(1.5), "120,80 \u00b7 160\u00d7120", size=8)
+    arrow(sl, fx + fw1 + Inches(0.10), fy + fh1 // 2 - Inches(0.15),
+          Inches(0.30), Inches(0.3))
+    mono_label(sl, fx + fw1 + Inches(0.02), fy + fh1 // 2 + Inches(0.19),
+               Inches(0.5), "\u00d7 0.5", size=10, color=TEAL)
+    gx, gy = fx + fw1 + Inches(0.50), fy + (fh1 - fh2) // 2
+    frame(sl, gx, gy, fw2, fh2, label="320 \u00d7 240 px")
+    rect(sl, gx + int(60 * k), gy + int(40 * k), int(80 * k), int(60 * k),
+         fill=TURQ_100, line=TEAL, line_w=2.0)
+    mono_label(sl, gx, gy + fh2 + Inches(0.08), Inches(1.7),
+               "60,40 \u00b7 80\u00d760", size=8)
+    mono_label(sl, px + Inches(0.32), py + Inches(3.34), pw - Inches(0.7),
+               "120/640 = 60/320   and   80/480 = 40/240", size=10, color=INK)
+    note(sl, px, py, pw, ph, ["Both frames at one scale: the box shrinks with the "
+                              "image and stays on the object."])
+
+
+FIGURES["resize_box"] = fig_resize_box
+
+
+def fig_rotate_box(sl, px, py, pw, ph):
+    """A 160 \u00d7 120 box turned 30\u00b0: the axis-aligned box around it has to
+    grow to 199 \u00d7 184. The 30\u00b0 is the slide's own premise; both box
+    sizes are computed from 160 \u00d7 120."""
+    import math
+    IMG_W, IMG_H = 640, 480
+    w, h = 160.0, 120.0
+    th = math.radians(30.0)
+    W2 = w * math.cos(th) + h * math.sin(th)
+    H2 = w * math.sin(th) + h * math.cos(th)
+    k = Inches(2.55) / IMG_W
+    fw, fh = int(IMG_W * k), int(IMG_H * k)
+    fx, fy = px + Inches(0.50), py + Inches(1.12)
+    frame(sl, fx, fy, fw, fh, label="640 \u00d7 480 px")
+    cx, cy = fx + int((120 + w / 2) * k), fy + int((80 + h / 2) * k)
+    # the turned object as an exact polygon: the box that contains it is
+    # computed from the same corners, so the two cannot disagree
+    corners = []
+    for dx, dy in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2),
+                   (-w / 2, h / 2)):
+        rx = dx * math.cos(th) - dy * math.sin(th)
+        ry = dx * math.sin(th) + dy * math.cos(th)
+        corners.append((int(cx + rx * k), int(cy + ry * k)))
+    builder = sl.shapes.build_freeform(corners[0][0], corners[0][1], scale=1.0)
+    builder.add_line_segments(corners[1:], close=True)
+    tilted = builder.convert_to_shape()
+    tilted.fill.solid()
+    tilted.fill.fore_color.rgb = TURQ_100
+    tilted.line.color.rgb = TEAL
+    tilted.line.width = Pt(2.0)
+    tilted.shadow.inherit = False
+    rect(sl, fx + int(120 * k), fy + int(80 * k), int(w * k), int(h * k),
+         fill=None, line=LINE, line_w=1.5, dash=MSO_LINE_DASH_STYLE.DASH)
+    rect(sl, fx + int((120 + w / 2 - W2 / 2) * k),
+         fy + int((80 + h / 2 - H2 / 2) * k), int(W2 * k), int(H2 * k),
+         fill=None, line=CAUTION, line_w=1.75)
+    mono_label(sl, fx + int(344 * k), fy + int(96 * k), Inches(1.9),
+               "the box grows\nto 199 \u00d7 184", size=9, color=CAUTION)
+    mono_label(sl, fx, fy + fh + Inches(0.10), Inches(3.2),
+               "160 \u00d7 120 turned 30\u00b0 \u2192 199 \u00d7 184", size=10,
+               color=INK)
+    note(sl, px, py, pw, ph, ["The dashed box is the one the label still holds; "
+                              "the solid box is what an axis-aligned label needs."])
+
+
+FIGURES["rotate_box"] = fig_rotate_box
 
 
 def build(lesson, spec, out):
