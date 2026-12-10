@@ -5235,157 +5235,7 @@ _BASE = [2, 3, 3, 5, 7]
 _UP = [2, 3, 3, 5, 10]
 _UP2 = [2, 3, 3, 5, 20]
 
-SPECS["statistics"] = dict(
-    objectives=[
-        ("See the shape before the number",
-         "Mean and standard deviation describe a symmetric curve well; on a skewed "
-         "one the mean is dragged toward the tail."),
-        ("One outlier moves the mean",
-         "With 2, 3, 3, 5, 7 the mean is 4 and the median is 3. Raise the largest "
-         "value and only the mean keeps climbing."),
-        ("A z-test is a ratio",
-         "Standard error is \u03c3/\u221an, the statistic is z = (x\u0304 \u2212 "
-         "\u03bc)/SE, and the decision compares p with the \u03b1 you set first."),
-    ],
-    s1=dict(
-        body=["With 2, 3, 3, 5, 7 the mean is " + ("%g" % _mean(_BASE)) + " and the "
-              "median is " + ("%g" % _med(_BASE)) + ". The mean is the point where "
-              "the distances balance, and the sample standard deviation is "
-              + ("%.1f" % _sd(_BASE)) + ".",
-              "A symmetric curve is summarised well by mean and standard deviation. "
-              "A skewed one has a long tail, and the mean follows the tail while the "
-              "median stays put."],
-        chips=["mean 4", "median 3", "sd 2.0"],
-        chip_size=10, chip_w=1.45,
-        note="Look at the distribution first: the summary number is a claim about the shape.",
-        panel="five values on one axis",
-        fig={"k": "markers", "args": {
-            "values": _BASE, "mean": int(_mean(_BASE)), "median": _med(_BASE),
-            "vmax": 7,
-            "note_text": "Mean " + ("%g" % _mean(_BASE)) + ", median "
-                         + ("%g" % _med(_BASE)) + ", sd " + ("%.1f" % _sd(_BASE)) + "."}},
-    ),
-    ex1=dict(
-        title="Raise one value and watch",
-        intro=["The same five values with the largest one raised twice. The median "
-               "does not move at all; the mean climbs every time."],
-        rows=[["the values", "mean", "median"],
-              ["2, 3, 3, 5, 7", _q(_mean(_BASE)), _q(_med(_BASE))],
-              ["2, 3, 3, 5, 10", _q(_mean(_UP)), _q(_med(_UP))],
-              ["2, 3, 3, 5, 20", _q(_mean(_UP2)), _q(_med(_UP2))]],
-        cols=_cols(2.4, 1.6, 1.7),
-        body_font=BODY,
-        foot="The raised values 10 and 20 are illustrative; every mean and median is "
-             "computed at build time.",
-        panel="mean moves, median resists",
-        fig={"k": "signals", "args": {
-            "rows": [("the mean", "moves", "one outlier", "caution"),
-                     ("the median", "resists", "counts positions", "ok")],
-            "note_text": "One outlier is enough to move a mean."}},
-    ),
-    mistake=dict(
-        title="A mean quoted for a skewed shape",
-        body=["The number is true and the sentence is false: a mean on a long-tailed "
-              "shape describes a value nobody in the data has.",
-              "Look at the distribution first. The summary you choose is a claim about "
-              "the shape, and the shape decides which one is honest."],
-        chips=[("mean only", "caution"), ("shape, then summary", "ok")],
-        side=["True number.", "Honest claim."],
-        panel="what each one tells you",
-        fig={"k": "symptom_cause", "args": {
-            "symptom": ["a mean quoted", "for a skewed shape"],
-            "cause": "The shape was never looked at.",
-            "check": "the check: plot it before you quote",
-            "note_text": "Report the median when the shape is skewed."}},
-    ),
-    s2=dict(
-        body=["A one-sample z-test compares a sample mean with a claim. Here "
-              "H\u2080 says \u03bc = 100 with \u03c3 = 15 and n = 25, so the "
-              "standard error is 15/\u221a25 = 3 and z = (x\u0304 \u2212 100)/3.",
-              "Set \u03b1 before you look at the data. At \u03b1 = 0.05 the two "
-              "critical values are \u00b11.96, and the p-value is the chance of data "
-              "this extreme if H\u2080 were true."],
-        chips=["SE = 3", "z = (x\u0304 \u2212 100)/3", "\u00b11.96"],
-        chip_size=9, chip_w=1.62,
-        note="State \u03b1 before you look at the data.",
-        panel="from the claim to the statistic",
-        fig={"k": "steps", "args": {
-            "steps": [("H\u2080: \u03bc = 100", "\u03c3 = 15, n = 25"),
-                      ("standard error", "15 / \u221a25 = 3"),
-                      ("z = (x\u0304 \u2212 100) / 3", "reject beyond \u00b11.96")],
-            "gate": 2,
-            "note_text": "Every part of the ratio is stated, so it can be checked."}},
-    ),
-    ex2=dict(
-        title="Three samples, three decisions",
-        intro=["One formula for every row, and the \u03b1 was set before the data. "
-               "The decision changes with the sample, not with how much we want it."],
-        rows=[["x\u0304", "z", "two-tailed p", "at \u03b1 = 0.05"],
-              ["104", "%.2f" % _zrow(104)[1], "%.3f" % _zrow(104)[2], "do not reject"],
-              ["106", "%.2f" % _zrow(106)[1], "%.3f" % _zrow(106)[2], "reject"],
-              ["109", "%.2f" % _zrow(109)[1], "%.3f" % _zrow(109)[2], "reject"]],
-        cols=_cols(1.0, 1.1, 1.6, 1.9),
-        body_font=BODY,
-        foot="z = (x\u0304 \u2212 100)/3 and a two-tailed p, computed at build time "
-             "for all three rows.",
-        panel="compare p with \u03b1",
-        fig={"k": "signals", "args": {
-            "rows": [("p below \u03b1", "reject", "H\u2080", "ok"),
-                     ("p above \u03b1", "keep", "H\u2080", "caution")],
-            "note_text": "Failing to reject is not proof that H\u2080 is true."}},
-    ),
-    q=dict(
-        text="\u03c3 = 15, n = 25, H\u2080: \u03bc = 100, \u03b1 = 0.05, and the "
-             "sample mean is 106. Write the standard error, the statistic, and the "
-             "decision. Then say what the decision does not prove.",
-        hint="Build the ratio one part at a time, then compare p with the \u03b1 you "
-             "were given.",
-        work_title="work it out here",
-        work_rows=[["what to work out", "your answer"],
-                   ["standard error", ""],
-                   ["z", ""],
-                   ["two-tailed p", ""],
-                   ["the decision", ""],
-                   ["what it does not prove", ""]],
-        work_cols=_cols(2.4, 1.4),
-        foot="15, 25, 100 and 0.05 come from the lesson's own setup.",
-    ),
-    ans=dict(
-        bignum="2.00",
-        panel="p = 0.046 against \u03b1 = 0.05",
-        headline="z = 2.00 gives p = 0.046, below \u03b1 = 0.05, so reject H\u2080.",
-        body=["The standard error is 15/5 = 3, so z = (106 \u2212 100)/3 = 2.00 and the "
-              "two-tailed p is 0.046.",
-              "That is not proof H\u2080 is false, and failing to reject would not be "
-              "proof it is true. The data cleared the bar you set before looking."],
-        fig={"k": "signals", "args": {
-            "rows": [("p below \u03b1", "reject", "H\u2080", "ok"),
-                     ("p above \u03b1", "keep", "H\u2080", "caution")],
-            "note_text": "Failing to reject is not proof that H\u2080 is true."}},
-    ),
-    summary=[
-        ("The shape picks the summary.",
-         "Mean and standard deviation for a symmetric curve; median and quartiles "
-         "when a tail drags the mean away."),
-        ("One outlier moves the mean.",
-         "2, 3, 3, 5, 7 gives mean 4 and median 3; raise the 7 and only the mean "
-         "climbs."),
-        ("Compare p with the \u03b1 you set first.",
-         "z = (x\u0304 \u2212 100)/3 with SE = 3, and \u00b11.96 is where a "
-         "two-tailed test at \u03b1 = 0.05 rejects."),
-    ],
-    source=dict(
-        title="Where these numbers come from",
-        rows=[["Number", "Where it comes from"],
-              ["mean 4, median 3", "the numbers in the lesson's second scene"],
-              ["sd 2.0, the raised 10 and 20", "computed at build time; the raised values are illustrative"],
-              ["\u03c3 = 15, n = 25, \u03bc = 100, \u03b1 = 0.05", "the setup of the third scene"],
-              ["z and p for 104, 106, 109", "z = (x\u0304 \u2212 100)/3, two-tailed p, at build time"]],
-        note="Sources: NIST/SEMATECH e-Handbook of Statistical Methods (confidence "
-             "limits for the mean; measures of scale); Z-test, two-tailed critical "
-             "value 1.96 at \u03b1 = 0.05.",
-    ),
-)
+
 
 
 SPECS["databases"] = dict(
@@ -5536,6 +5386,228 @@ SPECS["databases"] = dict(
     ),
 )
 
+
+SPECS["databases"] = dict(
+    objectives=[
+        ("Make a relationship real",
+         "A line between two boxes is documentation. A foreign key is the constraint the "
+         "database enforces."),
+        ("Read a junction table",
+         "A composite primary key is what stores a many-to-many relationship, and both of "
+         "its columns are foreign keys."),
+        ("Follow the rows through a query",
+         "FROM, WHERE, GROUP BY and ORDER BY each change the row set, and the count at "
+         "each step is the real count."),
+        ("Name the dependency",
+         "Normalisation is about which column depends on which key, not about how many "
+         "tables you drew."),
+    ],
+    s1=dict(
+        body=["A primary key uniquely identifies a row. A foreign key stores another "
+              "table's primary key value, and that stored value is what makes the link "
+              "real.",
+              "Drawing a line between two boxes is documentation. The foreign key is the "
+              "constraint the database enforces: a value that is not in the other table is "
+              "refused, not drawn."],
+        strip="the foreign key is the constraint",
+        note="If the key is missing, the diagram is a wish.",
+        panel="three parts of one link",
+        fig={"k": "steps", "args": {
+            "steps": [["a primary key", "one row, one value"],
+                      ["a foreign key", "stores that value"],
+                      ["the constraint", "the database enforces it"]],
+            "note_text": "The arrow documents the link; the key is the link."}},
+    ),
+    ex1=dict(
+        title="Two tables, one enforced link",
+        intro=["STUDENTS.class_id holds a value from CLASSES.class_id, so every student "
+               "row points at a real class."],
+        rows=[["the student row", "class_id", "the check"],
+              ["S1 Rana", "C1", "C1 exists: kept"],
+              ["S2 Omar", "C2", "C2 exists: kept"],
+              ["S3 Hala", "C9", "no C9: refused"]],
+        cols=_cols(1.9, 1.1, 2.2),
+        foot="The third row never lands. C9 is not a value in CLASSES, so the foreign key "
+             "refuses it while the INSERT runs, not on a diagram drawn later.",
+        note="Illustrative rows for the lesson's STUDENTS and CLASSES tables.",
+        panel="what the key accepts",
+        fig={"k": "signals", "args": {
+            "rows": [["kept", "2 rows", "class exists?", "ok"],
+                     ["refused", "1 row", "class missing?", "caution"]],
+            "note_text": "Two rows point at real classes; the third points at nothing."}},
+    ),
+    s2=dict(
+        body=["ENROLLMENTS has a composite primary key: student_id, class_id and term "
+              "together. No single column is unique on its own, because one student takes "
+              "many classes and one class holds many students.",
+              "Both of those columns are also foreign keys. That is how a many-to-many "
+              "relationship becomes two one-to-many relationships, with the junction table "
+              "as the only place the pair can be stored."],
+        strip="a junction table is not decoration",
+        note="Three columns in the key, and two of them are foreign keys.",
+        panel="one key, three columns",
+        fig={"k": "steps", "args": {
+            "steps": [["student_id", "foreign key to STUDENTS"],
+                      ["class_id", "foreign key to CLASSES"],
+                      ["term", "the third key column"]],
+            "note_text": "The three columns together are unique; each one alone is not."}},
+    ),
+    ex2=dict(
+        title="No single column is unique",
+        intro=["Three enrollment rows in one term."],
+        rows=[["the column", "the values", "unique alone?"],
+              ["student_id", "S1, S1, S2", "no, S1 twice"],
+              ["class_id", "C1, C2, C1", "no, C1 twice"],
+              ["all three together", "3 rows", "yes, unique"]],
+        cols=_cols(2.1, 1.4, 1.6),
+        foot="S1 appears twice and C1 appears twice, so neither column can be the key. The "
+             "three columns together are unique in all three rows, which is why they are "
+             "the key.",
+        note="Illustrative rows for the lesson's ENROLLMENTS table.",
+        panel="rows against the key",
+        fig={"k": "bars", "args": {
+            "rows": [["rows", 3, "ink"], ["distinct student_id", 2, "caution"],
+                     ["distinct class_id", 2, "caution"]],
+            "vmax": 3, "unit": "",
+            "note_text": "Three rows, two students and two classes: only the full key is "
+                         "unique."}},
+    ),
+    s3=dict(
+        body=["WHERE keeps rows, JOIN adds columns from another table, GROUP BY collapses "
+              "rows into one per group, and ORDER BY sorts what is left. Each clause hands "
+              "a row set to the next one.",
+              "The visual walks the clauses in reading order. SQL's logical order is "
+              "different: FROM and JOIN first, then WHERE, then GROUP BY, then ORDER BY. "
+              "The row count at each step is the real count, not an illustration."],
+        strip="read a query as a pipeline of row sets",
+        note="Every clause takes a row set and returns a smaller or wider one.",
+        panel="the clauses, in order",
+        fig={"k": "steps", "args": {
+            "steps": [["FROM and JOIN", "the rows and their columns"],
+                      ["WHERE", "keeps some rows"],
+                      ["GROUP BY", "one row per group"],
+                      ["ORDER BY", "sorts the result"]]}},
+    ),
+    ex3=dict(
+        title="Count the rows at every step",
+        intro=["Two classes, five enrolled students, and a pass mark of 50."],
+        rows=[["the step", "rows", "what changed"],
+              ["FROM and JOIN", "5", "five rows in"],
+              ["WHERE score >= 50", "4", "one dropped"],
+              ["GROUP BY class", "2", "one per class"],
+              ["ORDER BY the average", "2", "sorted only"]],
+        cols=_cols(2.2, 0.8, 2.3),
+        foot="Five rows go in and four come out of WHERE, because one student scored "
+             "below 50. GROUP BY collapses those four into two rows, and ORDER BY only "
+             "sorts them: the count never changes after a sort.",
+        note="Illustrative counts for the lesson's two-table query.",
+        panel="the row count, step by step",
+        fig={"k": "bars", "args": {
+            "rows": [["after the join", 5, "ink"], ["after WHERE", 4, "ok"],
+                     ["after GROUP BY", 2, "caution"], ["after ORDER BY", 2, "caution"]],
+            "vmax": 5, "unit": "",
+            "note_text": "5, 4, 2, 2: WHERE drops a row and GROUP BY collapses the rest."}},
+    ),
+    s4=dict(
+        body=["1NF: every cell holds one atomic value. 2NF: no non-key column depends on "
+              "only part of a composite key. 3NF: no non-key column depends on another "
+              "non-key column.",
+              "Splitting a table is not proof of normalisation. The test is which "
+              "dependency each column depends on, and if you cannot name the dependency you "
+              "have not normalised it."],
+        strip="the test is the dependency, not the table count",
+        note="Three normal forms, each one removing a different dependency.",
+        panel="one dependency at a time",
+        fig={"k": "steps", "args": {
+            "steps": [["1NF", "one value per cell"],
+                      ["2NF", "no partial dependency"],
+                      ["3NF", "no transitive dependency"]],
+            "note_text": "Each form removes a dependency you can name."}},
+    ),
+    ex4=dict(
+        title="One teacher name, four copies",
+        intro=["Four students in two classes, all taught by one teacher."],
+        rows=[["the table", "rows", "copies of the name"],
+              ["before the split", "4", "4"],
+              ["TEACHERS", "1", "1"],
+              ["CLASSES", "2", "1 reference each"]],
+        cols=_cols(1.9, 0.9, 2.0),
+        foot="The teacher's name sat in every student row, so it depended on the class and "
+             "not on the student: a transitive dependency. Moving it to TEACHERS leaves one "
+             "copy and two references, and the name cannot disagree with itself any more.",
+        note="Illustrative counts for the lesson's teacher example.",
+        panel="copies of one name",
+        fig={"k": "bars", "args": {
+            "rows": [["before the split", 4, "caution"], ["after the split", 1, "ok"]],
+            "vmax": 4, "unit": "",
+            "note_text": "Four copies become one, with two rows pointing at it."}},
+    ),
+    mistake=dict(
+        title="The arrow without the key",
+        body=["A schema diagram with arrows but no foreign keys looks finished and enforces "
+              "nothing. Nothing stops a student row from pointing at a class that does not "
+              "exist.",
+              "The arrow is documentation for a reader. The constraint is what the database "
+              "runs, and it is the only part that refuses a bad row."],
+        chips=[("the arrow", "caution"), ("the foreign key", "ok")],
+        side=["Read by a person.", "Enforced on every write."],
+        panel="what the drawing cannot do",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["arrows only", "no constraint", "orphan rows land"],
+            "cause": "The link was drawn and never declared, so the database has no rule to "
+                     "check.",
+            "check": "Ask: which constraint refuses this row?",
+            "note_text": "A link nobody enforces is a comment."}},
+    ),
+    q=dict(
+        text="ENROLLMENTS already holds (S1, C1, T1), (S1, C2, T1) and (S2, C1, T1). "
+             "Someone inserts (S2, C1, T1) again. What does the composite key do, and how "
+             "many rows does the table hold afterwards?",
+        hint="Compare all three columns, not just the first one.",
+        work_title="work it out here",
+        work_rows=[["the question", "your answer"],
+                   ["is that key already there?", ""],
+                   ["what the key does", ""],
+                   ["rows afterwards", ""]],
+        work_cols=_cols(2.2, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="3",
+        panel="the rows after the duplicate",
+        headline="still 3 rows: (S2, C1, T1) is a key that already exists, so the insert is refused.",
+        body=["The three columns together match the third row exactly, and the primary key "
+              "forbids a second row with the same key. The database refuses the insert "
+              "instead of storing a duplicate.",
+              "A row that differed in any one column, such as term T2, would be a new key "
+              "and would land. That is the difference between a key and a column you happen "
+              "to have."],
+        fig={"k": "bars", "args": {
+            "rows": [["rows before", 3, "ink"], ["rows after", 3, "ok"]],
+            "vmax": 3, "unit": "",
+            "note_text": "The count does not move: the duplicate key is refused."}},
+    ),
+    summary=[
+        ("The key is the relationship.",
+         "A foreign key stores another table's primary key, and the database enforces it."),
+        ("A junction table holds the pair.",
+         "Three columns together are unique; each one alone is not."),
+        ("Each clause changes the row set.",
+         "Five rows become four at WHERE and two at GROUP BY, and ORDER BY only sorts."),
+        ("Name the dependency.",
+         "The teacher's name depended on the class, so it moved to its own table."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["STUDENTS, CLASSES, class_id", "the lesson's own two tables"],
+              ["the composite key of three", "the lesson's ENROLLMENTS key"],
+              ["5, 4, 2 and 2 rows", "illustrative counts for the lesson's query"],
+              ["4 copies, then 1", "illustrative counts for the teacher example"]],
+        note="Sources: PostgreSQL - Constraints; PostgreSQL - SELECT; Database "
+             "normalisation (1NF, 2NF, 3NF).",
+    ),
+)
 
 SPECS["mathematics"] = dict(
     objectives=[
@@ -5840,162 +5912,6 @@ SPECS["industrial-ai"] = dict(
 )
 
 
-SPECS["programming"] = dict(
-    objectives=[
-        ("A name is not a box",
-         "x = 5 binds a name to an object. y = x gives the same object a second name, "
-         "and x = x + 1 moves only x."),
-        ("A condition picks one path",
-         "score >= 50 is true or false. At 49 the fail branch runs, at 50 the pass "
-         "branch runs, and the boundary belongs to true."),
-        ("Trace the loop, then test the function",
-         "range(1, 5) gives 1, 2, 3, 4 and the total goes 1, 3, 6, 10. A function that "
-         "returns can be tested."),
-    ],
-    s1=dict(
-        body=["In Python a variable is a name bound to an object. The name holds no value "
-              "of its own, so y = x gives one object a second name and copies nothing.",
-              "x = x + 1 builds a new object 6 and moves the name x onto it. y still "
-              "points at 5, which is why printing y gives 5."],
-        chips=["a name", "an object", "rebinding"],
-        chip_size=9, chip_w=1.62,
-        note="The box picture is a teaching simplification. Names point at objects.",
-        panel="three lines, two names",
-        fig={"k": "steps", "args": {
-            "steps": [("x = 5", "x points at 5"),
-                      ("y = x", "two names, one object"),
-                      ("x = x + 1", "a new 6, x moves")],
-            "note_text": "y still points at 5."}},
-    ),
-    ex1=dict(
-        title="Three lines, two names",
-        intro=["The same three lines as the concept slide, traced. Watch which object "
-               "each name points at after every line."],
-        rows=[["line", "x points at", "y points at"],
-              ["x = 5", "5", "nothing yet"],
-              ["y = x", "5", "5"],
-              ["x = x + 1", "6", "5"]],
-        cols=_cols(1.5, 1.6, 1.6),
-        body_font=BODY,
-        foot="The last row is the whole lesson: y still points at 5, so print(y) shows 5.",
-        panel="which object, after which line",
-        fig={"k": "signals", "args": {
-            "rows": [("x = x + 1", "new 6", "x moves", "ink"),
-                     ("y = x", "same 5", "y stays", "ok")],
-            "note_text": "One line moved one name."}},
-    ),
-    mistake=dict(
-        title="The box picture is a lie",
-        body=["The box picture says x = x + 1 refills the box, so y would change with it. "
-              "It does not: assignment rebinds a name to a new object.",
-              "That is why print(y) shows 5 after the third line. The box picture is a "
-              "teaching simplification, and this is the exact line where it fails."],
-        chips=[("a box", "caution"), ("a pointer", "ok")],
-        side=["gets refilled.", "gets moved."],
-        panel="what each picture predicts",
-        fig={"k": "symptom_cause", "args": {
-            "symptom": ["y = 6", "after the third line"],
-            "cause": "Assignment was read as refilling a box.",
-            "check": "the check: print y after line three",
-            "note_text": "Names point at objects; assignment rebinds the name."}},
-    ),
-    s2=dict(
-        body=["The condition score >= 50 is either true or false. There is no third "
-              "option and no partial run of both branches.",
-              "Change the value: at 49 the fail branch runs, at 50 the pass branch runs. "
-              "The boundary belongs to the true side, which is why it is the case worth "
-              "testing."],
-        strip="score >= 50",
-        note="A boundary value is the most useful test case for any condition.",
-        panel="one condition, one path",
-        fig={"k": "steps", "args": {
-            "steps": [("the condition", "true or false"),
-                      ("true", "the pass branch runs"),
-                      ("false", "the fail branch runs")],
-            "note_text": "Never both, and never half of each."}},
-    ),
-    ex2=dict(
-        title="The accumulator, step by step",
-        intro=["range(1, 5) produces 1, 2, 3, 4 and never the stop value 5. One row per "
-               "iteration, and the last row is the value the loop leaves behind."],
-        rows=[["iteration", "i", "total after the step"],
-              ["1", "1", "1"],
-              ["2", "2", "3"],
-              ["3", "3", "6"],
-              ["4", "4", "10"]],
-        cols=_cols(1.4, 1.2, 3.1),
-        body_font=BODY,
-        foot="total starts at 0 before the first iteration, and the loop never adds 5.",
-        panel="counter and total",
-        fig={"k": "signals", "args": {
-            "rows": [("i", "1 to 4", "four values", "ink"),
-                     ("total", "10", "after the last", "ok")],
-            "note_text": "Four steps, one accumulator."}},
-    ),
-    s3=dict(
-        title="A function is a machine you can test",
-        eyebrow="Scene 4 \u00b7 concept",
-        body=["add(3, 4) returns 7 every time. The same inputs give the same output, and "
-              "that repeatability is what makes a function testable.",
-              "A function that prints instead of returning is harder to test, because the "
-              "result is not a value the program can check."],
-        strip="add(3, 4)  \u2192  7",
-        note="Return a value, then test the value.",
-        panel="the call, the return, the test",
-        fig={"k": "steps", "args": {
-            "steps": [("add(3, 4)", "the call, two inputs"),
-                      ("7", "the one value returned"),
-                      ("7 == 7", "the test the value passes")],
-            "note_text": "Printing leaves nothing to check."}},
-    ),
-    q=dict(
-        text="What does this program print?  x = 5 / y = x / x = x + 1 / print(y)",
-        hint="Follow the names, not the numbers. Which object does y point at after the "
-             "third line?",
-        work_title="work it out here",
-        work_rows=[["line", "what y points at", "what prints"],
-                   ["x = 5", "", ""],
-                   ["y = x", "", ""],
-                   ["x = x + 1", "", ""],
-                   ["print(y)", "", ""]],
-        work_cols=_cols(1.3, 1.2, 1.2),
-        foot="The three lines are the lesson's own example.",
-    ),
-    ans=dict(
-        bignum="5",
-        panel="three lines, one name moved",
-        headline="print(y) shows 5.",
-        body=["x = x + 1 builds a new object 6 and moves the name x onto it. y was bound "
-              "to the original 5, and nothing moved it.",
-              "The name is not a box that gets refilled. It is a pointer that gets moved, "
-              "and that is the whole difference."],
-        fig={"k": "steps", "args": {
-            "steps": [("x = 5", "x points at 5"),
-                      ("y = x", "y points at the same 5"),
-                      ("x = x + 1", "x moves to a new 6")],
-            "note_text": "y never moved."}},
-    ),
-    summary=[
-        ("A name points, it does not hold.",
-         "y = x gives the same object a second name, and x = x + 1 moves only x."),
-        ("A condition picks one path.",
-         "score >= 50 is true or false, and the boundary value is the test case that "
-         "matters."),
-        ("Trace both numbers.",
-         "range(1, 5) gives 1, 2, 3, 4, the total goes 1, 3, 6, 10, and a function that "
-         "returns can be tested."),
-    ],
-    source=dict(
-        title="Where these numbers come from",
-        rows=[["Number", "Where it comes from"],
-              ["x = 5, then 6", "the first scene's three lines"],
-              ["score 49 and 50", "the second scene's boundary"],
-              ["range(1, 5)", "the third scene's loop"],
-              ["1, 3, 6, 10", "the totals the lesson prints"],
-              ["add(3, 4) = 7", "the fourth scene's call, on slide 8"]],
-        note="Every value on these slides is one the lesson itself uses.",
-    ),
-)
 
 
 SPECS["excel-charts"] = dict(
@@ -10009,10 +9925,10 @@ SPECS["statistics"] = dict(
         intro=["The lesson's own five values: 2, 3, 3, 5 and 7."],
         rows=[["statistic", "value", "how it is computed"],
               ["mean", "4.0", "the sum 20 over 5"],
-              ["median", "3", "third of five in order"],
+              ["median", "3.0", "third of five in order"],
               ["standard deviation", "2.0", "sample formula, n - 1"]],
         cols=_cols(1.9, 1.0, 2.6),
-        foot="The mean is 4.0 and the median is 3, and they differ because the 7 pulls "
+        foot="The mean is 4.0 and the median is 3.0, and they differ because the 7 pulls "
              "the balance point up. The standard deviation uses n - 1, which is the sample "
              "formula, so it is stated on the panel rather than assumed.",
         note="The five values and the n - 1 formula are the lesson's.",
@@ -10024,7 +9940,7 @@ SPECS["statistics"] = dict(
             "note_text": "20 over 5, the third value in order, and the spread with n - 1."}},
     ),
     s2=dict(
-        body=["With 2, 3, 3, 5, 7 the mean is 4 and the median is 3. The mean is the point "
+        body=["With 2, 3, 3, 5, 7 the mean is 4.0 and the median is 3.0. The mean is the point "
               "where the distances balance: the two values below it pull one way and the "
               "three above pull the other.",
               "Raise the largest value and the mean climbs steadily while the median "
@@ -10045,7 +9961,7 @@ SPECS["statistics"] = dict(
               ["2, 3, 3, 5, 15", "5.6", "3.0"]],
         cols=_cols(2.6, 1.2, 1.2),
         foot="The sum went from 20 to 28, so the mean went from 4.0 to 5.6. The median is "
-             "still the third value in order, so it is still 3: one value moved and the "
+             "still the third value in order, so it is still 3.0: one value moved and the "
              "middle did not.",
         note="Illustrative change on the lesson's own five values.",
         panel="the mean moves, the median holds",
@@ -10174,7 +10090,7 @@ SPECS["statistics"] = dict(
          "A mean and a standard deviation describe a symmetric hump; a skewed shape needs "
          "a median."),
         ("The mean balances, the median counts.",
-         "One raised value moves the mean from 4.0 to 5.6 and leaves the median at 3."),
+         "One raised value moves the mean from 4.0 to 5.6 and leaves the median at 3.0."),
         ("z is a gap in standard errors.",
          "The standard error is sigma over the square root of n, so 6 points over 3 is "
          "z = 2.00."),
