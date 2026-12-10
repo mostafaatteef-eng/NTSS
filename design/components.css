@@ -166,7 +166,7 @@ body.vl{
 .vl-chips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .vl-chip{
   appearance:none;border:1px solid var(--c-line-strong);background:var(--c-surface);
-  border-radius:var(--r-pill);min-height:36px;padding:0 var(--sp-3);
+  border-radius:var(--r-pill);min-height:44px;min-width:44px;padding:0 var(--sp-3);
   font:inherit;font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--c-ink-2);cursor:pointer;
   transition:background var(--d-fast),border-color var(--d-fast),color var(--d-fast);
 }
