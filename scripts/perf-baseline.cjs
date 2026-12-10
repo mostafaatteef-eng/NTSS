@@ -22,9 +22,18 @@ const OBSERVE = () => {
 };
 
 (async () => {
+  const profile = (process.argv.find((a) => a.startsWith('--profile=')) || '').split('=')[1] || 'mobile';
+  const viewport = profile === 'desktop' ? { width: 1366, height: 768 } : { width: 412, height: 915 };
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2 });
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: profile === 'desktop' ? 1 : 2 });
   const page = await ctx.newPage();
+  if (profile === 'slow') {
+    /* Fast 3G and a 4x slower CPU: the closest a lab run gets to a school laptop on shared wifi. */
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  }
   await page.addInitScript(OBSERVE);
   const resources = [];
   page.on('response', async (r) => {
@@ -87,6 +96,7 @@ const OBSERVE = () => {
 
   const out = {
     url: URL_,
+    profile,
     requests: firstLoad.length,
     transferredBytes: firstLoad.reduce((a, r) => a + r.size, 0),
     byType,

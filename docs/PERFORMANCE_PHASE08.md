@@ -86,9 +86,26 @@ Against the baseline: transfer down 31.5% (967 -> 662 KB), JavaScript down 39%
 `scripts/perf-baseline.cjs` now performs this click-through on every run, so the figure is
 reproducible rather than a one-off.
 
+## Three profiles, same build
+
+`--profile=mobile` (412×915), `--profile=desktop` (1366×768) and `--profile=slow`
+(412×915, Fast 3G and a 4× slower CPU).
+
+| Profile | Requests | Transferred | LCP | CLS | Blocking | Lesson opens |
+|---|---:|---:|---:|---:|---:|---:|
+| mobile | 52 | 662 KB | 360 ms | 0.023 | 91 ms | 151 ms |
+| desktop | 52 | 662 KB | 408 ms | 0.054 | 83 ms | 140 ms |
+| slow | 52 | 662 KB | 3884 ms | 0.023 | 345 ms | 299 ms |
+
+CLS is inside the 0.1 target on all three. LCP is inside the 2.5 s target on mobile and
+desktop but **not** on the throttled profile: 3.9 s on Fast 3G with a 4× slower CPU. That
+is the honest gap left in this phase, and it is why the remaining CSS and `app-main.js`
+weight matters.
+
 ## Not measured yet
 
 - Simulation performance (physics sliders, SQL/Python labs).
+- Field INP and real school-device memory (no real-user data).
 - Desktop viewport and a throttled mobile profile (CPU 4× slow, Fast 3G).
 - Lighthouse scores (Lighthouse is not installed in this environment).
 - Field INP: there is no real-user data, so INP is not claimed.
