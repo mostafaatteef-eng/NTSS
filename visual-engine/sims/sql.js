@@ -109,6 +109,13 @@
     note.className = "vl-note";
     root.append(chips, query, grid, note);
     host.appendChild(root);
+    /* design/components.css caps .vl-table--sm at --fs-2xs, which lands on 11px
+       at a 320px host: exactly the floor, with no margin. The sim raises its own
+       tables one step instead of touching the shared stylesheet. */
+    root.classList.add("vl-sql-tbl");
+    const sizeFix = document.createElement("style");
+    sizeFix.textContent = ".vl-sql-tbl .vl-table--sm,.vl-sql-tbl .vl-table--sm td,.vl-sql-tbl .vl-table--sm th,.vl-sql-tbl .vl-table--sm caption,.vl-sql-tbl .vl-note,.vl-sql-tbl small,.vl-sql-tbl p{font-size:12px}";
+    root.appendChild(sizeFix);
     if (window.matchMedia("(max-width:720px)").matches) grid.style.gridTemplateColumns = "1fr";
 
     function chip(label, value) {

@@ -122,6 +122,12 @@
       /* the two rows mirror each other around the axis instead of stacking on it */
       dots(data, axisY - 16, -1, false);
       if (after) dots(after, axisY + 16, 1, true);
+      /* each row is named and carries its own dot shape, so the reading never
+         depends on telling turquoise from navy */
+      if (after) {
+        svg.appendChild(S.text("● " + L("قبل", "before"), { x: 4, y: axisY - 16 - F * 0.15, "font-size": F, fill: "var(--c-turquoise)", "font-family": face }));
+        svg.appendChild(S.text("○ " + L("بعد", "after"), { x: 4, y: axisY + 16 + F * 0.85, "font-size": F, fill: "var(--v-2)", "font-family": face }));
+      }
 
       /* the legend names each line and carries its shape, at the top of the frame */
       const legend = [["▲", "var(--c-teal)", L("متوسط قبل", "mean before"), M.round(m, 2)]];
@@ -274,14 +280,15 @@
         svg.appendChild(S.line(X(t), baseY, X(t), baseY + 5, { stroke: "var(--v-axis)" }));
         svg.appendChild(S.text(String(t), { x: X(t), y: baseY + V.fAxis + 7, "text-anchor": "middle", "font-size": V.fAxis, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
       }
-      svg.appendChild(S.biText("قيم z", "z values", { x: padL, y: baseY + V.fAxis + 22, "text-anchor": "start", "font-size": V.fAxis, fill: "var(--v-axis)" }));
+      svg.appendChild(S.biText("قيم z", "z values", { x: W / 2, y: baseY + V.fAxis + 24, "text-anchor": "middle", "font-size": V.fAxis, fill: "var(--v-axis)" }));
 
       /* critical lines */
       for (const side of [-1, 1]) {
         svg.appendChild(S.line(X(side * ZCRIT), baseY, X(side * ZCRIT), Y(side * ZCRIT) - 6, { stroke: "var(--c-critical)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }));
       }
-      svg.appendChild(S.text("−1.96", { x: X(-ZCRIT) - 3, y: baseY - V.fCrit * 0.7, "text-anchor": "end", "font-size": V.fCrit, "font-weight": 800, fill: "var(--c-critical)", "font-family": "var(--font-mono)" }));
-      svg.appendChild(S.text("+1.96", { x: X(ZCRIT) + 3, y: baseY - V.fCrit * 0.7, "font-size": V.fCrit, "font-weight": 800, fill: "var(--c-critical)", "font-family": "var(--font-mono)" }));
+      /* the labels sit clear of their dashed lines, not on top of them */
+      svg.appendChild(S.text("−1.96", { x: X(-ZCRIT) - V.fCrit * 0.55, y: baseY - 5, "text-anchor": "end", "font-size": V.fCrit, "font-weight": 800, fill: "var(--c-critical)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.text("+1.96", { x: X(ZCRIT) + V.fCrit * 0.55, y: baseY - 5, "font-size": V.fCrit, "font-weight": 800, fill: "var(--c-critical)", "font-family": "var(--font-mono)" }));
 
       /* observed z */
       const zx = X(M.clamp(z, -3.95, 3.95));

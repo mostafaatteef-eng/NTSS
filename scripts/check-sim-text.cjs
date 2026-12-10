@@ -58,7 +58,9 @@ const scenes = only ? SIMS.filter((s) => only.includes(s[2])) : SIMS;
           if (!svg) {
             /* sims that draw an HTML table instead of an SVG: measure the
                computed font-size of every text-bearing cell, not nothing */
-            const host = document.querySelector(".vl-sim, .vl-stage__canvas, main");
+            /* the sim's own container only: "main" pulled the lesson caption in and
+               reported page chrome as sim text */
+            const host = document.querySelector(".vl-sim") || document.querySelector(".vl-table-wrap");
             if (!host) return null;
             const out = [];
             host.querySelectorAll("td, th, caption, small, b, p, label").forEach((n) => {
