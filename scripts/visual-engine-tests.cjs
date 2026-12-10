@@ -162,6 +162,29 @@ const wrongBox = MAN.diagrams.filter((d) => {
   } catch (e) { return true; }
 });
 ok("every manifest entry carries the mobile viewBox its file declares", wrongBox.length === 0, wrongBox.map((d) => d.id).join(", "));
+
+/* ---------- the box table the page reserves space with ---------- */
+/* app.js used to keep its own copy of the figure sizes. Two copies of one fact
+ * drift in silence, so the build writes the table and this compares it back. */
+{
+  let BOX = null;
+  try {
+    const sandbox = {};
+    new Function("window", fs.readFileSync(path.join(__dirname, "..", "visual-lessons", "box.js"), "utf8"))(sandbox);
+    BOX = sandbox.NTSS_BOX;
+  } catch (e) { BOX = null; }
+  ok("visual-lessons/box.js defines NTSS_BOX", !!BOX && typeof BOX === "object", BOX ? "" : "missing");
+  if (BOX) {
+    const bad = MAN.diagrams.filter((d) => {
+      const dv = d.viewBox.split(" ").map(Number);
+      const mv = (d.mobileViewBox || "").split(" ").map(Number);
+      const want = dv[2] + "/" + dv[3] + "|" + mv[2] + "/" + mv[3] + "|" + (d.notes || []).length;
+      return BOX[d.id] !== want;
+    });
+    ok("every box entry matches the manifest", bad.length === 0, bad.map((d) => d.id).join(", "));
+    ok("the box table has one entry per figure", Object.keys(BOX).length === MAN.count, Object.keys(BOX).length + "/" + MAN.count);
+  }
+}
 ok("no empty note", noteEmpty.length === 0, noteEmpty.join(", "));
 ok("every note ends with terminal punctuation", noteUnterminated.length === 0, noteUnterminated.length + " of " + noteTotal + " -> " + noteUnterminated.slice(0, 3).join(" | "));
 
