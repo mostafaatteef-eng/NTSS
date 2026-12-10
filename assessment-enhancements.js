@@ -23,7 +23,7 @@ window.NTSS_ASSESSMENT=(function(){
     const engine=window.EBDAA_PERFORMANCE?.[g+"-"+(u+1)]?.engine||"";
     const kind=/sql|database|relational|query|normaliz/i.test(label+" "+engine)?"sql":/python|script|program|algorithm|function/i.test(label+" "+engine)?"python":cycle%2?"sql":"python";
     const task=(kind==="sql"?sql:python)[(cycle+i+u)%5];
-    return {...base,mode:"live-code",engine:kind,codeTask:task,question:(kind==="sql"?"🗄 SQL Challenge — ":"🐍 Python Challenge — ")+task.task,
+    return {...base,mode:"live-code",engine:kind,codeTask:task,heading:kind==="sql"?"🗄 SQL Query Builder":"🐍 Python Bug Hunt",question:(kind==="sql"?"🗄 SQL Challenge — ":"🐍 Python Challenge — ")+task.task,
       options:[],answer:"pass",explanation:task.solution,sourceStatus:"Original assessed coding task executed inside a browser worker using fictional data."};
    }
    if(slot===6){

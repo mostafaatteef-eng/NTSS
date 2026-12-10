@@ -209,7 +209,22 @@ function diversifiedPilot(g,u,i){
  return null;
 }
 
-function build(g,u,i){
+/* Deterministic option rotation: the key must not sit in the same position
+   across a bank, or the position itself leaks the answer. Order inside an item
+   carries no meaning, so rotating only moves the key index with the options. */
+function balanceChoiceKeys(items){
+ return items.map(q=>{
+  if(!Array.isArray(q.options)||q.options.length<3)return q;
+  if(!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)return q;
+  const len=q.options.length,text=String(q.id||"")+String(q.question||"");
+  let h=0;for(let k=0;k<text.length;k++)h=(h*31+text.charCodeAt(k))%1000003;
+  const shift=h%len;
+  if(!shift)return q;
+  return Object.assign({},q,{options:q.options.slice(shift).concat(q.options.slice(0,shift)),answer:(q.answer-shift+len)%len});
+ });
+}
+function build(g,u,i){return balanceChoiceKeys(buildRaw(g,u,i))}
+function buildRaw(g,u,i){
  const reviewed=ratioVariation(g,u,i);
  if(reviewed)return reviewed.map(q=>Object.assign({source:window.EBDAA_MATH_UNITS[g][u].source},q));
  const pilot=diversifiedPilot(g,u,i);
