@@ -150,6 +150,7 @@ SPECS["ai-annotation"] = dict(
     ),
     ans=dict(
         bignum="54%",
+        panel="the box and the object",
         headline="of that box is the object, so 46% of it is background.",
         body=["The box is 130 × 100 = 13,000 px² and the object inside it is "
               "100 × 70 = 7,000 px². 7,000 ÷ 13,000 = 0.538, so 54% of the box is "
@@ -283,6 +284,7 @@ SPECS["ai-label-tool"] = dict(
     ),
     ans=dict(
         bignum="18",
+        panel="the crop and the box",
         headline="is the new left edge: a crop shifts the box and leaves its size "
                  "alone.",
         body=["x becomes 58 − 40 = 18 and y becomes 76 − 20 = 56. Width stays 120 "
@@ -423,6 +425,7 @@ SPECS["ai-agreement"] = dict(
     ),
     ans=dict(
         bignum="0.88",
+        panel="the union and the overlap",
         headline="with a box 20 pixels wider, and it still passes the floor.",
         body=["A is 150 × 110 = 16,500 px² and C is 170 × 110 = 18,700 px². A sits "
               "inside C, so the overlap is all of A: 150 × 110 = 16,500.",
@@ -888,15 +891,19 @@ def fig_answer_crop(sl, px, py, pw, ph):
     mono_label(sl, fx + fw - Inches(1.55), fy + int(20 * k) + Inches(0.05),
                Inches(1.4), "20 px cropped", color=CAUTION, bold=False)
     bx, by = fx + int(58 * k), fy + int(76 * k)
-    rect(sl, bx, by, int(120 * k), int(80 * k), fill=TURQ_100, line=TEAL,
-         line_w=2.25)
-    mono_label(sl, bx, by - Inches(0.24), Inches(1.6), "the object", size=9,
-               color=TEAL)
+    # the dashed box is the same numbers moved by the crop: draw it first, so the
+    # object's own outline stays unbroken where the two boxes overlap
     rect(sl, bx + int(40 * k), by + int(20 * k), int(120 * k), int(80 * k),
          fill=None, line=CAUTION, line_w=1.75, dash=MSO_LINE_DASH_STYLE.DASH)
-    mono_label(sl, bx + int(40 * k), by + int(20 * k) + int(80 * k) + Inches(0.06),
-               Inches(2.4), "same numbers, after the crop", size=9, color=CAUTION,
-               bold=False)
+    rect(sl, bx, by, int(120 * k), int(80 * k), fill=TURQ_100, line=TEAL,
+         line_w=2.25)
+    # both labels sit clear of every line: right of both boxes, and under them
+    mono_label(sl, bx + int(160 * k) + Inches(0.10), by + Inches(0.05),
+               Inches(1.0), "the object", size=9, color=TEAL)
+    mono_label(sl, bx + int(40 * k),
+               by + int(20 * k) + int(80 * k) + Inches(0.07),
+               Inches(2.4), "same numbers, after the crop", size=8,
+               color=CAUTION, bold=False)
     mono_label(sl, px + Inches(0.45), py + Inches(3.85), pw - Inches(0.9),
                "width 120 and height 80 do not change", size=11, color=INK)
     note(sl, px, py, pw, ph, ["The image is 640 \u00d7 480 px, illustrative. A crop "
@@ -1499,6 +1506,7 @@ SPECS["ai-projects"] = dict(
     ),
     ans=dict(
         bignum="96",
+        panel="the pilot, scaled up",
         headline="images are expected to fail at the pilot's rate, and the pilot is why "
                  "you know before delivery.",
         body=["8 ÷ 100 = 0.08 and 1,200 × 0.08 = 96, so 1,104 images are expected to "
@@ -1649,6 +1657,7 @@ SPECS["data-sourcing"] = dict(
     ),
     ans=dict(
         bignum="1.5%",
+        panel="what the stage rejected",
         headline="is the share this stage rejected: 126 of 8,400, leaving 8,274 rows for "
                  "the next stage.",
         body=["126 ÷ 8,400 = 0.015, so 1.5% never reached the table, and "
@@ -1806,6 +1815,7 @@ SPECS["stats-intro"] = dict(
     ),
     ans=dict(
         bignum="0.33",
+        panel="the error at two samples",
         headline="is the standard error at 900 rows, and quadrupling the sample halves "
                  "it to 0.17.",
         body=["10 ÷ 30 = 0.33 and 10 ÷ 60 = 0.17, so the error halves when the sample "
@@ -1967,6 +1977,7 @@ SPECS["ai-metrics"] = dict(
     ),
     ans=dict(
         bignum="45",
+        panel="the two failure groups",
         headline="failed, and 125 were slower than p95: the slow tail is nearly three "
                  "times the failure group.",
         body=["1.8% of 2,500 is 45 and 5% of 2,500 is 125, so 125 ÷ 45 is about 2.8. "
@@ -2118,6 +2129,7 @@ SPECS["ai-monitor-tools"] = dict(
     ),
     ans=dict(
         bignum="520",
+        panel="the step and the rest",
         headline="ms over the threshold, and 73% of the request sits in the one step the "
                  "trace named.",
         body=["820 − 300 = 520, so the request is more than a threshold and a half over. "
@@ -2272,6 +2284,7 @@ SPECS["ai-activity"] = dict(
     ),
     ans=dict(
         bignum="20",
+        panel="requests against latency",
         headline="times the requests, against 1.85 times the latency: the peak is twenty "
                  "times busier and not twenty times slower.",
         body=["2,400 ÷ 120 = 20 and 480 ÷ 260 = 1.85, so the load grew far more than "
@@ -2425,6 +2438,7 @@ SPECS["ai-backup"] = dict(
     ),
     ans=dict(
         bignum="220",
+        panel="the rows in and out",
         headline="rows short, which is 0.46% of the backup: the count is the only thing "
                  "that finds them.",
         body=["48,120 − 47,900 = 220 and 220 ÷ 48,120 = 0.0046, so a fifth of a percent "
@@ -2582,6 +2596,7 @@ SPECS["ai-updates"] = dict(
     ),
     ans=dict(
         bignum="10%",
+        panel="the canary and the rest",
         headline="of the traffic reaches v2.4: 1,200 requests an hour, and 0 of the 42 "
                  "tests failed.",
         body=["12,000 × 0.10 = 1,200 requests reach the new version, so 10,800 stay on "
@@ -2736,6 +2751,7 @@ SPECS["ai-feedback"] = dict(
     ),
     ans=dict(
         bignum="40%",
+        panel="the three note kinds",
         headline="of the 240 notes are crashes: 96 of them, and 72 once the duplicates "
                  "are removed.",
         body=["96 ÷ 240 = 0.40, so four notes in ten are crashes, and 96 + 84 + 60 = 240 "
@@ -2883,6 +2899,7 @@ SPECS["ai-transform"] = dict(
     ),
     ans=dict(
         bignum="\u00d7 0.5",
+        panel="the four numbers, halved",
         headline="all four numbers halve: 120,80 with size 160\u00d7120 becomes 60,40 "
                  "with size 80\u00d760.",
         body=["320 / 640 = 0.5 and 240 / 480 = 0.5, one ratio for the frame and the box. "
@@ -3051,6 +3068,7 @@ SPECS["computer-systems"] = dict(
     ),
     ans=dict(
         bignum="180",
+        panel="the byte in two parts",
         headline="10110100 is 128 + 32 + 16 + 4, and that is 180.",
         body=["The four ones sit at 128, 32, 16 and 4. The zeros add nothing, so the "
               "number of ones never enters the total.",
@@ -3207,6 +3225,7 @@ SPECS["data-blocks"] = dict(
     ),
     ans=dict(
         bignum="20",
+        panel="twenty halvings",
         headline="Twenty halvings take a million down to one.",
         body=["Ten halvings leave 977 and twenty leave 0.95, so 20 comparisons "
               "reach the last item. The count is the number of halvings, not the "
@@ -3361,6 +3380,7 @@ SPECS["oop-basics"] = dict(
     ),
     ans=dict(
         bignum="own",
+        panel="one class, two objects",
         headline="Each object owns its values; the class owns none.",
         body=["mona = Student() and ali = Student() make two objects. Setting "
               "mona.grade changes that object alone, because the value lives on the "
@@ -3513,6 +3533,7 @@ SPECS["oop-principles"] = dict(
     ),
     ans=dict(
         bignum="one",
+        panel="the call and the class",
         headline="One call, one version: the object's class decides.",
         body=["Print the object's class and you have the answer: a Student runs the "
               "parent's promote, a GraduateStudent runs its own, and a subclass with no "
