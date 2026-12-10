@@ -4077,6 +4077,159 @@ FIGURES["grad"] = fig_grad
 SCALED.add("grad")
 
 
+SPECS["functions-debug"] = dict(
+    objectives=[
+        ("A call is a binding, not a copy",
+         "The parameters a and b are names bound inside the call, and the "
+         "caller's variables come back unchanged."),
+        ("Return the value, then assert on it",
+         "A function that returns a value can be tested in one line; a function "
+         "that prints can only be watched."),
+        ("Change one thing per run",
+         "A wrong result at the end means the fault is in an earlier step, and "
+         "two changes at once destroy the evidence."),
+    ],
+    s1=dict(
+        body=["Calling add(3, 4) binds a to 3 and b to 4 inside the call, runs "
+              "the body, and hands the value back to the caller. The same inputs "
+              "give the same output every time.",
+              "The parameters are local names: the caller's variables are not "
+              "changed by the function, which is what makes the call safe to "
+              "test."],
+        chips=["bind", "run", "return"],
+        chip_size=10, chip_w=1.35,
+        note="Return the value, then assert on the value.",
+        panel="inside one call",
+        fig={"k": "steps", "args": {
+            "steps": [("bind the arguments", "a = 3, b = 4, inside the call"),
+                      ("run the body", "return a + b"),
+                      ("the caller gets 7", "its own names unchanged")],
+            "gate": 2,
+            "note_text": "Nothing outside the call was touched."}},
+    ),
+    ex1=dict(
+        title="Three calls, three assertions",
+        intro=["Each call below is one line you can assert on. The expected "
+               "value is the arithmetic itself, so there is nothing to trust."],
+        rows=[["call", "returns", "the assertion"],
+              ["add(3, 4)", str(3 + 4), "assert == %d" % (3 + 4)],
+              ["add(-1, 1)", str(-1 + 1), "assert == %d" % (-1 + 1)],
+              ["add(0, 0)", str(0 + 0), "assert == %d" % (0 + 0)]],
+        cols=_cols(1.7, 1.3, 2.2),
+        foot="A failing assertion names the call and the value, which is more "
+             "than a printed line ever tells you.",
+        panel="what you can test",
+        fig={"k": "signals", "args": {
+            "rows": [("returns a value", "testable", "assert on it", "ok"),
+                     ("prints", "watched", "nothing to assert", "caution"),
+                     ("changes caller", "no", "the names stay local", "ink")],
+            "note_text": "Return the value and the test writes itself."}},
+    ),
+    mistake=dict(
+        title="Two changes in one run",
+        body=["The test fails, you fix two things, and it passes. You learned "
+              "nothing: either change could have done it, and one of them may "
+              "now be wrong in a way the test does not cover.",
+              "One change, one run, one observation. That is what makes the next "
+              "failure readable."],
+        chips=[("two changes", "caution"), ("one change", "ok")],
+        side=["No evidence.", "One answer."],
+        panel="what each one leaves",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["it passes now", "and you do not know why"],
+            "cause": "Two changes moved together.",
+            "check": "the check: revert one and run again",
+            "note_text": "One change, one run, one observation."}},
+    ),
+    s2=dict(
+        body=["A wrong result at the end means the fault is in one of the steps "
+              "before it, not at the end. Assert the value between steps and the "
+              "first step where it is wrong is the step that broke.",
+              "Then change that one step and run again. The value you print or "
+              "assert is the observation; the run is the experiment."],
+        strip="find the first wrong step",
+        note="Print or assert the value between steps, not only at the end.",
+        panel="find the first wrong step",
+        fig={"k": "steps", "args": {
+            "steps": [("read the inputs", "checked"),
+                      ("compute", "checked here"),
+                      ("format the answer", "checked here"),
+                      ("the answer is wrong", "it broke upstream")],
+            "gate": 1,
+            "note_text": "The first wrong value names the step that broke."}},
+    ),
+    ex2=dict(
+        title="One change, one run",
+        intro=["Debugging is an experiment, so it needs one variable at a time. "
+               "Three ways to run the same failing test."],
+        rows=[["what you change", "what you learn"],
+              ["one line", "that line was the fault"],
+              ["two lines", "both moved together"],
+              ["nothing, rerun", "the failure is flaky"]],
+        cols=_cols(1.6, 3.6),
+        foot="If the failure moves when nothing changed, look elsewhere.",
+        panel="one change per run",
+        fig={"k": "signals", "args": {
+            "rows": [("one line", "one run", "one answer", "ok"),
+                     ("two lines", "one run", "no answer", "caution"),
+                     ("rerun, no change", "flaky", "look elsewhere", "ink")],
+            "note_text": "The run is the experiment; the value is the reading."}},
+    ),
+    q=dict(
+        text="Write the one-line assertion that checks add(3, 4) returns 7. Then "
+             "say what you would change first if the call returned 6 instead, and "
+             "what you would not touch.",
+        hint="Assert on the value the call returns, not on anything it prints. "
+             "Then change one thing and run again.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["the call", ""],
+                   ["the value you assert", ""],
+                   ["the line that fails", ""],
+                   ["what you change first", ""],
+                   ["what you leave alone", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="3, 4 and 7 come from the lesson's own call; the expected value is "
+             "the arithmetic itself.",
+    ),
+    ans=dict(
+        bignum="7",
+        panel="what you assert",
+        headline="assert add(3, 4) == 7: one call, one value, one line.",
+        body=["The function returns 7, so the assertion passes. If it returned 6 "
+              "the assertion fails on that line and names the call, not the whole "
+              "program.",
+              "Then change one thing: the line the traceback names. Change two "
+              "and you cannot say which one mattered."],
+        fig={"k": "signals", "args": {
+            "rows": [("returns", "7", "asserted on the value", "ok"),
+                     ("prints", "watched", "nothing to assert", "caution")],
+            "note_text": "A value can be asserted; a print can only be read."}},
+    ),
+    summary=[
+        ("A call binds names and returns a value.",
+         "add(3, 4) binds a and b inside the call, returns 7, and leaves the "
+         "caller's variables alone."),
+        ("Test the value, not the print.",
+         "A function that returns a value can be asserted on in one line; a "
+         "function that prints can only be watched."),
+        ("One change, one run, one observation.",
+         "A wrong answer at the end means an earlier step broke, so assert "
+         "between steps and change one line at a time."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["add(3, 4) returns 7", "the caption of the lesson's first scene"],
+              ["add(-1, 1) and add(0, 0)", "the arithmetic itself, computed at build time"],
+              ["assert add(3, 4) == 7", "the same call the caption names"]],
+        note="Sources: Python 3 Tutorial, Defining functions "
+             "(docs.python.org/3/tutorial/controlflow.html); Errors and exceptions "
+             "(docs.python.org/3/tutorial/errors.html).",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
