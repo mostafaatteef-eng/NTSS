@@ -1069,12 +1069,26 @@ def fig_markers(sl, px, py, pw, ph, values=None, mean=None, median=None,
     span = Inches(4.1)
     y = py + Inches(1.95)
     rect(sl, x0, y + Inches(0.55), span, Inches(0.014), fill=INK_3)
-    mono_label(sl, x0, y + Inches(0.72), Inches(1.0), "0", size=9, bold=False)
-    mono_label(sl, x0 + span - Inches(0.6), y + Inches(0.72), Inches(0.6),
-               format(vmax, ","), size=9, bold=False)
-    for i, v in enumerate(values):
+    # the axis labels sit centred on their own tick, so the far dot and the
+    # value it carries read at the same place
+    text(sl, x0 - Inches(0.3), y + Inches(0.72), Inches(0.6), Inches(0.24),
+         ["0"], size=9, color=INK_3, bold=False, font=MONO,
+         align=PP_ALIGN.CENTER)
+    text(sl, x0 + span - Inches(0.35), y + Inches(0.72), Inches(0.7),
+         Inches(0.24), [format(vmax, ",")], size=9, color=INK_3, bold=False,
+         font=MONO, align=PP_ALIGN.CENTER)
+    # dots that would collide are stacked upward, so five values in a narrow
+    # band stay five readable dots instead of one blob
+    prev_cx, level = None, 0
+    for v in sorted(values):
         cx = x0 + int(span * (float(v) / float(vmax)))
-        rect(sl, cx - Inches(0.06), y - Inches(0.06), Inches(0.13), Inches(0.13),
+        if prev_cx is not None and cx - prev_cx < Inches(0.15):
+            level += 1
+        else:
+            level = 0
+        prev_cx = cx
+        rect(sl, cx - Inches(0.06), y - Inches(0.06) - Inches(0.17) * level,
+             Inches(0.13), Inches(0.13),
              fill=TEAL, line=None, shape=MSO_SHAPE.OVAL)
     # the markers sit close together on a skewed axis, so their labels stack
     for row, (val, name, col) in enumerate(((median, "median", TEAL),
@@ -1082,7 +1096,7 @@ def fig_markers(sl, px, py, pw, ph, values=None, mean=None, median=None,
         if val is None:
             continue
         cx = x0 + int(span * (float(val) / float(vmax)))
-        rect(sl, cx, y - Inches(0.62), Inches(0.02), Inches(1.3), fill=col)
+        rect(sl, cx, y - Inches(1.0), Inches(0.02), Inches(1.68), fill=col)
         mono_label(sl, cx - Inches(0.4), y + Inches(0.92) + Inches(0.26) * row,
                    Inches(1.9), "%s %s" % (name, val), size=9, color=col)
     if note_text:
@@ -1507,7 +1521,7 @@ SPECS["data-sourcing"] = dict(
               "Ask who could not have been in the sample. If the answer is a group with "
               "a different average, the estimate is wrong in a direction you can name."],
         chips=[("more of the same", "caution"), ("a wider frame", "ok")],
-        side=["A frame", "is a", "decision."],
+        side=["A frame is a", "decision."],
         panel="the thirty and the ten",
         fig={"k": "split", "args": {
             "parts": [["inside", 30, "ok"], ["outside", 10, "caution"]],
@@ -1600,6 +1614,7 @@ SPECS["data-sourcing"] = dict(
 
 
 SPECS["stats-intro"] = dict(
+    cover_title=["Describe the sample,", "then judge the claim"],
     objectives=[
         ("Pick the summary that fits the shape",
          "Use the mean for a symmetric shape and the median when a tail pulls the mean "
@@ -1635,7 +1650,7 @@ SPECS["stats-intro"] = dict(
         intro=["The six values are 8, 9, 10, 11, 12 and 60. One of them is more than "
                "twelve times the smallest, and that is enough to move the mean."],
         rows=[["step", "working", "result"],
-              ["sum", "8 + 9 + 10 + 11 + 12 + 60", "110"],
+              ["sum", "8+9+10+11+12+60", "110"],
               ["count", "six values", "6"],
               ["mean", "110 ÷ 6", "18.33"],
               ["median", "(10 + 11) ÷ 2", "10.5"],
@@ -1645,7 +1660,7 @@ SPECS["stats-intro"] = dict(
              "shape did.",
         note="Illustrative: the six values are a small example of a skewed shape, and "
              "the arithmetic on them is exact.",
-        panel="the six values and the two summaries",
+        panel="the six values",
         fig={"k": "markers", "args": {
             "values": [8, 9, 10, 11, 12, 60], "mean": 18.33, "median": 10.5,
             "vmax": 60,
@@ -1660,7 +1675,7 @@ SPECS["stats-intro"] = dict(
               "Report the median with the quartiles, and report the mean only next to "
               "the shape that makes it meaningful."],
         chips=[("mean alone", "caution"), ("median + quartiles", "ok")],
-        side=["A number", "nobody", "is near."],
+        side=["A number nobody", "is near."],
         panel="the mean and the median",
         fig={"k": "bars", "args": {
             "rows": [["median", 10.5, "ok"], ["mean", 18.33, "caution"]],
@@ -1843,7 +1858,8 @@ def build(lesson, spec, out):
           + lesson["grade"]["en"].upper()], size=12, color=TEAL, bold=True,
          font=MONO)
     text(sl, Inches(0.95), Inches(1.85), Inches(11.4), Inches(1.6),
-         [lesson["title"]["en"]], size=48, color=INK, bold=True, spacing=1.0)
+         spec.get("cover_title") or [lesson["title"]["en"]], size=48, color=INK,
+         bold=True, spacing=1.0)
     text(sl, Inches(0.95), Inches(3.5), Inches(9.6), Inches(1.4),
          [lesson["subtitle"]["en"]], size=19, color=INK_2, spacing=1.35)
     rect(sl, Inches(0.95), Inches(5.15), Inches(11.4), Inches(0.022), fill=TEAL)
