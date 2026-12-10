@@ -263,8 +263,8 @@ SPECS["ai-label-tool"] = dict(
         cols=[Inches(1.5), Inches(1.4), Inches(1.2), Inches(1.6)],
         foot="Area 9,600 → 2,400 px². Left at the old numbers, the box would be "
              "four times the area it should be.",
-        note="Illustrative: the pipeline step here halves the image. The lesson's "
-             "own point is that some step resizes it.",
+        note="Illustrative: the image is 640 \u00d7 480 px and the pipeline halves "
+             "it. The lesson's own point is that some step resizes it.",
         panel="the same box on the halved image",
         fig="halved",
     ),
@@ -462,6 +462,14 @@ SPECS["ai-agreement"] = dict(
 # here is computed from the same rectangle that is drawn, so the picture and
 # the arithmetic cannot drift apart.
 FIGURES = {}
+
+# Every figure in this file is drawn from the numbers the slide prints, so each
+# one says "drawn to scale" in its panel title. The diagram-only figures (the
+# three label kinds, the spelling drift, the pipeline stages, the tool mock) carry
+# no measurement, so they are left out.
+SCALED = {"one_box", "two_boxes", "quality", "answer_share", "export_box",
+          "halved", "answer_crop", "iou", "iou_overlap", "answer_iou",
+          "floor", "sample", "sample_bars"}
 
 
 def note(sl, px, py, pw, ph, lines, size=12):
@@ -669,7 +677,7 @@ FIGURES["two_boxes"] = fig_two_boxes
 
 def fig_answer_share(sl, px, py, pw, ph):
     box, obj = (130, 100), OBJ
-    k = Inches(2.7) / box[0]
+    k = Inches(2.05) / box[0]
     bw, bh = int(box[0] * k), int(box[1] * k)
     fx, fy = px + Inches(0.55), py + Inches(0.95)
     frame(sl, fx, fy, bw + Inches(0.9), bh + Inches(0.9))
@@ -685,9 +693,9 @@ def fig_answer_share(sl, px, py, pw, ph):
     text(sl, bx, by + bh + Inches(0.1), bw, Inches(0.3),
          ["box %s px²" % format(area, ",")], size=10, color=CAUTION, font=MONO,
          align=PP_ALIGN.CENTER)
-    mono_label(sl, fx + bw + Inches(1.05), by + Inches(0.1), Inches(1.5),
+    mono_label(sl, fx + bw + Inches(1.0), by + Inches(0.1), Inches(1.9),
                "%d%% object" % round(share * 100), size=12, color=TEAL)
-    mono_label(sl, fx + bw + Inches(1.05), by + Inches(0.45), Inches(1.5),
+    mono_label(sl, fx + bw + Inches(1.0), by + Inches(0.45), Inches(1.9),
                "%d%% background" % (100 - round(share * 100)), size=12,
                color=CAUTION)
     note(sl, px, py, pw, ph, ["%s ÷ %s = %.3f, so the object fills %d%% of this "
@@ -831,26 +839,32 @@ FIGURES["pipeline"] = fig_pipeline
 
 
 def fig_halved(sl, px, py, pw, ph):
-    fx, fy = px + Inches(0.35), py + Inches(1.15)
-    frame(sl, fx, fy, Inches(2.0), Inches(1.35))
-    bx, by = fx + Inches(0.45), fy + Inches(0.35)
-    rect(sl, bx, by, Inches(0.9), Inches(0.6), fill=TURQ_100, line=TEAL, line_w=2.0)
-    mono_label(sl, fx, fy + Inches(1.45), Inches(2.2), "before  [58, 76, 120, 80]",
-               size=9)
-    arrow(sl, fx + Inches(2.2), fy + Inches(0.5), Inches(0.5), Inches(0.3),
-          label="× 0.5")
-    gx, gy = fx + Inches(2.95), fy + Inches(0.28)
-    frame(sl, gx, gy, Inches(1.0), Inches(0.68))
-    rect(sl, gx + Inches(0.22), gy + Inches(0.17), Inches(0.45), Inches(0.3),
+    """Both panels drawn at one scale: the box is 120/640 of the frame width,
+    and the stale box is the same 120 px on a frame that is now half as wide."""
+    IMG_W, IMG_H = 640, 480
+    k = Inches(2.4) / IMG_W
+    fw1, fh1 = int(IMG_W * k), int(IMG_H * k)
+    fw2, fh2 = fw1 // 2, fh1 // 2
+    fx, fy = px + Inches(0.42), py + Inches(1.12)
+    frame(sl, fx, fy, fw1, fh1, label="640 \u00d7 480 px")
+    rect(sl, fx + int(58 * k), fy + int(76 * k), int(120 * k), int(80 * k),
          fill=TURQ_100, line=TEAL, line_w=2.0)
-    mono_label(sl, gx - Inches(0.1), gy + Inches(0.8), Inches(2.3),
-               "after  [29, 38, 60, 40]", size=9)
-    rect(sl, gx + Inches(0.02), gy + Inches(0.02), Inches(0.9), Inches(0.6),
+    mono_label(sl, fx, fy + fh1 + Inches(0.08), Inches(2.4),
+               "the box, halved with it", size=9)
+    arrow(sl, fx + fw1 + Inches(0.14), fy + fh1 // 2 - Inches(0.15),
+          Inches(0.34), Inches(0.3))
+    mono_label(sl, fx + fw1 + Inches(0.01), fy + fh1 // 2 + Inches(0.19),
+               Inches(0.6), "\u00d7 0.5", size=11, color=TEAL)
+    gx, gy = fx + fw1 + Inches(0.58), fy + (fh1 - fh2) // 2
+    frame(sl, gx, gy, fw2, fh2, label="320 \u00d7 240 px")
+    rect(sl, gx + int(29 * k), gy + int(38 * k), int(60 * k), int(40 * k),
+         fill=TURQ_100, line=TEAL, line_w=2.0)
+    rect(sl, gx + int(58 * k), gy + int(76 * k), int(120 * k), int(80 * k),
          fill=None, line=CAUTION, line_w=1.75, dash=MSO_LINE_DASH_STYLE.DASH)
-    mono_label(sl, gx - Inches(0.1), gy + Inches(1.16), Inches(2.3),
-               "the old numbers, unhalved", size=9, color=CAUTION, bold=False)
-    mono_label(sl, px + Inches(0.35), py + Inches(3.35), pw - Inches(0.7),
-               "area 9,600 px²  →  2,400 px²", size=11, color=INK)
+    mono_label(sl, gx, gy + fh2 + Inches(0.08), Inches(2.0),
+               "same numbers, unhalved", size=9, color=CAUTION, bold=False)
+    mono_label(sl, px + Inches(0.42), py + Inches(3.42), pw - Inches(0.8),
+               "area 9,600 px\u00b2  \u2192  2,400 px\u00b2", size=11, color=INK)
     note(sl, px, py, pw, ph, ["The stale box covers four times the area it should, "
                               "and it still sits inside the frame."])
 
@@ -859,30 +873,34 @@ FIGURES["halved"] = fig_halved
 
 
 def fig_answer_crop(sl, px, py, pw, ph):
-    k = Inches(2.2) / 260.0
-    fx, fy = px + Inches(0.35), py + Inches(0.95)
-    fw, fh = int(260 * k), int(200 * k)
-    frame(sl, fx, fy, fw, fh)
+    """The 640 \u00d7 480 image with the crop shaded: the correct box sits on the
+    object, and the unchanged numbers put it 40 px right and 20 px down."""
+    IMG_W, IMG_H = 640, 480
+    k = Inches(3.0) / IMG_W
+    fw, fh = int(IMG_W * k), int(IMG_H * k)
+    fx, fy = px + Inches(0.45), py + Inches(1.15)
+    frame(sl, fx, fy, fw, fh, label="640 \u00d7 480 px")
     rect(sl, fx, fy, int(40 * k), fh, fill=CAUTION_100, line=None)
     rect(sl, fx, fy, fw, int(20 * k), fill=CAUTION_100, line=None)
-    mono_label(sl, fx + Inches(0.05), fy + fh + Inches(0.08), Inches(1.6),
-               "40 px cropped", size=9, color=CAUTION, bold=False)
-    mono_label(sl, fx + fw + Inches(0.12), fy + Inches(0.02), Inches(1.4),
-               "20 px cropped", size=9, color=CAUTION, bold=False)
+    mono_label(sl, fx, fy + fh + Inches(0.08), Inches(1.8), "40 px cropped",
+               color=CAUTION, bold=False)
+    mono_label(sl, fx + fw - Inches(1.55), fy + int(20 * k) + Inches(0.05),
+               Inches(1.4), "20 px cropped", color=CAUTION, bold=False)
     bx, by = fx + int(58 * k), fy + int(76 * k)
-    rect(sl, bx, by, int(120 * k), int(80 * k), fill=None, line=CAUTION,
-         line_w=2.0, dash=MSO_LINE_DASH_STYLE.DASH)
-    mono_label(sl, bx, by - Inches(0.26), Inches(1.6), "before  x 58, y 76",
-               size=9, color=CAUTION, bold=False)
-    gx, gy = fx + int(40 * k), fy + int(20 * k)
-    rect(sl, gx + int(18 * k), gy + int(56 * k), int(120 * k), int(80 * k),
-         fill=TURQ_100, line=TEAL, line_w=2.25)
-    mono_label(sl, gx + int(18 * k), gy + int(56 * k) + int(80 * k) + Inches(0.06),
-               Inches(2.0), "after  x 18, y 56", size=9, color=TEAL)
-    mono_label(sl, px + Inches(0.35), py + Inches(3.45), pw - Inches(0.7),
+    rect(sl, bx, by, int(120 * k), int(80 * k), fill=TURQ_100, line=TEAL,
+         line_w=2.25)
+    mono_label(sl, bx, by - Inches(0.24), Inches(1.6), "the object", size=9,
+               color=TEAL)
+    rect(sl, bx + int(40 * k), by + int(20 * k), int(120 * k), int(80 * k),
+         fill=None, line=CAUTION, line_w=1.75, dash=MSO_LINE_DASH_STYLE.DASH)
+    mono_label(sl, bx + int(40 * k), by + int(20 * k) + int(80 * k) + Inches(0.06),
+               Inches(2.4), "same numbers, after the crop", size=9, color=CAUTION,
+               bold=False)
+    mono_label(sl, px + Inches(0.45), py + Inches(3.85), pw - Inches(0.9),
                "width 120 and height 80 do not change", size=11, color=INK)
-    note(sl, px, py, pw, ph, ["A crop moves the corner of the image, so x and y "
-                              "shrink by the crop and the size stays put."])
+    note(sl, px, py, pw, ph, ["The image is 640 \u00d7 480 px, illustrative. A crop "
+                              "moves the corner, so x and y shrink by the crop and "
+                              "the size stays put."])
 
 
 FIGURES["answer_crop"] = fig_answer_crop
@@ -1110,6 +1128,8 @@ def build(lesson, spec, out):
 
     def panel_box(slide, title, fig_name, box=PANEL):
         px, py, pw, ph = box
+        if fig_name in SCALED and "drawn to scale" not in title:
+            title = (title + "  \u00b7  drawn to scale") if title else "drawn to scale"
         panel(slide, px, py, pw, ph, title)
         FIGURES[fig_name](slide, px, py, pw, ph)
 
@@ -1312,11 +1332,14 @@ def build(lesson, spec, out):
     text(sl, Inches(0.95), Inches(1.35), Inches(2.85), Inches(1.5), [big],
          size=size, color=TEAL, bold=True,
          font=MONO if '.' not in big else BODY, anchor=MSO_ANCHOR.MIDDLE)
-    text(sl, Inches(3.85), Inches(1.35), Inches(3.4), Inches(1.5),
-         [an['headline']], size=19, color=INK, bold=True, spacing=1.2,
+    # the figure card starts at 6.9 in, so the headline must wrap before it
+    text(sl, Inches(3.85), Inches(1.3), Inches(2.85), Inches(1.6),
+         [an['headline']], size=18, color=INK, bold=True, spacing=1.2,
          anchor=MSO_ANCHOR.MIDDLE)
     text(sl, Inches(0.95), Inches(3.35), Inches(5.6), Inches(2.4), an['body'],
          size=17, color=INK_2, spacing=1.4, after=8)
+    panel(sl, Inches(6.9), Inches(1.0), Inches(5.6), Inches(4.9),
+          "drawn to scale" if an['fig'] in SCALED else None)
     FIGURES[an['fig']](sl, Inches(6.9), Inches(1.0), Inches(5.6), Inches(4.9))
     chrome(sl, 9)
 
