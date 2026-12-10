@@ -977,7 +977,7 @@ def fig_bars(sl, px, py, pw, ph, rows=None, vmax=1.0, unit="", note_text=None,
              line_w=0.75)
         text(sl, x0 + span + Inches(0.12), y - Inches(0.02), Inches(1.3),
              Inches(0.3), ["%s%s" % (format(value, ",") if isinstance(value, int)
-                                     else ("%.2f" % value).rstrip("0").rstrip("."),
+                                     else ("%.4f" % value).rstrip("0").rstrip("."),
                                      unit)],
              size=11, color=INK, bold=True, font=MONO)
     if note_text:
@@ -4990,6 +4990,9 @@ SPECS["spreadsheets"] = dict(
 )
 
 
+def _q(v):
+    return ("%.4f" % v).rstrip("0").rstrip(".")
+
 def _gd(x0, lr, n):
     """The update rule itself, run at build time: w <- w - lr * f'(w), f = x^2/4."""
     out, x = [], x0
@@ -5034,19 +5037,19 @@ SPECS["gradient-descent"] = dict(
         intro=["The update rule run three times from x = 3 with a step size of 0.5. "
                "Every number below comes out of the rule, not from a sketch."],
         rows=[["step", "x before", "slope x/2", "x after"],
-              ["1", "%.2f" % _GD[0][0], "%.2f" % _GD[0][1], "%.2f" % _GD[0][2]],
-              ["2", "%.2f" % _GD[1][0], "%.2f" % _GD[1][1], "%.2f" % _GD[1][2]],
-              ["3", "%.2f" % _GD[2][0], "%.2f" % _GD[2][1], "%.2f" % _GD[2][2]]],
+              ["1", _q(_GD[0][0]), _q(_GD[0][1]), _q(_GD[0][2])],
+              ["2", _q(_GD[1][0]), _q(_GD[1][1]), _q(_GD[1][2])],
+              ["3", _q(_GD[2][0]), _q(_GD[2][1]), _q(_GD[2][2])]],
         cols=_cols(1.1, 1.6, 1.5, 1.5),
         body_font=BODY,
         foot="Step size 0.5 is illustrative and labelled so; the slopes are x/2, "
              "computed at build time.",
         panel="the steps shrink",
         fig={"k": "bars", "args": {
-            "rows": [("start", round(_GD[0][0], 2), "caution"),
-                     ("after 1", round(_GD[0][2], 2), "ok"),
-                     ("after 2", round(_GD[1][2], 2), "ok"),
-                     ("after 3", round(_GD[2][2], 2), "ok")],
+            "rows": [("start", round(_GD[0][0], 4), "caution"),
+                     ("after 1", round(_GD[0][2], 4), "ok"),
+                     ("after 2", round(_GD[1][2], 4), "ok"),
+                     ("after 3", round(_GD[2][2], 4), "ok")],
             "vmax": 3.0, "unit": "",
             "note_text": "Each step is smaller than the one before it."}},
     ),
@@ -5119,15 +5122,15 @@ SPECS["gradient-descent"] = dict(
         panel="the steps shrink",
         headline="The slope at x = 3 is 1.5, so the step goes against it.",
         body=["With a step size of 0.5 the first update moves 3 to 2.25. The slope "
-              "there is 1.13, so the next step is smaller, and the one after smaller "
+              "there is 1.125, so the next step is smaller, and the one after smaller "
               "still.",
               "Near the minimum the slope shrinks and the steps shrink with it, so no "
               "separate stopping rule is needed."],
         fig={"k": "bars", "args": {
-            "rows": [("start", round(_GD[0][0], 2), "caution"),
-                     ("after 1", round(_GD[0][2], 2), "ok"),
-                     ("after 2", round(_GD[1][2], 2), "ok"),
-                     ("after 3", round(_GD[2][2], 2), "ok")],
+            "rows": [("start", round(_GD[0][0], 4), "caution"),
+                     ("after 1", round(_GD[0][2], 4), "ok"),
+                     ("after 2", round(_GD[1][2], 4), "ok"),
+                     ("after 3", round(_GD[2][2], 4), "ok")],
             "vmax": 3.0, "unit": "",
             "note_text": "Each step is smaller than the one before it."}},
     ),
@@ -5147,8 +5150,184 @@ SPECS["gradient-descent"] = dict(
         rows=[["Number", "Where it comes from"],
               ["slope 1.5 at x = 3", "the caption of the lesson's first scene"],
               ["step size 0.5", "illustrative, labelled on the slide"],
-              ["x = 2.25, 1.69, 1.27", "the update rule, run at build time"]],
+              ["x = 2.25, 1.6875, 1.2656", "the update rule, run at build time"]],
         note="Source: Goodfellow, Bengio & Courville, Deep Learning, \u00a74.3.",
+    ),
+)
+
+
+import math as _m
+
+def _zrow(xb, mu=100.0, sigma=15.0, n=25):
+    se = sigma / _m.sqrt(n)
+    z = (xb - mu) / se
+    p = _m.erfc(abs(z) / _m.sqrt(2))
+    return se, z, p
+
+def _mean(v):
+    return sum(v) / len(v)
+
+def _med(v):
+    w = sorted(v)
+    return w[len(w) // 2] if len(w) % 2 else (w[len(w) // 2 - 1] + w[len(w) // 2]) / 2
+
+def _sd(v):
+    m = _mean(v)
+    return _m.sqrt(sum((x - m) ** 2 for x in v) / (len(v) - 1))
+
+_BASE = [2, 3, 3, 5, 7]
+_UP = [2, 3, 3, 5, 10]
+_UP2 = [2, 3, 3, 5, 20]
+
+SPECS["statistics"] = dict(
+    objectives=[
+        ("See the shape before the number",
+         "Mean and standard deviation describe a symmetric curve well; on a skewed "
+         "one the mean is dragged toward the tail."),
+        ("One outlier moves the mean",
+         "With 2, 3, 3, 5, 7 the mean is 4 and the median is 3. Raise the largest "
+         "value and only the mean keeps climbing."),
+        ("A z-test is a ratio",
+         "Standard error is \u03c3/\u221an, the statistic is z = (x\u0304 \u2212 "
+         "\u03bc)/SE, and the decision compares p with the \u03b1 you set first."),
+    ],
+    s1=dict(
+        body=["With 2, 3, 3, 5, 7 the mean is " + ("%g" % _mean(_BASE)) + " and the "
+              "median is " + ("%g" % _med(_BASE)) + ". The mean is the point where "
+              "the distances balance, and the sample standard deviation is "
+              + ("%.1f" % _sd(_BASE)) + ".",
+              "A symmetric curve is summarised well by mean and standard deviation. "
+              "A skewed one has a long tail, and the mean follows the tail while the "
+              "median stays put."],
+        chips=["mean 4", "median 3", "sd 2.0"],
+        chip_size=10, chip_w=1.45,
+        note="Look at the distribution first: the summary number is a claim about the shape.",
+        panel="five values on one axis",
+        fig={"k": "markers", "args": {
+            "values": _BASE, "mean": _mean(_BASE), "median": _med(_BASE),
+            "vmax": 7,
+            "note_text": "Mean " + ("%g" % _mean(_BASE)) + ", median "
+                         + ("%g" % _med(_BASE)) + ", sd " + ("%.1f" % _sd(_BASE)) + "."}},
+    ),
+    ex1=dict(
+        title="Raise one value and watch",
+        intro=["The same five values with the largest one raised twice. The median "
+               "does not move at all; the mean climbs every time."],
+        rows=[["the values", "mean", "median"],
+              ["2, 3, 3, 5, 7", "%.1f" % _mean(_BASE), "%g" % _med(_BASE)],
+              ["2, 3, 3, 5, 10", "%.1f" % _mean(_UP), "%g" % _med(_UP)],
+              ["2, 3, 3, 5, 20", "%.1f" % _mean(_UP2), "%g" % _med(_UP2)]],
+        cols=_cols(2.4, 1.6, 1.7),
+        body_font=BODY,
+        foot="The raised values 10 and 20 are illustrative; every mean and median is "
+             "computed at build time.",
+        panel="mean moves, median resists",
+        fig={"k": "signals", "args": {
+            "rows": [("the mean", "moves", "one outlier", "caution"),
+                     ("the median", "resists", "counts positions", "ok")],
+            "note_text": "One outlier is enough to move a mean."}},
+    ),
+    mistake=dict(
+        title="A mean quoted for a skewed shape",
+        body=["The number is true and the sentence is false: a mean on a long-tailed "
+              "shape describes a value nobody in the data has.",
+              "Look at the distribution first. The summary you choose is a claim about "
+              "the shape, and the shape decides which one is honest."],
+        chips=[("mean only", "caution"), ("shape, then summary", "ok")],
+        side=["True number.", "Honest claim."],
+        panel="what each one tells you",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["a mean quoted", "for a skewed shape"],
+            "cause": "The shape was never looked at.",
+            "check": "the check: plot it before you quote",
+            "note_text": "Report the median when the shape is skewed."}},
+    ),
+    s2=dict(
+        body=["A one-sample z-test compares a sample mean with a claim. Here "
+              "H\u2080 says \u03bc = 100 with \u03c3 = 15 and n = 25, so the "
+              "standard error is 15/\u221a25 = 3 and z = (x\u0304 \u2212 100)/3.",
+              "Set \u03b1 before you look at the data. At \u03b1 = 0.05 the two "
+              "critical values are \u00b11.96, and the p-value is the chance of data "
+              "this extreme if H\u2080 were true."],
+        chips=["SE = 3", "z = (x\u0304 \u2212 100)/3", "\u00b11.96"],
+        chip_size=9, chip_w=1.62,
+        note="State \u03b1 before you look at the data.",
+        panel="from the claim to the statistic",
+        fig={"k": "steps", "args": {
+            "steps": [("H\u2080: \u03bc = 100", "\u03c3 = 15, n = 25"),
+                      ("standard error", "15 / \u221a25 = 3"),
+                      ("z = (x\u0304 \u2212 100) / 3", "reject beyond \u00b11.96")],
+            "gate": 2,
+            "note_text": "Every part of the ratio is stated, so it can be checked."}},
+    ),
+    ex2=dict(
+        title="Three samples, three decisions",
+        intro=["One formula for every row, and the \u03b1 was set before the data. "
+               "The decision changes with the sample, not with how much we want it."],
+        rows=[["x\u0304", "z", "two-tailed p", "at \u03b1 = 0.05"],
+              ["104", "%.2f" % _zrow(104)[1], "%.3f" % _zrow(104)[2], "do not reject"],
+              ["106", "%.2f" % _zrow(106)[1], "%.3f" % _zrow(106)[2], "reject"],
+              ["109", "%.2f" % _zrow(109)[1], "%.3f" % _zrow(109)[2], "reject"]],
+        cols=_cols(1.0, 1.1, 1.6, 1.9),
+        body_font=BODY,
+        foot="z = (x\u0304 \u2212 100)/3 and a two-tailed p, computed at build time "
+             "for all three rows.",
+        panel="compare p with \u03b1",
+        fig={"k": "signals", "args": {
+            "rows": [("p below \u03b1", "reject", "H\u2080", "ok"),
+                     ("p above \u03b1", "keep", "H\u2080", "caution")],
+            "note_text": "Failing to reject is not proof that H\u2080 is true."}},
+    ),
+    q=dict(
+        text="\u03c3 = 15, n = 25, H\u2080: \u03bc = 100, \u03b1 = 0.05, and the "
+             "sample mean is 106. Write the standard error, the statistic, and the "
+             "decision. Then say what the decision does not prove.",
+        hint="Build the ratio one part at a time, then compare p with the \u03b1 you "
+             "were given.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["standard error", ""],
+                   ["z", ""],
+                   ["two-tailed p", ""],
+                   ["the decision", ""],
+                   ["what it does not prove", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="15, 25, 100 and 0.05 come from the lesson's own setup.",
+    ),
+    ans=dict(
+        bignum="2.0",
+        panel="compare p with \u03b1",
+        headline="z = 2.0 gives p = 0.046, below \u03b1 = 0.05, so reject H\u2080.",
+        body=["The standard error is 15/5 = 3, so z = (106 \u2212 100)/3 = 2.0 and the "
+              "two-tailed p is 0.046.",
+              "That is not proof H\u2080 is false, and failing to reject would not be "
+              "proof it is true. The data cleared the bar you set before looking."],
+        fig={"k": "signals", "args": {
+            "rows": [("p below \u03b1", "reject", "H\u2080", "ok"),
+                     ("p above \u03b1", "keep", "H\u2080", "caution")],
+            "note_text": "Failing to reject is not proof that H\u2080 is true."}},
+    ),
+    summary=[
+        ("The shape picks the summary.",
+         "Mean and standard deviation for a symmetric curve; median and quartiles "
+         "when a tail drags the mean away."),
+        ("One outlier moves the mean.",
+         "2, 3, 3, 5, 7 gives mean 4 and median 3; raise the 7 and only the mean "
+         "climbs."),
+        ("Compare p with the \u03b1 you set first.",
+         "z = (x\u0304 \u2212 100)/3 with SE = 3, and \u00b11.96 is where a "
+         "two-tailed test at \u03b1 = 0.05 rejects."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["mean 4, median 3", "the numbers in the lesson's second scene"],
+              ["sd 2.0, the raised 10 and 20", "computed at build time; the raised values are illustrative"],
+              ["\u03c3 = 15, n = 25, \u03bc = 100, \u03b1 = 0.05", "the setup of the third scene"],
+              ["z and p for 104, 106, 109", "z = (x\u0304 \u2212 100)/3, two-tailed p, at build time"]],
+        note="Sources: NIST/SEMATECH e-Handbook of Statistical Methods (confidence "
+             "limits for the mean; measures of scale); Z-test, two-tailed critical "
+             "value 1.96 at \u03b1 = 0.05.",
     ),
 )
 
@@ -5834,13 +6013,17 @@ def build(lesson, spec, out):
     prs = Presentation()
     prs.slide_width, prs.slide_height = W, H
     total = 12 if spec.get("s3") else 11
-    code = lesson["curriculum"]["en"].split("—")[0].strip()
-    course = lesson["curriculum"]["en"].split("—")[1].strip()
+    _cur = lesson["curriculum"]["en"]
+    if "—" in _cur:
+        code, course = [x.strip() for x in _cur.split("—", 1)]
+    else:
+        code, course = "", _cur.strip()
 
     def chrome(slide, n):
         rect(slide, M, Inches(6.85), W - 2 * M, Inches(0.012), fill=LINE)
         text(slide, M, Inches(6.96), Inches(8.4), Inches(0.28),
-             [code + "  ·  " + course], size=10, color=INK_3, font=MONO)
+             [code + "  ·  " + course if code else course], size=10,
+             color=INK_3, font=MONO)
         text(slide, W - M - Inches(1.3), Inches(6.96), Inches(1.3), Inches(0.28),
              [str(n) + " / " + str(total)], size=10, color=INK_3, font=MONO,
              align=PP_ALIGN.RIGHT)
