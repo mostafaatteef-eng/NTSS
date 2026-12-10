@@ -150,6 +150,18 @@ ok("every figure ships its notes as a json array", noteArrays === MAN.count, not
  * be there under the same id. */
 const badMobile = MAN.diagrams.filter((d) => d.mobileFile !== "assets/diagrams/" + d.id + ".mobile.svg" || !fs.existsSync(path.join(__dirname, "..", d.mobileFile)));
 ok("every manifest entry names its mobile file, and the file exists", badMobile.length === 0, badMobile.map((d) => d.id).join(", "));
+/* A phone has to reserve the drawing's real box before the file arrives. The
+ * desktop ratio is wrong for a 300-unit column, so each entry carries the box it
+ * will actually get, and the value has to match the file on disk. */
+const wrongBox = MAN.diagrams.filter((d) => {
+  if (!d.mobileViewBox) return true;
+  try {
+    const file = fs.readFileSync(path.join(__dirname, "..", d.mobileFile), "utf8");
+    const vb = (file.match(/viewBox="([^"]+)"/) || [])[1];
+    return vb !== d.mobileViewBox;
+  } catch (e) { return true; }
+});
+ok("every manifest entry carries the mobile viewBox its file declares", wrongBox.length === 0, wrongBox.map((d) => d.id).join(", "));
 ok("no empty note", noteEmpty.length === 0, noteEmpty.join(", "));
 ok("every note ends with terminal punctuation", noteUnterminated.length === 0, noteUnterminated.length + " of " + noteTotal + " -> " + noteUnterminated.slice(0, 3).join(" | "));
 

@@ -14,5 +14,5 @@
 <text x="525" y="128" direction="ltr" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">p95</text>
 <text x="525" y="152" direction="ltr" font-size="12" font-weight="700" fill="#116B65" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">320 ms</text>
 </g>
-<text data-lang="ar" direction="rtl" x="320" y="240" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المقياس يكشف، السجل يفسر، التتبع يحدد المسار</text><text data-lang="en" direction="ltr" x="320" y="240" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">metrics detect, logs explain, traces locate</text>
+<text data-lang="ar" direction="rtl" x="320" y="240" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المقياس يكشف، التتبع يحدد المسار، السجل يفسر</text><text data-lang="en" direction="ltr" x="320" y="240" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">metrics detect, traces locate, logs explain</text>
 </svg>

@@ -475,22 +475,22 @@ ${NOTE("كل طبقة ليها نقطة فشل واحدة على الأقل.", "
 /* ---------------- 22. backup and recovery ---------------- */
 fig("backup-recovery", "النسخ الاحتياطي والاسترجاع", "Backup and recovery", "data", `
 <g class="flow-rtl">
-${LINE(40, 200, 600, 200, { stroke: C.line, sw: 2 })}
+${LINE(40, 60, 600, 60, { stroke: C.line, sw: 2 })}
 ${["النسخة الكاملة", "تغييرات يومية", "نقطة الاسترجاع", "الحادثة", "الاسترجاع"].map((s, i) => {
   const x = 570 - i * 120;
   const en = ["full backup", "daily changes", "restore point", "incident", "recovery"][i];
   const col = i === 3 ? C.crit : i === 4 ? C.pos : C.tur;
-  return CIRC(x, 200, 11, { fill: C.white, stroke: col, sw: 3 }) + BI(x, 240, s, en, { s: 10, c: col });
+  return CIRC(x, 60, 11, { fill: C.white, stroke: col, sw: 3 }) + BI(x, 100, s, en, { s: 10, c: col });
 }).join("")}
-${R(350, 60, 250, 90, { fill: C.tur100, stroke: C.tur })}
-${BI(475, 92, "RPO", "RPO", { s: 12, c: C.teal })}
-${BI(475, 116, "كام بيانات ممكن نخسرها", "how much data may be lost", { s: 10.5 })}
-${R(40, 60, 270, 90, { fill: C.cream, stroke: C.gold600 })}
-${BI(175, 92, "RTO", "RTO", { s: 12 })}
-${BI(175, 116, "كام وقت نستحمل نوقف", "how long we can stay down", { s: 10.5 })}
+<path d="M90,112 L90,118 L210,118 L210,112" fill="none" stroke="${C.ink3}" stroke-width="1.4"/>
+${BI(150, 138, "RTO", "RTO", { s: 12 })}
+${BI(150, 156, "كام وقت نستحمل نوقف", "how long we can stay down", { s: 10.5, c: C.ink3 })}
+<path d="M210,172 L210,178 L330,178 L330,172" fill="none" stroke="${C.ink3}" stroke-width="1.4"/>
+${BI(270, 198, "RPO", "RPO", { s: 12, c: C.teal })}
+${BI(270, 216, "كام بيانات ممكن نخسرها", "how much data may be lost", { s: 10.5, c: C.ink3 })}
 </g>
 ${NOTE("النسخة اللي متجرّبتش استرجاع مش نسخة.", "A backup that was never restored is not a backup.")}
-`);
+`, 640, 240);
 
 /* ---------------- 25. who may touch which table ---------------- */
 {
@@ -550,8 +550,6 @@ ${NOTE("تنبيه على العتبة مع الوقت، مش قراءة واح�
 ${LINE(40, 212, 600, 212, { stroke: C.line, sw: 1.4 })}
 <path d="M${aL.join(" L")} L${X(-zCrit).toFixed(1)},212 Z" fill="${C.crit}" opacity=".14"/>
 <path d="M${aR.join(" L")} L${X(4).toFixed(1)},212 Z" fill="${C.crit}" opacity=".14"/>
-<path d="M${pL.join(" L")} L${X(-zObs).toFixed(1)},212 Z" fill="${C.gold600}" opacity=".5"/>
-<path d="M${pR.join(" L")} L${X(4).toFixed(1)},212 Z" fill="${C.gold600}" opacity=".5"/>
 <polyline points="${curve.join(" ")}" fill="none" stroke="${C.tur}" stroke-width="2.5"/>
 ${LINE(X(-zCrit), 212, X(-zCrit), Y(pdf(zCrit)), { stroke: C.crit, sw: 1.2, dash: "4 4" })}
 ${LINE(X(zCrit), 212, X(zCrit), Y(pdf(zCrit)), { stroke: C.crit, sw: 1.2, dash: "4 4" })}
@@ -560,11 +558,12 @@ ${T(X(zCrit) + 4, 252, "+1.96", { s: 12, mono: true, c: C.crit })}
 ${LINE(X(zObs), 212, X(zObs), Y(pdf(zObs)), { stroke: C.ink, sw: 1.6 })}
 ${CIRC(X(zObs), Y(pdf(zObs)), 5, { fill: C.ink, stroke: C.white, sw: 2 })}
 ${T(X(zObs) + 10, Y(pdf(zObs)) - 24, "z = " + zObs.toFixed(2), { s: 12, mono: true, w: 800 })}
-${BI(X(-2.2), 196, "α", "alpha", { s: 11, c: C.crit })}
-${BI(X(3.1), 196, "p", "p", { s: 12, c: C.gold600 })}
-${T(320, 276, "α = " + alpha.toFixed(2) + "  ·  p = " + p.toFixed(4), { a: "middle", s: 14, mono: true, w: 800, c: C.teal })}
+${BI(X(-2.6), 196, "α/2", "alpha/2", { s: 11.5, c: C.crit })}
+${BI(X(2.6), 196, "α/2", "alpha/2", { s: 11.5, c: C.crit })}
+${T(320, 276, "α = " + alpha.toFixed(2) + "  ·  α/2 = " + (alpha / 2).toFixed(3) + "  ·  p = " + p.toFixed(4), { a: "middle", s: 13, mono: true, w: 800, c: C.teal })}
+${BI(320, 300, "α مجموع الذيلين، وكل ذيل بياخد نصه", "alpha is both tails, and each tail takes half", { s: 11.5, c: C.ink3 })}
 ${NOTE("p أصغر من α يعني النتيجة بعيدة عن الفرض الصفري.", "A p below alpha means the result sits far from the null.")}
-`, 640, 300);
+`, 640, 322);
 }
 
 /* ---------------- 28. a line through the points ---------------- */
@@ -734,7 +733,7 @@ ${box(30, 96, 130, 64, "تسليم", "Deliver", { fill: C.cream })}
 ${ARROW(486, 128, 466, 128, { id: "t" })}${ARROW(334, 128, 314, 128, { id: "t" })}${ARROW(182, 128, 162, 128, { id: "t" })}
 </g>
 ${BI(320, 200, "1,200 صورة", "1,200 images", { s: 12, c: C.ink })}
-${BI(320, 222, "عينة المراجعة 10% = 120", "QA sample 10% = 120", { s: 12, c: C.ink3 })}
+${BI(320, 222, "عينة المراجعة: 10% من 1,200 = 120 صورة", "QA sample: 10% of 1,200 = 120 images", { s: 12, c: C.ink3 })}
 ${NOTE("ابدأ بمشروع تجريبي صغير، احسم الحالات الملتبسة، وبعدها وسّع.", "Run a small pilot first, settle the ambiguous cases, then scale up.")}
 `, 640, 248);
 
@@ -771,7 +770,7 @@ ${BI(525, 90, "المقاييس", "metrics", { s: 13 })}
 ${T(525, 128, "p95", { a: "middle", s: 12, mono: true, c: C.ink })}
 ${T(525, 152, "320 ms", { a: "middle", s: 12, mono: true, c: C.teal })}
 </g>
-${BI(320, 240, "المقياس يكشف، السجل يفسر، التتبع يحدد المسار", "metrics detect, logs explain, traces locate", { s: 12, c: C.ink })}
+${BI(320, 240, "المقياس يكشف، التتبع يحدد المسار، السجل يفسر", "metrics detect, traces locate, logs explain", { s: 12, c: C.ink })}
 ${NOTE("الإنذار دليل على عَرَض، مش بالضرورة على السبب.", "An alert is evidence of a symptom, not necessarily of the cause.")}
 `, 640, 262);
 
@@ -849,7 +848,7 @@ ${NOTE("صنّف بحسب الأثر والتكرار والجهد: التعطل
 })(), 640, 288);
 
 const MOBILE = {
-  "hypothesis-test": { h: 240, body: (() => {
+  "hypothesis-test": { h: 272, body: (() => {
     const pdf = (z) => Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI);
     const X = (z) => 150 + z * 34, Y = (v) => 150 - v * 250;
     const curve = [], seg = (a, b) => { const out = []; for (let z = a; z <= b + 1e-9; z += 0.05) out.push(`${X(z).toFixed(1)},${Y(pdf(z)).toFixed(1)}`); return out; };
@@ -859,8 +858,6 @@ const MOBILE = {
 ${LINE(20, 150, 280, 150, { stroke: C.line, sw: 1.4 })}
 <path d="M${aL.join(" L")} L${X(-1.96).toFixed(1)},150 Z" fill="${C.crit}" opacity=".16"/>
 <path d="M${aR.join(" L")} L${X(3.2).toFixed(1)},150 Z" fill="${C.crit}" opacity=".16"/>
-<path d="M${pL.join(" L")} L${X(-2).toFixed(1)},150 Z" fill="${C.gold600}" opacity=".5"/>
-<path d="M${pR.join(" L")} L${X(3.2).toFixed(1)},150 Z" fill="${C.gold600}" opacity=".5"/>
 <polyline points="${curve.join(" ")}" fill="none" stroke="${C.tur}" stroke-width="2.6"/>
 ${LINE(X(-1.96), 150, X(-1.96), 96, { stroke: C.crit, sw: 1.4, dash: "4 4" })}
 ${LINE(X(1.96), 150, X(1.96), 96, { stroke: C.crit, sw: 1.4, dash: "4 4" })}
@@ -872,9 +869,10 @@ ${T(X(0), 172, "0", { a: "middle", s: 13, mono: true, c: C.ink3 })}
 ${T(X(2), 172, "2", { a: "middle", s: 13, mono: true, c: C.ink3 })}
 ${T(X(-1.96) - 4, 198, "−1.96", { a: "end", s: 13, mono: true, c: C.crit })}
 ${T(X(1.96) + 4, 198, "+1.96", { s: 13, mono: true, c: C.crit })}
-${BI(44, 126, "α", "alpha", { s: 13, c: C.crit, w: 800 })}
-${BI(250, 126, "p", "p", { s: 13, c: C.gold600, w: 800 })}
-${T(150, 226, "α = 0.05 · p = 0.0455", { a: "middle", s: 14, mono: true, w: 800, c: C.teal })}
+${BI(44, 126, "α/2", "alpha/2", { s: 13, c: C.crit, w: 800 })}
+${BI(250, 126, "α/2", "alpha/2", { s: 13, c: C.crit, w: 800 })}
+${T(150, 226, "α = 0.05 · α/2 = 0.025 · p = 0.0455", { a: "middle", s: 13, mono: true, w: 800, c: C.teal })}
+${BI(150, 250, "α مجموع الذيلين، وكل ذيل بياخد نصه", "alpha is both tails, and each tail takes half", { s: 13, c: C.ink3 })}
 `;
   })() },
   "distributions": { h: 372, body: `<text data-lang="ar" direction="rtl" x="150" y="26" font-size="13" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">طبيعي (Normal)</text><text data-lang="en" direction="ltr" x="150" y="26" font-size="13" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Normal</text>
@@ -939,16 +937,18 @@ ${BI(150, 302, "السبب الجذري", "root cause", { s: 13, c: C.teal })}
 ${T(150, 326, "memory leak", { a: "middle", s: 13, mono: true, w: 800 })}
 ${BI(150, 348, "الأرقام هي اللي بتفرّق بينهم", "the numbers tell them apart", { s: 13, c: C.ink3 })}
 ` },
-  "backup-recovery": { h: 404, body: `
-${R(16, 14, 268, 68, { fill: C.tur100, stroke: C.tur })}
+  "backup-recovery": { h: 444, body: `
+${R(16, 14, 268, 92, { fill: C.tur100, stroke: C.tur })}
 ${BI(150, 40, "RPO", "RPO", { s: 14, c: C.teal })}
 ${BI(150, 64, "كام بيانات ممكن نخسرها", "how much data may be lost", { s: 13 })}
-${R(16, 92, 268, 68, { fill: C.cream, stroke: C.gold600 })}
-${BI(150, 118, "RTO", "RTO", { s: 14 })}
-${BI(150, 142, "كام وقت نستحمل نوقف", "how long we can stay down", { s: 13 })}
-${LINE(268, 182, 268, 380, { stroke: C.line, sw: 3 })}
+${BI(150, 86, "من نقطة الاسترجاع للحادثة", "from the restore point to the incident", { s: 13, c: C.ink3 })}
+${R(16, 116, 268, 92, { fill: C.cream, stroke: C.gold600 })}
+${BI(150, 142, "RTO", "RTO", { s: 14 })}
+${BI(150, 166, "كام وقت نستحمل نوقف", "how long we can stay down", { s: 13 })}
+${BI(150, 188, "من الحادثة للاسترجاع", "from the incident to recovery", { s: 13, c: C.ink3 })}
+${LINE(268, 222, 268, 420, { stroke: C.line, sw: 3 })}
 ${[["النسخة الكاملة", "full backup", C.tur], ["تغييرات يومية", "daily changes", C.tur], ["نقطة الاسترجاع", "restore point", C.tur], ["الحادثة", "incident", C.crit], ["الاسترجاع", "recovery", C.pos]].map(([ar, en, col], i) => {
-  const y = 196 + i * 46;
+  const y = 236 + i * 46;
   return CIRC(268, y, 9, { fill: C.white, stroke: col, sw: 3 }) + LINE(206, y, 258, y, { stroke: C.line, sw: 1.2 }) + BI(140, y + 5, ar, en, { s: 13, c: col });
 }).join("")}
 ` },
@@ -1088,7 +1088,7 @@ ${BI(150, 364, "مفيش فصل رقم 99", "no class 99", { s: 13, c: C.crit })
     return BI(150, 22, "الدور", "role", { s: 13, c: C.ink3, w: 800 }) + roles.map(([name, toks], r) => {
       const y = 36 + r * 122;
       return BI(150, y + 18, ({ teacher: "المدرّس", student: "الطالب", auditor: "المراجع" })[name] + " (" + name + ")", name, { s: 14 }) +
-        tables.map((t, i) => T(24, y + 50 + i * 26, t, { s: 13, mono: true, c: C.ink3 }) + chip(176, y + 34 + i * 26, toks[i])).join("");
+        tables.map((t, i) => T(276, y + 50 + i * 26, t, { a: "end", s: 13, mono: true, c: C.ink3 }) + chip(24, y + 34 + i * 26, toks[i])).join("");
     }).join("");
   })() },
 
@@ -1417,7 +1417,7 @@ ${box(70, 176, 160, 52, "مراجعة", "QA", { fill: C.tur100 })}
 ${ARROW(150, 230, 150, 252, { id: "t" })}
 ${box(70, 254, 160, 52, "تسليم", "Deliver", { fill: C.cream })}
 ${BI(150, 340, "1,200 صورة", "1,200 images", { s: 13 })}
-${BI(150, 368, "عينة المراجعة 10% = 120", "QA sample 10% = 120", { s: 13, c: C.ink3 })}
+${BI(150, 368, "عينة المراجعة: 10% من 1,200 = 120", "QA sample: 10% of 1,200 = 120", { s: 13, c: C.ink3 })}
 `},
   "ai-metrics": { h: 430, body: `
 ${R(30, 20, 240, 84, { fill: C.white })}
@@ -1439,14 +1439,14 @@ ${BI(150, 50, "المقاييس", "metrics", { s: 13 })}
 ${T(150, 82, "p95", { a: "middle", s: 13, mono: true, c: C.ink })}
 ${T(150, 106, "320 ms", { a: "middle", s: 13, mono: true, c: C.teal })}
 ${R(20, 132, 260, 100, { fill: C.white })}
-${BI(150, 162, "السجلات", "logs", { s: 13 })}
-${T(150, 194, "12:04 ERROR", { a: "middle", s: 13, mono: true, c: C.crit })}
-${T(150, 218, "timeout", { a: "middle", s: 13, mono: true, c: C.ink3 })}
+${BI(150, 162, "التتبعات", "traces", { s: 13 })}
+${T(150, 194, "checkout", { a: "middle", s: 13, mono: true, c: C.ink })}
+${T(150, 218, "820 ms", { a: "middle", s: 13, mono: true, c: C.ink3 })}
 ${R(20, 244, 260, 100, { fill: C.white })}
-${BI(150, 274, "التتبعات", "traces", { s: 13 })}
-${T(150, 306, "checkout", { a: "middle", s: 13, mono: true, c: C.ink })}
-${T(150, 330, "820 ms", { a: "middle", s: 13, mono: true, c: C.ink3 })}
-${BI(150, 384, "المقياس يكشف، السجل يفسر، التتبع يحدد المسار", "metrics detect, logs explain, traces locate", { s: 13 })}
+${BI(150, 274, "السجلات", "logs", { s: 13 })}
+${T(150, 306, "12:04 ERROR", { a: "middle", s: 13, mono: true, c: C.crit })}
+${T(150, 330, "timeout", { a: "middle", s: 13, mono: true, c: C.ink3 })}
+${BI(150, 384, "المقياس يكشف، التتبع يحدد المسار، السجل يفسر", "metrics detect, traces locate, logs explain", { s: 13 })}
 `},
   "user-activity": { h: 400, body: (() => {
     const hrs = ["0", "3", "6", "9", "12", "15", "18", "21"];
@@ -1518,6 +1518,7 @@ ${f.body.trim()}
 `;
   writeFileSync(join(OUT, f.id + ".svg"), svg, "utf8");
   const mob = MOBILE[f.id];
+  let mobileViewBox = null;
   if (mob) {
     const msvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 ${mob.h}" role="img" aria-label="${esc(f.titleEn)}" class="diagram diagram--${f.id}" data-concept="${f.id}" data-notes="${noteJson}">
 <title>${esc(f.title)} · ${esc(f.titleEn)}</title>
@@ -1525,8 +1526,11 @@ ${mob.body.trim()}
 </svg>
 `;
     writeFileSync(join(OUT, f.id + ".mobile.svg"), msvg, "utf8");
+    /* read back from the file we just wrote, so the manifest can never claim a
+       box the drawing does not have */
+    mobileViewBox = (msvg.match(/viewBox="([^"]+)"/) || [])[1] || null;
   }
-  manifest.push({ id: f.id, file: "assets/diagrams/" + f.id + ".svg", mobileFile: "assets/diagrams/" + f.id + ".mobile.svg", titleAr: f.title, titleEn: f.titleEn, domain: f.domain, viewBox: `${f.vx || 0} ${f.vy || 0} ${f.w} ${f.h}`, notes: (f.notes || []).map((n) => ({ ar: n.ar, en: n.en })) });
+  manifest.push({ id: f.id, file: "assets/diagrams/" + f.id + ".svg", mobileFile: "assets/diagrams/" + f.id + ".mobile.svg", mobileViewBox, titleAr: f.title, titleEn: f.titleEn, domain: f.domain, viewBox: `${f.vx || 0} ${f.vy || 0} ${f.w} ${f.h}`, notes: (f.notes || []).map((n) => ({ ar: n.ar, en: n.en })) });
 }
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ version: 1, count: manifest.length, diagrams: manifest }, null, 2) + "\n", "utf8");
 console.log("wrote", manifest.length, "diagrams");
