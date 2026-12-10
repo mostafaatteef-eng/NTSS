@@ -79,7 +79,8 @@
         svg.appendChild(S.text(String(v), { x: V.padL - 6, y: y + F * 0.35, "text-anchor": "end", "font-size": F, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
       });
       svg.appendChild(S.biText("w", "w", { x: W - V.padR, y: V.baseY - 8, "text-anchor": "end", "font-size": F, "font-weight": 800, fill: "var(--v-axis)" }));
-      svg.appendChild(S.biText("الخسارة f(w)", "loss f(w)", { x: V.padL + 4, y: V.topY - 6, "font-size": F, "font-weight": 800, fill: "var(--v-axis)" }));
+      /* the axis title sits at the top right: at the left it met the top tick label */
+      svg.appendChild(S.biText("الخسارة f(w)", "loss f(w)", { x: W - V.padR, y: V.topY - 6, "text-anchor": "end", "font-size": F, "font-weight": 800, fill: "var(--v-axis)" }));
 
       /* curve */
       const pts = [];
@@ -88,7 +89,7 @@
       svg.appendChild(S.circle(X(3), Y(0), 5, { fill: "var(--c-teal)" }));
       /* above the vertex, in the empty inside of the parabola: sitting beside the
          point put the label across the curve at both widths */
-      svg.appendChild(S.biText("أقل خسارة", "minimum", { x: X(3), y: Y(0) - F * 1.1, "text-anchor": "middle", "font-size": F, "font-weight": 800, fill: "var(--c-teal)" }));
+      svg.appendChild(S.biText("أقل خسارة", "minimum", { x: X(3), y: Y(0) - F * 2.6, "text-anchor": "middle", "font-size": F, "font-weight": 800, fill: "var(--c-teal)" }));
 
       /* path so far */
       const path = rows.slice(0, idx + 1).map((r) => `${X(r.w)},${Y(r.loss)}`).join(" ");
@@ -107,7 +108,7 @@
       const slopeRight = X(cur.w) > W * 0.62;
       /* the label follows the page language: an English-only caption in an
          Arabic scene is the same defect as an image-only legend */
-      svg.appendChild(S.text(L("الميل = ", "slope = ") + M.round(slope, 2), {
+      svg.appendChild(S.text(L("الميل = ", "slope = ") + "\u200E" + M.round(slope, 2), {
         x: X(cur.w) + (slopeRight ? -12 : 12), y: Y(cur.loss) + 20,
         "text-anchor": slopeRight ? "end" : "start",
         "font-size": F, "font-weight": 800, fill: "var(--c-critical)",
