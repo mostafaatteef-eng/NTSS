@@ -75,6 +75,48 @@
      list kept here by hand: a hand list silently went stale and left 36 mobile
      files on disk that no page ever asked for. */
   const MANIFEST_URL = "../assets/diagrams/manifest.json";
+  /* The build writes the ratio table (visual-lessons/box.js) from the same
+     manifest, so the box a scene reserves is the box the drawing will fill.
+     Without it the shell paints, the figure lands two frames later and pushes
+     the stage foot down: 0.35 of layout shift on a phone. */
+  const BOX = (typeof window !== "undefined" && window.NTSS_BOX) || {};
+  const DIAGRAMS = new Map();
+  const manifestReady = fetch(MANIFEST_URL)
+    .then((r) => (r.ok ? r.json() : { diagrams: [] }))
+    .then((m) => { for (const d of m.diagrams || []) if (d && d.id) DIAGRAMS.set(d.id, d); return DIAGRAMS; })
+    .catch(() => DIAGRAMS);
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  /* aspect-ratio of the file this width will actually load */
+  function reserveStyle(id) {
+    const b = id && BOX[id];
+    if (!b) return "";
+    const parts = String(b).split("|");
+    const narrow = window.matchMedia("(max-width: 720px)").matches;
+    const vb = String((narrow ? parts[1] || parts[0] : parts[0] || parts[1]) || "").split("/").map(Number);
+    if (!vb[0] || !vb[1]) return "";
+    return ' style="aspect-ratio:' + vb[0] + " / " + vb[1] + '"';
+  }
+  function notesReserve(id) {
+    const b = id && BOX[id];
+    const n = b ? Number(String(b).split("|")[2] || 0) : 0;
+    return n ? ' style="min-height:calc(' + n + ' * 1.7em)"' : "";
+  }
+  /* notes are page text and already in the manifest: written with the shell so
+     they cannot arrive late and move the page */
+  function notesMarkup(id) {
+    const d = id && DIAGRAMS.get(id);
+    if (!d || !Array.isArray(d.notes) || !d.notes.length) return "";
+    return (
+      '<div class="vl-figure__notes"' + notesReserve(id) + ">" +
+      d.notes.map((n) => {
+        const ar = (n && n.ar) || "", en = (n && n.en) || "";
+        if (!ar && !en) return "";
+        const dir = /[\u0600-\u06FF]/.test(ar) ? "" : ' dir="ltr"';
+        return '<p class="vl-figure__note"><span data-lang="ar"' + dir + ">" + esc(ar) + '</span><span data-lang="en">' + esc(en) + "</span></p>";
+      }).join("") +
+      "</div>"
+    );
+  }
   const mobileIds = fetch(MANIFEST_URL)
     .then((r) => (r.ok ? r.json() : { diagrams: [] }))
     .then((m) => new Set((m.diagrams || []).filter((d) => d.mobileFile).map((d) => d.id)))
@@ -110,8 +152,11 @@
       svg.removeAttribute("data-notes");
       svg.removeAttribute("data-note-ar");
       svg.removeAttribute("data-note-en");
+      const svgEl = document.importNode(svg, true);
+      const preNotes = host.querySelector(".vl-figure__notes");
+      if (preNotes) { host.insertBefore(svgEl, preNotes); applyLang(); return; }
       host.innerHTML = "";
-      host.appendChild(document.importNode(svg, true));
+      host.appendChild(svgEl);
       const arLines = notes.map((n) => n.ar || "");
       const enLines = notes.map((n) => n.en || "");
       const lines = Math.max(arLines.length, enLines.length);
@@ -153,7 +198,7 @@
         '<section class="vl-stage" aria-live="polite">' +
           '<div class="vl-stage__bar"><span class="vl-stage__label">' + t(scene.stageLabel || { en: "Visual", ar: "الرسم" }) + "</span>" +
             '<span class="vl-steps" id="scene-steps"></span></div>' +
-          '<div class="vl-stage__canvas" id="scene-canvas"></div>' +
+          '<div class="vl-stage__canvas" id="scene-canvas"' + reserveStyle(scene.diagram) + ">" + notesMarkup(scene.diagram) + "</div>" +
           '<div class="vl-stage__foot" id="scene-foot"></div>' +
         "</section>" +
         '<aside class="vl-rail">' +
