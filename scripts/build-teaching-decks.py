@@ -10158,7 +10158,7 @@ SPECS["statistics"] = dict(
     ans=dict(
         bignum="1.00",
         panel="the z at a mean of 103",
-        headline="so p = 0.3173 and the test keeps H0: three points did not clear the bar.",
+        headline="p = 0.3173, so the test keeps H0: three points did not clear the bar.",
         body=["The gap is 103 - 100 = 3, and 3 / 3 = 1.00. The two-tailed area beyond 1.00 "
               "is 0.3173, far above alpha = 0.05.",
               "Keeping H0 is not proof that mu = 100. It means this sample did not clear "
