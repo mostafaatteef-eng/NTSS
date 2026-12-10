@@ -929,6 +929,11 @@ def fig_steps(sl, px, py, pw, ph, steps=None, gate=None, note_text=None):
     for i, (name, sub) in enumerate(steps):
         y = top + row * i
         is_gate = (gate is not None and i == gate)
+        if is_gate:
+            # The gate is a property of this row, so the row carries a band and
+            # the label sits inside that band rather than floating in the card.
+            rect(sl, px + Inches(0.26), y - Inches(0.1), pw - Inches(0.52),
+                 Inches(0.62), fill=TURQ_100, line=None, radius=0.06)
         fill = TEAL if is_gate else TURQ_100
         ink = SURFACE if is_gate else TEAL_900
         sh = rect(sl, px + Inches(0.4), y, Inches(0.42), Inches(0.42), fill=fill,
@@ -949,7 +954,7 @@ def fig_steps(sl, px, py, pw, ph, steps=None, gate=None, note_text=None):
         text(sl, px + Inches(1.0), y + Inches(0.24), Inches(3.9), Inches(0.3),
              [sub], size=10, color=INK_3, spacing=1.15)
         if is_gate:
-            chip(sl, px + Inches(4.35), y + Inches(0.06), Inches(0.75),
+            chip(sl, px + pw - Inches(1.05), y + Inches(0.06), Inches(0.75),
                  Inches(0.3), "gate", size=9, fill=TEAL, line=TEAL,
                  color=SURFACE)
         if i < len(steps) - 1:
@@ -8615,8 +8620,8 @@ SPECS["db-views"] = dict(
     ans=dict(
         bignum="0",
         panel="no rewrites survive",
-        headline="and the UPDATE is rolled back with them: the trigger ran inside the "
-                 "same transaction.",
+        headline="None survive: the UPDATE is rolled back with them, because the "
+                 "trigger ran inside the same transaction.",
         body=["All 40 rewrites belong to one transaction. Row 31 fails, the statement "
               "fails, and the transaction rolls back, so none of the 40 totals is "
               "stored and the orders table is exactly as it was.",
@@ -8648,6 +8653,319 @@ SPECS["db-views"] = dict(
               ["BEFORE / AFTER", "PostgreSQL trigger timing"],
               ["REFRESH", "PostgreSQL materialized views"]],
         note="Sources: PostgreSQL Documentation - CREATE VIEW, CREATE TRIGGER.",
+    ),
+)
+
+_MON = [118, 121, 119, 124, 122, 120, 305, 123, 119, 121]
+_MON_MEAN = round(sum(_MON) / len(_MON), 1)
+_MON_SORT = sorted(_MON)
+_MON_MEDIAN = (_MON_SORT[4] + _MON_SORT[5]) / 2.0
+
+SPECS["db-security"] = dict(
+    objectives=[
+        ("Grant what the job needs",
+         "Each role gets the privileges its work requires and nothing else, so a bug "
+         "cannot reach a table the job never touches."),
+        ("The app is not the owner",
+         "The application connects with its own role, because an owner's privileges "
+         "turn one bug into one dropped table."),
+        ("Close the door before the lock",
+         "The network, the port and the connection come before privileges: a database "
+         "reachable from the internet has nothing left to defend."),
+    ],
+    s1=dict(
+        body=["The teacher updates grades but never reads the audit table; the student "
+              "reads the student table and nothing else. Each role is written down as a "
+              "grant, so the rule survives the person who wrote it.",
+              "The application should connect with its own role, not the owner's: then a "
+              "bug in the app cannot drop a table, because that role was never given "
+              "the right to."],
+        strip="grant what the job needs, deny the rest by default",
+        note="A privilege you did not need is only noticed when it leaks.",
+        panel="three roles, three tables",
+        fig={"k": "signals", "args": {
+            "rows": [["teacher", "grades only", "can it read audit?", "ok"],
+                     ["student", "students only", "can it write?", "ok"],
+                     ["the app", "its own role", "is it the owner?", "caution"]],
+            "note_text": "The default is no: a role that was not granted a table cannot "
+                         "see it."}},
+    ),
+    ex1=dict(
+        title="Written down as grants",
+        intro=["Four grants cover the whole application, and the audit table has none "
+               "of them."],
+        rows=[["role", "table", "allowed"],
+              ["teacher", "grades", "SELECT, UPDATE"],
+              ["student", "students", "SELECT"],
+              ["the app", "orders", "SELECT, INSERT"],
+              ["the app", "audit", "nothing"]],
+        cols=_cols(1.5, 1.5, 2.2),
+        foot="The audit table has no grant at all, which is the point: a role reaches a "
+             "table because someone granted it, never because the table is there.",
+        note="The grants are the lesson's shape; the role names are examples.",
+        panel="who may touch what",
+        fig={"k": "steps", "args": {
+            "steps": [["teacher", "grades, read and write"],
+                      ["student", "their own row, read"],
+                      ["the app", "orders, no audit"]],
+            "note_text": "Each row of the table is one line of the rule."}},
+    ),
+    mistake=dict(
+        title="The application connects as the owner",
+        body=["It works, and it works with every privilege the database has. The day a "
+              "query is built from the wrong string, that bug runs with the owner's "
+              "rights, and the owner can drop the table.",
+              "The fix costs one CREATE ROLE and a handful of grants: the application "
+              "gets exactly the tables it uses, and a mistake becomes a permission "
+              "error instead of a lost table."],
+        chips=[("the owner", "caution"), ("its own role", "ok")],
+        side=["Can drop the table.",
+              "Can only do its job."],
+        panel="who the app logs in as",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["one bug", "one drop", "no undo"],
+            "cause": "The application connects with the owner's role, so it holds the "
+                     "owner's privileges.",
+            "check": "Does the app's role own any table? It should own none.",
+            "note_text": "Least privilege is what turns a bug into an error message."}},
+    ),
+    s2=dict(
+        body=["Before privileges come the network, the port and the connection itself. A "
+              "database reachable from the internet loses the argument about "
+              "privileges: the first thing to fix is the door, not the lock.",
+              "Row-level security goes one step further: the same table returns "
+              "different rows to different roles, so the teacher sees their classes and "
+              "the student sees one row."],
+        strip="a database open to the internet has nothing left to defend",
+        note="Fix the door first: privileges on a reachable database are a formality.",
+        panel="the order to fix it in",
+        fig={"k": "steps", "args": {
+            "steps": [["the port", "not reachable from outside"],
+                      ["the network", "the app's hosts only"],
+                      ["the connection", "TLS and its own role"],
+                      ["the privileges", "least per role"],
+                      ["the rows", "row-level security"]],
+            "gate": 1}},
+    ),
+    ex2=dict(
+        title="The same table, different rows",
+        intro=["Row-level security keeps one table and filters it per role, so the rule "
+               "lives in the database instead of in every query."],
+        rows=[["role", "which rows it gets", "where the rule is"],
+              ["teacher", "the classes they teach", "a policy"],
+              ["student", "their own row", "a policy"],
+              ["the app", "its user's rows", "a policy + role"]],
+        cols=_cols(1.5, 2.2, 2.0),
+        foot="Without row-level security the filter is a WHERE clause that every query "
+             "has to remember. With it, a query that forgets the clause returns fewer "
+             "rows, not more.",
+        note="The roles are examples; the mechanism is the lesson's.",
+        panel="one table, three views",
+        fig={"k": "signals", "args": {
+            "rows": [["teacher", "their classes", "which rows?", "ok"],
+                     ["student", "their own row", "which rows?", "ok"],
+                     ["the app", "its user's rows", "which rows?", "caution"]],
+            "note_text": "One table, and the policy decides which rows each role sees."}},
+    ),
+    q=dict(
+        text="An app role needs to read orders, add rows to order_lines, and nothing "
+             "else. How many grants does it need, and what does a query on the audit "
+             "table do?",
+        hint="A grant names one table and one kind of work.",
+        work_title="work it out here",
+        work_rows=[["the work", "your answer"],
+                   ["tables the app uses", ""],
+                   ["kinds of work", ""],
+                   ["grants needed", ""],
+                   ["a query on audit", ""]],
+        work_cols=_cols(2.0, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="2",
+        panel="two grants",
+        headline="and the audit query fails: the role was never granted that table.",
+        body=["One grant for SELECT on orders and one for INSERT on order_lines. The "
+              "audit table needs no grant to deny it, because the default is already "
+              "no.",
+              "That is the whole shape of least privilege: the list of what a role may "
+              "do is short enough to read, and everything not on the list fails "
+              "loudly."],
+        fig={"k": "bars", "args": {
+            "rows": [["grants written", 2, "ok"], ["tables reached", 2, "ok"],
+                     ["audit grants", 0, "caution"]],
+            "vmax": 3, "unit": "",
+            "note_text": "Two grants, two tables, and nothing on audit."}},
+    ),
+    summary=[
+        ("Grant the job, deny the rest.",
+         "A role reaches a table because someone granted it; everything else fails at "
+         "the database, not in the application."),
+        ("The application is not the owner.",
+         "Its own role turns a bug into a permission error instead of a dropped table."),
+        ("The door comes before the lock.",
+         "Network and connection first, then privileges, then row-level security for "
+         "which rows a role may see."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["4 grants, 4 tables", "the lesson's own example"],
+              ["2 grants", "the question's own counts"],
+              ["SELECT, INSERT, UPDATE", "PostgreSQL GRANT privileges"]],
+        note="Sources: PostgreSQL Documentation - GRANT, Row Security Policies.",
+    ),
+)
+
+
+SPECS["db-monitoring"] = dict(
+    objectives=[
+        ("Read a series, not a reading",
+         "One slow minute is not an incident: the shape of the series is what tells you "
+         "whether something changed."),
+        ("Use p95, not the average",
+         "One slow query in a hundred disappears inside an average and stands out at "
+         "the ninety-fifth percentile."),
+        ("Test the restore",
+         "RPO is how much data you may lose and RTO is how long you may stay down; only "
+         "a timed restore proves either number."),
+    ],
+    s1=dict(
+        body=["Four numbers cover most of it: latency, error rate, open connections and "
+              "free disk. Watching them as a series tells you what is normal, and a "
+              "threshold only means something against that normal.",
+              "Use p95 rather than the average: one slow query per hundred hides "
+              "completely inside an average, and it is the one your users remember."],
+        strip="an alert that fires every day is not an alert",
+        note="A threshold without a baseline is a guess with a number on it.",
+        panel="the four numbers",
+        fig={"k": "signals", "args": {
+            "rows": [["latency", "120 ms", "how slow?", "ok"],
+                     ["errors", "0.4 %", "how often?", "ok"],
+                     ["disk", "18 %", "free space?", "caution"]],
+            "note_text": "Four numbers, one page: latency, errors, connections, disk."}},
+    ),
+    ex1=dict(
+        title="Ten minutes, one spike",
+        intro=["An illustrative series of ten minutes at about 120 ms, with one minute "
+               "at 305 ms. The shape is the lesson's; the values are examples."],
+        rows=[["minute", "latency", "over 300 ms"],
+              ["1 to 6", "118 to 124 ms", "no"],
+              ["7", "305 ms", "yes"],
+              ["8 to 10", "119 to 123 ms", "no"]],
+        cols=_cols(1.3, 2.2, 1.7),
+        foot="The mean of the ten minutes is 139.2 ms and the median is 121 ms: the "
+             "median describes the normal minute, the mean is pulled by the one spike.",
+        note="Illustrative series; the spike and the two statistics are the lesson's "
+             "point.",
+        panel="ten minutes, one spike",
+        fig={"k": "markers", "args": {
+            "values": _MON, "median": _MON_MEDIAN, "vmax": 320,
+            "note_text": "Median 121 ms. The mean is 139.2 ms: one spike moves the "
+                         "mean and not the median."}},
+    ),
+    mistake=dict(
+        title="The average hides the slow query",
+        body=["A page that takes 90 ms for 95 requests and 900 ms for 5 has an average "
+              "of 130.5 ms, which looks healthy. The five users waited 900 ms.",
+              "p95 answers a different question: 95 of 100 requests were faster than "
+              "this. When the average and p95 disagree, the average is describing a "
+              "request nobody made."],
+        chips=[("the average", "caution"), ("p95", "ok")],
+        side=["One number for all 100.",
+              "The slow tail, named."],
+        panel="which number to watch",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["average 130 ms", "five users 900 ms", "dashboard green"],
+            "cause": "An average over a tail: 5 of 100 requests are ten times slower and "
+                     "vanish into it.",
+            "check": "Ask what p95 is. If it is far above the mean, the mean is hiding "
+                     "someone.",
+            "note_text": "Watch the percentile your users feel, not the middle."}},
+    ),
+    s2=dict(
+        body=["RPO is how much data you may lose; RTO is how long you may stay down. "
+              "Both are promises, and both need a test: a backup nobody restored is a "
+              "file, not a plan.",
+              "A base backup plus the archived write-ahead log lets you restore to a "
+              "chosen moment, not only to last night. Restore into a separate server on "
+              "a schedule and time it: the number you measure is your real RTO."],
+        strip="restoring is the test, copying is not",
+        note="Time the restore, not the backup: the restore is what the outage waits on.",
+        panel="the chain that must hold",
+        fig={"k": "steps", "args": {
+            "steps": [["the base backup", "one full copy"],
+                      ["the write-ahead log", "every change since"],
+                      ["a test server", "restore into it"],
+                      ["the clock", "your real RTO"],
+                      ["the gap", "your real RPO"]],
+            "gate": 3}},
+    ),
+    ex2=dict(
+        title="Two promises, measured",
+        intro=["Targets written down, and what the last test measured."],
+        rows=[["promise", "target", "measured"],
+              ["RPO, data lost", "5 min", "2 min"],
+              ["RTO, time down", "30 min", "41 min"],
+              ["restore tested", "monthly", "once, in March"]],
+        cols=_cols(1.8, 1.4, 2.0),
+        foot="The RPO held and the RTO did not: 41 minutes against a 30 minute promise. "
+             "The third row is the one that decides whether the first two are real.",
+        note="Illustrative measurements; the two definitions are the lesson's.",
+        panel="the promise and the measurement",
+        fig={"k": "bars", "args": {
+            "rows": [["RPO target", 5, "ok"], ["RPO measured", 2, "ok"],
+                     ["RTO target", 30, "ink"], ["RTO measured", 41, "caution"]],
+            "vmax": 45, "unit": " min",
+            "note_text": "Minutes: the RPO beat its target, the RTO missed it by 11."}},
+    ),
+    q=dict(
+        text="A hundred requests: 95 of them take 90 ms and 5 take 900 ms. What is the "
+             "average, and what is p95?",
+        hint="p95 is the value 95 of the 100 requests came in under.",
+        work_title="work it out here",
+        work_rows=[["the numbers", "your answer"],
+                   ["fast requests", "95 at 90 ms"],
+                   ["slow requests", "5 at 900 ms"],
+                   ["the total time", ""],
+                   ["the average", ""],
+                   ["p95", ""]],
+        work_cols=_cols(2.0, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="900",
+        panel="milliseconds at p95",
+        headline="against an average of 130.5 ms: the mean says the page is fast and p95 "
+                 "says who waited.",
+        body=["95 times 90 ms is 8,550 ms, 5 times 900 ms is 4,500 ms, and 13,050 ms "
+              "over 100 requests is 130.5 ms. p95 is 900 ms, because 95 of the 100 came "
+              "in under it.",
+              "Both numbers are true. The average answers what a request costs the "
+              "server; p95 answers what the slowest twentieth of users experience."],
+        fig={"k": "bars", "args": {
+            "rows": [["the average", 130.5, "ok"], ["p95", 900, "caution"]],
+            "vmax": 900, "unit": " ms",
+            "note_text": "130.5 ms on average, 900 ms at p95: the same hundred requests."}},
+    ),
+    summary=[
+        ("Watch the series, not the reading.",
+         "A baseline turns a number into a signal; without one a threshold is a guess."),
+        ("p95 answers what users feel.",
+         "The average hides the slow tail, and the tail is what people remember."),
+        ("RPO and RTO are promises until tested.",
+         "A restore into a separate server, timed on a schedule, is the only proof that "
+         "either one holds."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["118 to 124, and 305", "an illustrative ten-minute series"],
+              ["139.2 ms and 121 ms", "computed from those ten values"],
+              ["90 ms, 900 ms, 130.5 ms", "the question's own arithmetic"],
+              ["RPO and RTO", "PostgreSQL continuous archiving"]],
+        note="Sources: PostgreSQL Documentation - pg_stat_statements, Continuous "
+             "Archiving and Point-in-Time Recovery.",
     ),
 )
 
