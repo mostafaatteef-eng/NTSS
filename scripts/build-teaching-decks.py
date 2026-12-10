@@ -3380,6 +3380,157 @@ SPECS["oop-basics"] = dict(
 )
 
 
+SPECS["oop-principles"] = dict(
+    objectives=[
+        ("Inherit only for an is-a relation",
+         "A GraduateStudent is a Student and adds a thesis field. If the relation is "
+         "has-a, use a field and leave inheritance alone."),
+        ("Replace one behaviour",
+         "A subclass keeps the parent's attributes and can override a method with its "
+         "own version."),
+        ("Read the dispatch",
+         "student.promote() runs exactly one version, chosen by the object's class. The "
+         "caller never names a class."),
+    ],
+    s1=dict(
+        body=["Inheritance is for an \u201cis a\u201d relation: a GraduateStudent is a "
+              "Student and adds a thesis field.",
+              "If the relation is \u201chas a\u201d, use a field holding another object "
+              "instead. Inheritance that only saves typing couples the two classes "
+              "forever."],
+        chips=["is-a: subclass", "has-a: a field", "override one method"],
+        chip_size=9, chip_w=1.6,
+        strip="reuse the shape, replace the behaviour",
+        note="Inherit only when the child really is a kind of the parent.",
+        panel="what a subclass keeps and adds",
+        fig={"k": "steps", "args": {
+            "steps": [("class Student", "name, grade, promote()"),
+                      ("GraduateStudent(Student)", "is a Student"),
+                      ("+ a thesis field", "what the child adds"),
+                      ("override promote()", "what the child replaces")],
+            "gate": 3,
+            "note_text": "The child keeps every attribute and replaces only what it "
+                         "names."}},
+    ),
+    ex1=dict(
+        title="Is a, or has a",
+        intro=["One sentence decides which of the two you need. Say it out loud before "
+               "you write the class line."],
+        rows=[["", "is a", "has a"],
+              ["the relation", "a kind of", "a part of"],
+              ["the code", "a subclass", "a field"],
+              ["the example", "GraduateStudent", "a thesis field"],
+              ["if you get it wrong", "coupled forever", "still free"]],
+        cols=_cols(1.6, 1.9, 2.2),
+        foot="Inheritance that only saves typing couples the two classes forever.",
+        panel="two relations, two lines of code",
+        fig={"k": "signals", "args": {
+            "rows": [("is a", "subclass", "reuse, override", "ok"),
+                     ("has a", "a field", "no coupling", "ink")],
+            "note_text": "Only one of the two relations ties the classes together."}},
+    ),
+    mistake=dict(
+        title="Inheriting to save typing",
+        body=["A subclass written only to reuse code ties the child to the parent: "
+              "every change the parent takes lands on the child as well.",
+              "If the relation is has-a, a field holding another object does the job and "
+              "leaves the two free to change apart."],
+        chips=[("inherits to reuse", "caution"), ("inherits for is-a", "ok")],
+        side=["Tied forever.", "Free to change."],
+        panel="why the two classes moved together",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["subclass for reuse", "parent changes hit", "the child"],
+            "cause": "The relation was has-a, not is-a.",
+            "check": "the check: say \u201ca child is a parent\u201d out loud",
+            "note_text": "A relation that cannot be said that way is a field."}},
+    ),
+    s2=dict(
+        body=["The same call text does different work depending on the object. That is "
+              "polymorphism: the caller does not name the class.",
+              "One path runs, as in any branch. A subclass that forgets to override "
+              "simply inherits the parent's version, which is sometimes the bug."],
+        strip="one call, one version, chosen by the object",
+        note="When the wrong method runs, print the object's class first.",
+        panel="where the choice is made",
+        fig={"k": "steps", "args": {
+            "steps": [("student.promote()", "the same call text"),
+                      ("the object's class", "decides the version"),
+                      ("one method runs", "never both"),
+                      ("no override", "the parent's version")],
+            "gate": 2,
+            "note_text": "The call site never names a class; the object does."}},
+    ),
+    ex2=dict(
+        title="Which version runs",
+        intro=["Two questions settle any dispatch: what class is this object, and does "
+               "that class override the method."],
+        rows=[["question", "the answer"],
+              ["which method runs?", "the object's own class decides"],
+              ["how many run?", "exactly one"],
+              ["no override in the child?", "the parent's version runs"],
+              ["what does the caller name?", "no class at all"]],
+        cols=_cols(2.5, 3.2),
+        foot="A subclass that forgets to override inherits the parent's version, which "
+             "is sometimes the bug.",
+        panel="one text, one decision",
+        fig={"k": "signals", "args": {
+            "rows": [("the call", "one text", "no class named", "ink"),
+                     ("the object", "one class", "one method runs", "ok")],
+            "note_text": "Nothing at the call site changes; only the object does."}},
+    ),
+    q=dict(
+        text="A class Student has promote(), and GraduateStudent overrides it. Write "
+             "the check that shows which version a given object runs. Then: a third "
+             "subclass overrides nothing — which version does it run?",
+        hint="Ask the object for its class, then compare with the class that defines "
+             "the method.",
+        work_title="work it out here",
+        work_rows=[["object", "its class", "version"],
+                   ["Student", "", ""],
+                   ["GraduateStudent", "", ""],
+                   ["a subclass", "", ""]],
+        work_cols=_cols(1.5, 1.05, 0.95),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="one",
+        headline="One call, one version: the object's class decides.",
+        body=["Print the object's class and you have the answer: a Student runs the "
+              "parent's promote, a GraduateStudent runs its own, and a subclass with no "
+              "override runs the parent's version.",
+              "The call text never changes and the caller never names a class. That is "
+              "the whole of polymorphism."],
+        fig={"k": "steps", "args": {
+            "steps": [("print the class", "the object decides"),
+                      ("Student", "the parent's version"),
+                      ("GraduateStudent", "its own version"),
+                      ("no override", "the parent's version")],
+            "gate": 1,
+            "note_text": "Exactly one of these runs for any one call."}},
+    ),
+    summary=[
+        ("Inherit for is-a, use a field for has-a.",
+         "A GraduateStudent is a Student; a thesis is a field on that student."),
+        ("A subclass keeps and replaces.",
+         "It inherits every attribute and overrides only the behaviour it names."),
+        ("One call, one version.",
+         "The object's class decides, and a subclass with no override runs the "
+         "parent's."),
+    ],
+    source=dict(
+        title="Where this comes from",
+        rows=[["Term", "Where it comes from"],
+              ["Student", "the parent class the scene names"],
+              ["GraduateStudent", "the subclass the scene names, with a thesis field"],
+              ["promote()", "the method the scene uses for the override"],
+              ["one version", "the scene's own statement: the call runs one method, "
+                              "never both"]],
+        note="Sources: Python 3 Tutorial \u2014 Inheritance "
+             "(docs.python.org/3/tutorial/classes.html).",
+    ),
+)
+
+
 def fig_resize_box(sl, px, py, pw, ph):
     """Both frames at one scale: the box keeps its place on the object because
     every one of x, y, width and height is multiplied by the same 0.5."""
