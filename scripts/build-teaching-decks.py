@@ -4527,6 +4527,157 @@ SPECS["data-risk"] = dict(
 )
 
 
+SPECS["projects"] = dict(
+    objectives=[
+        ("A project is a chain of stages",
+         "Collect, clean, transform, store, analyse: each stage hands its output "
+         "to the next, and a failure in one travels to the end."),
+        ("Done is a check, not a feeling",
+         "Every stage needs one command that says it is done before the next stage "
+         "starts."),
+        ("Name the single point of failure",
+         "Every layer has at least one: the balancer, a server, the database, the "
+         "backup."),
+    ],
+    s1=dict(
+        body=["Collect, clean, transform, store, analyse. A project is a chain of "
+              "small stages, and a failure in one stage travels to the end of the "
+              "chain.",
+              "So do not start the next stage until the previous one has a check "
+              "you can run in one command. That check is what done means."],
+        chips=["collect", "clean", "analyse"],
+        chip_size=10, chip_w=1.35,
+        note="Define done as a check, not as a feeling.",
+        panel="one stage at a time",
+        fig={"k": "steps", "args": {
+            "steps": [("collect", "one command checks it"),
+                      ("clean", "one command checks it"),
+                      ("analyse", "an upstream failure lands here")],
+            "gate": 2,
+            "note_text": "The last stage shows the first stage's failure."}},
+    ),
+    ex1=dict(
+        title="Five stages, five checks",
+        intro=["Each stage below is done when its check passes, and the next stage "
+               "does not start before that. Nothing here is a matter of opinion."],
+        rows=[["stage", "the check that says it is done"],
+              ["collect", "the row count matches the source"],
+              ["clean", "every rejected row has a reason"],
+              ["transform", "in = out + rejected"],
+              ["store", "a read returns the written row"],
+              ["analyse", "the path runs end to end"]],
+        cols=_cols(1.6, 4.1),
+        body_font=BODY,
+        foot="A demo is a stage too: it proves the path works, not that the numbers "
+             "are right.",
+        panel="what a demo proves",
+        fig={"k": "signals", "args": {
+            "rows": [("a demo", "runs", "the path works", "ink"),
+                     ("the numbers", "unproven", "not checked", "caution")],
+            "note_text": "A demo is a stage, not a proof."}},
+    ),
+    mistake=dict(
+        title="It only runs on your laptop",
+        body=["The project runs on the machine you built it on, with the account you "
+              "happened to be signed in as and the database you made in a hurry.",
+              "That is not deployed. Name the machine, the account and the database "
+              "it uses, and the deployment becomes a thing you can check."],
+        chips=[("my laptop", "caution"), ("named parts", "ok")],
+        side=["Not deployed.", "Checkable."],
+        panel="what each one gives you",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["it works here", "on my laptop"],
+            "cause": "Nobody named the machine, the account or the database.",
+            "check": "the check: write all three down",
+            "note_text": "A project that runs on one laptop is not deployed."}},
+    ),
+    s2=dict(
+        body=["Every layer has at least one single point of failure: the balancer, a "
+              "server, the database, the backup. One server with no backup means the "
+              "failure is not a question of if.",
+              "Write the single point down before someone finds it for you, and give "
+              "each one an owner."],
+        strip="name the single point before someone finds it",
+        note="Write down the single point of failure before someone finds it for you.",
+        panel="one of each",
+        fig={"k": "steps", "args": {
+            "steps": [("the balancer", "one entry point"),
+                      ("the server", "one machine"),
+                      ("the database", "one copy"),
+                      ("the backup", "one untimed restore")],
+            "gate": 3,
+            "note_text": "Every layer has at least one."}},
+    ),
+    ex2=dict(
+        title="Find the single point of failure",
+        intro=["One question per layer. If the answer is one, that layer is a single "
+               "point of failure and it needs a plan."],
+        rows=[["layer", "the single point", "how you find it"],
+              ["balancer", "one entry point", "take it down"],
+              ["server", "one machine", "list the machines"],
+              ["database", "one copy", "ask for a replica"],
+              ["backup", "one restore", "time one"]],
+        cols=_cols(1.6, 2.0, 2.1),
+        body_font=BODY,
+        foot="A single point with a plan is a risk you accepted; without a plan it is "
+             "a surprise waiting.",
+        panel="how many of each",
+        fig={"k": "signals", "args": {
+            "rows": [("one of each", "normal", "not a plan", "caution"),
+                     ("written down", "named", "someone owns it", "ok")],
+            "note_text": "Name it before someone finds it for you."}},
+    ),
+    q=dict(
+        text="Your project runs on your laptop. Name the three things you must write "
+             "down before you call it deployed, and one check that tells you the "
+             "collect stage is done.",
+        hint="The three things are what the project depends on and never names. The "
+             "check is one command, not a look at the output.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["the machine", ""],
+                   ["the account", ""],
+                   ["the database", ""],
+                   ["the collect check", ""],
+                   ["what a demo proves", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="The three things come from the lesson's second scene.",
+    ),
+    ans=dict(
+        bignum="3",
+        panel="what you write down",
+        headline="Name the machine, the account and the database.",
+        body=["Those three are what the project actually depends on, and the reason "
+              "it works on your laptop and nowhere else.",
+              "Then give the collect stage one check: the row count matches the "
+              "source. A demo proves the path runs, not that the numbers are right."],
+        fig={"k": "signals", "args": {
+            "rows": [("a demo", "runs", "the path works", "ink"),
+                     ("the numbers", "unproven", "not checked", "caution")],
+            "note_text": "A demo is a stage, not a proof."}},
+    ),
+    summary=[
+        ("Stages with checks.",
+         "Collect, clean, transform, store, analyse, and no stage starts until the "
+         "one before it has a check you can run."),
+        ("Done is a check.",
+         "A check you can run in one command, not a feeling that it looks right."),
+        ("Name the single points.",
+         "The machine, the account, the database, the backup: written down, with an "
+         "owner, before someone finds them for you."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["five stages", "the caption of the lesson's first scene"],
+              ["machine, account, database: 3", "the first body line of the second scene"],
+              ["no other numbers", "the lesson carries none"]],
+        note="Sources: Kleppmann, Designing Data-Intensive Applications, ch. 1; "
+             "NIST SP 800-34 Rev. 1, Contingency planning guide.",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
