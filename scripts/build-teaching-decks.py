@@ -4990,6 +4990,169 @@ SPECS["spreadsheets"] = dict(
 )
 
 
+def _gd(x0, lr, n):
+    """The update rule itself, run at build time: w <- w - lr * f'(w), f = x^2/4."""
+    out, x = [], x0
+    for _ in range(n):
+        g = x / 2.0
+        out.append((x, g, x - lr * g))
+        x = x - lr * g
+    return out
+
+_GD = _gd(3.0, 0.5, 3)
+
+SPECS["gradient-descent"] = dict(
+    objectives=[
+        ("The slope gives the direction",
+         "At x = 3 the curve f(x) = x\u00b2/4 has slope 1.5, so the way down is the "
+         "negative direction."),
+        ("The learning rate gives the step",
+         "w \u2190 w \u2212 lr \u00b7 f'(w). Too big and it bounces, too small and "
+         "it crawls."),
+        ("One gradient, one step",
+         "With two weights the slope becomes a vector: one partial derivative per "
+         "weight, applied together."),
+    ],
+    s1=dict(
+        body=["At x = 3 the curve f(x) = x\u00b2/4 has slope 1.5. The way down is the "
+              "negative direction, so the update moves the weight against the slope.",
+              "The sign is the whole algorithm: w \u2190 w \u2212 lr \u00b7 f'(w). "
+              "It follows the slope instead of jumping to the answer."],
+        chips=["slope 1.5", "move against it", "w \u2190 w \u2212 lr\u00b7f'(w)"],
+        chip_size=9, chip_w=1.62,
+        note="Gradient descent follows the slope; it does not jump to the answer.",
+        panel="one step down the curve",
+        fig={"k": "steps", "args": {
+            "steps": [("x = 3", "the slope there is 1.5"),
+                      ("move against the slope", "w \u2190 w \u2212 lr \u00b7 1.5"),
+                      ("a new x, a new slope", "smaller, so the next step is smaller")],
+            "gate": 1,
+            "note_text": "The sign is the whole algorithm."}},
+    ),
+    ex1=dict(
+        title="Three steps, computed",
+        intro=["The update rule run three times from x = 3 with a step size of 0.5. "
+               "Every number below comes out of the rule, not from a sketch."],
+        rows=[["step", "x before", "slope x/2", "x after"],
+              ["1", "%.2f" % _GD[0][0], "%.2f" % _GD[0][1], "%.2f" % _GD[0][2]],
+              ["2", "%.2f" % _GD[1][0], "%.2f" % _GD[1][1], "%.2f" % _GD[1][2]],
+              ["3", "%.2f" % _GD[2][0], "%.2f" % _GD[2][1], "%.2f" % _GD[2][2]]],
+        cols=_cols(1.1, 1.6, 1.5, 1.5),
+        body_font=BODY,
+        foot="Step size 0.5 is illustrative and labelled so; the slopes are x/2, "
+             "computed at build time.",
+        panel="the steps shrink",
+        fig={"k": "bars", "args": {
+            "rows": [("start", round(_GD[0][0], 2), "caution"),
+                     ("after 1", round(_GD[0][2], 2), "ok"),
+                     ("after 2", round(_GD[1][2], 2), "ok"),
+                     ("after 3", round(_GD[2][2], 2), "ok")],
+            "vmax": 3.0, "unit": "",
+            "note_text": "Each step is smaller than the one before it."}},
+    ),
+    mistake=dict(
+        title="A learning rate that bounces",
+        body=["With a step size too large the update overshoots the minimum, lands on "
+              "the other side and climbs. The loss goes up, then down, then up.",
+              "With a step size too small the loss does fall, so slowly that the run "
+              "looks broken. Print x every step and both become obvious."],
+        chips=[("lr too big", "caution"), ("lr too small", "caution")],
+        side=["It bounces.", "It crawls."],
+        panel="what each step size does",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["the loss goes up", "then down, then up"],
+            "cause": "The step overshoots the minimum.",
+            "check": "the check: print x every step",
+            "note_text": "Too big and it bounces; too small and it crawls."}},
+    ),
+    s2=dict(
+        body=["With two or more weights the slope becomes a vector: one partial "
+              "derivative per weight. The step is applied to all of them at once, "
+              "using the gradient measured before the step.",
+              "Updating one weight and re-measuring inside the same step is a "
+              "different algorithm, and the numbers will not match."],
+        strip="one gradient, one step, then measure again",
+        note="One gradient, one step, then measure again.",
+        panel="the gradient as a vector",
+        fig={"k": "steps", "args": {
+            "steps": [("measure the gradient", "one partial per weight"),
+                      ("step every weight", "using the gradient you measured"),
+                      ("measure again", "a new gradient, a new step")],
+            "gate": 1,
+            "note_text": "All weights move on the same gradient."}},
+    ),
+    ex2=dict(
+        title="What changes the algorithm",
+        intro=["These three look like small implementation choices. Two of them "
+               "change the algorithm, not just the code."],
+        rows=[["what you do", "what it becomes"],
+              ["step, then re-measure", "gradient descent"],
+              ["update mid-step", "a different algorithm"],
+              ["two gradients, dot 0", "independent, not a stop"]],
+        cols=_cols(2.9, 2.5),
+        body_font=BODY,
+        foot="A zero dot product between two gradients means the directions are "
+             "independent, not that learning has stopped.",
+        panel="one gradient, one step",
+        fig={"k": "signals", "args": {
+            "rows": [("the gradient", "measured", "before the step", "ok"),
+                     ("the update", "together", "one step", "ink")],
+            "note_text": "One gradient, one step, then measure again."}},
+    ),
+    q=dict(
+        text="f(x) = x\u00b2/4, start at x = 3 with a step size of 0.5. Write the first "
+             "two updates, and say why the second step is smaller than the first.",
+        hint="Take the slope, move against it, then take the slope again at the new "
+             "x.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["slope at x = 3", ""],
+                   ["the first update", ""],
+                   ["x after one step", ""],
+                   ["slope there", ""],
+                   ["why the step shrank", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="x = 3 and the slope 1.5 come from the lesson's own scene.",
+    ),
+    ans=dict(
+        bignum="1.5",
+        panel="the steps shrink",
+        headline="The slope at x = 3 is 1.5, so the step goes against it.",
+        body=["With a step size of 0.5 the first update moves 3 to 2.25. The slope "
+              "there is 1.13, so the next step is smaller, and the one after smaller "
+              "still.",
+              "Near the minimum the slope shrinks and the steps shrink with it, so no "
+              "separate stopping rule is needed."],
+        fig={"k": "bars", "args": {
+            "rows": [("start", round(_GD[0][0], 2), "caution"),
+                     ("after 1", round(_GD[0][2], 2), "ok"),
+                     ("after 2", round(_GD[1][2], 2), "ok"),
+                     ("after 3", round(_GD[2][2], 2), "ok")],
+            "vmax": 3.0, "unit": "",
+            "note_text": "Each step is smaller than the one before it."}},
+    ),
+    summary=[
+        ("Follow the slope.",
+         "At x = 3 the slope is 1.5 and the update moves against it: w \u2190 w "
+         "\u2212 lr \u00b7 f'(w)."),
+        ("The step size decides the run.",
+         "Too big and it bounces over the minimum; too small and it crawls. Print x "
+         "every step and both are visible."),
+        ("One gradient, one step.",
+         "With two weights the slope is a vector of partials, applied to every "
+         "weight together, then measured again."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["slope 1.5 at x = 3", "the caption of the lesson's first scene"],
+              ["step size 0.5", "illustrative, labelled on the slide"],
+              ["x = 2.25, 1.69, 1.27", "the update rule, run at build time"]],
+        note="Source: Goodfellow, Bengio & Courville, Deep Learning, \u00a74.3.",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
