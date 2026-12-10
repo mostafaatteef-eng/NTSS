@@ -18,6 +18,10 @@
     const chips = document.createElement("div");
     chips.className = "vl-chips"; chips.style.justifyContent = "center";
     const L = (ar, en) => (api.lang === "ar" ? ar : en);
+    /* A pair of numbers in an Arabic line is reordered by the bidi algorithm
+       ("(4 ,4)"): the comma and the space swap sides. An LTR isolate keeps the
+       pair written the way the cards and the caption say it. */
+    const pair = (v) => "\u2066(" + v.join(", ") + ")\u2069";
     chips.innerHTML = [["add", L("جمع a + b", "a + b")], ["dot", L("الضرب النقطي", "dot product")], ["angle", L("الزاوية", "angle")], ["rotate", L("الدوران", "rotation")]]
       .map(([k, l]) => '<button class="vl-chip" data-mode="' + k + '" aria-pressed="' + (k === mode) + '">' + l + "</button>").join("");
     const figWrap = document.createElement("div");
@@ -25,11 +29,14 @@
     const ctrls = document.createElement("div");
     ctrls.className = "vl-controls";
     ctrls.style.cssText = "max-width:460px;margin:0 auto;grid-template-columns:1fr 1fr;gap:10px";
-    ctrls.innerHTML =
-      '<div class="vl-field"><div class="vl-field__top"><label for="v-ax">aₓ</label><output id="v-axo">3</output></div><input class="vl-range" id="v-ax" type="range" min="-5" max="5" step="1" value="3"></div>' +
-      '<div class="vl-field"><div class="vl-field__top"><label for="v-ay">a_y</label><output id="v-ayo">1</output></div><input class="vl-range" id="v-ay" type="range" min="-5" max="5" step="1" value="1"></div>' +
-      '<div class="vl-field"><div class="vl-field__top"><label for="v-bx">bₓ</label><output id="v-bxo">1</output></div><input class="vl-range" id="v-bx" type="range" min="-5" max="5" step="1" value="1"></div>' +
-      '<div class="vl-field"><div class="vl-field__top"><label for="v-by">b_y</label><output id="v-byo">3</output></div><input class="vl-range" id="v-by" type="range" min="-5" max="5" step="1" value="3"></div>';
+    /* Each slider, its name and its value are one card: the value sits next to
+       its own label, on the same side of the slider, so no value can be read
+       against the neighbouring slider. */
+    const field = (id, label, val) =>
+      '<div class="vl-field" style="gap:6px;padding:8px 10px;border:1px solid var(--c-line);border-radius:10px;background:var(--c-surface-3)">' +
+      '<div class="vl-field__top" style="justify-content:flex-start;gap:6px"><label for="v-' + id + '" style="font-family:var(--font-mono)">' + label + ' =</label><output id="v-' + id + 'o">' + val + "</output></div>" +
+      '<input class="vl-range" id="v-' + id + '" type="range" min="-5" max="5" step="1" value="' + val + '"></div>';
+    ctrls.innerHTML = field("ax", "a_x", 3) + field("ay", "a_y", 1) + field("bx", "b_x", 1) + field("by", "b_y", 3);
     const readouts = document.createElement("div");
     readouts.className = "vl-readouts"; readouts.style.justifyContent = "center";
     const thetaField = document.createElement("div");
@@ -183,21 +190,21 @@
         const bw = BW * Math.abs(Math.cos(th)) + BH * Math.abs(Math.sin(th));
         const bh = BW * Math.abs(Math.sin(th)) + BH * Math.abs(Math.cos(th));
         add("θ", theta + "°");
-        add("w × h", M.round(bw, 0) + " × " + M.round(bh, 0));
-        add("area", M.round(bw * bh, 0));
-        add("× vs θ=0", M.round((bw * bh) / (BW * BH), 2));
+        add(L("العرض × الارتفاع", "w × h"), M.round(bw, 0) + " × " + M.round(bh, 0));
+        add(L("المساحة", "area"), M.round(bw * bh, 0));
+        add(L("× مقارنة بـ θ=0", "× vs θ=0"), M.round((bw * bh) / (BW * BH), 2));
         const line = document.createElement("p");
         line.className = "vl-note";
         line.style.gridColumn = "1 / -1";
         line.textContent = L("الطول ثابت والمساحة بتتغيّر: الدوران مش تحجيم.", "The sides stay the same; the box around it changes. Rotation is not a resize.");
         readouts.appendChild(line);
       } else {
-      add("a", "(" + a.join(", ") + ")");
-      add("b", "(" + b.join(", ") + ")");
-      add("a + b", "(" + sum.join(", ") + ")");
+      add("a", pair(a));
+      add("b", pair(b));
+      add("a + b", pair(sum));
       add("a · b", String(dot));
       add("|a|", M.round(M.vLen(a), 2));
-      add("angle", isFinite(ang) ? M.round(ang, 1) + "°" : "—");
+      add(L("الزاوية", "angle"), isFinite(ang) ? M.round(ang, 1) + "°" : "—");
       }
 
       const capRotate = [
