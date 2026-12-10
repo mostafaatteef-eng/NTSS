@@ -126,9 +126,13 @@
       const o = opts || {};
       const wrap = document.createElement("div");
       wrap.className = "vl-table-wrap";
+      /* an RTL page scrolls an overflowing box from the right, which hides the
+         first column; the table and its scroll box both run left to right */
+      wrap.setAttribute("dir", "ltr");
       const t = document.createElement("table");
       t.className = "vl-table vl-table--sm";
       t.setAttribute("dir", "ltr");
+      if (o.compact) { t.style.fontSize = "11px"; t.style.setProperty("--cell-pad", "4px"); }
       const cap = document.createElement("caption");
       cap.textContent = caption;
       t.appendChild(cap);
@@ -204,12 +208,12 @@
       const byP95 = [...TABLES.hourly.rows].sort((x, y) => y.p95_ms - x.p95_ms);
       const rankReq = new Map(byReq.map((r, i) => [r.hour, i + 1]));
       const rankP95 = new Map(byP95.map((r, i) => [r.hour, i + 1]));
-      const schemaOut = rankStep ? schema.concat(["rank_by_requests", "rank_by_p95"]) : schema;
+      const schemaOut = rankStep ? schema.concat(["rank_req", "rank_p95"]) : schema;
       res.appendChild(table(st.clause, schemaOut, out.rows.map((r) => {
         const o = {}; schema.forEach((c) => { o[c] = r[c]; });
-        if (rankStep) { o.rank_by_requests = rankReq.get(r.hour); o.rank_by_p95 = rankP95.get(r.hour); }
+        if (rankStep) { o.rank_req = rankReq.get(r.hour); o.rank_p95 = rankP95.get(r.hour); }
         return o;
-      }), { join: mode === "students" && k >= 2 }));
+      }), { join: mode === "students" && k >= 2, compact: rankStep }));
       const cnt = document.createElement("p");
       cnt.className = "vl-note";
       cnt.textContent = out.rows.length + " " + (out.rows.length === 1 ? "row" : "rows");

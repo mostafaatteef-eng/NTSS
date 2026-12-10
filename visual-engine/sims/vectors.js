@@ -38,7 +38,8 @@
     thetaField.innerHTML =
       '<div class="vl-field__top"><label for="v-theta">θ</label><output id="v-thetao">0°</output></div>' +
       '<input class="vl-range" id="v-theta" type="range" min="0" max="360" step="1" value="0" list="v-theta-ticks">' +
-      '<datalist id="v-theta-ticks"><option value="0"></option><option value="90"></option><option value="180"></option><option value="270"></option><option value="360"></option></datalist>';
+      '<datalist id="v-theta-ticks"><option value="0"></option><option value="90"></option><option value="180"></option><option value="270"></option><option value="360"></option></datalist>' +
+      '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--c-ink-3);margin-top:2px;font-family:var(--font-mono)"><span>0</span><span>90</span><span>180</span><span>270</span><span>360</span></div>';
     thetaField.style.display = "none";
     ctrls.appendChild(thetaField);
     thetaField.querySelector("#v-theta").addEventListener("input", (e) => {
@@ -65,6 +66,12 @@
         draw();
       });
     });
+
+    /* one source for the numbers: w, h and the ratio, so the caption, the
+       readouts and the drawing cannot disagree */
+    const bwAt = (deg) => { const r = (deg * Math.PI) / 180; return BW * Math.abs(Math.cos(r)) + BH * Math.abs(Math.sin(r)); };
+    const bhAt = (deg) => { const r = (deg * Math.PI) / 180; return BW * Math.abs(Math.sin(r)) + BH * Math.abs(Math.cos(r)); };
+    const ratio = (deg) => (bwAt(deg) * bhAt(deg)) / (BW * BH);
 
     function draw() {
       const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "vectors in the plane" });
@@ -121,7 +128,7 @@
         svg.appendChild(S.text(L("مسار الركنة", "a corner's path"), { x: ox + BDIAG * 0.72, y: oy - BDIAG * 0.72 - 6, "font-size": 11, fill: "var(--c-ink-3)", "text-anchor": "middle" }));
         /* the box at theta = 0, faint, so the growth is a comparison */
         svg.appendChild(S.rect(ox - hw, oy - hh, BW, BH, { fill: "none", stroke: "var(--c-ink-3)", "stroke-width": 1, opacity: .35, "stroke-dasharray": "2 4" }));
-        svg.appendChild(S.text("160 × 120", { x: ox - hw + 2, y: oy + hh + 15, "font-size": 11, fill: "var(--c-ink-3)", opacity: .75, "font-family": "var(--font-mono)" }));
+        svg.appendChild(S.text(BW + " × " + BH, { x: ox - hw + 2, y: oy + hh + 15, "font-size": 11, fill: "var(--c-ink-3)", opacity: .75, "font-family": "var(--font-mono)" }));
         svg.appendChild(S.rect(ox - bw / 2, oy - bh / 2, bw, bh, { fill: "none", stroke: "var(--c-gold-600)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
         svg.appendChild(S.text(M.round(bw, 0) + " × " + M.round(bh, 0), { x: ox + bw / 2 + 6, y: oy - bh / 2 - 6, "font-size": 11, "font-weight": 800, fill: "var(--c-gold-600)", "font-family": "var(--font-mono)" }));
         const poly = corners.map((v) => scr(v));
@@ -174,8 +181,8 @@
       }
 
       const capRotate = [
-        "عند θ = " + theta + "° الصندوق الموازي بقى " + M.round(BW * Math.abs(Math.cos(theta * Math.PI / 180)) + BH * Math.abs(Math.sin(theta * Math.PI / 180)), 0) + " × " + M.round(BW * Math.abs(Math.sin(theta * Math.PI / 180)) + BH * Math.abs(Math.cos(theta * Math.PI / 180)), 0) + "، أي " + M.round(((BW * Math.abs(Math.cos(theta * Math.PI / 180)) + BH * Math.abs(Math.sin(theta * Math.PI / 180))) * (BW * Math.abs(Math.sin(theta * Math.PI / 180)) + BH * Math.abs(Math.cos(theta * Math.PI / 180)))) / (BW * BH), 2) + " من مساحته الأصلية. الأضلاع نفسها ما اتغيّرتش.",
-        "At θ = " + theta + "° the axis-aligned box is " + M.round(BW * Math.abs(Math.cos(theta * Math.PI / 180)) + BH * Math.abs(Math.sin(theta * Math.PI / 180)), 0) + " × " + M.round(BW * Math.abs(Math.sin(theta * Math.PI / 180)) + BH * Math.abs(Math.cos(theta * Math.PI / 180)), 0) + ", " + M.round(((BW * Math.abs(Math.cos(theta * Math.PI / 180)) + BH * Math.abs(Math.sin(theta * Math.PI / 180))) * (BW * Math.abs(Math.sin(theta * Math.PI / 180)) + BH * Math.abs(Math.cos(theta * Math.PI / 180)))) / (BW * BH), 2) + " of its original area. The sides themselves did not change.",
+        "عند θ = " + theta + "° الصندوق الموازي بقى " + M.round(bwAt(theta), 0) + " × " + M.round(bhAt(theta), 0) + "، أي " + ratio(theta).toFixed(2) + "× من مساحته الأصلية. الأضلاع نفسها ما اتغيّرتش.",
+        "At θ = " + theta + "° the axis-aligned box is " + M.round(bwAt(theta), 0) + " × " + M.round(bhAt(theta), 0) + ", " + ratio(theta).toFixed(2) + "× of its original area. The sides themselves did not change.",
       ];
       const cap = mode === "rotate" ? capRotate : {
         add: ["جمع المتجهين: من طرف a نرسم b، والناتج هو القطر في متوازي الأضلاع. a + b = (" + sum.join(", ") + ").",
