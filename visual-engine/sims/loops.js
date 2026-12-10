@@ -14,7 +14,8 @@
 
   E.register("loops", function (host, api) {
     const L = (ar, en) => (api.lang === "ar" ? ar : en);
-    const W = 720, H = 352;
+    /* 366, not 352: the bottom iteration tick reaches y = 357 and was clipped. */
+    const W = 720, H = 366;
     let k = 0;
 
     const root = document.createElement("div");
@@ -76,9 +77,14 @@
       const exit = st.phase === "done";
       svg.appendChild(S.rect(440, 210, 230, 92, { rx: 16, fill: exit ? "var(--c-positive-100)" : "var(--c-surface)", stroke: exit ? "var(--c-positive)" : "var(--c-line-strong)", "stroke-width": exit ? 2 : 1.5 }));
       svg.appendChild(S.biText("فيه عنصر تالي؟", "another item in range(1,5)?", { x: 460, y: 240, "font-size": 11, "font-weight": 700, fill: "var(--c-ink-3)" }));
-      svg.appendChild(S.text(exit ? L("لأ → اخرج", "no → exit") : L("أيوه → كمّل", "yes → next"), { x: 460, y: 276, "font-size": 18, "font-weight": 900, fill: exit ? "var(--c-positive)" : "var(--c-ink)", "font-family": "var(--font-mono)" }));
+      /* in Arabic the line reads right to left, so the arrow points left or it
+         reads "exit → no". */
+      svg.appendChild(S.text(exit ? L("لأ ← اخرج", "no → exit") : L("أيوه ← كمّل", "yes → next"), { x: 460, y: 276, "font-size": 18, "font-weight": 900, fill: exit ? "var(--c-positive)" : "var(--c-ink)", "font-family": "var(--font-mono)" }));
 
-      svg.appendChild(S.arrow(440, 254, cx + 40, cy + 40, { stroke: "var(--c-ink-3)", dash: "5 5", bow: -0.12 }));
+      /* the dashed arrow is the "yes, next" edge; once the loop has exited it
+         would say "go round again", so it leaves the ring instead. */
+      if (exit) svg.appendChild(S.arrow(cx - r + 6, cy, cx - r - 70, cy, { stroke: "var(--c-positive)", width: 2.5 }));
+      else svg.appendChild(S.arrow(440, 254, cx + 40, cy + 40, { stroke: "var(--c-ink-3)", dash: "5 5", bow: -0.12 }));
 
       figWrap.innerHTML = "";
       figWrap.appendChild(svg);

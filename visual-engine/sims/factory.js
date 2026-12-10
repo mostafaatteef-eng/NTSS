@@ -84,10 +84,10 @@
       svg.appendChild(S.rect(470, 24, 272, 392, { rx: 16, fill: "var(--c-surface-2)", stroke: "var(--c-line)" }));
       svg.appendChild(S.biText("لوحة المراقبة", "monitoring", { x: 490, y: 50, "font-size": 11, "font-weight": 900, fill: "var(--c-teal)", "letter-spacing": .6 }));
 
-      bar(svg, 490, 78, 190, "CPU %", m.cpu, 100, "%", m.cpu > 80 ? "var(--c-critical)" : "var(--c-turquoise)");
-      bar(svg, 490, 116, 190, "memory %", m.mem, 100, "%", m.mem > 85 ? "var(--c-critical)" : "var(--c-turquoise)");
-      bar(svg, 490, 154, 190, "latency ms", m.latency, 600, "", m.latency > 260 ? "var(--c-caution)" : "var(--c-turquoise)");
-      bar(svg, 490, 192, 190, "error rate %", m.errorRate, 40, "%", m.errorRate > 0 ? "var(--c-critical)" : "var(--c-turquoise)");
+      bar(svg, 500, 78, 190, "CPU %", m.cpu, 100, "%", m.cpu > 80 ? "var(--c-critical)" : "var(--c-turquoise)");
+      bar(svg, 500, 116, 190, "memory %", m.mem, 100, "%", m.mem > 85 ? "var(--c-critical)" : "var(--c-turquoise)");
+      bar(svg, 500, 154, 190, "latency ms", m.latency, 600, "", m.latency > 260 ? "var(--c-caution)" : "var(--c-turquoise)");
+      bar(svg, 500, 192, 190, "error rate %", m.errorRate, 40, "%", m.errorRate > 0 ? "var(--c-critical)" : "var(--c-turquoise)");
 
       /* the symptom is read off the readings, not assumed: the first metric that
          leaves its healthy band, in a fixed order. The marker is a shape plus a
@@ -100,13 +100,14 @@
       if (m.cpu > 80) outOfBand.push(["cpu", m.cpu + "%"]);
       const symptom = outOfBand.length ? outOfBand[0] : null;
       const causeKey = m.cause === "memory" ? "memory" : m.cause === "cpu" ? "cpu" : m.cause === "load" ? "latency" : null;
-      /* two columns, not one: the triangle sits in the gutter left of the panel
-         and the square just inside it, so a row that is both symptom and cause
-         still reads as two marks (they were overlapping at x 472-484). */
-      if (symptom) svg.appendChild(S.path("M462," + (rowY[symptom[0]] - 4) + " l6,10 h-12 z", { fill: "var(--c-ink)" }));
+      /* two columns inside the panel (470..742): the triangle at 472-478 and the
+         square at 484-492, six units apart, so a row that is both symptom and
+         cause reads as two marks. They overlapped at x 472-484 before, and the
+         gutter position put the triangle on the conveyor. */
+      if (symptom) svg.appendChild(S.path("M475," + (rowY[symptom[0]] - 4) + " l3,8 h-6 z", { fill: "var(--c-ink)" }));
       /* rx: 0 is load-bearing: S.rect defaults to rx 10, and on an 8×8 box that
          rounds a square into a dot, which erases the shape distinction. */
-      if (causeKey) svg.appendChild(S.rect(474, rowY[causeKey] - 4, 8, 8, { rx: 0, fill: "var(--c-ink)" }));
+      if (causeKey) svg.appendChild(S.rect(484, rowY[causeKey] - 4, 8, 8, { rx: 0, fill: "var(--c-ink)" }));
 
       /* symptom vs root cause */
       const causeAr = { none: "مفيش مشكلة", memory: "السبب الجذري: تسريب ذاكرة", cpu: "السبب الجذري: ضغط على المعالج", load: "السبب الجذري: حمل عالي" }[m.cause];
