@@ -7,7 +7,7 @@
 
   E.register("flow", function (host, api) {
     const L = (ar, en) => (ar && api.lang === "ar" ? ar : en);
-    const W = 720, H = 420;
+    const W = 720, H = 366;
     let score = 72;
 
     const root = document.createElement("div");
@@ -47,10 +47,13 @@
 
       /* true / false branches */
       const bx = 560, ty = 96, fy = 304;
-      svg.appendChild(S.rect(bx, ty - 26, 128, 52, { rx: 12, fill: pass ? "var(--c-positive-100)" : "var(--c-surface)", stroke: pass ? "var(--c-positive)" : "var(--c-line)", "stroke-width": pass ? 2.5 : 1.5 }));
-      svg.appendChild(S.text('print("pass")', { x: bx + 64, y: ty + 5, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: pass ? "var(--c-positive)" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
-      svg.appendChild(S.rect(bx, fy - 26, 128, 52, { rx: 12, fill: !pass ? "var(--c-critical-100)" : "var(--c-surface)", stroke: !pass ? "var(--c-critical)" : "var(--c-line)", "stroke-width": !pass ? 2.5 : 1.5 }));
-      svg.appendChild(S.text('print("fail")', { x: bx + 64, y: fy + 5, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: !pass ? "var(--c-critical)" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
+      /* each branch box carries its own word inside it: the figure is capped at
+         360px tall by the stylesheet, so a tag below the lower box was clipped. */
+      const BH = 66;
+      svg.appendChild(S.rect(bx, ty - BH / 2, 128, BH, { rx: 12, fill: pass ? "var(--c-positive-100)" : "var(--c-surface)", stroke: pass ? "var(--c-positive)" : "var(--c-line)", "stroke-width": pass ? 2.5 : 1.5 }));
+      svg.appendChild(S.text('print("pass")', { x: bx + 64, y: ty - 4, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: pass ? "var(--c-positive)" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.rect(bx, fy - BH / 2, 128, BH, { rx: 12, fill: !pass ? "var(--c-critical-100)" : "var(--c-surface)", stroke: !pass ? "var(--c-critical)" : "var(--c-line)", "stroke-width": !pass ? 2.5 : 1.5 }));
+      svg.appendChild(S.text('print("fail")', { x: bx + 64, y: fy - 4, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: !pass ? "var(--c-critical)" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
 
       svg.appendChild(S.arrow(cx + dw / 2, cy - 20, bx - 6, ty, { stroke: pass ? "var(--c-positive)" : "var(--c-line-strong)", width: pass ? 3 : 1.6 }));
       svg.appendChild(S.arrow(cx + dw / 2, cy + 20, bx - 6, fy, { stroke: !pass ? "var(--c-critical)" : "var(--c-line-strong)", width: !pass ? 3 : 1.6 }));
@@ -63,10 +66,10 @@
          the reading does not depend on the colour of the box. */
       const tag = (x, y, on) => {
         if (on) svg.appendChild(S.path("M" + x + "," + (y - 7) + " l9,7 h-9 z", { fill: "var(--c-ink)" }));
-        svg.appendChild(S.text(on ? L("اتنفّذ", "ran") : L("مبيتنفّذش", "skipped"), { x: x + (on ? 13 : 0), y, "font-size": 11.5, "font-weight": 800, fill: on ? "var(--c-ink)" : "var(--c-ink-3)" }));
+        svg.appendChild(S.text(on ? L("اتنفّذ", "ran") : L("مبيتنفّذش", "skipped"), { x: x + (on ? 13 : 0), y, "font-size": 11, "font-weight": 800, fill: on ? "var(--c-ink)" : "var(--c-ink-3)" }));
       };
-      tag(bx + 4, ty + 46, pass);
-      tag(bx + 4, fy + 46, !pass);
+      tag(bx + 18, ty + 20, pass);
+      tag(bx + 18, fy + 20, !pass);
 
       /* value badge */
       svg.appendChild(S.rect(cx - 42, cy - dh / 2 - 46, 84, 30, { rx: 15, fill: "var(--c-teal)" }));
