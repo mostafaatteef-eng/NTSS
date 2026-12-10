@@ -59,8 +59,8 @@
        units; the compact one thins the ticks to four and lets the plot run
        taller, which is what makes 16 units fit at 262px. */
     const VARIANTS = {
-      wide: { W: 720, H: 340, padL: 64, padR: 24, axisY: 250, tick: 4, f: 18, dot: 9, stack: 26 },
-      compact: { W: 340, H: 420, padL: 44, padR: 14, axisY: 300, tick: 8, f: 16, dot: 7, stack: 20 },
+      wide: { W: 720, H: 400, padL: 64, padR: 24, axisY: 214, topY: 74, railY: 322, tickY: 358, f: 18, dot: 9, stack: 26 },
+      compact: { W: 340, H: 372, padL: 40, padR: 14, axisY: 190, topY: 84, railY: 288, tickY: 320, f: 16, dot: 7, stack: 20 },
     };
     let mode = host.clientWidth > 0 && host.clientWidth < 380;
 
@@ -81,47 +81,60 @@
       const padL = V.padL, padR = V.padR, axisY = V.axisY;
       const X = (v) => padL + (v / xMax) * (W - padL - padR);
       const mono = "var(--font-mono)", face = api.lang === "ar" ? "var(--font-ui)" : mono;
+      const after = two ? data.map((v) => Math.max(0, Math.min(xMax, v + shift))) : null;
+      const mB = after ? M.mean(after) : null;
 
-      for (let v = 0; v <= xMax; v += step) {
-        svg.appendChild(S.line(X(v), axisY - 180, X(v), axisY, { stroke: "var(--v-grid)", "stroke-width": 1 }));
-        svg.appendChild(S.text(String(v), { x: X(v), y: axisY + F + 8, "text-anchor": "middle", "font-size": F, fill: "var(--v-axis)", "font-family": mono }));
+      /* grid and the axis. The tick labels sit at the bottom of the frame, not
+         under the axis: the "after" row now lives below the axis, and a label
+         row there collided with the median line at 320. */
+      for (let v = 0; v < xMax; v += step) {
+        svg.appendChild(S.line(X(v), V.topY, X(v), V.railY, { stroke: "var(--v-grid)", "stroke-width": 1 }));
+        svg.appendChild(S.text(String(v), { x: X(v), y: V.tickY, "text-anchor": "middle", "font-size": F, fill: "var(--v-axis)", "font-family": mono }));
       }
       svg.appendChild(S.line(padL, axisY, W - padR, axisY, { stroke: "var(--v-axis)", "stroke-width": 1.5 }));
+      /* a separate rail for the median, so three statistics never land on one y */
+      svg.appendChild(S.line(padL, V.railY, W - padR, V.railY, { stroke: "var(--v-grid)", "stroke-width": 1 }));
 
-      const after = two ? data.map((v) => Math.max(0, Math.min(xMax, v + shift))) : null;
-      const dots = (vals, baseY, hollow) => {
+      /* reference lines, each with its own shape at the end: a colour alone was
+         the "legend lives only in the image" defect again */
+      svg.appendChild(S.line(X(med), V.topY, X(med), V.railY, { stroke: "var(--c-gold-600)", "stroke-width": 1.5, "stroke-dasharray": "2 4" }));
+      svg.appendChild(S.line(X(m), V.topY, X(m), axisY, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
+      if (after) svg.appendChild(S.line(X(mB), axisY, X(mB), V.railY, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
+
+      const d = V.dot;
+      const tri = (x, y, up, fill) => svg.appendChild(S.path(up
+        ? `M${x - d},${y - 1} L${x + d},${y - 1} L${x},${y - 1 - d * 1.5} Z`
+        : `M${x - d},${y + 1} L${x + d},${y + 1} L${x},${y + 1 + d * 1.5} Z`, { fill }));
+      tri(X(m), axisY, true, "var(--c-teal)");
+      if (after) tri(X(mB), axisY, false, "var(--v-2)");
+      svg.appendChild(S.path(`M${X(med)},${V.railY - d} l${d},${d} -${d},${d} -${d},-${d} z`, { fill: "var(--c-gold-600)" }));
+
+      const dots = (vals, baseY, dir, hollow) => {
         const st = {};
         vals.forEach((v) => {
           st[v] = (st[v] || 0) + 1;
-          const y = baseY - (st[v] - 1) * V.stack;
-          svg.appendChild(S.circle(X(v), y, hollow ? V.dot - 1 : V.dot, hollow
+          const y = baseY + dir * (st[v] - 1) * V.stack;
+          svg.appendChild(S.circle(X(v), y, hollow ? d - 1 : d, hollow
             ? { fill: "var(--c-surface)", stroke: "var(--v-2)", "stroke-width": 2 }
             : { fill: "var(--c-turquoise)", stroke: "#fff", "stroke-width": 2 }));
         });
       };
-      const baseA = two ? axisY - 110 : axisY - 14;
-      dots(data, baseA, false);
-      if (after) {
-        dots(after, axisY - 12, true);
-        svg.appendChild(S.text(L("قبل", "before"), { x: 6, y: baseA + 6, "font-size": F, fill: "var(--c-ink-3)", "font-family": face }));
-        svg.appendChild(S.text(L("بعد", "after"), { x: 6, y: axisY - 6, "font-size": F, fill: "var(--v-2)", "font-family": face }));
-        const mB = M.mean(after);
-        svg.appendChild(S.line(X(mB), axisY - 100, X(mB), axisY, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
-        svg.appendChild(S.circle(X(mB), axisY, 6, { fill: "var(--v-2)", stroke: "#fff", "stroke-width": 2 }));
-        svg.appendChild(S.text(L("بعد · المتوسط " + M.round(mB, 2), "after · mean " + M.round(mB, 2)), { x: W - padR, y: 56, "text-anchor": "end", "font-size": F, "font-weight": 800, fill: "var(--v-2)", "font-family": face }));
-      }
+      /* the two rows mirror each other around the axis instead of stacking on it */
+      dots(data, axisY - 16, -1, false);
+      if (after) dots(after, axisY + 16, 1, true);
 
-      svg.appendChild(S.circle(X(m), axisY, 6, { fill: "var(--c-teal)", stroke: "#fff", "stroke-width": 2 }));
-      svg.appendChild(S.line(X(m), axisY - 174, X(m), axisY + 24, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
-      if (two) {
-        svg.appendChild(S.text(L("قبل · المتوسط " + M.round(m, 2), "before · mean " + M.round(m, 2)), { x: W - padR, y: 32, "text-anchor": "end", "font-size": F, "font-weight": 800, fill: "var(--c-teal)", "font-family": face }));
-      } else {
-        svg.appendChild(S.text(L("المتوسط " + M.round(m, 2), "mean " + M.round(m, 2)), { x: Math.min(Math.max(X(m), 60), W - 60), y: 32, "text-anchor": "middle", "font-size": F, "font-weight": 800, fill: "var(--c-teal)", "font-family": face }));
-      }
-      svg.appendChild(S.line(X(med), axisY - 168, X(med), axisY, { stroke: "var(--c-gold-600)", "stroke-width": 2, "stroke-dasharray": "2 4" }));
-      svg.appendChild(S.path(`M${X(med)},${axisY - 8} l8,8 -8,8 -8,-8 z`, { fill: "var(--c-gold-600)" }));
-      svg.appendChild(S.line(X(med), axisY + 8, X(med), axisY + F + 34, { stroke: "var(--c-gold-600)", "stroke-width": 1, "stroke-dasharray": "2 3", opacity: .8 }));
-      svg.appendChild(S.text(L("الوسيط " + med, "median " + med), { x: Math.min(Math.max(X(med), 70), W - 70), y: axisY + F + 46, "text-anchor": "middle", "font-size": F, "font-weight": 800, fill: "var(--c-gold-600)", "font-family": face }));
+      /* the legend names each line and carries its shape, at the top of the frame */
+      const legend = [["▲", "var(--c-teal)", L("متوسط قبل", "mean before"), M.round(m, 2)]];
+      if (after) legend.push(["▼", "var(--v-2)", L("متوسط بعد", "mean after"), M.round(mB, 2)]);
+      legend.forEach((row, i) => {
+        svg.appendChild(S.text(row[0] + " " + row[2] + " " + row[3], { x: W - padR, y: V.topY - 44 + i * (F + 8), "text-anchor": "end", "font-size": F, "font-weight": 800, fill: row[1], "font-family": face }));
+      });
+      const medRight = X(med) > W * 0.7;
+      svg.appendChild(S.text("◆ " + L("الوسيط", "median") + " " + med, {
+        x: medRight ? X(med) - d - 8 : X(med) + d + 8, y: V.railY + F * 0.36,
+        "text-anchor": medRight ? "end" : "start", "font-size": F, "font-weight": 800,
+        fill: "var(--c-gold-600)", "font-family": face,
+      }));
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
 
@@ -173,7 +186,12 @@
   /* ---------- 2. one-sample z-test ---------- */
   E.register("stats-test", function (host, api) {
     const L = (ar, en) => (api.lang === "ar" ? ar : en);
-    const W = 720, H = 300;
+    /* two canvases: the phone frame is narrower and taller, and every label
+       is large enough to survive the 262px host (>= 11px on screen) */
+    const VARIANTS = {
+      wide: { W: 720, H: 300, padL: 24, padR: 24, baseY: 250, topY: 46, fAxis: 13, fCrit: 13, fBadge: 13, badgeW: 70, badgeH: 24, badgeRx: 12 },
+      compact: { W: 340, H: 400, padL: 18, padR: 18, baseY: 330, topY: 68, fAxis: 17, fCrit: 16, fBadge: 16, badgeW: 82, badgeH: 30, badgeRx: 15 },
+    };
     const MU0 = 100, SIGMA = 15, N = 25, ALPHA = 0.05;
     const SE = SIGMA / Math.sqrt(N);            /* 3 */
     const ZCRIT = 1.959964;                      /* two-tailed, alpha = 0.05 */
@@ -197,13 +215,17 @@
     const input = ctrls.querySelector("#zt-x"), outv = ctrls.querySelector("#zt-out");
     input.addEventListener("input", () => { xbar = Number(input.value); outv.textContent = xbar.toFixed(1); draw(); });
 
+    let ro = null;
     function draw() {
+      const compact = host.clientWidth > 0 && host.clientWidth < 380;
+      const V = compact ? VARIANTS.compact : VARIANTS.wide;
+      const W = V.W, H = V.H;
       const z = (xbar - MU0) / SE;
       const p = M.twoTailedP(z);
       const reject = p < ALPHA;
       const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "sampling distribution with rejection regions" });
       svg.classList.add("vl-figure");
-      const padL = 24, padR = 24, baseY = 250, topY = 40;
+      const padL = V.padL, padR = V.padR, baseY = V.baseY, topY = V.topY;
       const zMin = -4, zMax = 4;
       const X = (t) => padL + ((t - zMin) / (zMax - zMin)) * (W - padL - padR);
       const peak = M.normalPdf(0, 0, 1);
@@ -240,22 +262,22 @@
       svg.appendChild(S.line(padL, baseY, W - padR, baseY, { stroke: "var(--v-axis)", "stroke-width": 1.5 }));
       for (let t = -3; t <= 3; t++) {
         svg.appendChild(S.line(X(t), baseY, X(t), baseY + 5, { stroke: "var(--v-axis)" }));
-        svg.appendChild(S.text(String(t), { x: X(t), y: baseY + 19, "text-anchor": "middle", "font-size": 12, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
+        svg.appendChild(S.text(String(t), { x: X(t), y: baseY + V.fAxis + 7, "text-anchor": "middle", "font-size": V.fAxis, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
       }
-      svg.appendChild(S.biText("قيم z", "z values", { x: W - padR, y: baseY + 34, "text-anchor": "end", "font-size": 12, fill: "var(--v-axis)" }));
+      svg.appendChild(S.biText("قيم z", "z values", { x: W - padR, y: baseY + V.fAxis + 22, "text-anchor": "end", "font-size": V.fAxis, fill: "var(--v-axis)" }));
 
       /* critical lines */
       for (const side of [-1, 1]) {
         svg.appendChild(S.line(X(side * ZCRIT), baseY, X(side * ZCRIT), Y(side * ZCRIT) - 6, { stroke: "var(--c-critical)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }));
       }
-      svg.appendChild(S.text("−1.96", { x: X(-ZCRIT), y: baseY - 10, "text-anchor": "end", "font-size": 10, "font-weight": 800, fill: "var(--c-critical)", "font-family": "var(--font-mono)" }));
-      svg.appendChild(S.text("+1.96", { x: X(ZCRIT), y: baseY - 10, "font-size": 10, "font-weight": 800, fill: "var(--c-critical)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.text("−1.96", { x: X(-ZCRIT) - 3, y: baseY - V.fCrit * 0.7, "text-anchor": "end", "font-size": V.fCrit, "font-weight": 800, fill: "var(--c-critical)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.text("+1.96", { x: X(ZCRIT) + 3, y: baseY - V.fCrit * 0.7, "font-size": V.fCrit, "font-weight": 800, fill: "var(--c-critical)", "font-family": "var(--font-mono)" }));
 
       /* observed z */
       const zx = X(M.clamp(z, -3.95, 3.95));
       svg.appendChild(S.line(zx, baseY, zx, topY + 10, { stroke: "var(--c-ink)", "stroke-width": 2 }));
-      svg.appendChild(S.rect(zx - 34, topY - 4, 68, 24, { rx: 12, fill: "var(--c-ink)" }));
-      svg.appendChild(S.text("z = " + z.toFixed(2), { x: zx, y: topY + 12, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "#fff", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.rect(zx - V.badgeW / 2, topY - V.badgeH + 4, V.badgeW, V.badgeH, { rx: V.badgeRx, fill: "var(--c-ink)" }));
+      svg.appendChild(S.text("z = " + z.toFixed(2), { x: zx, y: topY - V.badgeH + 4 + V.badgeH / 2 + V.fBadge * 0.36, "text-anchor": "middle", "font-size": V.fBadge, "font-weight": 800, fill: "#fff", "font-family": "var(--font-mono)" }));
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
 
@@ -272,6 +294,11 @@
       );
     }
     draw();
-    return { start() {}, pause() {}, reset() { xbar = 106; input.value = 106; outv.textContent = "106.0"; draw(); }, destroy() { figWrap.innerHTML = ""; } };
+    if (typeof ResizeObserver === "function") { ro = new ResizeObserver(() => draw()); ro.observe(host); }
+    return {
+      start() {}, pause() {},
+      reset() { xbar = 106; input.value = 106; outv.textContent = "106.0"; draw(); },
+      destroy() { if (ro) { ro.disconnect(); ro = null; } figWrap.innerHTML = ""; },
+    };
   });
 })();
