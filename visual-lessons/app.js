@@ -87,14 +87,18 @@
       svg.classList.add("vl-figure");
       /* the drawing keeps numbers and short labels; the sentence that explains
          it lives in the page so it stays readable when the figure shrinks */
-      const noteAr = svg.getAttribute("data-note-ar") || "";
-      const noteEn = svg.getAttribute("data-note-en") || "";
+      /* notes travel as JSON so each one stays its own paragraph: XML
+         attribute normalisation would turn a newline separator into a space
+         and glue two sentences together */
+      let notes = [];
+      try { notes = JSON.parse(svg.getAttribute("data-notes") || "[]"); } catch (e) { notes = []; }
+      svg.removeAttribute("data-notes");
       svg.removeAttribute("data-note-ar");
       svg.removeAttribute("data-note-en");
       host.innerHTML = "";
       host.appendChild(document.importNode(svg, true));
-      const arLines = noteAr ? noteAr.split("\n") : [];
-      const enLines = noteEn ? noteEn.split("\n") : [];
+      const arLines = notes.map((n) => n.ar || "");
+      const enLines = notes.map((n) => n.en || "");
       const lines = Math.max(arLines.length, enLines.length);
       for (let i = 0; i < lines; i++) {
         if (!arLines[i] && !enLines[i]) continue;

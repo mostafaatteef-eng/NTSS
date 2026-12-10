@@ -1,6 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Distributions" class="diagram diagram--distributions" data-concept="distributions" data-note-ar="المتوسط والانحراف المعياري بيوصفوا المركز والانتشار، مش شكل التوزيع نفسه.
-التوزيع الطبيعي متماثل، والملتوي ليه ذيل طويل ناحية واحدة." data-note-en="Mean and SD describe the centre and the spread, not the shape itself.
-A normal curve is symmetric, while a skewed one has a long tail on one side.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Distributions" class="diagram diagram--distributions" data-concept="distributions" data-notes="[{&quot;ar&quot;:&quot;المتوسط والانحراف المعياري بيوصفوا المركز والانتشار، مش شكل التوزيع نفسه.&quot;,&quot;en&quot;:&quot;Mean and SD describe the centre and the spread, not the shape itself.&quot;},{&quot;ar&quot;:&quot;التوزيع الطبيعي متماثل، والملتوي ليه ذيل طويل ناحية واحدة.&quot;,&quot;en&quot;:&quot;A normal curve is symmetric, while a skewed one has a long tail on one side.&quot;}]">
 <title>التوزيعات · Distributions</title>
 <line x1="40" y1="200" x2="600" y2="200" stroke="#DDE7E3" stroke-width="1.5"/>
 <path d="M60,196 C140,196 150,70 220,70 C290,70 300,196 380,196" fill="none" stroke="#1CA29A" stroke-width="3"/>

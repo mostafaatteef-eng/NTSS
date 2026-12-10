@@ -9,8 +9,16 @@
       "titleEn": "How a computer runs a task",
       "domain": "fundamentals",
       "viewBox": "0 0 640 400",
-      "noteAr": "البيانات بتمشي في اتجاه واحد: إدخال ← معالجة ← تخزين ← إخراج\nالرام مساحة شغل بتفضى لما الكهربا تقطع، والتخزين بيفضل",
-      "noteEn": "Data moves one way: input → processing → storage → output\nRAM is a workspace that clears on power off; storage keeps what must survive"
+      "notes": [
+        {
+          "ar": "البيانات بتمشي في اتجاه واحد: إدخال ← معالجة ← تخزين ← إخراج.",
+          "en": "Data moves one way: input → processing → storage → output."
+        },
+        {
+          "ar": "الرام مساحة شغل بتفضى لما الكهربا تقطع، والتخزين بيفضل.",
+          "en": "RAM is a workspace that clears on power off; storage keeps what must survive."
+        }
+      ]
     },
     {
       "id": "derivative-tangent",
@@ -19,8 +27,12 @@
       "titleEn": "The derivative as a tangent slope",
       "domain": "math",
       "viewBox": "0 0 640 400",
-      "noteAr": "المماس بيلمس المنحنى عند نقطة واحدة، وميله هو المشتقة عند النقطة دي",
-      "noteEn": "The tangent touches the curve at one point, and its slope is the derivative there"
+      "notes": [
+        {
+          "ar": "المماس بيلمس المنحنى عند نقطة واحدة، وميله هو المشتقة عند النقطة دي.",
+          "en": "The tangent touches the curve at one point, and its slope is the derivative there."
+        }
+      ]
     },
     {
       "id": "cpu-memory",
@@ -29,8 +41,12 @@
       "titleEn": "CPU and memory",
       "domain": "fundamentals",
       "viewBox": "0 0 640 400",
-      "noteAr": "البيانات بتتحرك من التخزين للذاكرة للمعالج",
-      "noteEn": "Data moves storage → memory → CPU"
+      "notes": [
+        {
+          "ar": "البيانات بتتحرك من التخزين للذاكرة للمعالج.",
+          "en": "Data moves storage → memory → CPU."
+        }
+      ]
     },
     {
       "id": "data-flow",
@@ -39,8 +55,12 @@
       "titleEn": "The data journey",
       "domain": "data",
       "viewBox": "0 0 640 400",
-      "noteAr": "لو خطوة فشلت، الخطأ بيكمل لآخر السلسلة",
-      "noteEn": "If one step fails, the error travels to the end"
+      "notes": [
+        {
+          "ar": "لو خطوة فشلت، الخطأ بيكمل لآخر السلسلة.",
+          "en": "If one step fails, the error travels to the end."
+        }
+      ]
     },
     {
       "id": "binary-representation",
@@ -49,8 +69,16 @@
       "titleEn": "Binary representation",
       "domain": "fundamentals",
       "viewBox": "0 0 640 400",
-      "noteAr": "1×128 + 0×64 + 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 0×1 = 180\n8 بت = بايت واحد، والبايت بيشيل 256 قيمة مختلفة (0 إلى 255)",
-      "noteEn": "1×128 + 0×64 + 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 0×1 = 180\n8 bits = 1 byte, and a byte holds 256 different values (0–255)"
+      "notes": [
+        {
+          "ar": "1×128 + 0×64 + 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 0×1 = 180.",
+          "en": "1×128 + 0×64 + 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 0×1 = 180."
+        },
+        {
+          "ar": "8 بت = بايت واحد، والبايت بيشيل 256 قيمة مختلفة (0 إلى 255).",
+          "en": "8 bits = 1 byte, and a byte holds 256 different values (0–255)."
+        }
+      ]
     },
     {
       "id": "variables-memory",
@@ -59,8 +87,12 @@
       "titleEn": "Variables and memory",
       "domain": "programming",
       "viewBox": "0 0 640 400",
-      "noteAr": "x + 1 بنى كائنًا جديدًا؛ الاسم اتحرك عليه ومش بيتعدّل في مكانه",
-      "noteEn": "x + 1 built a new object; the name moved to it, nothing was edited in place"
+      "notes": [
+        {
+          "ar": "x + 1 بنى كائنًا جديدًا؛ الاسم اتحرك عليه ومش بيتعدّل في مكانه.",
+          "en": "x + 1 built a new object; the name moved to it, nothing was edited in place."
+        }
+      ]
     },
     {
       "id": "functions",
@@ -69,8 +101,12 @@
       "titleEn": "A function as a machine",
       "domain": "programming",
       "viewBox": "0 0 640 400",
-      "noteAr": "نفس المدخلات بترجع نفس المخرجات، وده اللي بيخليها قابلة للاختبار",
-      "noteEn": "Same inputs return the same output, which is what makes it testable"
+      "notes": [
+        {
+          "ar": "نفس المدخلات بترجع نفس المخرجات، وده اللي بيخليها قابلة للاختبار.",
+          "en": "Same inputs return the same output, which is what makes it testable."
+        }
+      ]
     },
     {
       "id": "conditionals",
@@ -79,8 +115,12 @@
       "titleEn": "A conditional",
       "domain": "programming",
       "viewBox": "0 0 640 400",
-      "noteAr": "مسار واحد بس بيتنفّذ، ومفيش تنفيذ جزئي للاتنين",
-      "noteEn": "Exactly one branch runs, never a bit of both"
+      "notes": [
+        {
+          "ar": "مسار واحد بس بيتنفّذ، ومفيش تنفيذ جزئي للاتنين.",
+          "en": "Exactly one branch runs, never a bit of both."
+        }
+      ]
     },
     {
       "id": "loops",
@@ -89,8 +129,12 @@
       "titleEn": "A loop",
       "domain": "programming",
       "viewBox": "0 0 640 400",
-      "noteAr": "الحلقة بتعيد نفس الخطوات على عناصر مختلفة",
-      "noteEn": "A loop repeats the same steps over different items"
+      "notes": [
+        {
+          "ar": "الحلقة بتعيد نفس الخطوات على عناصر مختلفة.",
+          "en": "A loop repeats the same steps over different items."
+        }
+      ]
     },
     {
       "id": "oop",
@@ -99,8 +143,12 @@
       "titleEn": "Class and object",
       "domain": "programming",
       "viewBox": "0 0 640 400",
-      "noteAr": "الكلاس مش كائن: هو الوصف اللي بيتعمل منه الكائنات",
-      "noteEn": "A class is not an object: it is the description objects are made from"
+      "notes": [
+        {
+          "ar": "الكلاس مش كائن: هو الوصف اللي بيتعمل منه الكائنات.",
+          "en": "A class is not an object: it is the description objects are made from."
+        }
+      ]
     },
     {
       "id": "data-structures",
@@ -109,8 +157,12 @@
       "titleEn": "Data structures",
       "domain": "programming",
       "viewBox": "0 0 640 400",
-      "noteAr": "كل تركيب بيحل مشكلة مختلفة: وصول سريع، أو ترتيب، أو بحث",
-      "noteEn": "Each structure solves a different problem: fast access, ordering, or search"
+      "notes": [
+        {
+          "ar": "كل تركيب بيحل مشكلة مختلفة: وصول سريع، أو ترتيب، أو بحث.",
+          "en": "Each structure solves a different problem: fast access, ordering, or search."
+        }
+      ]
     },
     {
       "id": "math-operations",
@@ -119,8 +171,12 @@
       "titleEn": "Operations and relations",
       "domain": "math",
       "viewBox": "0 0 640 400",
-      "noteAr": "الرسم بيوضّح العلاقة، لكن الحساب هو اللي بيحدد القيمة بالظبط",
-      "noteEn": "The drawing shows the relation; the calculation fixes the exact value"
+      "notes": [
+        {
+          "ar": "الرسم بيوضّح العلاقة، لكن الحساب هو اللي بيحدد القيمة بالظبط.",
+          "en": "The drawing shows the relation; the calculation fixes the exact value."
+        }
+      ]
     },
     {
       "id": "sql-query",
@@ -129,8 +185,12 @@
       "titleEn": "Anatomy of a query",
       "domain": "databases",
       "viewBox": "0 0 640 232",
-      "noteAr": "الرقم جنب كل سطر هو ترتيب التنفيذ، مش ترتيب الكتابة",
-      "noteEn": "The number beside each line is its execution step, not where it is written"
+      "notes": [
+        {
+          "ar": "الرقم جنب كل سطر هو ترتيب التنفيذ، مش ترتيب الكتابة.",
+          "en": "The number beside each line is its execution step, not where it is written."
+        }
+      ]
     },
     {
       "id": "probability",
@@ -139,8 +199,12 @@
       "titleEn": "Probability",
       "domain": "statistics",
       "viewBox": "0 0 640 400",
-      "noteAr": "الاحتمال النظري ≠ نتيجة تجربة واحدة",
-      "noteEn": "Theoretical probability ≠ the result of one experiment"
+      "notes": [
+        {
+          "ar": "الاحتمال النظري ≠ نتيجة تجربة واحدة.",
+          "en": "Theoretical probability ≠ the result of one experiment."
+        }
+      ]
     },
     {
       "id": "distributions",
@@ -149,8 +213,16 @@
       "titleEn": "Distributions",
       "domain": "statistics",
       "viewBox": "0 0 640 400",
-      "noteAr": "المتوسط والانحراف المعياري بيوصفوا المركز والانتشار، مش شكل التوزيع نفسه.\nالتوزيع الطبيعي متماثل، والملتوي ليه ذيل طويل ناحية واحدة.",
-      "noteEn": "Mean and SD describe the centre and the spread, not the shape itself.\nA normal curve is symmetric, while a skewed one has a long tail on one side."
+      "notes": [
+        {
+          "ar": "المتوسط والانحراف المعياري بيوصفوا المركز والانتشار، مش شكل التوزيع نفسه.",
+          "en": "Mean and SD describe the centre and the spread, not the shape itself."
+        },
+        {
+          "ar": "التوزيع الطبيعي متماثل، والملتوي ليه ذيل طويل ناحية واحدة.",
+          "en": "A normal curve is symmetric, while a skewed one has a long tail on one side."
+        }
+      ]
     },
     {
       "id": "vectors-matrices",
@@ -159,8 +231,16 @@
       "titleEn": "Vectors and matrices",
       "domain": "math",
       "viewBox": "0 0 640 400",
-      "noteAr": "المحدد بيقول المساحة اتكبّرت قد إيه\nالضرب النقطي بيقيس التوافق في الاتجاه",
-      "noteEn": "the determinant scales area\nThe dot product measures alignment of direction"
+      "notes": [
+        {
+          "ar": "المحدد بيقول المساحة اتكبّرت قد إيه.",
+          "en": "The determinant scales area."
+        },
+        {
+          "ar": "الضرب النقطي بيقيس التوافق في الاتجاه.",
+          "en": "The dot product measures alignment of direction."
+        }
+      ]
     },
     {
       "id": "database-relationships",
@@ -169,8 +249,16 @@
       "titleEn": "Table relationships",
       "domain": "databases",
       "viewBox": "0 0 640 400",
-      "noteAr": "المفتاح الخارجي هو اللي بيخلّي العلاقة موجودة فعلًا\nمن غير مفتاح خارجي، السطر في STUDENTS مش عارف هو تابع لأي فصل",
-      "noteEn": "The foreign key is what makes the relationship real\nWithout the foreign key a student row cannot say which class it belongs to"
+      "notes": [
+        {
+          "ar": "المفتاح الخارجي هو اللي بيخلّي العلاقة موجودة فعلًا.",
+          "en": "The foreign key is what makes the relationship real."
+        },
+        {
+          "ar": "من غير مفتاح خارجي، السطر في STUDENTS مش عارف هو تابع لأي فصل.",
+          "en": "Without the foreign key a student row cannot say which class it belongs to."
+        }
+      ]
     },
     {
       "id": "data-pipelines",
@@ -179,8 +267,12 @@
       "titleEn": "A data pipeline",
       "domain": "data",
       "viewBox": "0 0 640 400",
-      "noteAr": "الأنابيب بتشتغل على دفعات أو على تدفق مستمر",
-      "noteEn": "Pipelines run in batches or as a stream"
+      "notes": [
+        {
+          "ar": "الأنابيب بتشتغل على دفعات أو على تدفق مستمر.",
+          "en": "Pipelines run in batches or as a stream."
+        }
+      ]
     },
     {
       "id": "ai-models",
@@ -189,8 +281,16 @@
       "titleEn": "A model",
       "domain": "ai",
       "viewBox": "0 0 640 400",
-      "noteAr": "الموديل بيتعلم من أمثلة، والدقة بتتقاس على بيانات ما شافهاش\nالوزن الغلط في التدريب بيبان كخطأ في التنبؤ",
-      "noteEn": "A model learns from examples, and accuracy is measured on data it never saw\nA wrong weight in training shows up as a wrong prediction"
+      "notes": [
+        {
+          "ar": "الموديل بيتعلم من أمثلة، والدقة بتتقاس على بيانات ما شافهاش.",
+          "en": "A model learns from examples, and accuracy is measured on data it never saw."
+        },
+        {
+          "ar": "الوزن الغلط في التدريب بيبان كخطأ في التنبؤ.",
+          "en": "A wrong weight in training shows up as a wrong prediction."
+        }
+      ]
     },
     {
       "id": "data-annotation",
@@ -199,8 +299,12 @@
       "titleEn": "Data annotation",
       "domain": "ai",
       "viewBox": "0 0 640 400",
-      "noteAr": "المراجعة باتفاق المراجعين هي اللي بتكشف الوسم الغلط",
-      "noteEn": "Inter-annotator agreement is what exposes bad labels"
+      "notes": [
+        {
+          "ar": "المراجعة باتفاق المراجعين هي اللي بتكشف الوسم الغلط.",
+          "en": "Inter-annotator agreement is what exposes bad labels."
+        }
+      ]
     },
     {
       "id": "industrial-sensors",
@@ -209,8 +313,12 @@
       "titleEn": "Sensors on the line",
       "domain": "ai",
       "viewBox": "0 0 640 400",
-      "noteAr": "الصيانة التنبؤية بتستخدم اتجاه القراءات مع الوقت",
-      "noteEn": "Predictive maintenance uses the trend over time"
+      "notes": [
+        {
+          "ar": "الصيانة التنبؤية بتستخدم اتجاه القراءات مع الوقت.",
+          "en": "Predictive maintenance uses the trend over time."
+        }
+      ]
     },
     {
       "id": "ai-monitoring",
@@ -219,8 +327,12 @@
       "titleEn": "Monitoring an AI system",
       "domain": "ai",
       "viewBox": "0 0 640 400",
-      "noteAr": "المراقبة بتحتاج عتبة وتنبيه ومراجعة بشرية",
-      "noteEn": "Monitoring needs a threshold, an alert and a human review"
+      "notes": [
+        {
+          "ar": "المراقبة بتحتاج عتبة وتنبيه ومراجعة بشرية.",
+          "en": "Monitoring needs a threshold, an alert and a human review."
+        }
+      ]
     },
     {
       "id": "server-infrastructure",
@@ -229,8 +341,12 @@
       "titleEn": "Service architecture",
       "domain": "ai",
       "viewBox": "0 0 640 400",
-      "noteAr": "كل طبقة ليها نقطة فشل واحدة على الأقل",
-      "noteEn": "Every layer has at least one single point of failure"
+      "notes": [
+        {
+          "ar": "كل طبقة ليها نقطة فشل واحدة على الأقل.",
+          "en": "Every layer has at least one single point of failure."
+        }
+      ]
     },
     {
       "id": "backup-recovery",
@@ -239,8 +355,12 @@
       "titleEn": "Backup and recovery",
       "domain": "data",
       "viewBox": "0 0 640 400",
-      "noteAr": "النسخة اللي متجرّبتش استرجاع مش نسخة",
-      "noteEn": "A backup that was never restored is not a backup"
+      "notes": [
+        {
+          "ar": "النسخة اللي متجرّبتش استرجاع مش نسخة.",
+          "en": "A backup that was never restored is not a backup."
+        }
+      ]
     },
     {
       "id": "db-grants",
@@ -249,8 +369,12 @@
       "titleEn": "Who may touch which table",
       "domain": "databases",
       "viewBox": "0 0 640 290",
-      "noteAr": "أقل صلاحية: كل دور ياخد اللي محتاجه بس",
-      "noteEn": "Least privilege: each role gets only what it needs"
+      "notes": [
+        {
+          "ar": "أقل صلاحية: كل دور ياخد اللي محتاجه بس.",
+          "en": "Least privilege: each role gets only what it needs."
+        }
+      ]
     },
     {
       "id": "db-health",
@@ -259,8 +383,12 @@
       "titleEn": "One reading is not an incident",
       "domain": "databases",
       "viewBox": "0 0 640 308",
-      "noteAr": "تنبيه على العتبة مع الوقت، مش قراءة واحدة فوق الخط",
-      "noteEn": "Alert on the threshold held over time, not one sample above the line"
+      "notes": [
+        {
+          "ar": "تنبيه على العتبة مع الوقت، مش قراءة واحدة فوق الخط.",
+          "en": "Alert on the threshold held over time, not one sample above the line."
+        }
+      ]
     },
     {
       "id": "hypothesis-test",
@@ -269,8 +397,12 @@
       "titleEn": "The p-value on the curve",
       "domain": "statistics",
       "viewBox": "0 0 640 300",
-      "noteAr": "p أصغر من α يعني النتيجة بعيدة عن الفرض الصفري",
-      "noteEn": "A p below alpha means the result sits far from the null"
+      "notes": [
+        {
+          "ar": "p أصغر من α يعني النتيجة بعيدة عن الفرض الصفري.",
+          "en": "A p below alpha means the result sits far from the null."
+        }
+      ]
     },
     {
       "id": "scatter-fit",
@@ -279,8 +411,12 @@
       "titleEn": "The line through the points",
       "domain": "statistics",
       "viewBox": "0 0 640 300",
-      "noteAr": "الخط بيوصف الاتجاه، ومش دليل إن x هو السبب",
-      "noteEn": "The line describes the trend; it does not show that x causes y"
+      "notes": [
+        {
+          "ar": "الخط بيوصف الاتجاه، ومش دليل إن x هو السبب.",
+          "en": "The line describes the trend; it does not show that x causes y."
+        }
+      ]
     },
     {
       "id": "sampling-bias",
@@ -289,8 +425,12 @@
       "titleEn": "What the frame misses never enters the sample",
       "domain": "data",
       "viewBox": "0 0 640 290",
-      "noteAr": "نفس السؤال بإجابتين، والفرق هو اللي الإطار سابه بره",
-      "noteEn": "The same question, two answers: the gap is what the frame left out"
+      "notes": [
+        {
+          "ar": "نفس السؤال بإجابتين، والفرق هو اللي الإطار سابه بره.",
+          "en": "The same question, two answers: the gap is what the frame left out."
+        }
+      ]
     }
   ]
 }

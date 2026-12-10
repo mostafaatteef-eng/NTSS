@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A function as a machine" class="diagram diagram--functions" data-concept="functions" data-note-ar="نفس المدخلات بترجع نفس المخرجات، وده اللي بيخليها قابلة للاختبار" data-note-en="Same inputs return the same output, which is what makes it testable">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A function as a machine" class="diagram diagram--functions" data-concept="functions" data-notes="[{&quot;ar&quot;:&quot;نفس المدخلات بترجع نفس المخرجات، وده اللي بيخليها قابلة للاختبار.&quot;,&quot;en&quot;:&quot;Same inputs return the same output, which is what makes it testable.&quot;}]">
 <title>الدالة كآلة · A function as a machine</title>
 <defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker></defs>
 <rect x="40" y="140" width="120" height="90" rx="12" fill="#FFEAAF" stroke="#D9B800" stroke-width="2"/>

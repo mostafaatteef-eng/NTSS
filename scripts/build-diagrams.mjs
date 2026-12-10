@@ -62,8 +62,8 @@ ${ARROW(450, 120, 412, 158, { id: "k", bow: .1 })}
 ${BI(430, 138, "قراءة", "read", { s: 10, c: C.ink3, a: "start" })}
 ${BI(430, 165, "كتابة", "write", { s: 10, c: C.ink3, a: "start" })}
 ${BI(430, 205, "نتيجة", "result", { s: 10, c: C.ink3, a: "start" })}
-${NOTE("البيانات بتمشي في اتجاه واحد: إدخال ← معالجة ← تخزين ← إخراج", "Data moves one way: input → processing → storage → output")}
-${NOTE("الرام مساحة شغل بتفضى لما الكهربا تقطع، والتخزين بيفضل", "RAM is a workspace that clears on power off; storage keeps what must survive")}
+${NOTE("البيانات بتمشي في اتجاه واحد: إدخال ← معالجة ← تخزين ← إخراج.", "Data moves one way: input → processing → storage → output.")}
+${NOTE("الرام مساحة شغل بتفضى لما الكهربا تقطع، والتخزين بيفضل.", "RAM is a workspace that clears on power off; storage keeps what must survive.")}
 `);
 
 /* ---------------- 1b. derivative and tangent ---------------- */
@@ -89,7 +89,7 @@ ${T(px(x0 + 1) + 6, py(y0 + m / 2) + 4, "rise 1.5", { s: 10, c: C.ink3, mono: tr
 ${T(px(x0) - 8, py(y0) - 12, "x = 3", { s: 11, c: C.ink, a: "end", mono: true })}
 ${T(px(x0) + 12, py(y0) + 20, "slope f'(3) = 1.5", { s: 11.5, c: C.gold600, w: 800, mono: true })}
 ${T(70, 78, "f(x) = x² / 4", { s: 12, c: C.teal, mono: true })}
-${NOTE("المماس بيلمس المنحنى عند نقطة واحدة، وميله هو المشتقة عند النقطة دي", "The tangent touches the curve at one point, and its slope is the derivative there")}
+${NOTE("المماس بيلمس المنحنى عند نقطة واحدة، وميله هو المشتقة عند النقطة دي.", "The tangent touches the curve at one point, and its slope is the derivative there.")}
 `);
 }
 
@@ -111,7 +111,7 @@ ${BI(375, 268, "تخزين دائم", "persistent", { s: 11 })}
 ${BI(375, 290, "أبطأ بكثير", "much slower", { s: 11, c: C.ink3 })}
 ${ARROW(240, 110, 298, 110, { id: "t" })}${ARROW(240, 240, 298, 240, { id: "t" })}
 ${ARROW(375, 182, 375, 208, { id: "t", bow: .18 })}
-${NOTE("البيانات بتتحرك من التخزين للذاكرة للمعالج", "Data moves storage → memory → CPU")}
+${NOTE("البيانات بتتحرك من التخزين للذاكرة للمعالج.", "Data moves storage → memory → CPU.")}
 `);
 
 /* ---------------- 3. data flow ---------------- */
@@ -120,15 +120,15 @@ ${["جمع", "تنظيف", "تحويل", "تخزين", "تحليل"].map((s, i) 
 ${[0, 1, 2, 3].map((i) => ARROW(128 + i * 120, 182, 146 + i * 120, 182, { id: "t" })).join("")}
 ${BI(320, 110, "كل خطوة بتقلل الفوضى وبتزيد القيمة", "Each step removes noise and adds value", { s: 12, c: C.ink3 })}
 ${R(24, 250, 592, 90, { fill: C.tur100, stroke: C.tur, dash: "6 5" })}
-${NOTE("لو خطوة فشلت، الخطأ بيكمل لآخر السلسلة", "If one step fails, the error travels to the end")}
+${NOTE("لو خطوة فشلت، الخطأ بيكمل لآخر السلسلة.", "If one step fails, the error travels to the end.")}
 `);
 
 /* ---------------- 4. binary ---------------- */
 fig("binary-representation", "تمثيل الأرقام بالبت", "Binary representation", "fundamentals", `
 ${[128, 64, 32, 16, 8, 4, 2, 1].map((w, i) => R(60 + i * 66, 90, 56, 56, { fill: i < 4 ? C.gold : C.tur100, stroke: i < 4 ? C.gold600 : C.tur, sw: 1.6 }) + T(88 + i * 66, 126, String(w), { a: "middle", s: 13, mono: true, w: 800 })).join("")}
 ${["1", "0", "1", "1", "0", "1", "0", "0"].map((b, i) => T(88 + i * 66, 78, b, { a: "middle", s: 20, w: 900, mono: true, c: b === "1" ? C.teal : C.ink3 })).join("")}
-${NOTE("1×128 + 0×64 + 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 0×1 = 180", "1×128 + 0×64 + 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 0×1 = 180")}
-${NOTE("8 بت = بايت واحد، والبايت بيشيل 256 قيمة مختلفة (0 إلى 255)", "8 bits = 1 byte, and a byte holds 256 different values (0–255)")}
+${NOTE("1×128 + 0×64 + 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 0×1 = 180.", "1×128 + 0×64 + 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 0×1 = 180.")}
+${NOTE("8 بت = بايت واحد، والبايت بيشيل 256 قيمة مختلفة (0 إلى 255).", "8 bits = 1 byte, and a byte holds 256 different values (0–255).")}
 ${BI(320, 320, "كل خانة وزنها ضعف اللي جنبها", "Each place is worth double the one beside it", { s: 12, c: C.ink3 })}
 `);
 
@@ -140,7 +140,7 @@ ${["x", "y"].map((n, i) => R(70, 90 + i * 90, 140, 52, { fill: C.white, stroke: 
 ${[["5", 0, C.tur100], ["6", 1, C.gold]].map(([v, i, fill]) => R(380, 90 + i * 90, 170, 52, { fill, stroke: i ? C.gold600 : C.tur, sw: 2 }) + T(465, 123 + i * 90, v, { a: "middle", s: 22, mono: true, w: 900 })).join("")}
 ${ARROW(214, 116, 376, 116, { id: "t" })}${ARROW(214, 206, 376, 206, { id: "t" })}
 ${ARROW(214, 116, 376, 200, { id: "t", bow: .05 })}
-${NOTE("x + 1 بنى كائنًا جديدًا؛ الاسم اتحرك عليه ومش بيتعدّل في مكانه", "x + 1 built a new object; the name moved to it, nothing was edited in place")}
+${NOTE("x + 1 بنى كائنًا جديدًا؛ الاسم اتحرك عليه ومش بيتعدّل في مكانه.", "x + 1 built a new object; the name moved to it, nothing was edited in place.")}
 `);
 
 /* ---------------- 6. functions ---------------- */
@@ -156,7 +156,7 @@ ${R(490, 140, 120, 90, { fill: C.white, stroke: C.pos, sw: 2 })}
 ${BI(550, 178, "مخرجات", "output", { s: 12, c: C.pos })}
 ${T(550, 202, "7", { a: "middle", s: 20, mono: true, w: 900 })}
 ${ARROW(164, 185, 236, 185, { id: "t" })}${ARROW(414, 185, 486, 185, { id: "t" })}
-${NOTE("نفس المدخلات بترجع نفس المخرجات، وده اللي بيخليها قابلة للاختبار", "Same inputs return the same output, which is what makes it testable")}
+${NOTE("نفس المدخلات بترجع نفس المخرجات، وده اللي بيخليها قابلة للاختبار.", "Same inputs return the same output, which is what makes it testable.")}
 `);
 
 /* ---------------- 7. conditionals ---------------- */
@@ -173,7 +173,7 @@ ${T(520, 262, 'print("fail")', { a: "middle", s: 11, mono: true, c: C.crit })}
 ${ARROW(358, 170, 426, 136, { id: "t" })}${ARROW(358, 206, 426, 256, { id: "r" })}
 ${T(392, 140, "True", { s: 10, mono: true, c: C.pos })}
 ${T(392, 240, "False", { s: 10, mono: true, c: C.crit })}
-${NOTE("مسار واحد بس بيتنفّذ، ومفيش تنفيذ جزئي للاتنين", "Exactly one branch runs, never a bit of both")}
+${NOTE("مسار واحد بس بيتنفّذ، ومفيش تنفيذ جزئي للاتنين.", "Exactly one branch runs, never a bit of both.")}
 `);
 
 /* ---------------- 8. loops ---------------- */
@@ -191,7 +191,7 @@ ${BI(339, 222, "شرط الخروج", "exit condition", { s: 10, c: C.ink3 })}
 ${T(400, 254, "no more items → stop", { s: 11, mono: true })}
 ${ARROW(302, 150, 376, 145, { id: "t" })}
 ${ARROW(376, 236, 302, 230, { id: "t" })}
-${NOTE("الحلقة بتعيد نفس الخطوات على عناصر مختلفة", "A loop repeats the same steps over different items")}
+${NOTE("الحلقة بتعيد نفس الخطوات على عناصر مختلفة.", "A loop repeats the same steps over different items.")}
 `);
 
 /* ---------------- 9. OOP ---------------- */
@@ -213,7 +213,7 @@ ${ARROW(244, 120, 316, 100, { id: "t", bow: .1 })}${ARROW(244, 140, 316, 226, { 
 ${BI(540, 100, "كل كائن", "each object", { s: 11, c: C.ink3 })}
 ${BI(540, 122, "ليه قيمه", "has its own", { s: 11, c: C.ink3 })}
 ${BI(540, 144, "المستقلة", "values", { s: 11, c: C.ink3 })}
-${NOTE("الكلاس مش كائن: هو الوصف اللي بيتعمل منه الكائنات", "A class is not an object: it is the description objects are made from")}
+${NOTE("الكلاس مش كائن: هو الوصف اللي بيتعمل منه الكائنات.", "A class is not an object: it is the description objects are made from.")}
 `);
 
 /* ---------------- 10. data structures ---------------- */
@@ -231,7 +231,7 @@ ${CIRC(120, 230, 18, { fill: C.tur100, stroke: C.tur })}${T(120, 235, "8", { a: 
 ${CIRC(70, 285, 16, { fill: C.white, stroke: C.line })}${T(70, 290, "3", { a: "middle", s: 11, mono: true })}
 ${CIRC(170, 285, 16, { fill: C.white, stroke: C.line })}${T(170, 290, "10", { a: "middle", s: 11, mono: true })}
 ${LINE(110, 244, 80, 272, { stroke: C.tur })}${LINE(130, 244, 160, 272, { stroke: C.tur })}
-${NOTE("كل تركيب بيحل مشكلة مختلفة: وصول سريع، أو ترتيب، أو بحث", "Each structure solves a different problem: fast access, ordering, or search")}
+${NOTE("كل تركيب بيحل مشكلة مختلفة: وصول سريع، أو ترتيب، أو بحث.", "Each structure solves a different problem: fast access, ordering, or search.")}
 `);
 
 /* ---------------- 11. math operations ---------------- */
@@ -248,7 +248,7 @@ ${BI(530, 108, "معدل التغيّر", "rate of change", { s: 11, c: C.ink3 }
 <path d="M60,330 C160,330 200,190 320,190 C440,190 480,250 580,250" fill="none" stroke="${C.tur}" stroke-width="3"/>
 ${LINE(60, 340, 600, 340, { stroke: C.line })}${LINE(60, 340, 60, 160, { stroke: C.line })}
 ${CIRC(320, 190, 6, { fill: C.gold600, stroke: C.white, sw: 2 })}
-${NOTE("الرسم بيوضّح العلاقة، لكن الحساب هو اللي بيحدد القيمة بالظبط", "The drawing shows the relation; the calculation fixes the exact value")}
+${NOTE("الرسم بيوضّح العلاقة، لكن الحساب هو اللي بيحدد القيمة بالظبط.", "The drawing shows the relation; the calculation fixes the exact value.")}
 `);
 
 /* ---------------- 24. anatomy of a query ---------------- */
@@ -280,7 +280,7 @@ ${R(318, 76, 298, 50, { rx: 10, fill: C.white, stroke: C.line })}
 <g clip-path="url(#sq-b2)">${head(96, "HAVING")}${note(112, "بيفلتر المجموعات بعده", "filters the groups after it")}</g>
 ${R(318, 134, 298, 50, { rx: 10, fill: C.white, stroke: C.line })}
 <g clip-path="url(#sq-b3)">${head(154, "ORDER BY · LIMIT")}${note(170, "ترتيب النتيجة، وبعدها قطع", "sorts the result, then cuts it")}</g>
-${NOTE("الرقم جنب كل سطر هو ترتيب التنفيذ، مش ترتيب الكتابة", "The number beside each line is its execution step, not where it is written")}
+${NOTE("الرقم جنب كل سطر هو ترتيب التنفيذ، مش ترتيب الكتابة.", "The number beside each line is its execution step, not where it is written.")}
 `, 640, 232);
 }
 
@@ -299,7 +299,7 @@ ${BI(465, 152, "من 36 حالة ممكنة كلها متساوية", "out of 36
 ${R(320, 210, 290, 74, { fill: C.white, stroke: C.line })}
 ${BI(465, 236, "التجربة بتقرب من 1/6", "The experiment approaches 1/6", { s: 11 })}
 ${BI(465, 254, "كل ما عدد الرميات يزيد", "as the number of throws grows", { s: 10, c: C.ink3 })}
-${NOTE("الاحتمال النظري ≠ نتيجة تجربة واحدة", "Theoretical probability ≠ the result of one experiment")}
+${NOTE("الاحتمال النظري ≠ نتيجة تجربة واحدة.", "Theoretical probability ≠ the result of one experiment.")}
 `);
 
 /* ---------------- 13. distributions ---------------- */
@@ -331,8 +331,8 @@ ${T(480, 124, "    [ 0  3 ]", { a: "middle", s: 12, mono: true, w: 800 })}
 ${T(480, 160, "det(A) = 6", { a: "middle", s: 11, mono: true })}
 ${BI(480, 186, "المساحة ×6", "area ×6", { s: 11, c: C.ink3 })}
 ${BI(480, 230, "المصفوفة بتحوّل المستوى", "a matrix transforms the plane", { s: 11 })}
-${NOTE("المحدد بيقول المساحة اتكبّرت قد إيه", "the determinant scales area")}
-${NOTE("الضرب النقطي بيقيس التوافق في الاتجاه", "The dot product measures alignment of direction")}
+${NOTE("المحدد بيقول المساحة اتكبّرت قد إيه.", "The determinant scales area.")}
+${NOTE("الضرب النقطي بيقيس التوافق في الاتجاه.", "The dot product measures alignment of direction.")}
 `);
 
 /* ---------------- 15. database relationships ---------------- */
@@ -347,9 +347,9 @@ ${T(426, 72, "CLASSES", { s: 11, mono: true, w: 900, c: C.white })}
 ${T(426, 106, "class_id   PK", { s: 10.5, mono: true })}${T(426, 130, "teacher", { s: 10.5, mono: true })}
 ${ARROW(234, 154, 406, 106, { id: "t", bow: .1 })}
 ${R(240, 190, 56, 24, { rx: 12, fill: C.gold })}${T(268, 207, "1 : N", { a: "middle", s: 10, mono: true, w: 900 })}
-${NOTE("المفتاح الخارجي هو اللي بيخلّي العلاقة موجودة فعلًا", "The foreign key is what makes the relationship real")}
+${NOTE("المفتاح الخارجي هو اللي بيخلّي العلاقة موجودة فعلًا.", "The foreign key is what makes the relationship real.")}
 ${R(30, 285, 580, 66, { fill: C.tur100, stroke: C.tur, dash: "6 5" })}
-${NOTE("من غير مفتاح خارجي، السطر في STUDENTS مش عارف هو تابع لأي فصل", "Without the foreign key a student row cannot say which class it belongs to")}
+${NOTE("من غير مفتاح خارجي، السطر في STUDENTS مش عارف هو تابع لأي فصل.", "Without the foreign key a student row cannot say which class it belongs to.")}
 `);
 
 /* ---------------- 16. data pipelines ---------------- */
@@ -367,7 +367,7 @@ ${BI(465, 152, "خرج: 9,842", "out: 9,842", { s: 11 })}
 ${BI(465, 174, "اترفض: 158", "rejected: 158", { s: 11, c: C.crit })}
 ${BI(465, 210, "لو الأرقام مش متساوية", "If those numbers do not add up", { s: 10, c: C.ink3 })}
 ${BI(465, 226, "فيه خطوة بتضيّع بيانات", "a step is losing data", { s: 10, c: C.ink3 })}
-${NOTE("الأنابيب بتشتغل على دفعات أو على تدفق مستمر", "Pipelines run in batches or as a stream")}
+${NOTE("الأنابيب بتشتغل على دفعات أو على تدفق مستمر.", "Pipelines run in batches or as a stream.")}
 `);
 
 /* ---------------- 17. AI models ---------------- */
@@ -385,8 +385,8 @@ ${R(540, 130, 80, 60, { fill: C.tur100, stroke: C.tur })}
 ${BI(580, 158, "تنبؤ", "output", { s: 11 })}
 ${T(580, 178, "0.91", { a: "middle", s: 13, mono: true, w: 900 })}
 ${ARROW(514, 160, 536, 160, { id: "t" })}
-${NOTE("الموديل بيتعلم من أمثلة، والدقة بتتقاس على بيانات ما شافهاش", "A model learns from examples, and accuracy is measured on data it never saw")}
-${NOTE("الوزن الغلط في التدريب بيبان كخطأ في التنبؤ", "A wrong weight in training shows up as a wrong prediction")}
+${NOTE("الموديل بيتعلم من أمثلة، والدقة بتتقاس على بيانات ما شافهاش.", "A model learns from examples, and accuracy is measured on data it never saw.")}
+${NOTE("الوزن الغلط في التدريب بيبان كخطأ في التنبؤ.", "A wrong weight in training shows up as a wrong prediction.")}
 `);
 
 /* ---------------- 18. data annotation ---------------- */
@@ -403,7 +403,7 @@ ${BI(160, 260, "الإطار الضيق بيعلّم الموديل الشكل",
 ${BI(430, 260, "الإطار الواسع بيعلّمه الخلفية", "A loose box teaches the background", { s: 11, c: C.crit })}
 ${R(40, 290, 500, 60, { fill: C.white, stroke: C.line })}
 ${BI(290, 318, "جودة الوسم بتحدد سقف دقة الموديل", "Annotation quality sets the ceiling on model accuracy", { s: 11 })}
-${NOTE("المراجعة باتفاق المراجعين هي اللي بتكشف الوسم الغلط", "Inter-annotator agreement is what exposes bad labels")}
+${NOTE("المراجعة باتفاق المراجعين هي اللي بتكشف الوسم الغلط.", "Inter-annotator agreement is what exposes bad labels.")}
 `);
 
 /* ---------------- 19. industrial sensors ---------------- */
@@ -421,7 +421,7 @@ ${BI(485, 58, "قراءة ← فلترة ← عتبة", "reading → filter → 
 ${BI(485, 78, "التنبيه محتاج عتبة مش قراءة واحدة", "An alert needs a threshold, not one reading", { s: 9.5, c: C.ink3 })}
 ${BI(320, 260, "الحساس بيقيس؛ والقرار محتاج سياق", "A sensor measures; a decision needs context", { s: 12 })}
 ${BI(320, 288, "قراءة واحدة شاذة مش دليل على عطل", "One odd reading is not proof of a fault", { s: 11, c: C.ink3 })}
-${NOTE("الصيانة التنبؤية بتستخدم اتجاه القراءات مع الوقت", "Predictive maintenance uses the trend over time")}
+${NOTE("الصيانة التنبؤية بتستخدم اتجاه القراءات مع الوقت.", "Predictive maintenance uses the trend over time.")}
 `);
 
 /* ---------------- 20. AI monitoring ---------------- */
@@ -440,7 +440,7 @@ ${R(330, 190, 280, 120, { fill: C.tur100, stroke: C.tur })}
 ${BI(470, 222, "السبب الجذري", "root cause", { s: 11, c: C.teal })}
 ${T(470, 250, "memory leak", { a: "middle", s: 12, mono: true, w: 800 })}
 ${BI(470, 280, "الأرقام هي اللي بتفرّق بينهم", "the numbers tell them apart", { s: 10.5, c: C.ink3 })}
-${NOTE("المراقبة بتحتاج عتبة وتنبيه ومراجعة بشرية", "Monitoring needs a threshold, an alert and a human review")}
+${NOTE("المراقبة بتحتاج عتبة وتنبيه ومراجعة بشرية.", "Monitoring needs a threshold, an alert and a human review.")}
 `);
 
 /* ---------------- 21. server infrastructure ---------------- */
@@ -458,7 +458,7 @@ ${[0, 1, 2].map((i) => ARROW(414, 110 + i * 90, 456, 180, { id: "t", bow: .05 })
 ${R(20, 280, 200, 60, { fill: C.white, stroke: C.crit, dash: "6 4" })}
 ${BI(120, 306, "نسخة احتياطية", "backup", { s: 11, c: C.crit })}
 ${BI(120, 326, "برّه الخدمة", "off the service", { s: 10, c: C.ink3 })}
-${NOTE("كل طبقة ليها نقطة فشل واحدة على الأقل", "Every layer has at least one single point of failure")}
+${NOTE("كل طبقة ليها نقطة فشل واحدة على الأقل.", "Every layer has at least one single point of failure.")}
 `);
 
 /* ---------------- 22. backup and recovery ---------------- */
@@ -476,7 +476,7 @@ ${BI(165, 116, "كام بيانات ممكن نخسرها", "how much data may b
 ${R(330, 60, 270, 90, { fill: C.cream, stroke: C.gold600 })}
 ${BI(465, 92, "RTO", "RTO", { s: 12 })}
 ${BI(465, 116, "كام وقت نستحمل نوقف", "how long we can stay down", { s: 10.5 })}
-${NOTE("النسخة اللي متجرّبتش استرجاع مش نسخة", "A backup that was never restored is not a backup")}
+${NOTE("النسخة اللي متجرّبتش استرجاع مش نسخة.", "A backup that was never restored is not a backup.")}
 `);
 
 /* ---------------- 25. who may touch which table ---------------- */
@@ -495,7 +495,7 @@ ${roles.map(([name, toks], r) => {
   const y = 66 + r * 56;
   return T(30, y + 28, name, { s: 11.5, mono: true, w: 800 }) + toks.map((tok, i) => cell(180 + i * 150, y, 140, 44, tok)).join("");
 }).join("")}
-${NOTE("أقل صلاحية: كل دور ياخد اللي محتاجه بس", "Least privilege: each role gets only what it needs")}
+${NOTE("أقل صلاحية: كل دور ياخد اللي محتاجه بس.", "Least privilege: each role gets only what it needs.")}
 `, 640, 290);
 }
 
@@ -513,7 +513,7 @@ ${BI(566, Y(300) + 15, "العتبة 300", "threshold 300", { a: "middle", s: 9.
 ${CIRC(X(7), Y(540), 5, { fill: C.crit, stroke: C.white, sw: 2 })}
 ${T(X(7) - 9, Y(540) - 8, "540", { a: "end", s: 9.5, mono: true, c: C.crit })}
 ${BI(220, 266, "زمن الاستجابة (ms) · سلسلة كمثال", "latency (ms) · an example series", { a: "middle", s: 9, c: C.ink3 })}
-${NOTE("تنبيه على العتبة مع الوقت، مش قراءة واحدة فوق الخط", "Alert on the threshold held over time, not one sample above the line")}
+${NOTE("تنبيه على العتبة مع الوقت، مش قراءة واحدة فوق الخط.", "Alert on the threshold held over time, not one sample above the line.")}
 `, 640, 308);
 }
 
@@ -550,7 +550,7 @@ ${T(X(zObs) + 10, Y(pdf(zObs)) - 24, "z = " + zObs.toFixed(2), { s: 12, mono: tr
 ${BI(X(-2.2), 196, "α", "alpha", { s: 11, c: C.crit })}
 ${BI(X(3.1), 196, "p", "p", { s: 12, c: C.gold600 })}
 ${T(320, 276, "α = " + alpha.toFixed(2) + "  ·  p = " + p.toFixed(4), { a: "middle", s: 14, mono: true, w: 800, c: C.teal })}
-${NOTE("p أصغر من α يعني النتيجة بعيدة عن الفرض الصفري", "A p below alpha means the result sits far from the null")}
+${NOTE("p أصغر من α يعني النتيجة بعيدة عن الفرض الصفري.", "A p below alpha means the result sits far from the null.")}
 `, 640, 300);
 }
 
@@ -571,7 +571,7 @@ ${xs.map((x, i) => CIRC(X(x), Y(ys[i]), 5, { fill: C.tur100, stroke: C.tur, sw: 
 ${LINE(X(1), Y(b0 + b1 * 1), X(10), Y(b0 + b1 * 10), { stroke: C.gold600, sw: 2.5 })}
 ${T(96, 88, "y = " + b1.toFixed(2) + "x + " + b0.toFixed(2), { s: 12, mono: true, w: 800, c: C.gold600 })}
 ${T(96, 110, "r² = " + r2.toFixed(2), { s: 12, mono: true, w: 800 })}
-${NOTE("الخط بيوصف الاتجاه، ومش دليل إن x هو السبب", "The line describes the trend; it does not show that x causes y")}
+${NOTE("الخط بيوصف الاتجاه، ومش دليل إن x هو السبب.", "The line describes the trend; it does not show that x causes y.")}
 `, 640, 300);
 }
 
@@ -599,7 +599,7 @@ ${BI(440, 62, "العينة: " + mFrame.toFixed(1) + " من 5", "sample: " + mFr
 ${R(330, 130, barW, 34, { rx: 8, fill: C.white, stroke: C.line })}
 ${R(330, 130, barW * (mAll / 5), 34, { rx: 8, fill: C.gold, stroke: C.gold600 })}
 ${BI(440, 122, "الكل: " + mAll.toFixed(1) + " من 5", "everyone: " + mAll.toFixed(1) + " / 5", { s: 11 })}
-${NOTE("نفس السؤال بإجابتين، والفرق هو اللي الإطار سابه بره", "The same question, two answers: the gap is what the frame left out")}
+${NOTE("نفس السؤال بإجابتين، والفرق هو اللي الإطار سابه بره.", "The same question, two answers: the gap is what the frame left out.")}
 `, 640, 290);
 }
 
@@ -661,16 +661,16 @@ ${T(68, 126, "90°", { s: 13, mono: true, c: C.ink3 })}
 ${T(50, 196, "det(A) = 6", { s: 14, mono: true, w: 800 })}
 ${BI(50, 226, "المساحة ×6", "area ×6", { s: 13, c: C.ink3 })}
 ` },
-  "data-pipelines": { h: 330, body: `
+  "data-pipelines": { h: 350, body: `
 ${[["المصدر", "source"], ["تحقق", "validate"], ["تحويل", "transform"], ["مخزن", "warehouse"], ["لوحة", "dashboard"]].map(([ar, en], i) => {
   const y = 16 + i * 50;
   return R(30, y, 240, 40, { fill: i === 4 ? C.cream : C.white, stroke: C.line }) + BI(150, y + 26, ar + " (" + en + ")", en, { s: 13 });
 }).join("")}
 ${[0, 1, 2, 3].map((i) => LINE(150, 56 + i * 50, 150, 64 + i * 50, { stroke: C.tur, sw: 2 })).join("")}
-${R(30, 272, 240, 46, { fill: C.tur100, stroke: C.tur })}
-${T(46, 292, "دخل: 10,000", { s: 13 })}
-${T(46, 310, "خرج: 9,842", { s: 13 })}
-${T(170, 310, "اترفض: 158", { s: 13, c: C.crit })}
+${R(30, 258, 240, 76, { fill: C.tur100, stroke: C.tur })}
+${BI(150, 282, "دخل: 10,000", "in: 10,000", { s: 13 })}
+${BI(150, 302, "خرج: 9,842", "out: 9,842", { s: 13 })}
+${BI(150, 322, "اترفض: 158", "rejected: 158", { s: 13, c: C.crit })}
 ` },
 };
 
@@ -678,9 +678,8 @@ ${T(170, 310, "اترفض: 158", { s: 13, c: C.crit })}
 const manifest = [];
 for (const f of figures) {
   const attrEsc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const noteAr = attrEsc((f.notes || []).map((n) => n.ar).join("\n"));
-const noteEn = attrEsc((f.notes || []).map((n) => n.en).join("\n"));
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(f.titleEn)}" class="diagram diagram--${f.id}" data-concept="${f.id}" data-note-ar="${noteAr}" data-note-en="${noteEn}">
+const noteJson = attrEsc(JSON.stringify((f.notes || []).map((n) => ({ ar: n.ar, en: n.en }))));
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(f.titleEn)}" class="diagram diagram--${f.id}" data-concept="${f.id}" data-notes="${noteJson}">
 <title>${esc(f.title)} · ${esc(f.titleEn)}</title>
 ${f.body.trim()}
 </svg>
@@ -688,14 +687,14 @@ ${f.body.trim()}
   writeFileSync(join(OUT, f.id + ".svg"), svg, "utf8");
   const mob = MOBILE[f.id];
   if (mob) {
-    const msvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 ${mob.h}" role="img" aria-label="${esc(f.titleEn)}" class="diagram diagram--${f.id}" data-concept="${f.id}" data-note-ar="${noteAr}" data-note-en="${noteEn}">
+    const msvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 ${mob.h}" role="img" aria-label="${esc(f.titleEn)}" class="diagram diagram--${f.id}" data-concept="${f.id}" data-notes="${noteJson}">
 <title>${esc(f.title)} · ${esc(f.titleEn)}</title>
 ${mob.body.trim()}
 </svg>
 `;
     writeFileSync(join(OUT, f.id + ".mobile.svg"), msvg, "utf8");
   }
-  manifest.push({ id: f.id, file: "assets/diagrams/" + f.id + ".svg", titleAr: f.title, titleEn: f.titleEn, domain: f.domain, viewBox: `0 0 ${f.w} ${f.h}`, noteAr: noteAr, noteEn: noteEn });
+  manifest.push({ id: f.id, file: "assets/diagrams/" + f.id + ".svg", titleAr: f.title, titleEn: f.titleEn, domain: f.domain, viewBox: `0 0 ${f.w} ${f.h}`, notes: (f.notes || []).map((n) => ({ ar: n.ar, en: n.en })) });
 }
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ version: 1, count: manifest.length, diagrams: manifest }, null, 2) + "\n", "utf8");
 console.log("wrote", manifest.length, "diagrams");

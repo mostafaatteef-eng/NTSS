@@ -1,6 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img" aria-label="Vectors and matrices" class="diagram diagram--vectors-matrices" data-concept="vectors-matrices" data-note-ar="المحدد بيقول المساحة اتكبّرت قد إيه
-الضرب النقطي بيقيس التوافق في الاتجاه" data-note-en="the determinant scales area
-The dot product measures alignment of direction">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img" aria-label="Vectors and matrices" class="diagram diagram--vectors-matrices" data-concept="vectors-matrices" data-notes="[{&quot;ar&quot;:&quot;المحدد بيقول المساحة اتكبّرت قد إيه.&quot;,&quot;en&quot;:&quot;The determinant scales area.&quot;},{&quot;ar&quot;:&quot;الضرب النقطي بيقيس التوافق في الاتجاه.&quot;,&quot;en&quot;:&quot;The dot product measures alignment of direction.&quot;}]">
 <title>المتجهات والمصفوفات · Vectors and matrices</title>
 <line x1="50" y1="150" x2="260" y2="150" stroke="#DDE7E3" stroke-width="1.4"/>
 <line x1="50" y1="150" x2="50" y2="30" stroke="#DDE7E3" stroke-width="1.4"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Service architecture" class="diagram diagram--server-infrastructure" data-concept="server-infrastructure" data-note-ar="كل طبقة ليها نقطة فشل واحدة على الأقل" data-note-en="Every layer has at least one single point of failure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Service architecture" class="diagram diagram--server-infrastructure" data-concept="server-infrastructure" data-notes="[{&quot;ar&quot;:&quot;كل طبقة ليها نقطة فشل واحدة على الأقل.&quot;,&quot;en&quot;:&quot;Every layer has at least one single point of failure.&quot;}]">
 <title>بنية الخدمة · Service architecture</title>
 <defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker></defs>
 <rect x="20" y="150" width="90" height="70" rx="12" fill="#FFEAAF" stroke="#D9B800" stroke-width="1.5"/>

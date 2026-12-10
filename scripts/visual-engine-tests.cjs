@@ -116,13 +116,36 @@ for (const d of MAN.diagrams) {
   const file = path.join(__dirname, "..", d.file);
   const svg = fs.readFileSync(file, "utf8");
   if (!svg.startsWith("<svg") || !svg.includes("viewBox")) badSvg++;
-  const bilingual = (svg.includes('data-lang="ar"') && svg.includes('data-lang="en"')) || (svg.includes('data-note-ar="') && svg.includes('data-note-en="') && !/data-note-ar="" data-note-en=""/.test(svg));
+  const bilingual = (svg.includes('data-lang="ar"') && svg.includes('data-lang="en"')) || (svg.includes('data-note-ar="') && svg.includes('data-note-en="') && !/data-note-ar="" data-note-en=""/.test(svg)) || /data-notes="\[\{/.test(svg);
   if (!bilingual) noLang++;
   if (Buffer.byteLength(svg) > 40 * 1024) big++;
 }
 ok("every diagram file is a real svg with a viewBox", badSvg === 0, badSvg + " bad");
 ok("every diagram carries both languages", noLang === 0, noLang + " without labels");
 ok("no single diagram exceeds 40 KB", big === 0, big + " too big");
+
+/* every note is its own paragraph and ends in terminal punctuation */
+let noteTotal = 0, noteUnterminated = [], noteEmpty = [], noteArrays = 0;
+const decode = (v) => v.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+for (const d of MAN.diagrams) {
+  const svg = fs.readFileSync(path.join(__dirname, "..", d.file), "utf8");
+  const m = svg.match(/data-notes="([^"]*)"/);
+  if (!m) continue;
+  noteArrays++;
+  let list = [];
+  try { list = JSON.parse(decode(m[1])); } catch (e) { noteEmpty.push(d.id + " (bad json)"); continue; }
+  for (const n of list) {
+    for (const lang of ["ar", "en"]) {
+      const t = String(n[lang] || "").trim();
+      noteTotal++;
+      if (!t) { noteEmpty.push(d.id + "/" + lang); continue; }
+      if (!/[.؟!:]$/.test(t)) noteUnterminated.push(d.id + "/" + lang + ": " + t.slice(-40));
+    }
+  }
+}
+ok("every figure ships its notes as a json array", noteArrays === MAN.count, noteArrays + "/" + MAN.count);
+ok("no empty note", noteEmpty.length === 0, noteEmpty.join(", "));
+ok("every note ends with terminal punctuation", noteUnterminated.length === 0, noteUnterminated.length + " of " + noteTotal + " -> " + noteUnterminated.slice(0, 3).join(" | "));
 
 /* ---------- lesson data ---------- */
 const ctx = { window: {} };

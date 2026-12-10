@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Class and object" class="diagram diagram--oop" data-concept="oop" data-note-ar="الكلاس مش كائن: هو الوصف اللي بيتعمل منه الكائنات" data-note-en="A class is not an object: it is the description objects are made from">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Class and object" class="diagram diagram--oop" data-concept="oop" data-notes="[{&quot;ar&quot;:&quot;الكلاس مش كائن: هو الوصف اللي بيتعمل منه الكائنات.&quot;,&quot;en&quot;:&quot;A class is not an object: it is the description objects are made from.&quot;}]">
 <title>الكلاس والكائن · Class and object</title>
 <defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker></defs>
 <rect x="40" y="60" width="200" height="150" rx="12" fill="#FFFFFF" stroke="#116B65" stroke-width="2"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A loop" class="diagram diagram--loops" data-concept="loops" data-note-ar="الحلقة بتعيد نفس الخطوات على عناصر مختلفة" data-note-en="A loop repeats the same steps over different items">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A loop" class="diagram diagram--loops" data-concept="loops" data-notes="[{&quot;ar&quot;:&quot;الحلقة بتعيد نفس الخطوات على عناصر مختلفة.&quot;,&quot;en&quot;:&quot;A loop repeats the same steps over different items.&quot;}]">
 <title>الحلقة · A loop</title>
 <defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker></defs>
 <circle cx="200" cy="190" r="100" fill="none" stroke="#DDE7E3" stroke-width="14"/>

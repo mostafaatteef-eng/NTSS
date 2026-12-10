@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Sensors on the line" class="diagram diagram--industrial-sensors" data-concept="industrial-sensors" data-note-ar="الصيانة التنبؤية بتستخدم اتجاه القراءات مع الوقت" data-note-en="Predictive maintenance uses the trend over time">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Sensors on the line" class="diagram diagram--industrial-sensors" data-concept="industrial-sensors" data-notes="[{&quot;ar&quot;:&quot;الصيانة التنبؤية بتستخدم اتجاه القراءات مع الوقت.&quot;,&quot;en&quot;:&quot;Predictive maintenance uses the trend over time.&quot;}]">
 <title>الحساسات في المصنع · Sensors on the line</title>
 <defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker></defs>
 <rect x="30" y="190" width="580" height="24" rx="10" fill="#CBC0A3" stroke="#DDE7E3" stroke-width="1.5"/>
