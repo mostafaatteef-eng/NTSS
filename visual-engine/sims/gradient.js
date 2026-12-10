@@ -21,7 +21,12 @@
     figWrap.style.cssText = "display:flex;justify-content:center";
     const readouts = document.createElement("div");
     readouts.className = "vl-readouts"; readouts.style.justifyContent = "center";
-    root.append(chips, figWrap, readouts);
+    /* the title says the learning rate decides the ending, so every rate is run
+       to the same 24 steps and its distance from the minimum is printed: the
+       claim becomes a column a student can compare, not a sentence. */
+    const compare = document.createElement("div");
+    compare.style.cssText = "max-width:520px;margin:0 auto;width:100%";
+    root.append(chips, figWrap, readouts, compare);
     host.appendChild(root);
     chips.addEventListener("click", (e) => {
       const b = e.target.closest("[data-lr]"); if (!b) return;
@@ -90,6 +95,31 @@
 
       const stateAr = { converging: "بيقرّب من الحل", oscillating: "بيتنطط حوالين الحل", diverging: "بيتباعد" }[res.verdict];
       const stateEn = { converging: "moving toward the minimum", oscillating: "bouncing around the minimum", diverging: "moving away" }[res.verdict];
+      compare.innerHTML = "";
+      const ct = document.createElement("table");
+      ct.className = "vl-table vl-table--sm";
+      ct.setAttribute("dir", "ltr");
+      ct.innerHTML = "<caption>" + L("الخمسة معدلات بعد 24 خطوة", "all five rates after 24 steps") + "</caption><thead><tr><th>lr</th><th>w</th><th>f(w)</th><th>|w − 3|</th><th>" + L("السلوك", "verdict") + "</th></tr></thead>";
+      const ctb = document.createElement("tbody");
+      RATES.forEach((r) => {
+        const rr = M.gradientDescent({ w0: -2, target: 3, lr: r, steps: 24 });
+        const last = rr.rows[rr.rows.length - 1];
+        const tr = document.createElement("tr");
+        if (r === lr) tr.dataset.hit = "1";
+        [r, M.round(last.w, 2), M.round(last.loss, 2), M.round(Math.abs(last.w - 3), 2), { converging: L("تقارب", "converging"), oscillating: L("تذبذب", "oscillating"), diverging: L("تباعد", "diverging") }[rr.verdict]].forEach((v) => {
+          const td = document.createElement("td");
+          td.textContent = v;
+          if (typeof v === "number") td.className = "num";
+          tr.appendChild(td);
+        });
+        ctb.appendChild(tr);
+      });
+      ct.appendChild(ctb);
+      const cw = document.createElement("div");
+      cw.className = "vl-table-wrap";
+      cw.appendChild(ct);
+      compare.appendChild(cw);
+
       api.caption(
         "بمعدل تعلّم " + lr + ": الخطوة " + cur.k + " عند w = " + M.round(cur.w, 3) + " وf(w) = " + M.round(cur.loss, 3) + "، والميل " + M.round(cur.grad, 2) + ". السلوك: " + stateAr + ".",
         "At learning rate " + lr + ": step " + cur.k + " sits at w = " + M.round(cur.w, 3) + " with f(w) = " + M.round(cur.loss, 3) + " and slope " + M.round(cur.grad, 2) + ". Behaviour: " + stateEn + "."
