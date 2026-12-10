@@ -109,7 +109,9 @@
       /* the label follows the page language: an English-only caption in an
          Arabic scene is the same defect as an image-only legend */
       svg.appendChild(S.text(L("الميل = ", "slope = ") + "\u200E" + M.round(slope, 2), {
-        x: X(cur.w) + (slopeRight ? -16 : 16), y: Y(cur.loss) + V.f * 2.1,
+        /* past the end of the tangent, not beside the point: the tangent spans
+           about 1.4 w-units either side and crossed the text at both widths */
+        x: X(cur.w) + (slopeRight ? -V.f * 4.5 : V.f * 4.5), y: Y(cur.loss) + V.f * 0.5,
         "text-anchor": slopeRight ? "end" : "start",
         "font-size": F, "font-weight": 800, fill: "var(--c-critical)",
         "font-family": api.lang === "ar" ? "var(--font-ui)" : "var(--font-mono)",
