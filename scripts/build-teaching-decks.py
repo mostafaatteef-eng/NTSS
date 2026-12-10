@@ -4678,6 +4678,167 @@ SPECS["projects"] = dict(
 )
 
 
+_PAIRS = [a + b for a in range(1, 7) for b in range(1, 7)]
+_WAYS = {t: _PAIRS.count(t) for t in range(2, 13)}
+_SKEW = [1, 1, 1, 2, 2, 3, 9]
+_SKEW_MEAN = "%.2f" % (sum(_SKEW) / len(_SKEW))
+_SKEW_MED = sorted(_SKEW)[len(_SKEW) // 2]
+
+SPECS["probability-intro"] = dict(
+    objectives=[
+        ("Probability is a ratio of counts",
+         "Two dice give 36 equally likely outcomes, and six of them make seven, "
+         "so P(sum = 7) = 6/36 = 0.167."),
+        ("The complement is the fastest check",
+         "P(event) + P(not event) = 1. A probability above 1 or below 0 means the "
+         "set was counted wrong."),
+        ("The shape picks the summary",
+         "Mean and standard deviation for a symmetric curve, median and quartiles "
+         "for a skewed one."),
+    ],
+    s1=dict(
+        body=["Two dice have 36 equally likely outcomes. Six of those pairs make a "
+              "seven, so the probability is a ratio of counts: 6/36, which is 1/6, "
+              "about 0.167.",
+              "The counting argument only works while the outcomes stay equally "
+              "likely. Loaded dice break the ratio, not the arithmetic."],
+        chips=["36 outcomes", "6 make seven", "6/36 = 0.167"],
+        chip_size=9, chip_w=1.62,
+        note="If a probability is above 1 or below 0, the set was counted wrong.",
+        panel="six of thirty-six outcomes",
+        fig={"k": "split", "args": {
+            "parts": [("sum = 7", 6, "ok"), ("not 7", 30, "ink")],
+            "total": 36,
+            "note_text": "Six of the 36 pairs make a seven."}},
+    ),
+    ex1=dict(
+        title="Four counts, four probabilities",
+        intro=["Every count below is out of the same 36 pairs, which is what makes "
+               "the ratios comparable."],
+        rows=[["sum", "ways to make it", "probability"],
+              ["7", str(_WAYS[7]), "%d/36 = %.3f" % (_WAYS[7], _WAYS[7] / 36)],
+              ["6", str(_WAYS[6]), "%d/36 = %.3f" % (_WAYS[6], _WAYS[6] / 36)],
+              ["2", str(_WAYS[2]), "%d/36 = %.3f" % (_WAYS[2], _WAYS[2] / 36)],
+              ["not 7", str(36 - _WAYS[7]), "%d/36 = %.3f" % (36 - _WAYS[7], (36 - _WAYS[7]) / 36)]],
+        cols=_cols(1.3, 2.0, 2.4),
+        body_font=BODY,
+        foot="Each of the 36 pairs is equally likely, which is why the count is the "
+             "probability.",
+        panel="counts out of 36",
+        fig={"k": "bars", "args": {
+            "rows": [("sum = 7", _WAYS[7], "ok"),
+                     ("sum = 6", _WAYS[6], "ink"),
+                     ("sum = 2", _WAYS[2], "ink"),
+                     ("not 7", 36 - _WAYS[7], "caution")],
+            "vmax": 30, "unit": "",
+            "note_text": "Seven is the likeliest sum; the rest is its complement."}},
+    ),
+    mistake=dict(
+        title="A probability of 1.4",
+        body=["It looked reasonable until it was written down. A probability of 1.4 "
+              "means the set was counted twice, or the outcomes were never equally "
+              "likely.",
+              "Add the event and its complement: if they do not come to 1, the "
+              "counting is wrong, not the arithmetic."],
+        chips=[("P = 1.4", "caution"), ("P + P' = 1", "ok")],
+        side=["A counting bug.", "A check that runs."],
+        panel="what each one tells you",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["P = 1.4", "and it looked fine"],
+            "cause": "The set was counted twice, or the outcomes were not equally "
+                     "likely.",
+            "check": "the check: P + its complement = 1",
+            "note_text": "Above 1 or below 0, the set was counted wrong."}},
+    ),
+    s2=dict(
+        body=["A probability distribution assigns a probability to every possible "
+              "value; a histogram estimates it from data. Two data sets can share a "
+              "mean and differ completely in spread and shape.",
+              "With the illustrative set 1, 1, 1, 2, 2, 3, 9 the mean is "
+              + _SKEW_MEAN + " and the median is " + str(_SKEW_MED) + ", and the "
+              "single 9 is what pulls the mean away."],
+        strip="the shape decides which summary is honest",
+        note="Report the shape with the number, or the number lies by omission.",
+        panel="illustrative data: one long tail",
+        fig={"k": "markers", "args": {
+            "values": _SKEW,
+            "mean": round(sum(_SKEW) / len(_SKEW), 2),
+            "median": _SKEW_MED, "vmax": 9,
+            "note_text": "Illustrative: mean " + _SKEW_MEAN + ", median "
+                         + str(_SKEW_MED) + "."}},
+    ),
+    ex2=dict(
+        title="Which summary is honest",
+        intro=["The shape of the data decides which two numbers you report. "
+               "Reporting the wrong pair is how a true number misleads."],
+        rows=[["the shape", "the honest summary"],
+              ["symmetric", "mean and standard deviation"],
+              ["skewed", "median and quartiles"],
+              ["two shapes, one mean", "different spread, different story"]],
+        cols=_cols(2.2, 3.0),
+        body_font=BODY,
+        foot="Two data sets can share a mean and differ completely in spread and "
+             "shape, so the mean alone cannot tell them apart.",
+        panel="one summary per shape",
+        fig={"k": "signals", "args": {
+            "rows": [("symmetric", "mean", "and SD", "ok"),
+                     ("skewed", "median", "and quartiles", "caution")],
+            "note_text": "The shape picks the pair, not your habit."}},
+    ),
+    q=dict(
+        text="Two dice, 36 equally likely outcomes. What is P(sum = 7), what is "
+             "P(the sum is not 7), and what check tells you the two answers are "
+             "right?",
+        hint="Count the pairs that make seven, then take the rest. The check is one "
+             "addition.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["outcomes in total", ""],
+                   ["ways to make 7", ""],
+                   ["P(sum = 7)", ""],
+                   ["P(not 7)", ""],
+                   ["the check", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="36 comes from two dice; nothing here is illustrative.",
+    ),
+    ans=dict(
+        bignum="6/36",
+        panel="the count is the probability",
+        headline="P(sum = 7) = 6/36 = 0.167, and the complement is 30/36.",
+        body=["Six of the 36 pairs make seven, and the other 30 do not. Adding the "
+              "two gives 36/36 = 1, which is the check.",
+              "If the two do not add to 1, the set was counted wrong. That check "
+              "catches more wrong answers than any formula."],
+        fig={"k": "split", "args": {
+            "parts": [("sum = 7", 6, "ok"), ("not 7", 30, "ink")],
+            "total": 36,
+            "note_text": "Six of 36, and thirty of 36: the two make 1."}},
+    ),
+    summary=[
+        ("Probability is a ratio of counts.",
+         "Six of the 36 equally likely pairs make seven, so P(sum = 7) = 6/36 = "
+         "0.167."),
+        ("Add the complement.",
+         "P(event) + P(not event) = 1, and anything outside 0 to 1 means the "
+         "counting is wrong."),
+        ("The shape picks the summary.",
+         "Mean and standard deviation for a symmetric curve, median and quartiles "
+         "for a skewed one."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["6/36 = 0.167", "the caption of the lesson's first scene"],
+              ["36 outcomes, ways per sum", "two dice, counted at build time"],
+              ["1, 1, 1, 2, 2, 3, 9", "illustrative data, labelled on the slide"],
+              ["mean " + _SKEW_MEAN + ", median " + str(_SKEW_MED),
+               "computed from that set at build time"]],
+        note="Sources: OpenStax Introductory Statistics 2e, ch. 3 (Probability "
+             "topics) and ch. 2 and ch. 5.",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
