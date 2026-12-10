@@ -1632,7 +1632,7 @@ SPECS["data-sourcing"] = dict(
                "nothing and big enough to change an average."],
         rows=[["number", "value", "what it proves"],
               ["rows in", "10,000", "what the stage was given"],
-              ["rows rejected", "158", "what the rule refused"],
+              ["rows rejected", "158", "what the rule cut"],
               ["rows out", "9,842", "what the next stage got"],
               ["reject rate", "1.58%", "158 ÷ 10,000"]],
         cols=_cols(1.5, 1.5, 2.7),
@@ -7395,6 +7395,331 @@ def fig_rotate_box(sl, px, py, pw, ph):
 
 FIGURES["rotate_box"] = fig_rotate_box
 
+
+
+SPECS["preprocessing"] = dict(
+    objectives=[
+        ("Decide the rule before the data",
+         "Write down what counts as missing or duplicated, and who agreed to it, "
+         "before a single row is touched."),
+        ("Keep the count at every stage",
+         "Rows in, rows rejected and rows out, so the table can prove nothing was "
+         "dropped quietly."),
+        ("Show the shape before and after",
+         "Cleaning moves a mean far more than a median, so report both and say which "
+         "one the decision used."),
+    ],
+    s1=dict(
+        body=["Every cleaning step takes rows in and gives rows out. The difference is "
+              "not waste, it is a decision, and the count is the only record of it: "
+              "10,000 rows in and 9,842 out means 158 rows were refused by a rule "
+              "somebody wrote.",
+              "The rule has to be decided before you look at the data. Choosing it after "
+              "you have seen which rows it removes is how a filter turns into an answer, "
+              "because the rows that would have changed the conclusion are exactly the "
+              "ones that get dropped."],
+        strip="rows in = rows out + rows rejected",
+        note="A step that cannot show its three counts cannot be audited.",
+        panel="the stage and its rejects",
+        fig={"k": "split", "args": {
+            "parts": [["rows out", 9842, "ok"], ["rejected", 158, "caution"]],
+            "total": 10000, "unit": " rows", "label": "10,000 rows in",
+            "note_text": "9,842 kept and 158 rejected: the two add back to the "
+                         "10,000 the stage was given."}},
+    ),
+    ex1=dict(
+        title="One stage, three counts",
+        intro=["The lesson gives the counts. The reject rate and the cost per thousand "
+               "rows are arithmetic on them."],
+        rows=[["count", "value", "what it says"],
+              ["rows in", "10,000", "what it was given"],
+              ["rows rejected", "158", "what the rule cut"],
+              ["rows out", "9,842", "what came out"],
+              ["reject rate", "1.58%", "158 \u00f7 10,000"],
+              ["rejected per 1,000", "15.8", "158 \u00f7 10"]],
+        cols=_cols(2.35, 1.0, 2.35),
+        foot="158 \u00f7 10,000 = 0.0158, so 1.58% of the input never reached the "
+             "table, and 158 \u00f7 10 = 15.8 rows are refused for every 1,000 read.",
+        panel="the rejects against the input",
+        fig={"k": "bars", "args": {
+            "rows": [["rows out", 9842, "ok"], ["rejected", 158, "caution"]],
+            "vmax": 10000, "unit": "",
+            "note_text": "On one axis the 158 are a sliver, and they are still 158 "
+                         "rows that left."}},
+    ),
+    mistake=dict(
+        title="A rule chosen after the results",
+        body=["The usual version is quiet: run the analysis, notice that a few rows "
+              "pull the mean the wrong way, then add a rule that removes them and call "
+              "it cleaning. The number changes and nothing on the slide says why.",
+              "Deciding the rule first, and writing it in the code and in the report, is "
+              "what separates cleaning from choosing an answer. A reader who cannot see "
+              "the rule cannot tell the two apart either."],
+        chips=[("a rule you can read", "ok"), ("a filter nobody sees", "caution")],
+        side=["Written down, it can be checked.",
+              "Unwritten, it is a hidden filter."],
+        panel="what the rule took out",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["10,000 rows in", "158 rows gone", "the mean moved"],
+            "cause": "A rule written after the results were seen.",
+            "check": "Ask for the rule and the count before you accept the table.",
+            "note_text": "The count is the evidence that a rule acted at all."}},
+    ),
+    s2=dict(
+        body=["Removing extreme values moves the mean much more than the median, "
+              "because the mean adds every value and the median only counts positions. "
+              "The same cleaning step can look harmless on one number and large on the "
+              "other.",
+              "Filling missing values with the mean does the opposite damage: it pulls "
+              "every gap to the middle, shrinks the spread, and makes the data look more "
+              "certain than it was."],
+        strip="the mean moves; the median counts positions",
+        note="Report the shape before cleaning as well as after.",
+        panel="one outlier, two summaries",
+        fig={"k": "markers", "args": {
+            "values": [4, 4, 4, 4, 4, 4, 4, 4, 4, 40], "mean": 7.6, "median": 4,
+            "vmax": 40,
+            "note_text": "Illustrative: nine readings of 4 and one of 40 put the mean "
+                         "at 7.6 and the median at 4."}},
+    ),
+    ex2=dict(
+        title="The mean and the median, before and after",
+        intro=["The lesson names the effect without numbers, so the set here is "
+               "illustrative: nine readings of 4 and one of 40."],
+        rows=[["summary", "all ten", "without the 40", "moved by"],
+              ["mean", "7.6", "4.0", "-3.6"],
+              ["median", "4", "4", "0"]],
+        cols=_cols(1.5, 1.5, 1.8, 1.5),
+        foot="(9 \u00d7 4 + 40) \u00f7 10 = 76 \u00f7 10 = 7.6, and once the 40 "
+             "leaves, 36 \u00f7 9 = 4. The median is 4 either way, because it counts "
+             "the middle position.",
+        note="Illustrative set, not the lesson's own data.",
+        panel="the mean after the outlier",
+        fig={"k": "bars", "args": {
+            "rows": [["mean, all ten", 7.6, "caution"],
+                     ["mean, without the 40", 4.0, "ok"],
+                     ["median, all ten", 4, "ink"]],
+            "vmax": 8, "unit": "",
+            "note_text": "The mean falls 3.6 when one row leaves; the median does not "
+                         "move at all."}},
+    ),
+    q=dict(
+        text="Nine readings of 5 and one reading of 55. Work out the mean, the median, "
+             "and the mean once the 55 is removed.",
+        hint="Mean = total \u00f7 count. The median is the middle value once they are "
+             "in order.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["count", "10"],
+                   ["total", "9 \u00d7 5 + 55"], ["mean", ""], ["median", ""],
+                   ["mean without the 55", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="10",
+        panel="the mean against the median",
+        headline="is the mean one reading pulls up: the median stays at 5, and the mean "
+                 "falls back to 5 when it leaves.",
+        body=["9 \u00d7 5 + 55 = 100, and 100 \u00f7 10 = 10, so one row in ten "
+              "doubles the mean. The median is the fifth value in order, which is 5, and "
+              "removing the 55 leaves nine readings of 5 with a mean of 45 \u00f7 9 = 5.",
+              "That gap between 10 and 5 is the whole argument for reporting both: the "
+              "mean says the set is high, and the median says nine of the ten readings "
+              "are 5."],
+        fig={"k": "bars", "args": {
+            "rows": [["mean, all ten", 10, "caution"], ["median", 5, "ink"],
+                     ["mean without the 55", 5, "ok"]],
+            "vmax": 11, "unit": "",
+            "note_text": "One reading of 55 lifts the mean to 10 and leaves the median "
+                         "at 5."}},
+    ),
+    summary=[
+        ("The rule comes before the data.",
+         "Decide what counts as missing or duplicated, write it down, and keep the count "
+         "of what it removed."),
+        ("Three counts make a stage auditable.",
+         "10,000 in, 158 rejected, 9,842 out. If the three do not add up, something was "
+         "dropped quietly."),
+        ("Cleaning changes the shape.",
+         "One reading of 55 lifts the mean from 5 to 10 and leaves the median at 5, so "
+         "report the shape before and after."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["10,000, 158 and 9,842", "the lesson's own stage counts"],
+              ["1.58% and 15.8", "158 \u00f7 10,000 and 158 \u00f7 10"],
+              ["4, 40, 7.6 and 4.0", "illustrative set, said so on the slide"],
+              ["5, 55, 10 and 5", "the question's own readings"]],
+        note="Sources: Kleppmann, Designing Data-Intensive Applications, ch. 2; "
+             "OpenStax Introductory Statistics 2e, ch. 2.",
+    ),
+)
+
+SPECS["algorithms"] = dict(
+    objectives=[
+        ("Write the base case first",
+         "A recursive call that does not shrink its input never reaches the stop, and "
+         "the stack runs out."),
+        ("Give each function one job",
+         "A function that prints, saves and sorts cannot be tested on its own, and a "
+         "failure can come from any of the three."),
+        ("Choose the structure by the cost",
+         "A scan costs n per query and a tree costs log n, so sorting once pays off as "
+         "the searches pile up."),
+    ],
+    s1=dict(
+        body=["A function with one job can be tested alone: give it an input, compare "
+              "the output. A function that also prints, saves and sorts has to be tested "
+              "through all of that, and a failure can come from any of the three.",
+              "Recursion has the same rule twice over. The base case returns without "
+              "calling itself again, and every other call hands over a strictly smaller "
+              "input, so the base case is reached in a number of steps you can count "
+              "before you run it."],
+        strip="a base case, then a step that shrinks",
+        note="Without the shrink, the base case is never reached.",
+        panel="one call, one smaller input",
+        fig={"k": "steps", "args": {
+            "steps": [["countdown(4)", "one call, input 4"],
+                      ["countdown(3)", "input 3"],
+                      ["countdown(2)", "input 2"],
+                      ["countdown(1)", "input 1"],
+                      ["countdown(0)", "the base case, returns"]],
+            "gate": 4}},
+    ),
+    ex1=dict(
+        title="Counting the calls before you run it",
+        intro=["Each call hands over one less, so the number of calls is the input plus "
+               "the one that hits the base case."],
+        rows=[["call", "input", "returns", "hands over"],
+              ["1st", "4", "-", "countdown(3)"],
+              ["2nd", "3", "-", "countdown(2)"],
+              ["3rd", "2", "-", "countdown(1)"],
+              ["4th", "1", "-", "countdown(0)"],
+              ["5th", "0", "0", "stops here"]],
+        cols=_cols(1.2, 1.0, 1.2, 2.3),
+        foot="Five calls for an input of 4: the input itself, plus the call that hits "
+             "the base case. Each one hands over a smaller number, so the fifth is the "
+             "last.",
+        panel="five calls for an input of 4",
+        fig={"k": "steps", "args": {
+            "steps": [["call 1", "input 4"], ["call 2", "input 3"],
+                      ["call 3", "input 2"], ["call 4", "input 1"],
+                      ["call 5", "input 0, the base case"]],
+            "gate": 4}},
+    ),
+    mistake=dict(
+        title="A recursion with no way out",
+        body=["Leaving out the base case, or writing a step that hands over the same "
+              "input, gives a function that calls itself until the stack runs out. The "
+              "error message names the recursion, not the missing stop, so it reads like "
+              "a problem with the language.",
+              "The fix is structural: write the base case first, then the step, and check "
+              "that the step's input is strictly smaller than the argument it was "
+              "given."],
+        chips=[("a base case first", "ok"), ("the step first", "caution")],
+        side=["It returns without calling itself.",
+              "It has to shrink the input."],
+        panel="the symptom and the cause",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["the call repeats", "the stack fills", "RecursionError"],
+            "cause": "No base case, or a step that hands over the same input.",
+            "check": "Check the step's input is strictly smaller than its argument.",
+            "note_text": "The error names the recursion; the missing stop is the "
+                         "cause."}},
+    ),
+    s2=dict(
+        body=["A comparison sort needs about n log n comparisons, and a balanced tree "
+              "finds one item in about log n steps. Neither number depends on how fast "
+              "the machine is, which is why they are the numbers to compare structures "
+              "with.",
+              "Sorting once and searching many times beats re-scanning the list for every "
+              "query, and the gap grows with the number of searches: a scan costs n each "
+              "time, and a tree costs log n."],
+        strip="sort once: n log n, then log n per search",
+        note="Ask how many times you will search before you choose the structure.",
+        panel="one list, two costs",
+        fig={"k": "bars", "args": {
+            "rows": [["one scan of 1,024", 1024, "caution"],
+                     ["one tree search", 10, "ok"]],
+            "vmax": 1024, "unit": "",
+            "note_text": "On the same axis the tree search is a sliver: 10 steps "
+                         "against 1,024."}},
+    ),
+    ex2=dict(
+        title="A thousand searches, two structures",
+        intro=["The lesson gives the two costs per operation. The totals for a thousand "
+               "searches are arithmetic on them."],
+        rows=[["plan", "working", "steps"],
+              ["scan on every search", "1,000 \u00d7 1,024", "1,024,000"],
+              ["sort once", "1,024 \u00d7 10", "10,240"],
+              ["then search the tree", "1,000 \u00d7 10", "10,000"],
+              ["sort, then search", "10,240 + 10,000", "20,240"]],
+        cols=_cols(2.2, 2.0, 1.6),
+        foot="1,000 \u00d7 1,024 = 1,024,000 steps to scan every time, against "
+             "10,240 + 10,000 = 20,240 to sort once and search the tree, which is about "
+             "2% of the work.",
+        note="1,024 items and 1,000 searches are illustrative; the costs are the "
+             "lesson's.",
+        panel="the two plans, on one axis",
+        fig={"k": "bars", "args": {
+            "rows": [["scan every time", 1024000, "caution"],
+                     ["sort, then search", 20240, "ok"]],
+            "vmax": 1024000, "unit": "",
+            "note_text": "1,024,000 steps against 20,240: the tree plan is about 2% of "
+                         "the scan."}},
+    ),
+    q=dict(
+        text="The list holds 4,096 items. Sorting costs about n log n comparisons and a "
+             "tree search about log n steps. Work out the comparisons to sort once, then "
+             "the steps to find one item.",
+        hint="4,096 = 2\u00b9\u00b2, so log\u2082 4,096 = 12. Comparisons = n "
+             "\u00d7 log n.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["n", "4,096"], ["log\u2082 n", ""],
+                   ["comparisons to sort", ""], ["steps for one search", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="12",
+        panel="twelve steps and a sort",
+        headline="is the tree search at 4,096 rows: 12 steps, against 49,152 "
+                 "comparisons to sort the list once.",
+        body=["4,096 = 2\u00b9\u00b2, so log\u2082 4,096 = 12 and the tree reaches "
+              "one item in 12 steps. Sorting the same list costs about n log n = 4,096 "
+              "\u00d7 12 = 49,152 comparisons.",
+              "The 12 is why the sort is worth paying for when you search many times: "
+              "after the 49,152, every search costs 12 instead of up to 4,096."],
+        fig={"k": "bars", "args": {
+            "rows": [["sort the list once", 49152, "caution"],
+                     ["one tree search", 12, "ok"]],
+            "vmax": 49152, "unit": "",
+            "note_text": "12 steps for a search, 49,152 comparisons for the sort that "
+                         "makes it possible."}},
+    ),
+    summary=[
+        ("The base case comes first.",
+         "It returns without calling itself, and the step that follows hands over a "
+         "strictly smaller input."),
+        ("One job per function.",
+         "A function that does one thing can be tested on its own, and a failure points "
+         "at one place."),
+        ("The structure sets the cost.",
+         "A scan costs n per query and a tree costs log n, so sorting once pays for "
+         "itself as the searches pile up."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["4, 3, 2, 1 and 0", "the lesson's own recursion walk"],
+              ["n log n and log n", "the lesson's cost statement"],
+              ["1,024 and 1,000 searches", "illustrative, said so on the slide"],
+              ["4,096, 12 and 49,152", "the question's own numbers"]],
+        note="Sources: Python 3 Tutorial - Defining functions; Python 3 Tutorial - "
+             "Data structures.",
+    ),
+)
 
 def build(lesson, spec, out):
     scenes = lesson["scenes"]
