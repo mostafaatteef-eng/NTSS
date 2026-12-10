@@ -4,18 +4,9 @@
   const S = window.VL.svg, E = window.VL.engine;
 
   const ENTITIES = [
-    {
-      id: "students", title: "STUDENTS", x: 40, y: 60,
-      attrs: [["student_id", "PK"], ["name", ""], ["email", ""]],
-    },
-    {
-      id: "classes", title: "CLASSES", x: 470, y: 60,
-      attrs: [["class_id", "PK"], ["teacher", ""], ["room", ""]],
-    },
-    {
-      id: "enroll", title: "ENROLLMENTS", x: 255, y: 268,
-      attrs: [["student_id", "PK,FK"], ["class_id", "PK,FK"], ["term", "PK"], ["grade", ""]],
-    },
+    { id: "students", title: "STUDENTS", attrs: [["student_id", "PK"], ["name", ""], ["email", ""]] },
+    { id: "classes", title: "CLASSES", attrs: [["class_id", "PK"], ["teacher", ""], ["room", ""]] },
+    { id: "enroll", title: "ENROLLMENTS", attrs: [["student_id", "PK,FK"], ["class_id", "PK,FK"], ["term", "PK"], ["grade", ""]] },
   ];
 
   /* sample rows, so a key can be tried instead of only pointed at. One student
@@ -124,61 +115,96 @@
       draw();
     });
 
+    /* Two canvases, because one cannot serve both. On a 760-unit canvas the host
+       is 262px wide on a phone, so a 12-unit label renders at 4.1px; enlarging it
+       to 18 units there would collide, because the same canvas has to hold three
+       boxes side by side. The wide canvas carries the full model at 18 units; the
+       compact one stacks the junction above its two parents, keeps fewer
+       attributes, and sets every label at 16 units, which is 12.3px at 262. */
+    const VARIANTS = {
+      wide: {
+        W: 760, H: 480, head: 44, rows: 30, title: 20, attr: 18, badge: 18, card: 18,
+        boxes: { students: { x: 40, y: 36, w: 250 }, classes: { x: 470, y: 36, w: 250 }, enroll: { x: 255, y: 280, w: 250 } },
+        attrs: { students: ["student_id", "name", "email"], classes: ["class_id", "teacher", "room"], enroll: ["student_id", "class_id", "term", "grade"] },
+      },
+      compact: {
+        W: 340, H: 306, head: 34, rows: 26, title: 17, attr: 16, badge: 16, card: 16,
+        boxes: { enroll: { x: 14, y: 24, w: 312 }, students: { x: 14, y: 190, w: 160 }, classes: { x: 180, y: 190, w: 160 } },
+        attrs: { students: ["student_id", "name"], classes: ["class_id", "teacher"], enroll: ["student_id", "class_id", "term"] },
+      },
+    };
+    const roleOf = (en, name) => (en.attrs.find((a) => a[0] === name) || [name, ""])[1];
+    let mode = host.clientWidth > 0 && host.clientWidth < 380;
+
     function draw() {
+      const compact = host.clientWidth > 0 && host.clientWidth < 380;
+      mode = compact;
+      const V = compact ? VARIANTS.compact : VARIANTS.wide;
+      const W = V.W, H = V.H;
       const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "entity relationship diagram" });
       svg.classList.add("vl-figure");
       svg.appendChild(S.defs({ ink: "var(--c-ink-3)", teal: "var(--c-teal)" }));
 
-      const boxH = (n) => 44 + n * 26 + 10;
       const pos = {};
-      ENTITIES.forEach((en) => {
-        const h = boxH(en.attrs.length);
-        pos[en.id] = { x: en.x, y: en.y, w: 250, h };
+      const order = compact ? ["enroll", "students", "classes"] : ["students", "classes", "enroll"];
+      order.forEach((id) => {
+        const en = ENTITIES.find((x) => x.id === id);
+        const names = V.attrs[id];
+        const b = V.boxes[id];
+        const h = V.head + names.length * V.rows + 10;
+        pos[id] = { x: b.x, y: b.y, w: b.w, h };
         const dim = focus === "pk" || focus === "fk";
-        svg.appendChild(S.rect(en.x, en.y, 250, h, { rx: 14, fill: "var(--c-surface)", stroke: dim ? "var(--c-line)" : "var(--c-turquoise)", "stroke-width": dim ? 1.5 : 2 }));
-        svg.appendChild(S.rect(en.x, en.y, 250, 36, { rx: 14, fill: "var(--c-teal)" }));
-        svg.appendChild(S.rect(en.x, en.y + 24, 250, 12, { fill: "var(--c-teal)" }));
-        svg.appendChild(S.text(en.title, { x: en.x + 16, y: en.y + 24, "font-size": 12.5, "font-weight": 900, fill: "#fff", "letter-spacing": 0.6, "font-family": "var(--font-mono)" }));
+        svg.appendChild(S.rect(b.x, b.y, b.w, h, { rx: 14, fill: "var(--c-surface)", stroke: dim ? "var(--c-line)" : "var(--c-turquoise)", "stroke-width": dim ? 1.5 : 2 }));
+        svg.appendChild(S.rect(b.x, b.y, b.w, V.head - 8, { rx: 14, fill: "var(--c-teal)" }));
+        svg.appendChild(S.rect(b.x, b.y + V.head - 20, b.w, 12, { fill: "var(--c-teal)" }));
+        svg.appendChild(S.text(en.title, { x: b.x + 16, y: b.y + V.head - 14, "font-size": V.title, "font-weight": 900, fill: "#fff", "letter-spacing": 0.6, "font-family": "var(--font-mono)" }));
 
-        en.attrs.forEach((a, i) => {
-          const y = en.y + 60 + i * 26;
-          const isPK = a[1].includes("PK"), isFK = a[1].includes("FK");
-          /* in foreign-key mode both ends of the reference stay lit: the column
-             that points and the column it points at */
+        names.forEach((name, i) => {
+          const role = roleOf(en, name);
+          const y = b.y + V.head + V.rows * 0.55 + i * V.rows;
+          const isPK = role.includes("PK"), isFK = role.includes("FK");
           const show = focus === "all" || (focus === "pk" && isPK) || (focus === "fk" && (isFK || (isPK && en.id !== "enroll")));
           const op = show ? 1 : 0.28;
-          svg.appendChild(S.text(a[0], { x: en.x + 16, y, "font-size": 12, fill: "var(--c-ink)", opacity: op, "font-family": "var(--font-mono)", "font-weight": isPK ? 800 : 500 }));
-          if (a[1]) {
+          svg.appendChild(S.text(name, { x: b.x + 16, y, "font-size": V.attr, fill: "var(--c-ink)", opacity: op, "font-family": "var(--font-mono)", "font-weight": isPK ? 800 : 500 }));
+          if (role) {
             const fill = isPK ? "var(--c-gold)" : "var(--c-turquoise-100)";
             const ink = isPK ? "var(--c-ink)" : "var(--c-teal)";
-            const w = a[1].length * 7 + 12;
-            svg.appendChild(S.rect(en.x + 226 - w, y - 12, w, 17, { rx: 8, fill, opacity: op }));
-            svg.appendChild(S.text(a[1], { x: en.x + 226 - w / 2, y, "text-anchor": "middle", "font-size": 8.5, "font-weight": 900, fill: ink, opacity: op, "font-family": "var(--font-mono)" }));
+            const w = role.length * V.badge * 0.62 + 12;
+            svg.appendChild(S.rect(b.x + b.w - 14 - w, y - V.badge * 0.82, w, V.badge + 5, { rx: 8, fill, opacity: op }));
+            svg.appendChild(S.text(role, { x: b.x + b.w - 14 - w / 2, y, "text-anchor": "middle", "font-size": V.badge, "font-weight": 900, fill: ink, opacity: op, "font-family": "var(--font-mono)" }));
           }
-          if (isPK) svg.appendChild(S.line(en.x + 16, y + 5, en.x + 16 + a[0].length * 7.2, y + 5, { stroke: "var(--c-gold-600)", "stroke-width": 1.5, opacity: op }));
+          if (isPK) svg.appendChild(S.line(b.x + 16, y + V.attr * 0.3, b.x + 16 + name.length * V.attr * 0.6, y + V.attr * 0.3, { stroke: "var(--c-gold-600)", "stroke-width": 1.5, opacity: op }));
         });
       });
 
-      /* relationships with crow's feet */
       const s = pos.students, c = pos.classes, e = pos.enroll;
       const showCard = focus === "all" || focus === "card";
       const card = (x, y, dir, op) => {
-        /* crow's foot pointing left (dir=-1) or right (dir=1) */
-        const d = dir;
         [0, 1, 2].forEach((k) => {
-          svg.appendChild(S.line(x, y, x - d * 13, y - 9 + k * 9, { stroke: "var(--c-teal)", "stroke-width": 1.6, opacity: op }));
+          svg.appendChild(S.line(x, y, x - dir * 13, y - 9 + k * 9, { stroke: "var(--c-teal)", "stroke-width": 1.6, opacity: op }));
         });
       };
-      /* students 1 --- * enrollments */
-      svg.appendChild(S.arrow(e.x + 70, e.y, s.x + 70, s.y + s.h, { stroke: "var(--c-teal)", width: 2, bow: 0 }));
-      card(e.x + 70, e.y - 1, 1, showCard ? 1 : 0.25);
-      svg.appendChild(S.rect(e.x + 40, e.y - 34, 60, 22, { rx: 11, fill: "var(--c-surface-3)", stroke: "var(--c-line)", opacity: showCard ? 1 : 0.3 }));
-      svg.appendChild(S.text("1 : N", { x: e.x + 70, y: e.y - 19, "text-anchor": "middle", "font-size": 10, "font-weight": 800, fill: "var(--c-ink-2)", "font-family": "var(--font-mono)", opacity: showCard ? 1 : 0.3 }));
-      /* classes 1 --- * enrollments */
-      svg.appendChild(S.arrow(e.x + 180, e.y, c.x + 180, c.y + c.h, { stroke: "var(--c-teal)", width: 2, bow: 0 }));
-      card(e.x + 180, e.y - 1, 1, showCard ? 1 : 0.25);
-      svg.appendChild(S.rect(e.x + 150, e.y - 34, 60, 22, { rx: 11, fill: "var(--c-surface-3)", stroke: "var(--c-line)", opacity: showCard ? 1 : 0.3 }));
-      svg.appendChild(S.text("1 : N", { x: e.x + 180, y: e.y - 19, "text-anchor": "middle", "font-size": 10, "font-weight": 800, fill: "var(--c-ink-2)", "font-family": "var(--font-mono)", opacity: showCard ? 1 : 0.3 }));
+      const pill = (cx, cy, op) => {
+        const w = 5 * V.card * 0.62 + 16, h = V.card + 8;
+        svg.appendChild(S.rect(cx - w / 2, cy - h / 2, w, h, { rx: h / 2, fill: "var(--c-surface-3)", stroke: "var(--c-line)", opacity: showCard ? 1 : 0.3 }));
+        svg.appendChild(S.text("1 : N", { x: cx, y: cy + V.card * 0.35, "text-anchor": "middle", "font-size": V.card, "font-weight": 800, fill: "var(--c-ink-2)", "font-family": "var(--font-mono)", opacity: showCard ? 1 : 0.3 }));
+      };
+      if (compact) {
+        const ax = s.x + 46, bx = c.x + c.w - 46, midY = (e.y + e.h + s.y) / 2;
+        svg.appendChild(S.arrow(ax, e.y + e.h, ax, s.y - 6, { stroke: "var(--c-teal)", width: 2, bow: 0 }));
+        card(ax, e.y + e.h + 2, 1, showCard ? 1 : 0.25);
+        pill(ax + 42, midY, showCard);
+        svg.appendChild(S.arrow(bx, e.y + e.h, bx, c.y - 6, { stroke: "var(--c-teal)", width: 2, bow: 0 }));
+        card(bx, e.y + e.h + 2, 1, showCard ? 1 : 0.25);
+        pill(bx - 42, midY, showCard);
+      } else {
+        svg.appendChild(S.arrow(e.x + 70, e.y, s.x + 70, s.y + s.h, { stroke: "var(--c-teal)", width: 2, bow: 0 }));
+        card(e.x + 70, e.y - 1, 1, showCard ? 1 : 0.25);
+        pill(e.x + 70, e.y - 30, showCard);
+        svg.appendChild(S.arrow(e.x + 180, e.y, c.x + 180, c.y + c.h, { stroke: "var(--c-teal)", width: 2, bow: 0 }));
+        card(e.x + 180, e.y - 1, 1, showCard ? 1 : 0.25);
+        pill(e.x + 180, e.y - 30, showCard);
+      }
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
 
@@ -194,7 +220,15 @@
       }[focus];
       api.caption(caps[0], caps[1]);
     }
+    /* crossing the breakpoint swaps canvases, so a rotation or a window drag
+       lands on the variant that fits */
+    const ro = new ResizeObserver(() => {
+      const now = host.clientWidth > 0 && host.clientWidth < 380;
+      if (now !== mode) draw();
+    });
+    ro.observe(host);
+
     draw();
-    return { start() {}, pause() {}, reset() { focus = "all"; [...chips.querySelectorAll("[data-focus]")].forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.focus === "all"))); draw(); }, destroy() { figWrap.innerHTML = ""; } };
+    return { start() {}, pause() {}, reset() { focus = "all"; [...chips.querySelectorAll("[data-focus]")].forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.focus === "all"))); draw(); }, destroy() { ro.disconnect(); figWrap.innerHTML = ""; } };
   });
 })();
