@@ -7,7 +7,7 @@
 
   E.register("flow", function (host, api) {
     const L = (ar, en) => (ar && api.lang === "ar" ? ar : en);
-    const W = 720, H = 366;
+    const W = 720, H = 420;
     let score = 72;
 
     const root = document.createElement("div");
@@ -54,8 +54,10 @@
 
       svg.appendChild(S.arrow(cx + dw / 2, cy - 20, bx - 6, ty, { stroke: pass ? "var(--c-positive)" : "var(--c-line-strong)", width: pass ? 3 : 1.6 }));
       svg.appendChild(S.arrow(cx + dw / 2, cy + 20, bx - 6, fy, { stroke: !pass ? "var(--c-critical)" : "var(--c-line-strong)", width: !pass ? 3 : 1.6 }));
-      svg.appendChild(S.text("True", { x: cx + 128, y: cy - 44, "font-size": 12, "font-weight": 800, fill: pass ? "var(--c-positive)" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
-      svg.appendChild(S.text("False", { x: cx + 128, y: cy + 56, "font-size": 12, "font-weight": 800, fill: !pass ? "var(--c-critical)" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
+      /* the two labels sit clear of the arrows, and the stage is tall enough for
+         the tag under the lower branch (it was clipped by the 366-unit box). */
+      svg.appendChild(S.text("True", { x: cx + 96, y: cy - 52, "font-size": 12, "font-weight": 800, fill: pass ? "var(--c-positive)" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.text("False", { x: cx + 96, y: cy + 70, "font-size": 12, "font-weight": 800, fill: !pass ? "var(--c-critical)" : "var(--c-ink-3)", "font-family": "var(--font-mono)" }));
 
       /* the branch that runs says so in words and carries a filled triangle, so
          the reading does not depend on the colour of the box. */
