@@ -6,7 +6,7 @@
   const ENTITIES = [
     {
       id: "students", title: "STUDENTS", x: 40, y: 60,
-      attrs: [["student_id", "PK"], ["name", ""], ["email", ""], ["class_id", "FK"]],
+      attrs: [["student_id", "PK"], ["name", ""], ["email", ""]],
     },
     {
       id: "classes", title: "CLASSES", x: 470, y: 60,
@@ -22,8 +22,8 @@
      in one class in one term is one enrollment row, and its primary key is the
      three columns together. */
   const ROWS = {
-    students: [{ id: 1, name: "Mona" }, { id: 2, name: "Ali" }, { id: 3, name: "Sara" }],
-    classes: [{ id: 10, room: "A2" }, { id: 11, room: "B1" }, { id: 12, room: "C3" }],
+    students: [{ id: 1, name: "Mona", email: "mona@ntss.sch" }, { id: 2, name: "Ali", email: "ali@ntss.sch" }, { id: 3, name: "Sara", email: "sara@ntss.sch" }],
+    classes: [{ id: 10, teacher: "Ms. Heba", room: "A2" }, { id: 11, teacher: "Mr. Tarek", room: "B1" }, { id: 12, teacher: "Ms. Dalia", room: "C3" }],
     enrollments: [
       { sid: 1, cid: 10, term: 1 }, { sid: 1, cid: 11, term: 1 },
       { sid: 2, cid: 10, term: 1 }, { sid: 3, cid: 12, term: 1 },
@@ -102,6 +102,7 @@
       const cnt = document.createElement("p");
       cnt.className = "vl-note";
       cnt.id = "er-count";
+      cnt.style.marginTop = "10px";
       cnt.textContent = L("صفوف ENROLLMENTS: " + ROWS.enrollments.length, "ENROLLMENTS rows: " + ROWS.enrollments.length);
       listWrap.append(w, cnt);
     }
@@ -184,8 +185,8 @@
               "Every table has a primary key, and a relationship is built with a foreign key pointing at another table's primary key."],
         pk: ["المفتاح الأساسي بيميّز كل صف بشكل فريد. في ENROLLMENTS المفتاح مركّب من (student_id, class_id, term).",
              "The primary key uniquely identifies each row. In ENROLLMENTS it is composite: (student_id, class_id, term)."],
-        fk: ["المفتاح الخارجي هو اللي بيخلّي العلاقة موجودة فعلًا: class_id في STUDENTS بيشاور على CLASSES.class_id.",
-             "The foreign key is what makes the relationship real: class_id in STUDENTS points at CLASSES.class_id."],
+        fk: ["المفتاح الخارجي هو اللي بيخلّي العلاقة موجودة فعلًا: ENROLLMENTS.student_id بيشاور على STUDENTS.student_id، وENROLLMENTS.class_id بيشاور على CLASSES.class_id — وده اللي بيرسم العلاقتين اللي على الشاشة.",
+             "The foreign key is what makes the relationship real: ENROLLMENTS.student_id points at STUDENTS.student_id, and ENROLLMENTS.class_id points at CLASSES.class_id, which is what draws the two lines on screen."],
         card: ["علاقة متعدد-لمتعدد (many-to-many) بين الطلاب والفصول بتتحل بجدول ربط ENROLLMENTS، وكل علاقة فيه 1:N.",
                "The many-to-many relationship between students and classes is resolved by the ENROLLMENTS junction table, and each side is 1:N."],
       }[focus];
