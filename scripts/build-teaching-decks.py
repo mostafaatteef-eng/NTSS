@@ -9276,6 +9276,317 @@ SPECS["stats-hypothesis"] = dict(
     ),
 )
 
+SPECS["stats-regression"] = dict(
+    objectives=[
+        ("Compare the two spreads",
+         "ANOVA asks whether the spread between the group means beats the spread "
+         "inside the groups, and F is that ratio."),
+        ("Read r-squared as a share",
+         "It is the share of the variation in y that the line explains; what is left "
+         "over is everything the line cannot see."),
+        ("A line is not a cause",
+         "A high r-squared says the two columns move together, and a third variable can "
+         "drive both of them."),
+    ],
+    s1=dict(
+        body=["ANOVA compares the variance between group means with the variance inside "
+              "the groups, and the ratio of the two is F. Groups that overlap this much "
+              "produce a small F: a difference in means is not yet evidence of a real "
+              "difference.",
+              "It assumes roughly symmetric groups with similar spread. A skewed group "
+              "breaks the assumption before the test breaks, which is why the shape is "
+              "checked before F is quoted."],
+        strip="a difference in means is only as good as the spread behind it",
+        note="Two spreads decide the answer: between the groups and inside them.",
+        panel="two spreads, one ratio",
+        fig={"k": "steps", "args": {
+            "steps": [["between groups", "how far the means sit apart"],
+                      ["inside groups", "how far rows sit from their own mean"],
+                      ["F", "the ratio of the two"]],
+            "note_text": "A large F means the means are far apart compared with the "
+                         "noise behind them."}},
+    ),
+    ex1=dict(
+        title="Three groups that overlap",
+        intro=["Illustrative group means and spreads: the means differ by two points and "
+               "the rows sit four points from their own mean."],
+        rows=[["group", "mean", "spread"],
+              ["A", "24", "4.1"],
+              ["B", "26", "4.3"],
+              ["C", "25", "3.9"]],
+        cols=_cols(1.4, 1.4, 1.6),
+        foot="The means sit within two points of each other and each group spreads four "
+             "points around its own mean, so the between spread is smaller than the "
+             "inside spread and F comes out below 1.",
+        note="Illustrative groups; the comparison of the two spreads is the lesson's.",
+        panel="between and inside",
+        fig={"k": "signals", "args": {
+            "rows": [["between", "0.7", "how far apart?", "ok"],
+                     ["inside", "4.1", "how far from own mean?", "ok"],
+                     ["F", "0.17", "the ratio?", "caution"]],
+            "note_text": "Between 0.7 against inside 4.1: F below 1 says the groups "
+                         "overlap."}},
+    ),
+    mistake=dict(
+        title="Quoting F over a skewed group",
+        body=["F compares variances, so it needs the variance to describe the group. One "
+              "skewed group makes the inside spread describe a tail, and the ratio stops "
+              "meaning what it says.",
+              "The order is shape first, then the test. If the shape refuses the test, "
+              "the ranks version in the next lesson is the honest answer."],
+        chips=[("symmetric groups", "ok"), ("a skewed group", "caution")],
+        side=["F means what it says.",
+              "The variance describes a tail."],
+        panel="when F stops meaning it",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["one long tail", "inside spread 12", "F small"],
+            "cause": "A skewed group, so the inside variance describes a tail instead "
+                     "of a spread around the mean.",
+            "check": "Plot each group. Are they symmetric, with similar spread?",
+            "note_text": "The assumption is about shape, and the plot is where it is "
+                         "checked."}},
+    ),
+    s2=dict(
+        body=["r-squared is the share of the variation in y that the line explains. At "
+              "0.97 the line accounts for 97% and leaves 3% for everything else.",
+              "A high r-squared is not causation: a third variable can drive both "
+              "columns, and the line cannot see it. The line describes the trend and says "
+              "nothing about what causes it."],
+        strip="the line describes the trend, not the cause",
+        note="Ask what else could move both columns before you read the slope as a cause.",
+        panel="what the line explains",
+        fig={"k": "bars", "args": {
+            "rows": [["explained", 97, "ok"], ["left over", 3, "caution"]],
+            "vmax": 100, "unit": "%",
+            "note_text": "97% of the variation in y, and 3% the line cannot see."}},
+    ),
+    ex2=dict(
+        title="The same numbers behind the line",
+        intro=["Ten points, a least-squares line, and the two statistics that come out of "
+               "them."],
+        rows=[["what", "value", "meaning"],
+              ["r-squared", "0.97", "97% explained"],
+              ["left over", "0.03", "not explained"],
+              ["the slope", "2.0", "y rises 2 per x"]],
+        cols=_cols(1.5, 1.2, 2.1),
+        foot="The slope and r-squared are computed from the same ten points: the line "
+             "rises two units of y for every unit of x, and it accounts for 97% of the "
+             "variation.",
+        note="Illustrative ten-point fit; the two statistics are the lesson's.",
+        panel="three numbers, one line",
+        fig={"k": "signals", "args": {
+            "rows": [["r-squared", "0.97", "how much explained?", "ok"],
+                     ["left over", "0.03", "how much not?", "caution"],
+                     ["the slope", "2.0", "how fast does y rise?", "ink"]],
+            "note_text": "One line, three numbers: a share, its complement, and a rate."}},
+    ),
+    q=dict(
+        text="A fit over ten points gives y = 2x + 1 with r-squared 0.97. What does the "
+             "line predict at x = 6, and what does a point ten units above the line at "
+             "that x do to the fit?",
+        hint="Put x into the line; then ask which way a point above the line pulls it.",
+        work_title="work it out here",
+        work_rows=[["the question", "your answer"],
+                   ["the line", "y = 2x + 1"],
+                   ["x", "6"],
+                   ["predicted y", ""],
+                   ["the point sits", "10 above"],
+                   ["the slope", ""]],
+        work_cols=_cols(2.0, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="13",
+        panel="the predicted y",
+        headline="at x = 6, and a point ten above the line pulls the fit up towards "
+                 "itself.",
+        body=["2 times 6 plus 1 is 13. A point ten units above the line at that x is a "
+              "large residual, so least squares tilts the line towards it: the slope "
+              "rises and r-squared falls.",
+              "The line is fitted to all ten points, so one bad point changes the answer "
+              "for every x. That is why the residuals are plotted before the slope is "
+              "quoted."],
+        fig={"k": "bars", "args": {
+            "rows": [["predicted y", 13, "ok"], ["the point", 23, "caution"]],
+            "vmax": 23, "unit": "",
+            "note_text": "The line says 13, the point sits at 23: a residual of 10."}},
+    ),
+    summary=[
+        ("F is a ratio of two spreads.",
+         "Between the group means and inside the groups; when the inside spread wins, a "
+         "gap in means is not evidence."),
+        ("r-squared is a share, not a cause.",
+         "It says how much of the variation the line accounts for, and nothing about "
+         "what moves both columns."),
+        ("Check the shape before the test.",
+         "A skewed group makes the variance describe a tail, and the test stops meaning "
+         "what it says."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["24, 26, 25 and 4.1", "illustrative group means and spreads"],
+              ["0.7, 4.1 and 0.17", "the between and inside spreads, and their ratio"],
+              ["0.97, 0.03 and 2.0", "the lesson's own ten-point fit"],
+              ["ANOVA and r-squared", "NIST/SEMATECH e-Handbook"]],
+        note="Sources: NIST/SEMATECH e-Handbook of Statistical Methods.",
+    ),
+)
+
+
+SPECS["stats-nonparametric"] = dict(
+    objectives=[
+        ("Use the order, not the value",
+         "A rank test compares positions, so one extreme value moves a rank by one place "
+         "instead of moving a mean."),
+        ("Know what ranks still assume",
+         "They drop the normal shape and keep independence, and they answer whether one "
+         "group tends to be larger."),
+        ("Several columns ask about directions",
+         "With more than one feature the question becomes which combination separates the "
+         "cases, not which mean is bigger."),
+    ],
+    s1=dict(
+        body=["A rank test uses the order of the values, so one extreme value moves a rank "
+              "by one place, not the whole mean. Nonparametric tests drop the assumption "
+              "of a normal shape; they still assume the samples are independent.",
+              "They answer a slightly different question: whether one group tends to be "
+              "larger, not whether the means differ by a specific amount. Ranks trade a "
+              "precise answer for a safer assumption."],
+        strip="ranks trade a precise answer for a safer assumption",
+        note="Ask which question you need: a direction, or a size.",
+        panel="order instead of value",
+        fig={"k": "steps", "args": {
+            "steps": [["order the values", "rank 1 to n"],
+                      ["compare the ranks", "not the raw values"],
+                      ["one extreme value", "moves one rank"]],
+            "note_text": "The order survives the tail; the mean does not."}},
+    ),
+    ex1=dict(
+        title="Two groups, one extreme value",
+        intro=["The same five ranks in both groups, and one value of 500 in the second."],
+        rows=[["group", "the values", "mean"],
+              ["A", "1, 2, 3, 4, 5", "3.0"],
+              ["B", "1, 2, 3, 4, 500", "102.0"]],
+        cols=_cols(1.2, 2.4, 1.4),
+        foot="The ranks are identical, so the rank test sees no difference. The means are "
+             "3.0 and 102.0: the 500 is in the sum and the rank it moved is the last one.",
+        note="Illustrative values; the effect on mean and rank is the lesson's.",
+        panel="what the mean does to a tail",
+        fig={"k": "bars", "args": {
+            "rows": [["A mean", 3.0, "ok"], ["B mean", 102.0, "caution"]],
+            "vmax": 102, "unit": "",
+            "note_text": "3.0 against 102.0 from the same ranks: the mean follows the "
+                         "500."}},
+    ),
+    mistake=dict(
+        title="Ranks on samples that are not independent",
+        body=["A rank test drops the normal shape and keeps independence. Pairs measured "
+              "on the same person twice are not independent, and the ranks do not fix "
+              "that.",
+              "The test to reach for there is the paired one, on the differences. The "
+              "shape decides which test; the design decides whether the test is allowed "
+              "at all."],
+        chips=[("independent samples", "ok"), ("the same person twice", "caution")],
+        side=["A rank test fits.",
+              "A paired test on differences."],
+        panel="what ranks do not fix",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["same 20 people", "measured twice", "ranks agree"],
+            "cause": "Ranks on dependent samples: the test assumes independence and the "
+                     "design does not have it.",
+            "check": "Was each row measured once, or the same case twice?",
+            "note_text": "Shape chooses the test; the design says whether it is allowed."}},
+    ),
+    s2=dict(
+        body=["A multivariate table is a matrix: rows are cases, columns are features, and "
+              "the matrix transforms them together. With several features the question "
+              "changes from one mean to a direction: which combination separates the "
+              "cases.",
+              "A Bayesian model starts from a prior and updates it with the data. A flat "
+              "prior is a choice, not neutrality, and it has to be defended like any "
+              "other."],
+        strip="more columns mean a question about directions",
+        note="A prior you cannot defend is an assumption you have not admitted.",
+        panel="rows, columns, direction",
+        fig={"k": "steps", "args": {
+            "steps": [["rows", "the cases"],
+                      ["columns", "the features"],
+                      ["a direction", "which combination separates"]],
+            "note_text": "One column asks about a mean; several ask about a direction."}},
+    ),
+    ex2=dict(
+        title="One column, several columns, a prior",
+        intro=["Three situations, and the question each one really asks."],
+        rows=[["the data", "the question", "the tool"],
+              ["one column", "is this mean different?", "a test on means"],
+              ["several columns", "which combination?", "a direction"],
+              ["a prior", "what did you believe?", "a statement to defend"]],
+        cols=_cols(1.6, 2.2, 1.9),
+        foot="The first row is a comparison, the second is a projection, and the third is "
+             "a choice written down before the data. Each needs a different sentence in "
+             "the report.",
+        note="The three rows are the lesson's three situations.",
+        panel="three questions",
+        fig={"k": "signals", "args": {
+            "rows": [["one column", "a mean", "the question?", "ok"],
+                     ["several", "a direction", "the question?", "ok"],
+                     ["a prior", "a choice", "is it neutral?", "caution"]],
+            "note_text": "A mean, a direction, and a statement: three different reports."}},
+    ),
+    q=dict(
+        text="Group A is 1, 2, 3, 4, 5 and group B is 1, 2, 3, 4, 500. The rank test "
+             "returns p = 1.0. What are the two means, and which answer would you report?",
+        hint="Add each group and divide by five; then ask what each test was asked.",
+        work_title="work it out here",
+        work_rows=[["the question", "your answer"],
+                   ["sum of A", ""],
+                   ["mean of A", ""],
+                   ["mean of B", ""],
+                   ["the rank test says", "p = 1.0"],
+                   ["which you report", ""]],
+        work_cols=_cols(2.0, 1.6),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="1.0",
+        panel="the p from the ranks",
+        headline="against means of 3.0 and 102.0: the same five ranks, and one value of "
+                 "500.",
+        body=["Group A adds to 15 for a mean of 3.0; group B adds to 510 for a mean of "
+              "102.0. The ranks are identical, so the rank test returns p = 1.0.",
+              "Report both, and say which question you were asked. If the question is "
+              "whether B tends to be larger, the ranks answer it. If it is how much "
+              "larger, the 500 is the answer, and it is one value."],
+        fig={"k": "bars", "args": {
+            "rows": [["mean of A", 3.0, "ok"], ["mean of B", 102.0, "caution"],
+                     ["the rank p", 1.0, "ink"]],
+            "vmax": 102, "unit": "",
+            "note_text": "The two means and the rank p on one scale: the p is a "
+                         "probability, not a mean."}},
+    ),
+    summary=[
+        ("Ranks compare order.",
+         "One extreme value moves a rank by one place, which is why the rank test ignores "
+         "the 500."),
+        ("Independence is still assumed.",
+         "Ranks drop the normal shape, not the design: the same case measured twice needs "
+         "a paired test."),
+        ("Several columns ask about a direction.",
+         "And a prior is a choice written down before the data, to be defended like any "
+         "other."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["1, 2, 3, 4, 5 and 500", "the lesson's own two groups"],
+              ["3.0 and 102.0", "computed from those values"],
+              ["p = 1.0", "the rank test on identical ranks"],
+              ["rank tests and priors", "SciPy mannwhitneyu, NIST/SEMATECH"]],
+        note="Sources: SciPy scipy.stats.mannwhitneyu, NIST/SEMATECH e-Handbook.",
+    ),
+)
+
 SPECS["indexing"] = dict(
     objectives=[
         ("See what a sorted copy buys",
