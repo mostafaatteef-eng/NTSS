@@ -1354,7 +1354,8 @@ def strip_tags(s):
             depth = max(0, depth - 1)
         elif depth == 0:
             out.append(ch)
-    return "".join(out).strip()
+    import html as _html
+    return _html.unescape("".join(out)).strip()
 
 
 # ================================================================= new lessons
@@ -2901,6 +2902,171 @@ SPECS["ai-transform"] = dict(
 )
 
 
+SPECS["computer-systems"] = dict(
+    objectives=[
+        ("Name the four stages",
+         "Input, processing, storage and output, and what each one costs. A blank "
+         "screen does not prove the work did not happen."),
+        ("Read a byte",
+         "Eight switches hold 256 patterns, and the position of each 1 carries the "
+         "value, not the number of ones."),
+        ("Tell a name from its object",
+         "x points at an object; x = x + 1 builds a new one and moves the name. "
+         "y = x adds a second name, it does not copy."),
+    ],
+    s1=dict(
+        body=["The CPU does the arithmetic and the decisions, using RAM as a fast "
+              "workspace that empties when the power goes off.",
+              "Anything that must survive a restart is written to storage, and the "
+              "result reaches a person only through an output stage."],
+        chips=["input", "processing", "storage", "output"],
+        chip_size=10, chip_w=1.34,
+        strip="four stages, and each one costs time",
+        note="If the screen is blank, the fault may be the output stage alone.",
+        panel="the same four stages, every task",
+        fig={"k": "steps", "args": {
+            "steps": [("input", "the task arrives"),
+                      ("processing", "the CPU works in RAM"),
+                      ("storage", "what must survive a restart"),
+                      ("output", "the result reaches a person")],
+            "note_text": "The work can finish while the output stage fails."}},
+    ),
+    ex1=dict(
+        title="Where the work lives, and how long",
+        intro=["Each stage has a different lifetime. RAM empties on a restart, storage "
+               "does not, and the screen is only where the result is shown."],
+        rows=[["stage", "what it holds", "after a restart"],
+              ["input", "the task", "gone"],
+              ["processing", "the working state", "gone"],
+              ["storage", "what was saved", "still there"],
+              ["output", "the result on screen", "gone"]],
+        cols=_cols(1.6, 2.6, 1.5),
+        foot="A blank screen and an empty save file are different faults: the first is "
+             "the output stage, the second is storage.",
+        note="Illustrative: the lifetimes are the model, not a measurement.",
+        panel="three lifetimes on one slide",
+        fig={"k": "signals", "args": {
+            "rows": [("RAM", "fast", "gone on restart", "caution"),
+                     ("storage", "kept", "survives a restart", "ok"),
+                     ("screen", "output", "gone on restart", "ink")],
+            "note_text": "Only one of the three is meant to outlive the session."}},
+    ),
+    mistake=dict(
+        title="A blank screen read as a failed task",
+        body=["A blank screen says the output stage produced nothing visible. It does "
+              "not say the processing failed: the work may have finished, been written "
+              "to storage, and never reached the screen.",
+              "Check the stages in order. Is the process still running, did the file "
+              "get written, and only then look at the screen."],
+        chips=[("the screen is the task", "caution"), ("check the stages", "ok")],
+        side=["The screen is blank.", "The file may be there."],
+        panel="what a blank screen can and cannot say",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["a blank screen", "no result shown"],
+            "cause": "The output stage failed.",
+            "check": "the check: process, then file, then screen",
+            "note_text": "The last stage failing hides the first three."}},
+    ),
+    s2=dict(
+        body=["10110100 is 128 + 32 + 16 + 4 = 180. The position of each 1 is what "
+              "carries the value, not the number of ones.",
+              "Text is stored as numbers through a table: a capital A is 65 in ASCII. A "
+              "colour, a pixel and a sound sample are all numbers in the same way."],
+        chips=["8 switches", "256 patterns", "position wins"],
+        chip_size=10, chip_w=1.36,
+        strip="one byte, 256 values, 0 to 255",
+        note="Eight bits give 2\u2078 = 256 patterns, and the range starts at 0.",
+        panel="the bits that are on",
+        fig={"k": "bars", "args": {
+            "rows": [["128", 128, "ink"], ["32", 32, "ok"], ["16", 16, "ok"],
+                     ["4", 4, "caution"]],
+            "vmax": 128, "unit": "", "caption": "weights of the 1s in 10110100",
+            "note_text": "128 + 32 + 16 + 4 = 180; every 0 bit adds nothing."}},
+    ),
+    ex2=dict(
+        title="Reading one pattern",
+        intro=["Write the weight of each position above the bit, then add the weights "
+               "under the ones. The count of ones never enters the total."],
+        rows=[["position", "7", "6", "5", "4", "3", "2", "1", "0"],
+              ["weight", "128", "64", "32", "16", "8", "4", "2", "1"],
+              ["10110100", "1", "0", "1", "1", "0", "1", "0", "0"]],
+        cols=_cols(1.3, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62),
+        foot="The four ones are at 128, 32, 16 and 4. Add those four numbers: 180.",
+        note="Illustrative: the method is the table, the pattern is the scene's.",
+        panel="how to read any pattern",
+        fig={"k": "steps", "args": {
+            "steps": [("write the weights", "128 down to 1"),
+                      ("keep the ones", "add those weights"),
+                      ("ignore the zeros", "they add nothing"),
+                      ("check the range", "0 to 255 fits one byte")],
+            "gate": 2,
+            "note_text": "180 is the sum of four weights, not of four ones."}},
+    ),
+    s3=dict(
+        body=["RAM holds the objects; the program holds names that refer to them, and "
+              "two names can refer to the same object.",
+              "This is why y = x does not copy: it adds a second name. Changing x "
+              "afterwards leaves y on the old object."],
+        chips=["a label", "objects in RAM", "y = x no copy"],
+        chip_size=10, chip_w=1.36,
+        strip="x = x + 1 builds a new object, then moves the name",
+        note="Draw names and arrows, not boxes with values inside them.",
+        panel="the name moves, the object stays",
+        fig={"k": "steps", "args": {
+            "steps": [("x = 5", "a name on an object"),
+                      ("y = x", "a second name, same object"),
+                      ("x = x + 1", "a new object for x"),
+                      ("y still points", "at the first object")],
+            "gate": 2,
+            "note_text": "The old object is unchanged because nothing was copied."}},
+    ),
+    q=dict(
+        text="In 10110100, which weights are on, and what is the total? Then: after "
+             "y = x, does changing x change y?",
+        hint="Weights run 128, 64, 32, 16, 8, 4, 2, 1. Add the ones under a 1.",
+        work_title="work it out here",
+        work_rows=[["weight", "your addition"], ["128", ""], ["32", ""],
+                   ["16", ""], ["4", ""], ["total", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="180",
+        headline="10110100 is 128 + 32 + 16 + 4, and that is 180.",
+        body=["The four ones sit at 128, 32, 16 and 4. The zeros add nothing, so the "
+              "number of ones never enters the total.",
+              "And y = x adds a second name: x = x + 1 builds a new object for x, so y "
+              "still points at the first one. Nothing was copied."],
+        fig={"k": "split", "args": {
+            "parts": [("the 1s add to 180", 180, "ok"),
+                      ("the 0s add to 76", 76, "ink")],
+            "total": 256, "unit": "", "label": "one byte, 256 patterns",
+            "note_text": "180 + 76 = 256, so the two parts are the whole byte."}},
+    ),
+    summary=[
+        ("Four stages, and the last one can fail alone.",
+         "A blank screen says the output stage produced nothing, not that the work did "
+         "not happen."),
+        ("Position carries the value.",
+         "10110100 is 128 + 32 + 16 + 4 = 180, and eight bits hold 256 patterns."),
+        ("A name points at an object.",
+         "x = x + 1 builds a new object and moves the name; y = x adds a second name."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["2\u2078 = 256", "eight switches, the scene's own count"],
+              ["10110100", "the pattern the scene reads"],
+              ["128 + 32 + 16 + 4 = 180", "the weights of that pattern's ones"],
+              ["65 for A", "ASCII, as the scene states"],
+              ["76", "256 \u2212 180, computed here"]],
+        note="Sources: Patterson & Hennessy, Computer Organization and Design, ch. 1; "
+             "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective, ch. 2; "
+             "Python 3 Reference \u2014 Data model.",
+    ),
+)
+
+
 def fig_resize_box(sl, px, py, pw, ph):
     """Both frames at one scale: the box keeps its place on the object because
     every one of x, y, width and height is multiplied by the same 0.5."""
@@ -2985,7 +3151,7 @@ def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
     prs.slide_width, prs.slide_height = W, H
-    total = 11
+    total = 12 if spec.get("s3") else 11
     code = lesson["curriculum"]["en"].split("—")[0].strip()
     course = lesson["curriculum"]["en"].split("—")[1].strip()
 
@@ -2996,6 +3162,12 @@ def build(lesson, spec, out):
         text(slide, W - M - Inches(1.3), Inches(6.96), Inches(1.3), Inches(0.28),
              [str(n) + " / " + str(total)], size=10, color=INK_3, font=MONO,
              align=PP_ALIGN.RIGHT)
+
+    _n = [0]
+
+    def nxt(slide):
+        _n[0] += 1
+        chrome(slide, _n[0])
 
     def head(slide, eyebrow, title, size=32):
         text(slide, M, Inches(0.42), Inches(9.6), Inches(0.28),
@@ -3079,7 +3251,7 @@ def build(lesson, spec, out):
     text(sl, Inches(0.95), Inches(5.72), Inches(11.4), Inches(0.3),
          ["Source: " + strip_tags(scenes[0]["source"])], size=12, color=INK_3,
          font=MONO)
-    chrome(sl, 1)
+    nxt(sl)
 
     # ---- 2. objectives ----------------------------------------------------
     sl = blank(prs)
@@ -3092,7 +3264,7 @@ def build(lesson, spec, out):
         text(sl, Inches(1.6), y + Inches(0.5), Inches(10.6), Inches(0.6),
              [detail], size=16, color=INK_2, spacing=1.25)
         y += Inches(1.42)
-    chrome(sl, 2)
+    nxt(sl)
 
     # ---- 3. concept one ---------------------------------------------------
     c1 = spec["s1"]
@@ -3100,13 +3272,15 @@ def build(lesson, spec, out):
     head(sl, "Scene 1 · concept", scenes[0]["title"]["en"])
     para(sl, Inches(1.95), c1["body"], size=17, h=Inches(2.3))
     if c1.get("chips"):
-        chips_row(sl, Inches(4.42), c1["chips"])
+        chips_row(sl, Inches(4.42), c1["chips"],
+                  size=c1.get("chip_size", 11),
+                  w=Inches(c1.get("chip_w", 1.78)))
     elif c1.get("strip"):
         strip_box(sl, Inches(4.35), c1["strip"])
     if c1.get("note"):
         small_note(sl, Inches(5.35), c1["note"])
     panel_box(sl, c1["panel"], c1["fig"])
-    chrome(sl, 3)
+    nxt(sl)
 
     # ---- 4. worked example one -------------------------------------------
     e1 = spec["ex1"]
@@ -3119,7 +3293,7 @@ def build(lesson, spec, out):
     small_note(sl, Inches(2.95) + rh * len(rows) + Inches(0.16), e1["foot"],
                size=13)
     panel_box(sl, e1["panel"], e1["fig"])
-    chrome(sl, 4)
+    nxt(sl)
 
     # ---- 5. the mistake ---------------------------------------------------
     mk = spec["mistake"]
@@ -3139,7 +3313,7 @@ def build(lesson, spec, out):
         text(sl, M + Inches(3.4), Inches(4.95), Inches(2.3), Inches(1.2),
              mk["side"], size=15, color=INK_3, spacing=1.35)
     panel_box(sl, mk["panel"], mk["fig"])
-    chrome(sl, 5)
+    nxt(sl)
 
     # ---- 6. concept two ---------------------------------------------------
     c2 = spec["s2"]
@@ -3147,14 +3321,15 @@ def build(lesson, spec, out):
     head(sl, "Scene 2 · concept", scenes[1]["title"]["en"])
     para(sl, Inches(1.9), c2["body"], size=17, h=Inches(2.35))
     if c2.get("chips"):
-        chips_row(sl, Inches(4.42), c2["chips"], size=9.5, w=Inches(1.04),
+        chips_row(sl, Inches(4.42), c2["chips"], size=c2.get("chip_size", 9.5),
+                  w=Inches(c2.get("chip_w", 1.04)),
                   h=Inches(0.46))
     elif c2.get("strip"):
         strip_box(sl, Inches(4.35), c2["strip"])
     if c2.get("note"):
         small_note(sl, Inches(5.35), c2["note"])
     panel_box(sl, c2["panel"], c2["fig"])
-    chrome(sl, 6)
+    nxt(sl)
 
     # ---- 7. worked example two -------------------------------------------
     e2 = spec['ex2']
@@ -3170,9 +3345,27 @@ def build(lesson, spec, out):
         text(sl, M, Inches(6.28), COL_W, Inches(0.34), [e2['note']], size=10,
              color=INK_3, font=MONO, spacing=1.2)
     panel_box(sl, e2['panel'], e2['fig'])
-    chrome(sl, 7)
+    nxt(sl)
 
-    # ---- 8. your turn -----------------------------------------------------
+    # ---- 8. concept three (optional third scene) --------------------------
+    if spec.get("s3"):
+        c3 = spec["s3"]
+        sl = blank(prs)
+        head(sl, "Scene 3 \u00b7 concept", scenes[2]["title"]["en"])
+        para(sl, Inches(1.9), c3["body"], size=17, h=Inches(2.35))
+        if c3.get("chips"):
+            chips_row(sl, Inches(4.42), c3["chips"],
+                      size=c3.get("chip_size", 9.5),
+                      w=Inches(c3.get("chip_w", 1.04)),
+                      h=Inches(0.46))
+        elif c3.get("strip"):
+            strip_box(sl, Inches(4.35), c3["strip"])
+        if c3.get("note"):
+            small_note(sl, Inches(5.35), c3["note"])
+        panel_box(sl, c3["panel"], c3["fig"])
+        nxt(sl)
+
+    # ---- 9. your turn -----------------------------------------------------
     q = spec['q']
     sl = blank(prs)
     rect(sl, 0, 0, W, H, fill=SURFACE_2)
@@ -3204,7 +3397,7 @@ def build(lesson, spec, out):
          [q['work_title'].upper()], size=11, color=INK_3, bold=True, font=MONO)
     table(sl, Inches(8.45), Inches(2.05), Inches(3.75), wrows, q['work_cols'],
           size=12, row_h=wrh, body_fill=SURFACE_3)
-    chrome(sl, 8)
+    nxt(sl)
 
     # ---- 9. answer --------------------------------------------------------
     an = spec['ans']
@@ -3229,7 +3422,7 @@ def build(lesson, spec, out):
     panel(sl, Inches(6.9), Inches(1.0), Inches(5.6), Inches(4.9),
           "drawn to scale" if fig_key(an['fig']) in SCALED else None)
     draw_fig(sl, an['fig'], Inches(6.9), Inches(1.0), Inches(5.6), Inches(4.9))
-    chrome(sl, 9)
+    nxt(sl)
 
     # ---- 10. summary ------------------------------------------------------
     sl = blank(prs)
@@ -3244,7 +3437,7 @@ def build(lesson, spec, out):
         text(sl, Inches(1.25), y + Inches(0.65), Inches(10.9), Inches(0.55),
              [detail], size=15, color=INK_2, spacing=1.25)
         y += Inches(1.55)
-    chrome(sl, 10)
+    nxt(sl)
 
     # ---- 11. source -------------------------------------------------------
     src = spec['source']
@@ -3260,7 +3453,7 @@ def build(lesson, spec, out):
     text(sl, M, Inches(6.35), Inches(11.4), Inches(0.4),
          ['Everything here is a shape, a text box or a table: edit any of it '
           'in PowerPoint.'], size=12, color=INK_3)
-    chrome(sl, 11)
+    nxt(sl)
 
     prs.save(out)
     return total
