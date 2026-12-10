@@ -5784,6 +5784,443 @@ SPECS["industrial-ai"] = dict(
 )
 
 
+SPECS["programming"] = dict(
+    objectives=[
+        ("A name is not a box",
+         "x = 5 binds a name to an object. y = x gives the same object a second name, "
+         "and x = x + 1 moves only x."),
+        ("A condition picks one path",
+         "score >= 50 is true or false. At 49 the fail branch runs, at 50 the pass "
+         "branch runs, and the boundary belongs to true."),
+        ("Trace the loop, then test the function",
+         "range(1, 5) gives 1, 2, 3, 4 and the total goes 1, 3, 6, 10. A function that "
+         "returns can be tested."),
+    ],
+    s1=dict(
+        body=["In Python a variable is a name bound to an object. The name holds no value "
+              "of its own, so y = x gives one object a second name and copies nothing.",
+              "x = x + 1 builds a new object 6 and moves the name x onto it. y still "
+              "points at 5, which is why printing y gives 5."],
+        chips=["a name", "an object", "rebinding"],
+        chip_size=9, chip_w=1.62,
+        note="The box picture is a teaching simplification. Names point at objects.",
+        panel="three lines, two names",
+        fig={"k": "steps", "args": {
+            "steps": [("x = 5", "x points at 5"),
+                      ("y = x", "two names, one object"),
+                      ("x = x + 1", "a new 6, x moves")],
+            "note_text": "y still points at 5."}},
+    ),
+    ex1=dict(
+        title="One condition, two values",
+        intro=["score >= 50 is either true or false. There is no third option and no "
+               "partial run of both branches."],
+        rows=[["score", "which branch runs", "why"],
+              ["49", "the fail branch", "below the boundary"],
+              ["50", "the pass branch", "the boundary is true"]],
+        cols=_cols(1.3, 2.0, 2.4),
+        body_font=BODY,
+        foot="A boundary value is the most useful test case for any condition: it is the "
+             "one value where the answer flips.",
+        panel="where the answer flips",
+        fig={"k": "signals", "args": {
+            "rows": [("score 49", "false", "fail branch", "caution"),
+                     ("score 50", "true", "pass branch", "ok")],
+            "note_text": "The boundary belongs to the true side."}},
+    ),
+    mistake=dict(
+        title="A function that prints cannot be tested",
+        body=["add(3, 4) returns 7 every time. That repeatability is what makes it a "
+              "function you can test: the same inputs always give the same output.",
+              "A function that prints instead of returning is harder to test, because "
+              "the result is not a value you can compare. Printing is for people, "
+              "returning is for the program."],
+        chips=[("returns", "ok"), ("prints", "caution")],
+        side=["a value comes back.", "only a person reads it."],
+        panel="what each one gives you",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["a print inside", "no value comes back"],
+            "cause": "There is nothing for the program to compare.",
+            "check": "the check: does it return?",
+            "note_text": "Return a value, then test the value."}},
+    ),
+    s2=dict(
+        body=["The condition score >= 50 is either true or false. There is no third "
+              "option and no partial run of both branches.",
+              "Change the value: at 49 the fail branch runs, at 50 the pass branch runs. "
+              "The boundary belongs to the true side, which is why it is the case worth "
+              "testing."],
+        strip="score >= 50",
+        note="A boundary value is the most useful test case for any condition.",
+        panel="one condition, one path",
+        fig={"k": "steps", "args": {
+            "steps": [("the condition", "true or false"),
+                      ("true", "the pass branch runs"),
+                      ("false", "the fail branch runs")],
+            "note_text": "Never both, and never half of each."}},
+    ),
+    ex2=dict(
+        title="The accumulator, step by step",
+        intro=["range(1, 5) produces 1, 2, 3, 4 and never the stop value 5. One row per "
+               "iteration, and the last row is the value the loop leaves behind."],
+        rows=[["iteration", "i", "total after the step"],
+              ["1", "1", "1"],
+              ["2", "2", "3"],
+              ["3", "3", "6"],
+              ["4", "4", "10"]],
+        cols=_cols(1.4, 1.2, 3.1),
+        body_font=BODY,
+        foot="total starts at 0 before the first iteration, and the loop never adds 5.",
+        panel="counter and total",
+        fig={"k": "signals", "args": {
+            "rows": [("i", "1 to 4", "four values", "ink"),
+                     ("total", "10", "after the last", "ok")],
+            "note_text": "Four steps, one accumulator."}},
+    ),
+    q=dict(
+        text="What does this program print?  x = 5 / y = x / x = x + 1 / print(y)",
+        hint="Follow the names, not the numbers. Which object does y point at after the "
+             "third line?",
+        work_title="work it out here",
+        work_rows=[["line", "what y points at", "what prints"],
+                   ["x = 5", "", ""],
+                   ["y = x", "", ""],
+                   ["x = x + 1", "", ""],
+                   ["print(y)", "", ""]],
+        work_cols=_cols(1.3, 1.2, 1.2),
+        foot="The three lines are the lesson's own example.",
+    ),
+    ans=dict(
+        bignum="5",
+        panel="counter and total",
+        headline="print(y) shows 5.",
+        body=["x = x + 1 builds a new object 6 and moves the name x onto it. y was bound "
+              "to the original 5, and nothing moved it.",
+              "The name is not a box that gets refilled. It is a pointer that gets moved, "
+              "and that is the whole difference."],
+        fig={"k": "steps", "args": {
+            "steps": [("x = 5", "x points at 5"),
+                      ("y = x", "y points at the same 5"),
+                      ("x = x + 1", "x moves to a new 6")],
+            "note_text": "y never moved."}},
+    ),
+    summary=[
+        ("A name points, it does not hold.",
+         "y = x gives the same object a second name, and x = x + 1 moves only x."),
+        ("A condition picks one path.",
+         "score >= 50 is true or false, and the boundary value is the test case that "
+         "matters."),
+        ("Trace both numbers.",
+         "range(1, 5) gives 1, 2, 3, 4, the total goes 1, 3, 6, 10, and a function that "
+         "returns can be tested."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["x = 5, then 6", "the first scene's three lines"],
+              ["score 49 and 50", "the second scene's boundary"],
+              ["range(1, 5)", "the third scene's loop"],
+              ["1, 3, 6, 10", "the totals the lesson prints"],
+              ["add(3, 4) = 7", "the fourth scene's call"]],
+        note="Every value on these slides is one the lesson itself uses.",
+    ),
+)
+
+
+SPECS["excel-charts"] = dict(
+    objectives=[
+        ("Draw the relation you mean",
+         "A line claims continuity between two numbers. Categories have no in-between "
+         "values, so a line across them invents a trend."),
+        ("The histogram shows the shape",
+         "Bin width decides what you see: too wide hides the peak, too narrow shows noise "
+         "as structure."),
+        ("The axis is part of the claim",
+         "Cutting the y-axis above zero makes small differences look enormous, so state "
+         "the range when you do it."),
+    ],
+    s1=dict(
+        body=["Choose the chart by the question, not by what looks impressive. A relation "
+              "between two numbers is a curve or a line, because the order between the "
+              "values is real.",
+              "Categories have no in-between values, so a line drawn across unordered "
+              "categories invents a trend the data does not contain."],
+        chips=["a relation", "categories", "the question"],
+        chip_size=9, chip_w=1.62,
+        note="A line between unordered categories invents a trend the data does not contain.",
+        panel="what the chart claims",
+        fig={"k": "steps", "args": {
+            "steps": [("two numbers", "a line or a curve"),
+                      ("categories", "a bar"),
+                      ("a range of values", "a histogram")],
+            "note_text": "The chart type is a claim about the data."}},
+    ),
+    ex1=dict(
+        title="Three questions, three charts",
+        intro=["Read the question first. The chart type follows from what the question "
+               "assumes about the values."],
+        rows=[["the question", "the chart", "what it assumes"],
+              ["how do two numbers relate", "a line or a curve", "the order is real"],
+              ["which category is bigger", "a bar", "no in-between values"],
+              ["what shape the values have", "a histogram", "a range cut into bins"]],
+        cols=_cols(2.0, 1.7, 2.0),
+        body_font=BODY,
+        foot="A bar chart with gaps is not a histogram: the gaps say the categories are "
+             "separate things.",
+        panel="what each chart assumes",
+        fig={"k": "signals", "args": {
+            "rows": [("a line", "order", "real gaps", "ink"),
+                     ("a bar", "categories", "separate", "ok")],
+            "note_text": "The gaps are a claim, not a style."}},
+    ),
+    mistake=dict(
+        title="A cut axis makes a small gap look huge",
+        body=["Cutting the y-axis above zero makes small differences look enormous. It "
+              "is not always wrong, but it is always a claim about the scale.",
+              "When you do it, state the axis range on the chart. A reader who cannot see "
+              "where the axis starts cannot judge the size of the difference."],
+        chips=[("cut axis", "caution"), ("stated range", "ok")],
+        side=["looks enormous.", "can be judged."],
+        panel="what the reader sees",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["two bars", "far apart"],
+            "cause": "The y-axis starts above zero.",
+            "check": "the check: read the axis start",
+            "note_text": "State the axis range when you cut it."}},
+    ),
+    s2=dict(
+        body=["Bin width decides what you see. Too wide and the peak disappears into one "
+              "broad hump; too narrow and noise looks like structure.",
+              "A histogram of a symmetric curve is roughly bell-shaped, and a skewed one "
+              "leans to its tail. Look at the distribution before you quote a mean."],
+        strip="bin width = what you can see",
+        note="Look at the distribution before you quote a mean.",
+        panel="what the bin width hides",
+        fig={"k": "signals", "args": {
+            "rows": [("too wide", "a hump", "no peak", "caution"),
+                     ("too narrow", "spikes", "no shape", "caution")],
+            "note_text": "The bin width is a choice you have to defend."}},
+    ),
+    ex2=dict(
+        title="The same values, three bin widths",
+        intro=["Nothing about the values changes between these rows. Only the bin width "
+               "changes, and the shape you can see changes with it."],
+        rows=[["bin width", "what you see", "what you lose"],
+              ["too wide", "one broad hump", "the peak"],
+              ["about right", "the shape", "nothing you needed"],
+              ["too narrow", "spikes", "the shape, read as noise"]],
+        cols=_cols(1.5, 2.1, 2.1),
+        body_font=BODY,
+        foot="The lesson names the two failure modes and no numbers, so this slide prints "
+             "no bin widths of its own.",
+        panel="one choice, three pictures",
+        fig={"k": "steps", "args": {
+            "steps": [("the values", "unchanged"),
+                      ("the bin width", "your choice"),
+                      ("the shape", "what you can see")],
+            "note_text": "Change the bins, not the data."}},
+    ),
+    q=dict(
+        text="Two datasets have the same mean. You are asked which one is riskier. What "
+             "chart do you draw, what does it show that the mean cannot, and what do you "
+             "state on the chart?",
+        hint="The mean is one summary. The lesson's answer is a chart of the shape, with "
+             "the axis range stated.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["the chart type", ""],
+                   ["what it shows", ""],
+                   ["what the mean hides", ""],
+                   ["what you state on it", ""],
+                   ["one question it answers", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="No numbers are needed to answer this one, and none are printed.",
+    ),
+    ans=dict(
+        bignum="2",
+        panel="one choice, three pictures",
+        headline="Two datasets, one mean, two shapes.",
+        body=["A histogram of the same values shows whether they sit together or spread "
+              "into a tail, and two datasets with one mean can look completely different.",
+              "Then state the axis range, so the reader can judge the size of any "
+              "difference instead of trusting the bar height."],
+        fig={"k": "signals", "args": {
+            "rows": [("the mean", "one number", "hidden shape", "caution"),
+                     ("the shape", "the spread", "checkable", "ok")],
+            "note_text": "A summary you cannot audit is decoration."}},
+    ),
+    summary=[
+        ("The chart type is a claim.",
+         "A line says the order is real, a bar says the categories are separate, and a "
+         "histogram says the values form a range."),
+        ("The bin width is a choice.",
+         "Too wide hides the peak, too narrow shows noise as structure, and the same "
+         "values look different at each width."),
+        ("State the axis.",
+         "A cut y-axis makes small differences look enormous, and the reader needs the "
+         "range to judge them."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["no numeric results", "the lesson makes qualitative claims about chart types"],
+              ["no bin widths", "the lesson names the failure modes, not widths"],
+              ["the axis rule", "the first scene's own statement"]],
+        note="The lesson cites chart choice by question, bin width, and the y-axis range.",
+    ),
+)
+
+
+SPECS["viz-advanced"] = dict(
+    objectives=[
+        ("The dashboard is stage five",
+         "Source, validate, transform, warehouse, dashboard. The chart inherits every "
+         "earlier decision."),
+        ("A disagreement is usually a filter",
+         "When a dashboard disagrees with the source, the cause is usually a filter, a "
+         "time zone or a join."),
+        ("Aggregates hide the shape",
+         "One average can describe two completely different distributions, and a summary "
+         "you cannot audit is decoration."),
+    ],
+    s1=dict(
+        body=["Every number on a dashboard was filtered, joined and aggregated before it "
+              "got there. The chart is the fifth stage, not the first.",
+              "A dashboard that disagrees with the source is usually a filter, a time "
+              "zone or a join, and not a chart bug. Row counts at each stage let you "
+              "prove where the number came from."],
+        chips=["source", "transform", "dashboard"],
+        chip_size=9, chip_w=1.62,
+        note="Trace the number back to the row before you defend the chart.",
+        panel="five stages, one number",
+        fig={"k": "steps", "args": {
+            "steps": [("source", "which rows exist"),
+                      ("validate", "which rows count"),
+                      ("transform", "what a value means"),
+                      ("warehouse", "what is joined"),
+                      ("dashboard", "what is shown")]}},
+    ),
+    ex1=dict(
+        title="Five stages, five ways to be wrong",
+        intro=["Each stage decides something the chart can no longer check. That is why "
+               "the row count at each stage is the evidence."],
+        rows=[["stage", "what it decides", "what it can break"],
+              ["source", "which rows exist", "a missing feed"],
+              ["validate", "which rows count", "a dropped row"],
+              ["transform", "what a value means", "a unit or a time zone"],
+              ["warehouse", "what is joined", "a wrong key"],
+              ["dashboard", "what is shown", "a filter"]],
+        cols=_cols(1.4, 2.1, 2.2),
+        body_font=BODY,
+        foot="Row counts at each stage let you prove the number on the chart came from the "
+             "rows you think.",
+        panel="what each stage decides",
+        fig={"k": "signals", "args": {
+            "rows": [("row counts", "evidence", "per stage", "ok"),
+                     ("the chart", "a summary", "no proof", "caution")],
+            "note_text": "Count the rows before you defend the chart."}},
+    ),
+    mistake=dict(
+        title="The chart is not the bug",
+        body=["A number that disagrees with the source is a claim about the pipeline, not "
+              "about the drawing. Look for the filter, the time zone or the join first.",
+              "Row counts at each stage turn the argument into evidence: the count at the "
+              "stage where the numbers diverge names the stage that changed."],
+        chips=[("a filter", "caution"), ("row counts", "ok")],
+        side=["the usual cause.", "the proof."],
+        panel="where to look first",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["a number that", "disagrees"],
+            "cause": "A filter, a time zone or a join.",
+            "check": "the check: row count per stage",
+            "note_text": "Trace the number back to the row."}},
+    ),
+    s2=dict(
+        body=["One average can describe two completely different distributions. The mean "
+              "alone cannot be checked, because the shape it hides is the thing you would "
+              "check it against.",
+              "Show the distribution behind a headline number. When a dashboard number "
+              "moves, the question is which stage changed: the source, the filter or the "
+              "code."],
+        strip="one average, two distributions",
+        note="A single number is a summary; a summary you cannot audit is decoration.",
+        panel="what the mean cannot show",
+        fig={"k": "signals", "args": {
+            "rows": [("the mean", "one number", "hidden shape", "caution"),
+                     ("the spread", "the shape", "checkable", "ok")],
+            "note_text": "Two datasets, one mean, two stories."}},
+    ),
+    ex2=dict(
+        title="Ask what answers the question",
+        intro=["Each question needs a different object. Choosing the summary before the "
+               "question is how a dashboard becomes decoration."],
+        rows=[["the question", "what answers it", "why that one"],
+              ["what is the average", "the mean", "one summary of the set"],
+              ["what shape is it", "a histogram", "the mean cannot show it"],
+              ["did the number change", "row counts per stage", "it names the stage"],
+              ["can I check the number", "the rows behind it", "a chart cannot prove it"]],
+        cols=_cols(2.0, 1.8, 1.9),
+        body_font=BODY,
+        foot="The lesson gives no numbers here, so none are printed: every answer is a "
+             "choice of object, not a value.",
+        panel="question first, object second",
+        fig={"k": "steps", "args": {
+            "steps": [("the question", "what you want to know"),
+                      ("the object", "mean, shape or rows"),
+                      ("the check", "can it be audited")],
+            "note_text": "Pick the object after the question."}},
+    ),
+    q=dict(
+        text="A dashboard number drops by half overnight. Name the stages you would check, "
+             "in order, and the evidence that proves which one changed.",
+        hint="The lesson's five stages are the order. The evidence is the row count at "
+             "each stage.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["stage to check first", ""],
+                   ["stage to check second", ""],
+                   ["the evidence", ""],
+                   ["the usual cause", ""],
+                   ["what you record", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="The five stages and the usual causes come from the lesson's own scenes.",
+    ),
+    ans=dict(
+        bignum="5",
+        panel="question first, object second",
+        headline="The dashboard is stage five of five.",
+        body=["Check the source and the filters first, then the join. The usual cause is a "
+              "filter, a time zone or a join, not the chart.",
+              "Prove it with the row count at each stage: the count at the stage where "
+              "the numbers diverge names the stage that changed."],
+        fig={"k": "steps", "args": {
+            "steps": [("the number", "halved"),
+                      ("the stages", "counted"),
+                      ("the stage", "named")],
+            "note_text": "The count at each stage is the evidence."}},
+    ),
+    summary=[
+        ("The chart is the last stage.",
+         "Source, validate, transform, warehouse, dashboard, and the chart inherits every "
+         "earlier decision."),
+        ("Disagreement is usually a filter.",
+         "A filter, a time zone or a join, and the row count at each stage proves which "
+         "one."),
+        ("Aggregates hide the shape.",
+         "One mean can describe two distributions, so show the shape behind the headline "
+         "number."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["five stages", "the first scene's own list"],
+              ["no metrics", "the lesson makes no numeric claims, so none are printed"],
+              ["the usual causes", "the lesson's own statement about filters and joins"]],
+        note="The lesson cites the dashboard pipeline and the audit of a summary number.",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
