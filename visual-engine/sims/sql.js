@@ -138,7 +138,12 @@
       t.appendChild(cap);
       const thead = document.createElement("thead");
       const htr = document.createElement("tr");
-      schema.forEach((c) => { const th = document.createElement("th"); th.textContent = c; htr.appendChild(th); });
+      schema.forEach((c) => {
+        const th = document.createElement("th");
+        th.textContent = c;
+        if (o.computed && /†/.test(c)) { th.style.fontStyle = "italic"; th.style.opacity = ".85"; }
+        htr.appendChild(th);
+      });
       thead.appendChild(htr); t.appendChild(thead);
       const tb = document.createElement("tbody");
       rows.forEach((r) => {
@@ -208,17 +213,34 @@
       const byP95 = [...TABLES.hourly.rows].sort((x, y) => y.p95_ms - x.p95_ms);
       const rankReq = new Map(byReq.map((r, i) => [r.hour, i + 1]));
       const rankP95 = new Map(byP95.map((r, i) => [r.hour, i + 1]));
-      const schemaOut = rankStep ? schema.concat(["rank_req", "rank_p95"]) : schema;
+      /* below 360 the two rank columns cannot fit beside the data, and they are
+         the payload of the step, so they merge into one cell there. The dagger
+         says the ranks are the panel's own count over these rows, not the
+         output of the clause printed above them. */
+      const mergeRanks = rankStep && window.matchMedia("(max-width: 360px)").matches;
+      const schemaOut = !rankStep ? schema
+        : mergeRanks ? schema.concat(["ranks †"])
+        : schema.concat(["rank_req †", "rank_p95 †"]);
       res.appendChild(table(st.clause, schemaOut, out.rows.map((r) => {
         const o = {}; schema.forEach((c) => { o[c] = r[c]; });
-        if (rankStep) { o.rank_req = rankReq.get(r.hour); o.rank_p95 = rankP95.get(r.hour); }
+        if (rankStep) {
+          const a = rankReq.get(r.hour), b = rankP95.get(r.hour);
+          if (mergeRanks) o["ranks †"] = a + " · " + b;
+          else { o["rank_req †"] = a; o["rank_p95 †"] = b; }
+        }
         return o;
-      }), { join: mode === "students" && k >= 2, compact: rankStep }));
+      }), { join: mode === "students" && k >= 2, compact: rankStep, computed: rankStep }));
       const cnt = document.createElement("p");
       cnt.className = "vl-note";
       cnt.textContent = out.rows.length + " " + (out.rows.length === 1 ? "row" : "rows");
       res.appendChild(cnt);
       if (rankStep) {
+        const src = document.createElement("p");
+        src.className = "vl-note";
+        src.style.opacity = ".8";
+        src.textContent = L("الأعمدة المعلّمة بـ † محسوبة في اللوحة على نفس الصفوف، مش ناتج الجملة المعروضة.",
+          "Columns marked † are the panel's own count over these rows, not output of the clause shown.");
+        res.appendChild(src);
         const top5r = byReq.slice(0, 5).map((r) => r.hour);
         const top5p = byP95.slice(0, 5).map((r) => r.hour);
         const same = top5r.join(",") === top5p.join(",");

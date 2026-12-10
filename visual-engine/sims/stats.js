@@ -8,8 +8,11 @@
   E.register("stats-mean", function (host, api) {
     const L = (ar, en) => (api.lang === "ar" ? ar : en);
     const W = 720, H = 292;
-    const BASE = [2, 3, 3, 5, 7];
-    let outlier = 7;
+    /* a pool of ratings, so the sample is a sample: n picks the first n-1 of
+       them and the last one is the value under the slider. With n = 5 and the
+       slider at 7 the data is exactly the [2,3,3,5,7] the lesson opens with. */
+    const POOL = [2, 3, 3, 5, 4, 6, 5, 3, 7, 4, 6, 5, 3, 8, 5, 4, 6, 7, 5, 4, 6, 5, 8, 4, 5, 6, 3, 7, 5];
+    let n = 5, outlier = 7, two = true, shift = 1;
 
     const root = document.createElement("div");
     root.style.cssText = "width:100%;display:grid;gap:14px";
@@ -21,6 +24,12 @@
     ctrls.style.margin = "0 auto";
     ctrls.innerHTML = '<div class="vl-field"><div class="vl-field__top"><label for="st-out">' + L("أعلى قيمة (outlier)", "highest value (outlier)") + '</label><output id="st-outv">7</output></div>' +
       '<input class="vl-range" id="st-out" type="range" min="7" max="24" step="1" value="7"></div>';
+    ctrls.innerHTML += '<div class="vl-field"><div class="vl-field__top"><label for="st-n">' + L("حجم العينة n", "sample size n") + '</label><output id="st-nv">5</output></div>' +
+      '<input class="vl-range" id="st-n" type="range" min="3" max="30" step="1" value="5"></div>' +
+      '<div class="vl-field"><div class="vl-field__top"><label for="st-two">' + L("قراءتين: قبل وبعد", "two readings: before and after") + '</label><output id="st-twov">' + L("مقفول", "off") + '</output></div>' +
+      '<button class="vl-chip" id="st-two" type="button" aria-pressed="false">' + L("اعرض قراءتين", "show two readings") + '</button></div>' +
+      '<div class="vl-field" id="st-shiftf" style="display:none"><div class="vl-field__top"><label for="st-shift">' + L("حركة الإصلاح", "the fix moves the rating by") + '</label><output id="st-shiftv">+1</output></div>' +
+      '<input class="vl-range" id="st-shift" type="range" min="-3" max="3" step="0.5" value="1"></div>';
     const readouts = document.createElement("div");
     readouts.className = "vl-readouts";
     readouts.style.justifyContent = "center";
@@ -28,9 +37,26 @@
     host.appendChild(root);
     const input = ctrls.querySelector("#st-out"), outv = ctrls.querySelector("#st-outv");
     input.addEventListener("input", () => { outlier = Number(input.value); outv.textContent = outlier; draw(); });
+    const nIn = ctrls.querySelector("#st-n"), nOut = ctrls.querySelector("#st-nv");
+    nIn.addEventListener("input", () => { n = Number(nIn.value); nOut.textContent = n; draw(); });
+    const twoBtn = ctrls.querySelector("#st-two"), twoOut = ctrls.querySelector("#st-twov"), shiftF = ctrls.querySelector("#st-shiftf");
+    twoBtn.addEventListener("click", () => {
+      two = !two;
+      twoBtn.setAttribute("aria-pressed", String(two));
+      twoOut.textContent = two ? L("مفتوح", "on") : L("مقفول", "off");
+      shiftF.style.display = two ? "" : "none";
+      draw();
+    });
+    const shiftIn = ctrls.querySelector("#st-shift"), shiftOut = ctrls.querySelector("#st-shiftv");
+    shiftIn.addEventListener("input", () => { shift = Number(shiftIn.value); shiftOut.textContent = (shift > 0 ? "+" : "") + shift; draw(); });
+    /* the pair is on when the scene opens, so a scene that needs two readings
+       does not hide it behind a discovery step */
+    twoBtn.setAttribute("aria-pressed", "true");
+    twoOut.textContent = L("مفتوح", "on");
+    shiftF.style.display = "";
 
     function draw() {
-      const data = [2, 3, 3, 5, outlier];
+      const data = POOL.slice(0, Math.max(0, n - 1)).concat([outlier]);
       const m = M.mean(data), med = M.median(data), mo = M.mode(data), s = M.sd(data);
       const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "dot plot with mean and median" });
       svg.classList.add("vl-figure");
@@ -44,21 +70,38 @@
       }
       svg.appendChild(S.line(padL, axisY, W - padR, axisY, { stroke: "var(--v-axis)", "stroke-width": 1.5 }));
 
-      /* dots stacked */
-      const stack = {};
-      data.forEach((v) => {
-        stack[v] = (stack[v] || 0) + 1;
-        const y = axisY - 12 - (stack[v] - 1) * 26;
-        svg.appendChild(S.circle(X(v), y, 9, { fill: "var(--c-turquoise)", stroke: "#fff", "stroke-width": 2 }));
-      });
+      /* dots stacked. With the second reading on, the before sample sits in an
+         upper band and the after sample in the lower one, same x axis, so the
+         two averages are read off one scale. */
+      const after = two ? data.map((v) => Math.max(0, Math.min(xMax, v + shift))) : null;
+      const dots = (vals, baseY, hollow) => {
+        const st = {};
+        vals.forEach((v) => {
+          st[v] = (st[v] || 0) + 1;
+          const y = baseY - (st[v] - 1) * 24;
+          svg.appendChild(S.circle(X(v), y, hollow ? 7 : 9, hollow
+            ? { fill: "var(--c-surface)", stroke: "var(--v-2)", "stroke-width": 2 }
+            : { fill: "var(--c-turquoise)", stroke: "#fff", "stroke-width": 2 }));
+        });
+      };
+      const baseA = two ? axisY - 108 : axisY - 12;
+      dots(data, baseA, false);
+      if (after) {
+        dots(after, axisY - 12, true);
+        svg.appendChild(S.biText("قبل", "before", { x: 8, y: baseA + 4, "font-size": 11, fill: "var(--c-ink-3)" }));
+        svg.appendChild(S.biText("بعد", "after", { x: 8, y: axisY - 8, "font-size": 11, fill: "var(--v-2)" }));
+        const mB = M.mean(after);
+        svg.appendChild(S.line(X(mB), axisY - 100, X(mB), axisY + 24, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
+        svg.appendChild(S.text(M.round(mB, 2), { x: X(mB) + 6, y: axisY + 40, "font-size": 11, "font-weight": 800, fill: "var(--v-2)", "font-family": "var(--font-mono)" }));
+      }
 
       /* mean as a balance triangle under the axis */
       svg.appendChild(S.path(`M${X(m)},${axisY + 26} l9,16 h-18 z`, { fill: "var(--c-teal)" }));
       svg.appendChild(S.line(X(m), 46, X(m), axisY + 24, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
-      svg.appendChild(S.biText("المتوسط", "mean", { x: X(m), y: 34, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
+      svg.appendChild(S.biText("المتوسط", "mean", { x: X(m), y: two ? 30 : 34, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
       /* median marker */
       svg.appendChild(S.line(X(med), 52, X(med), axisY, { stroke: "var(--c-gold-600)", "stroke-width": 2, "stroke-dasharray": "2 4" }));
-      svg.appendChild(S.biText("الوسيط", "median", { x: X(med), y: 64, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-gold-600)" }));
+      svg.appendChild(S.biText("الوسيط", "median", { x: X(med), y: two ? axisY + 62 : 64, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-gold-600)" }));
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
 
@@ -69,14 +112,38 @@
       add(L("الوسيط", "median"), med);
       add(L("المنوال", "mode"), mo === null ? L("لا يوجد", "none") : mo);
       add(L("الانحراف المعياري", "SD (n−1)"), M.round(s, 2));
+      /* how far one item drags the mean: (x − m)/(n − 1) toward the new mean */
+      add(L("ميل عنصر واحد", "one item's pull"), M.round((outlier - m) / data.length, 2));
+      let verdict = null;
+      if (after) {
+        const mB = M.mean(after), diff = mB - m;
+        add(L("متوسط قبل", "mean before"), M.round(m, 2));
+        add(L("متوسط بعد", "mean after"), M.round(mB, 2));
+        add(L("الفرق", "difference"), (diff > 0 ? "+" : "") + M.round(diff, 2));
+        verdict = Math.abs(diff) >= s
+          ? L("الفرق " + M.round(diff, 2) + " أكبر من الانتشار " + M.round(s, 2) + "، فالقراءتين مختلفتين فعلًا.",
+              "The difference of " + M.round(diff, 2) + " is larger than the spread of " + M.round(s, 2) + ", so the two readings really differ.")
+          : L("الفرق " + M.round(diff, 2) + " أصغر من الانتشار " + M.round(s, 2) + "، فالإصلاح لسه مبيّنش فرق.",
+              "The difference of " + M.round(diff, 2) + " is smaller than the spread of " + M.round(s, 2) + ", so the fix has not shown a difference yet.");
+        const vd = document.createElement("p");
+        vd.className = "vl-note";
+        vd.style.gridColumn = "1 / -1";
+        vd.style.fontWeight = "700";
+        vd.textContent = verdict;
+        readouts.appendChild(vd);
+      }
 
       api.caption(
-        "القيمة " + outlier + " شدّت المتوسط لـ " + M.round(m, 2) + " لكن الوسيط فضل " + med + ". المتوسط بيتأثر بالقيم الشاذة، الوسيط أقل تأثرًا.",
-        "The value " + outlier + " pulled the mean to " + M.round(m, 2) + " while the median stayed at " + med + ". The mean follows outliers; the median resists them."
+        verdict
+          ? "نفس العينة (" + data.length + " قراءة) قبل وبعد. " + verdict
+          : "القيمة " + outlier + " شدّت المتوسط لـ " + M.round(m, 2) + " لكن الوسيط فضل " + med + ". المتوسط بيتأثر بالقيم الشاذة، الوسيط أقل تأثرًا. وعلى عينة " + data.length + "، العنصر الواحد بيحرّك المتوسط بـ " + M.round((outlier - m) / data.length, 2) + ".",
+        verdict
+          ? "The same sample (" + data.length + " ratings) before and after. " + verdict
+          : "The value " + outlier + " pulled the mean to " + M.round(m, 2) + " while the median stayed at " + med + ". The mean follows outliers; the median resists them. On a sample of " + data.length + ", one item moves the mean by " + M.round((outlier - m) / data.length, 2) + "."
       );
     }
     draw();
-    return { start() {}, pause() {}, reset() { outlier = 7; input.value = 7; outv.textContent = 7; draw(); }, destroy() { figWrap.innerHTML = ""; } };
+    return { start() {}, pause() {}, reset() { outlier = 7; n = 5; two = false; shift = 1; input.value = 7; outv.textContent = 7; nIn.value = "5"; nOut.textContent = "5"; twoBtn.setAttribute("aria-pressed", "false"); twoOut.textContent = L("مقفول", "off"); shiftF.style.display = "none"; shiftIn.value = "1"; shiftOut.textContent = "+1"; draw(); }, destroy() { figWrap.innerHTML = ""; } };
   });
 
   /* ---------- 2. one-sample z-test ---------- */
