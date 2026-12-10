@@ -8325,6 +8325,314 @@ SPECS["db-design"] = dict(
     ),
 )
 
+
+SPECS["indexing"] = dict(
+    objectives=[
+        ("See what a sorted copy buys",
+         "An index finds one row in about log n steps instead of scanning all n, and it "
+         "is a second copy that every write must update."),
+        ("Read the plan before the index",
+         "Index the column you filter by, and check the plan changed. Without the plan "
+         "the index is a guess."),
+        ("Denormalise only with a measurement",
+         "A stored total saves a join and creates a value that can disagree, so it needs "
+         "an owner and a rule."),
+    ],
+    s1=dict(
+        body=["An index is a second copy of one column, kept sorted. Finding one row in a "
+              "sorted structure takes about log n comparisons, where scanning the table "
+              "takes n, so the gap grows with the table rather than with the machine.",
+              "The copy is not free: every insert, update and delete has to maintain it. "
+              "An index on a column you never filter by buys nothing and costs on every "
+              "write."],
+        strip="an index buys reads with writes",
+        note="Index the columns in your WHERE clause, and count the writes you pay for.",
+        panel="sorted means fewer steps",
+        fig={"k": "bars", "args": {
+            "rows": [["scan the table", 1000000, "caution"],
+                     ["index lookup", 20, "ok"]],
+            "vmax": 1000000, "unit": "",
+            "note_text": "Illustrative: a million rows is about 20 steps down a sorted "
+                         "index, and a million in a scan."}},
+    ),
+    ex1=dict(
+        title="The same table, with and without the index",
+        intro=["The scan grows with the table and the index grows with its logarithm: "
+               "ten times the rows is one more step, not ten times the work."],
+        rows=[["rows", "steps scanning", "steps with an index"],
+              ["1,000", "1,000", "10"],
+              ["1,000,000", "1,000,000", "20"]],
+        cols=_cols(1.6, 2.0, 2.2),
+        foot="1,000 rows is about 10 steps down the index and 1,000,000 is about 20, "
+             "while the scan grows a thousand times for the same change in the table.",
+        note="Illustrative sizes; the log n cost is the lesson's.",
+        panel="the scan and the index",
+        fig={"k": "bars", "args": {
+            "rows": [["1,000 rows, scanned", 1000, "caution"],
+                     ["1,000 rows, indexed", 10, "ok"]],
+            "vmax": 1000, "unit": "",
+            "note_text": "A thousand rows is a thousand steps in a scan and about ten "
+                         "down the index."}},
+    ),
+    mistake=dict(
+        title="An index on a column nobody filters",
+        body=["Adding indexes until the query gets faster is how a database ends up with "
+              "twenty indexes and slow writes. Each one is maintained on every insert, "
+              "and only the ones matching a filter earn that cost.",
+              "Read the plan before and after. If the plan did not change, the index is "
+              "not being used, and dropping it is the improvement."],
+        chips=[("the WHERE column", "ok"), ("every column", "caution")],
+        side=["The plan uses it.",
+              "Writes pay for it."],
+        panel="the cost without the read",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["writes slow down", "reads unchanged", "the plan is the same"],
+            "cause": "An index on a column no query filters by.",
+            "check": "Read the plan before and after; if it did not change, drop it.",
+            "note_text": "An index earns its writes only by changing a plan."}},
+    ),
+    s2=dict(
+        body=["Keeping a total on the parent row saves a join and creates a second copy "
+              "of a fact. The copy is cheap to read and it needs an owner: something has "
+              "to recalculate it, and something has to decide which number wins when the "
+              "two disagree.",
+              "Measure first. A join over an indexed key is often fast enough that the "
+              "copy is not worth its risk, and a copy nobody measured is a guess with a "
+              "maintenance cost."],
+        strip="measure first, then copy",
+        note="A duplicated value is a decision you must maintain forever.",
+        panel="the total that can disagree",
+        fig={"k": "steps", "args": {
+            "steps": [["the order rows", "the source of truth"],
+                      ["the stored total", "a copy beside the parent"],
+                      ["when they disagree", "which one wins?"]],
+            "gate": 1}},
+    ),
+    ex2=dict(
+        title="The copy is cheaper, and it has an owner",
+        intro=["Two ways to read the same total, and the cost that does not show up in "
+               "the query plan."],
+        rows=[["read", "from rows", "from a copy"],
+              ["cost", "a sum", "one read"],
+              ["risk", "none", "it drifts"],
+              ["who keeps it", "the table", "a job"]],
+        cols=_cols(1.7, 1.9, 1.9),
+        foot="The copy saves the sum and it needs a trigger or a scheduled job to stay "
+             "true, plus a rule for which number wins when the copy and the rows "
+             "disagree.",
+        panel="the copy and its owner",
+        fig={"k": "steps", "args": {
+            "steps": [["recalculate on write", "a trigger, paid per write"],
+                      ["recalculate in a job", "a delay you choose"],
+                      ["never", "the two drift apart"]],
+            "gate": 1}},
+    ),
+    q=dict(
+        text="A query scans 1,000,000 rows and takes 400 ms. With an index on the filter "
+             "column it takes 4 ms. How many times faster is the read, and what does "
+             "every insert pay?",
+        hint="Times faster = the slow time divided by the fast time.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["scan", "400 ms"], ["index", "4 ms"],
+                   ["times faster", ""], ["what an insert pays", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="100",
+        panel="a hundred times faster",
+        headline="is the read with the index: 400 ms becomes 4 ms, and every insert now "
+                 "also updates the index.",
+        body=["400 \u00f7 4 = 100, so the read is a hundred times faster. The insert "
+              "pays for it: the index is a second copy, and every row written has to be "
+              "placed in it.",
+              "The trade is worth it when the column is filtered far more often than it "
+              "is written, and it is a loss when it is the other way round. That is why "
+              "you count both before you add the second index."],
+        fig={"k": "bars", "args": {
+            "rows": [["without the index", 400, "caution"],
+                     ["with the index", 4, "ok"]],
+            "vmax": 400, "unit": " ms",
+            "note_text": "400 ms against 4 ms on the same query, before the write cost."}},
+    ),
+    summary=[
+        ("An index is a sorted copy.",
+         "It finds a row in about log n steps instead of n, which is why it matters more "
+         "as the table grows."),
+        ("Every write pays for it.",
+         "An index on a column no query filters by costs on every insert and saves no "
+         "read."),
+        ("A copy needs an owner.",
+         "A stored total is cheap to read and needs a rule for when it is recalculated "
+         "and which number wins."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["1,000,000 and 20 steps", "illustrative size, log\u2082 of it"],
+              ["1,000 and 10 steps", "illustrative size, log\u2082 of it"],
+              ["400 ms and 4 ms", "the question's own timings"],
+              ["100 times", "400 \u00f7 4"]],
+        note="Sources: PostgreSQL Documentation - Indexes.",
+    ),
+)
+
+SPECS["advanced-sql"] = dict(
+    objectives=[
+        ("Know which clause sees what",
+         "WHERE picks rows before grouping, HAVING picks groups after, and a row rejected "
+         "by WHERE never reaches an aggregate."),
+        ("Count rows or count values",
+         "COUNT(*) counts rows and COUNT(DISTINCT col) counts values, and the two answers "
+         "are different questions."),
+        ("Read the query as a pipeline",
+         "Rows are filtered, grouped, filtered again and sorted, and each stage sees only "
+         "what the one before it left."),
+    ],
+    s1=dict(
+        body=["One query answers one question. SELECT reads the columns, WHERE picks the "
+              "rows, GROUP BY builds the groups, HAVING filters the groups and ORDER BY "
+              "sorts what is left.",
+              "The result of a grouped query holds one row per group, so any column in "
+              "SELECT has to be in GROUP BY or inside an aggregate. That rule is what "
+              "stops a query returning a value that belongs to no particular row."],
+        strip="WHERE picks rows, HAVING picks groups",
+        note="Say whether you are counting rows or counting values.",
+        panel="one row per group",
+        fig={"k": "steps", "args": {
+            "steps": [["SELECT", "the columns to read"],
+                      ["WHERE", "which rows take part"],
+                      ["GROUP BY", "how the rows are grouped"],
+                      ["HAVING", "which groups survive"]]}},
+    ),
+    ex1=dict(
+        title="Two counts, two questions",
+        intro=["The same column can be counted as rows or as distinct values, and the "
+               "answers are not close."],
+        rows=[["question", "clause", "answer"],
+              ["how many enrolments?", "COUNT(*)", "100"],
+              ["how many students?", "COUNT(DISTINCT)", "7"]],
+        cols=_cols(2.0, 2.6, 1.2),
+        foot="100 enrolment rows belong to 7 students: COUNT(*) counts rows and "
+             "COUNT(DISTINCT student_id) counts values, so the average is 100 \u00f7 7 "
+             "= 14.3 enrolments each.",
+        note="Illustrative counts; the two clauses are the lesson's.",
+        panel="the count and the count",
+        fig={"k": "bars", "args": {
+            "rows": [["rows", 100, "ok"], ["students", 7, "ink"]],
+            "vmax": 100, "unit": "",
+            "note_text": "100 rows and 7 students: 14.3 enrolments each on average."}},
+    ),
+    mistake=dict(
+        title="A row condition in the wrong clause",
+        body=["Moving a condition between WHERE and HAVING changes the answer, not just "
+              "the speed. A row condition in HAVING runs after the counting, so the rows "
+              "it should have removed were already counted.",
+              "The question to ask is which thing the condition is about: a row or a "
+              "group. A condition on a column is a row condition; a condition on COUNT "
+              "or SUM is a group condition."],
+        chips=[("about a row", "ok"), ("about a group", "ok")],
+        side=["WHERE, before counting.",
+              "HAVING, after counting."],
+        panel="a row or a group?",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["the count changes", "the filter moved", "the same data"],
+            "cause": "A row condition written in HAVING, or a group condition in WHERE.",
+            "check": "Ask: is this condition about a row or about a group?",
+            "note_text": "Both clauses filter; only one of them filters before the "
+                         "count."}},
+    ),
+    s2=dict(
+        body=["Rows are filtered, then grouped, then filtered again, then sorted. The "
+              "pipeline explains the result: a row rejected by WHERE never reaches a "
+              "group, so no aggregate can see it.",
+              "LIMIT without ORDER BY returns an arbitrary set, because the database "
+              "owes you no order. If the answer changes between runs, the missing clause "
+              "is ORDER BY."],
+        strip="filter, group, filter again, sort",
+        note="If the answer changes between runs, you are missing an ORDER BY.",
+        panel="the pipeline, in order",
+        fig={"k": "steps", "args": {
+            "steps": [["the table", "every row"],
+                      ["WHERE", "rows removed"],
+                      ["GROUP BY", "groups built"],
+                      ["HAVING", "groups removed"],
+                      ["ORDER BY", "the order of the result"]],
+            "gate": 3}},
+    ),
+    ex2=dict(
+        title="Each stage sees what the one before it left",
+        intro=["The counts here are illustrative: 100 orders, 64 of them paid, 12 "
+               "customers, and 4 customers with more than five paid orders."],
+        rows=[["stage", "rows in", "rows out"],
+              ["the table", "100", "100"],
+              ["WHERE paid", "100", "64"],
+              ["GROUP BY customer", "64", "12"],
+              ["HAVING over five", "12", "4"]],
+        cols=_cols(2.2, 1.5, 1.5),
+        foot="64 of the 100 rows are paid, they fall into 12 customer groups, and 4 of "
+             "those groups hold more than five paid orders. The 36 unpaid rows were "
+             "invisible to every count.",
+        note="Illustrative counts, not the lesson's own data.",
+        panel="each stage sees fewer",
+        fig={"k": "bars", "args": {
+            "rows": [["the table", 100, "ink"], ["after WHERE", 64, "ok"],
+                     ["groups built", 12, "ok"], ["groups returned", 4, "caution"]],
+            "vmax": 100, "unit": "",
+            "note_text": "100 rows, 64 after the filter, 12 groups, and 4 groups "
+                         "returned."}},
+    ),
+    q=dict(
+        text="A table holds 500 orders. WHERE keeps the 200 paid ones, they form 25 "
+             "customer groups, and HAVING COUNT(*) > 3 keeps 6 of those groups. How many "
+             "rows reach GROUP BY, how many groups are built, and how many are returned?",
+        hint="Each clause sees only what the one before it left.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["rows in the table", "500"],
+                   ["rows after WHERE", ""], ["groups built", ""],
+                   ["groups returned", ""]],
+        work_cols=_cols(2.1, 1.5),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="200",
+        panel="two hundred rows",
+        headline="reach GROUP BY: the 300 rows WHERE removed never entered a group, so "
+                 "no count can see them.",
+        body=["500 rows in the table, 200 paid ones through WHERE, 25 customer groups "
+              "built from them, and 6 groups left after HAVING COUNT(*) > 3.",
+              "The 300 unpaid rows are not counted and not excluded by HAVING: they were "
+              "already gone. Moving that condition to HAVING would count all 500 first "
+              "and give a different answer."],
+        fig={"k": "bars", "args": {
+            "rows": [["rows in the table", 500, "ink"],
+                     ["rows after WHERE", 200, "ok"],
+                     ["groups built", 25, "ok"],
+                     ["groups returned", 6, "caution"]],
+            "vmax": 500, "unit": "",
+            "note_text": "500 rows, 200 through the filter, 25 groups, 6 returned."}},
+    ),
+    summary=[
+        ("WHERE filters rows, HAVING filters groups.",
+         "A row rejected by WHERE never reaches an aggregate, which is why the same "
+         "condition in the two places gives different answers."),
+        ("Rows and values are different counts.",
+         "COUNT(*) counts rows and COUNT(DISTINCT col) counts values: 100 enrolment rows "
+         "belong to 7 students."),
+        ("The clauses are a pipeline.",
+         "Filter, group, filter again, sort. Each stage sees only what the one before it "
+         "left."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["100 rows, 7 students", "illustrative, said so on the slide"],
+              ["100, 64, 12 and 4", "illustrative, said so on the slide"],
+              ["500, 200, 25 and 6", "the question's own numbers"]],
+        note="Sources: PostgreSQL Documentation - SELECT.",
+    ),
+)
+
 def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
