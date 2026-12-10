@@ -3531,6 +3531,232 @@ SPECS["oop-principles"] = dict(
 )
 
 
+def fig_grid(sl, px, py, pw, ph, n=6, target=7):
+    """Two dice: every outcome as one cell of an n x n grid, at equal cell size."""
+    cell = Inches(0.42)
+    x0 = px + Inches(0.95)
+    y0 = py + Inches(1.05)
+    total = n * n
+    hits = sum(1 for a in range(1, n + 1) for b in range(1, n + 1)
+               if a + b == target)
+    mono_label(sl, px + Inches(0.5), py + Inches(0.72), pw - Inches(1.0),
+               "first die down, second die across", size=9)
+    for j in range(n):
+        text(sl, x0 + cell * (j + 1), y0, cell, cell, [str(j + 1)], size=10,
+             color=INK_3, bold=True, font=MONO, align=PP_ALIGN.CENTER,
+             anchor=MSO_ANCHOR.MIDDLE)
+        text(sl, x0, y0 + cell * (j + 1), cell, cell, [str(j + 1)], size=10,
+             color=INK_3, bold=True, font=MONO, align=PP_ALIGN.CENTER,
+             anchor=MSO_ANCHOR.MIDDLE)
+    for a in range(1, n + 1):
+        for b in range(1, n + 1):
+            hit = (a + b == target)
+            sh = rect(sl, x0 + cell * b, y0 + cell * a, cell, cell,
+                      fill=(TEAL if hit else SURFACE), line=LINE)
+            tf = sh.text_frame
+            tf.word_wrap = False
+            tf.margin_left = tf.margin_right = 0
+            tf.margin_top = tf.margin_bottom = 0
+            tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+            p = tf.paragraphs[0]
+            p.alignment = PP_ALIGN.CENTER
+            r = p.add_run()
+            r.text = str(a + b)
+            r.font.size = Pt(10)
+            r.font.bold = hit
+            r.font.name = MONO
+            r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF) if hit else INK_2
+    gy = y0 + cell * (n + 1)
+    mono_label(sl, px + Inches(0.5), gy + Inches(0.16), pw - Inches(1.0),
+               "whole set: %d outcomes" % total, size=10, color=INK)
+    mono_label(sl, px + Inches(0.5), gy + Inches(0.44), pw - Inches(1.0),
+               "filled: the %d that sum to %d" % (hits, target), size=10,
+               color=TEAL)
+
+
+FIGURES["grid"] = fig_grid
+SCALED.add("grid")
+
+
+def fig_truth(sl, px, py, pw, ph):
+    """Every case of P and Q, with the single row where P implies Q is false."""
+    cols = ["P", "Q", "P AND Q", "P OR Q", "P \u21d2 Q"]
+    rows = [(True, True), (True, False), (False, True), (False, False)]
+    cw, ch = Inches(0.92), Inches(0.44)
+    x0, y0 = px + Inches(0.48), py + Inches(1.05)
+    mono_label(sl, x0, py + Inches(0.7), pw - Inches(1.0),
+               "one row per case of P and Q", size=9)
+    for j, name in enumerate(cols):
+        text(sl, x0 + cw * j, y0, cw, ch, [name], size=8, color=INK_3,
+             bold=True, font=MONO, align=PP_ALIGN.CENTER,
+             anchor=MSO_ANCHOR.MIDDLE)
+    for i, (pv, qv) in enumerate(rows):
+        vals = [pv, qv, pv and qv, pv or qv, (not pv) or qv]
+        for j, v in enumerate(vals):
+            false_impl = (j == 4 and pv and not qv)
+            sh = rect(sl, x0 + cw * j, y0 + ch * (i + 1), cw, ch,
+                      fill=(CAUTION_100 if false_impl else SURFACE), line=LINE)
+            tf = sh.text_frame
+            tf.word_wrap = False
+            tf.margin_left = tf.margin_right = 0
+            tf.margin_top = tf.margin_bottom = 0
+            tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+            p = tf.paragraphs[0]
+            p.alignment = PP_ALIGN.CENTER
+            r = p.add_run()
+            r.text = "T" if v else "F"
+            r.font.size = Pt(11)
+            r.font.bold = false_impl
+            r.font.name = MONO
+            r.font.color.rgb = CAUTION if false_impl else INK_2
+    gy = y0 + ch * (len(rows) + 1)
+    mono_label(sl, x0, gy + Inches(0.18), pw - Inches(1.0),
+               "false in exactly one row: P true, Q false", size=10,
+               color=CAUTION)
+
+
+FIGURES["truth"] = fig_truth
+
+
+SPECS["logic-sets"] = dict(
+    objectives=[
+        ("Test a condition",
+         "score >= 50 is true or false, and the boundary value decides which side a "
+         "score lands on."),
+        ("Read the connectives",
+         "AND is true only when both sides are, OR when at least one is, NOT reverses "
+         "one answer, and P implies Q is false in one case only."),
+        ("Count a set and its subset",
+         "Two dice give 36 outcomes; the ones that sum to 7 are a subset, and "
+         "probability is the size of the part over the size of the whole."),
+    ],
+    s1=dict(
+        body=["score >= 50 is a test, not a number: it answers true or false for any "
+              "score you give it.",
+              "A boundary value like 50 decides which side a score lands on, so that "
+              "is the value worth testing first."],
+        chips=["AND: both true", "OR: at least one", "NOT: reverses one"],
+        chip_size=9, chip_w=1.62,
+        note="Test the boundary, then test the two sides of it.",
+        panel="every case of P and Q",
+        fig={"k": "truth", "args": {}},
+    ),
+    ex1=dict(
+        title="The one false case",
+        intro=["Write every case of P and Q once, and the table answers all four "
+               "connectives at the same time."],
+        rows=[["case", "P", "Q", "P \u21d2 Q"],
+              ["1", "T", "T", "T"],
+              ["2", "T", "F", "F"],
+              ["3", "F", "T", "T"],
+              ["4", "F", "F", "T"]],
+        cols=_cols(1.1, 1.4, 1.4, 1.8),
+        foot="Row 2 is the only false case: P true and Q false. That single case is "
+             "what a counterexample is.",
+        panel="two answers, four cases",
+        fig={"k": "signals", "args": {
+            "rows": [("P \u21d2 Q", "one case", "P true, Q false", "caution"),
+                     ("score >= 50", "50", "one value decides", "ink")],
+            "note_text": "Everything else about an implication is true by default."}},
+    ),
+    mistake=dict(
+        title="Testing the middle, not the boundary",
+        body=["A test that only tries values far from the line passes while the "
+              "boundary is wrong: 90 passes score >= 50 and tells you nothing about "
+              "50 itself.",
+              "The pair that decides is the boundary and one step below it. 50 passes, "
+              "and one less does not."],
+        chips=[("only far values", "caution"), ("50 and one less", "ok")],
+        side=["Passes anyway.", "Shows the flip."],
+        panel="where the answer flips",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["only far values", "boundary untested"],
+            "cause": "The answer flips at the boundary.",
+            "check": "the check: 50 passes, one less fails",
+            "note_text": "A boundary you never try is the bug you never see."}},
+    ),
+    s2=dict(
+        body=["The 36 outcomes of two dice are a set. The outcomes that sum to 7 are a "
+              "subset of it, and the grid beside you shows both.",
+              "\u201cA or B\u201d is the union, \u201cA and B\u201d is the "
+              "intersection, and the two sets are disjoint when the intersection is "
+              "empty."],
+        strip="count the whole set before you count the part",
+        note="Probability is the part over the whole, and only when every outcome is "
+             "equally likely.",
+        panel="the whole set of two dice",
+        fig={"k": "grid", "args": {"n": 6, "target": 7}},
+    ),
+    ex2=dict(
+        title="A part of the whole set",
+        intro=["Count the whole set first, then count the cells that pass the test. "
+               "The grid counts them for you: six cells sum to 7."],
+        rows=[["set", "what it holds", "size"],
+              ["all outcomes", "the whole grid", "36"],
+              ["sum to 7", "the filled cells", "6"],
+              ["probability", "6 \u00f7 36", "1/6"]],
+        cols=_cols(1.5, 2.6, 1.0),
+        foot="That division is only allowed because every outcome is equally likely: "
+             "the size of the part over the size of the whole.",
+        panel="the part over the whole",
+        fig={"k": "split", "args": {
+            "parts": [("sum to 7", 6, "ok"), ("everything else", 30, "ink")],
+            "total": 36,
+            "label": "the whole set: 36 outcomes",
+            "note_text": "6 of 36 outcomes: 6 \u00f7 36 = 1/6."}},
+    ),
+    q=dict(
+        text="Roll two dice. Write the set of all outcomes, then the subset that sums "
+             "to 7. How many are in each, and what is the probability?",
+        hint="List the pairs that sum to 7 before you count anything.",
+        work_title="work it out here",
+        work_rows=[["what to write", "your answer"],
+                   ["pairs summing to 7", ""],
+                   ["how many pairs", ""],
+                   ["the whole set", ""],
+                   ["probability", ""]],
+        work_cols=_cols(1.55, 2.0),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="1/6",
+        panel="the part over the whole",
+        headline="6 of 36 outcomes: the probability is 6 \u00f7 36.",
+        body=["The pairs are (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1): six cells of "
+              "the grid.",
+              "Six parts of a whole set of 36, and only because every cell is equally "
+              "likely. Load the dice and the count stays, the division stops working."],
+        fig={"k": "split", "args": {
+            "parts": [("sum to 7", 6, "ok"), ("everything else", 30, "ink")],
+            "total": 36,
+            "label": "the whole set: 36 outcomes",
+            "note_text": "The same 6 of 36, drawn as the share it is."}},
+    ),
+    summary=[
+        ("A condition is a test with two answers.",
+         "score >= 50 returns true or false, and the boundary value is the case to "
+         "try first."),
+        ("P implies Q is false once.",
+         "Only P true and Q false breaks it, and that case is what a counterexample "
+         "is."),
+        ("A set is the whole, a subset is the part.",
+         "Two dice give 36 outcomes, six of them sum to 7, and the probability is 6 "
+         "over 36."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["36 outcomes", "the caption of the lesson's second scene"],
+              ["sum to 7", "the same caption: the subset that sums to 7"],
+              ["6 and 1/6", "counted from the 36-cell grid; 6 \u00f7 36 = 1/6"],
+              ["score >= 50", "the caption of the lesson's first scene"],
+              ["four cases of P and Q", "the lesson's own statement about implication"]],
+        note="Sources: Lehman, Leighton & Meyer, Mathematics for Computer Science, "
+             "ch. 3; OpenStax Introductory Statistics 2e, ch. 3.",
+    ),
+)
+
+
 def fig_resize_box(sl, px, py, pw, ph):
     """Both frames at one scale: the box keeps its place on the object because
     every one of x, y, width and height is multiplied by the same 0.5."""
@@ -3883,8 +4109,10 @@ def build(lesson, spec, out):
          anchor=MSO_ANCHOR.MIDDLE)
     text(sl, Inches(0.95), Inches(3.35), Inches(5.6), Inches(2.4), an['body'],
          size=17, color=INK_2, spacing=1.4, after=8)
-    panel(sl, Inches(6.9), Inches(1.0), Inches(5.6), Inches(4.9),
-          "drawn to scale" if fig_key(an['fig']) in SCALED else None)
+    atitle = an.get('panel') or ""
+    if fig_key(an['fig']) in SCALED and "drawn to scale" not in atitle:
+        atitle = (atitle + "  \u00b7  drawn to scale") if atitle else "drawn to scale"
+    panel(sl, Inches(6.9), Inches(1.0), Inches(5.6), Inches(4.9), atitle or None)
     draw_fig(sl, an['fig'], Inches(6.9), Inches(1.0), Inches(5.6), Inches(4.9))
     nxt(sl)
 
