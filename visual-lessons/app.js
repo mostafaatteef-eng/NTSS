@@ -367,14 +367,18 @@
     });
 
     if (!state.sim) return;
+    /* Play is mounted only for a sim that can actually advance. The interactive
+       sims (a slider, a set of chips, a redraw on input) have no steps: their
+       start() is a stub, so a Play button next to them would be a control that
+       does nothing, which is worse than no control. Those keep Reset, and their
+       own controls live inside the canvas. */
     const canStep = typeof state.sim.step === "function";
-    const canAnimate = typeof state.sim.start === "function";
-    if (!canStep && !canAnimate) return;
+    if (!canStep && typeof state.sim.reset !== "function") return;
 
     foot.innerHTML =
       (canStep ? '<button class="vl-btn vl-btn--sm" id="sim-back" type="button">' + t({ en: "Step back", ar: "خطوة للخلف" }) + "</button>" +
-        '<button class="vl-btn vl-btn--sm vl-btn--primary" id="sim-step" type="button">' + t({ en: "Step", ar: "خطوة" }) + "</button>" : "") +
-      '<button class="vl-btn vl-btn--sm" id="sim-play" type="button" aria-pressed="false">' + t({ en: "Play", ar: "تشغيل" }) + "</button>" +
+        '<button class="vl-btn vl-btn--sm vl-btn--primary" id="sim-step" type="button">' + t({ en: "Step", ar: "خطوة" }) + "</button>" +
+        '<button class="vl-btn vl-btn--sm" id="sim-play" type="button" aria-pressed="false">' + t({ en: "Play", ar: "تشغيل" }) + "</button>" : "") +
       '<button class="vl-btn vl-btn--sm vl-btn--ghost" id="sim-reset" type="button">' + t({ en: "Reset", ar: "إعادة" }) + "</button>";
 
     const sync = () => {
@@ -390,20 +394,12 @@
     $("#sim-play").onclick = () => {
       if (state.clock && state.clock.running) { stopClock(); setPlay(false); return; }
       if (state.playing) { stopPlay(); return; }
-      if (canStep) {
-        state.clock = window.VL.engine.createClock(() => {
-          if (!state.sim || state.sim.canStep === false) { stopClock(); setPlay(false); return; }
-          state.sim.step(); sync();
-        }, 900);
-        setPlay(true);
-        state.clock.start();
-        return;
-      }
-      /* no step(): the sim owns its own animation, so the player drives
-         start/pause and the highlight follows the sim's own segment. */
-      state.playing = true;
+      state.clock = window.VL.engine.createClock(() => {
+        if (!state.sim || state.sim.canStep === false) { stopClock(); setPlay(false); return; }
+        state.sim.step(); sync();
+      }, 900);
       setPlay(true);
-      state.sim.start();
+      state.clock.start();
     };
     sync();
   }
