@@ -128,7 +128,7 @@
             '<div class="vl-explain" id="scene-body">' + scene.body.map((p) => "<p>" + t(p) + "</p>").join("") + "</div>" +
             (scene.keyline ? '<div class="vl-keyline" style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg><span>' + t(scene.keyline) + "</span></div>" : "") +
           "</div>" +
-          (scene.source ? '<div class="vl-card vl-card--flat"><span class="vl-card__label">' + t({ en: "Source", ar: "المصدر" }) + '</span><p class="vl-note">' + scene.source + "</p></div>" : "") +
+          (scene.source ? '<div class="vl-card vl-card--flat"><span class="vl-card__label">' + t({ en: "Source", ar: "المصدر" }) + '</span><p class="vl-note" dir="ltr" style="text-align:start">' + scene.source + "</p></div>" : "") +
         "</aside>" +
       "</div>" +
       '<nav class="vl-nav">' +
@@ -183,17 +183,17 @@
     stepsEl.innerHTML = "";
 
     if (scene.custom && window.VL_CUSTOM && window.VL_CUSTOM[scene.custom]) {
-      canvas.classList.add("vl-stage__canvas--plain");
+      canvas.classList.add("vl-stage__canvas--plain", "vl-stage__canvas--figure");
       canvas.innerHTML = window.VL_CUSTOM[scene.custom](state.lang);
       applyLang();
       return;
     }
     if (scene.diagram && !scene.sim) {
-      canvas.classList.add("vl-stage__canvas--plain");
+      canvas.classList.add("vl-stage__canvas--plain", "vl-stage__canvas--figure");
       loadDiagram(canvas, scene.diagram);
       return;
     }
-    canvas.classList.remove("vl-stage__canvas--plain");
+    canvas.classList.remove("vl-stage__canvas--plain", "vl-stage__canvas--figure");
     const host = document.createElement("div");
     host.style.cssText = "width:100%;display:grid;place-items:center";
     canvas.innerHTML = "";

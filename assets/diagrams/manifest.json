@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 22,
+  "count": 23,
   "diagrams": [
     {
       "id": "computer-systems",
@@ -8,6 +8,14 @@
       "titleAr": "مراحل تشغيل الحاسب",
       "titleEn": "How a computer runs a task",
       "domain": "fundamentals",
+      "viewBox": "0 0 640 400"
+    },
+    {
+      "id": "derivative-tangent",
+      "file": "assets/diagrams/derivative-tangent.svg",
+      "titleAr": "المشتقة والمماس",
+      "titleEn": "The derivative as a tangent slope",
+      "domain": "math",
       "viewBox": "0 0 640 400"
     },
     {

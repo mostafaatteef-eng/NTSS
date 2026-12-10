@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="The derivative as a tangent slope" class="diagram diagram--derivative-tangent" data-concept="derivative-tangent">
+<title>المشتقة والمماس · The derivative as a tangent slope</title>
+<defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker><marker id="a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#D9B800"/></marker></defs>
+<line x1="60" y1="330" x2="600" y2="330" stroke="#DDE7E3" stroke-width="1.5"/>
+<line x1="60" y1="330" x2="60" y2="60" stroke="#DDE7E3" stroke-width="1.5"/>
+<path d="M60.0,322.8 L66.8,324.1 L73.5,325.4 L80.3,326.4 L87.0,327.4 L93.8,328.2 L100.5,328.8 L107.3,329.3 L114.0,329.7 L120.8,329.9 L127.5,330.0 L134.3,329.9 L141.0,329.7 L147.8,329.3 L154.5,328.8 L161.3,328.2 L168.0,327.4 L174.8,326.4 L181.5,325.4 L188.3,324.1 L195.0,322.8 L201.7,321.2 L208.5,319.6 L215.3,317.7 L222.0,315.8 L228.8,313.7 L235.5,311.4 L242.3,309.0 L249.0,306.5 L255.8,303.8 L262.5,301.0 L269.3,298.0 L276.0,294.9 L282.8,291.6 L289.5,288.2 L296.3,284.7 L303.0,281.0 L309.8,277.1 L316.5,273.2 L323.3,269.0 L330.0,264.7 L336.8,260.3 L343.5,255.8 L350.3,251.0 L357.0,246.2 L363.8,241.2 L370.5,236.0 L377.3,230.7 L384.0,225.3 L390.8,219.7 L397.5,214.0 L404.3,208.1 L411.0,202.1 L417.8,195.9 L424.5,189.6 L431.3,183.2 L438.0,176.6 L444.7,169.8 L451.5,163.0 L458.2,155.9 L465.0,148.8 L471.7,141.4 L478.5,134.0 L485.2,126.3 L492.0,118.6 L498.7,110.7 L505.5,102.6 L512.2,94.4 L519.0,86.1 L525.7,77.6 L532.5,69.0" fill="none" stroke="#1CA29A" stroke-width="3"/>
+<line x1="228.75" y1="330" x2="431.25" y2="199.5" stroke="#D9B800" stroke-width="3"/>
+<circle cx="330" cy="264.75" r="6" fill="#D9B800" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="330" y1="264.75" x2="397.5" y2="264.75" stroke="#5B7572" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="397.5" y1="264.75" x2="397.5" y2="221.25" stroke="#5B7572" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="403.5" y="268.75" font-size="10" font-weight="700" fill="#5B7572" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">run 1</text>
+<text x="403.5" y="247" font-size="10" font-weight="700" fill="#5B7572" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">rise 1.5</text>
+<text x="322" y="252.75" font-size="11" font-weight="700" fill="#172E2C" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">x = 3</text>
+<text x="342" y="284.75" font-size="11.5" font-weight="800" fill="#D9B800" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">slope f'(3) = 1.5</text>
+<text x="70" y="78" font-size="12" font-weight="700" fill="#116B65" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">f(x) = x² / 4</text>
+<text data-lang="ar" direction="rtl" x="330" y="372" font-size="11.5" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المماس بيلمس المنحنى عند نقطة واحدة، وميله هو المشتقة عند النقطة دي</text><text data-lang="en" direction="ltr" x="330" y="372" font-size="11.5" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">The tangent touches the curve at one point, and its slope is the derivative there</text>
+</svg>

@@ -12,7 +12,7 @@ visual-engine/svg.js         dependency-free SVG builders
 visual-engine/core.js        scene runtime: register / mount / pause / destroy, reduced motion
 visual-engine/narration.js   browser speech with real word-boundary highlighting
 visual-engine/sims/*.js      ten interactive engines
-assets/diagrams/*.svg        22 bilingual concept diagrams + manifest.json
+assets/diagrams/*.svg        23 bilingual concept diagrams + manifest.json
 visual-lessons/              the five reference lessons (data, shell, page)
 scripts/build-diagrams.mjs   regenerates the diagram library
 scripts/visual-engine-tests.cjs   52 accuracy and asset checks
@@ -72,7 +72,7 @@ Nothing is a framework: 5 scripts, ~1,400 lines total, no runtime dependency, no
 
 ## Diagram library
 
-`assets/diagrams/manifest.json` lists 22 figures with a stable id, title in both languages, domain and
+`assets/diagrams/manifest.json` lists 23 figures with a stable id, title in both languages, domain and
 viewBox. Each SVG carries bilingual `<text data-lang="ar|en">` nodes, so the page switches language
 with CSS instead of shipping two files. The SVGs are inlined by `fetch` + `DOMParser` (no `<img>`, so
 the labels stay selectable and screen-readable) and total 152 KB for all 22.
@@ -129,3 +129,18 @@ no voice for the language, the button reports that instead of pretending to play
   `ai-explain.js` to scene specs and keeps the current figures as a fallback per lesson.
 - No video layer and no scene-level audio files; narration is device speech.
 - Normalisation is a table scene, not a step-by-step migration of rows.
+
+## Generalisation batches
+
+The user approved the five reference lessons on 10 Dec 2026, and generalisation runs in batches of
+ten lessons. Each batch closes with a desktop and a mobile screenshot per changed lesson and a short
+report.
+
+| Batch | Lessons | Scenes | Files |
+|---|---|---|---|
+| 1 | 10 (`1:0:0`, `1:0:4`, `1:0:6`, `1:0:7`, `1:1:2`, `1:1:3`, `1:1:4`, `2:0:1`, `2:0:5`, `3:0:0`) | 21 | `visual-lessons/lesson-data-batch1.js` |
+
+Batch 1 is diagram-led: every scene uses a figure whose own labels and numbers carry the idea, so the
+scene text can name what is on screen without repeating a number the figure already computed. Lessons
+that need an interaction the current ten engines do not cover wait for batch 2, where the engine is
+built for them rather than reused from another domain.
