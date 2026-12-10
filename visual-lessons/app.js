@@ -71,12 +71,15 @@
     applyLang();
   }
 
+  const MOBILE_DIAGRAMS = new Set(["data-pipelines","distributions","hypothesis-test","vectors-matrices"]);
   /* ---------- diagrams ---------- */
   async function loadDiagram(host, id) {
     try {
       /* narrow screens get the 300-unit variant: same figure, larger text */
       const narrow = window.matchMedia("(max-width: 720px)").matches;
-      let res = narrow ? await fetch("../assets/diagrams/" + id + ".mobile.svg") : null;
+      /* only four figures ship a 300-unit variant; asking for the others
+         burned a 404 on every mobile page load */
+      let res = narrow && MOBILE_DIAGRAMS.has(id) ? await fetch("../assets/diagrams/" + id + ".mobile.svg") : null;
       if (!res || !res.ok) res = await fetch("../assets/diagrams/" + id + ".svg");
       if (!res.ok) throw new Error(res.status);
       const text = await res.text();
