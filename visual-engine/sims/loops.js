@@ -20,10 +20,10 @@
        y = 357 and was clipped. */
     const VARIANTS = {
       wide: { W: 720, H: 366, cx: 250, cy: 200, r: 112, tickR: 142, tickDot: 15, fCenter: 44, fCap: 14, fTick: 13,
-              cardX: 440, cardW: 230, totalY: 96, exitY: 210, cardH: 92, fCard: 14, fVal: 34, fVerdict: 18,
+              cardX: 440, cardW: 230, totalY: 96, exitY: 210, cardH: 92, fCard: 14, fVal: 34, fVerdict: 18, labelDy: 30, valueDy: 70, questDy: 30, verdictDy: 66,
               yesFrom: [440, 254], yesTo: [290, 240], outFrom: [146, 160], outTo: [70, 160] },
-      compact: { W: 340, H: 404, cx: 170, cy: 118, r: 74, tickR: 96, tickDot: 11, fCenter: 34, fCap: 17, fTick: 16,
-              cardX: 14, cardW: 258, totalY: 222, exitY: 296, cardH: 74, fCard: 16, fVal: 26, fVerdict: 17,
+      compact: { W: 340, H: 412, cx: 170, cy: 118, r: 74, tickR: 96, tickDot: 11, fCenter: 34, fCap: 17, fTick: 16,
+              cardX: 14, cardW: 258, totalY: 216, exitY: 300, cardH: 82, fCard: 16, fVal: 26, fVerdict: 17, labelDy: 26, valueDy: 58, questDy: 26, verdictDy: 64,
               yesFrom: [308, 344], yesTo: [258, 190], outFrom: [101, 78], outTo: [52, 78] },
     };
     let k = 0;
@@ -84,16 +84,16 @@
 
       /* accumulator */
       svg.appendChild(S.rect(V.cardX, V.totalY, V.cardW, V.cardH, { rx: 16, fill: "var(--c-turquoise-100)", stroke: "var(--c-turquoise)" }));
-      svg.appendChild(S.text("total", { x: V.cardX + 20, y: V.totalY + V.cardH * 0.33, "font-size": V.fCard, "font-weight": 800, fill: "var(--c-teal)", "font-family": "var(--font-mono)" }));
-      svg.appendChild(S.text(String(st.total), { x: V.cardX + 20, y: V.totalY + V.cardH * 0.76, "font-size": V.fVal, "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.text("total", { x: V.cardX + 20, y: V.totalY + V.labelDy, "font-size": V.fCard, "font-weight": 800, fill: "var(--c-teal)", "font-family": "var(--font-mono)" }));
+      svg.appendChild(S.text(String(st.total), { x: V.cardX + 20, y: V.totalY + V.valueDy, "font-size": V.fVal, "font-weight": 900, fill: "var(--c-ink)", "font-family": "var(--font-mono)" }));
 
       /* exit condition */
       const exit = st.phase === "done";
       svg.appendChild(S.rect(V.cardX, V.exitY, V.cardW, V.cardH, { rx: 16, fill: exit ? "var(--c-positive-100)" : "var(--c-surface)", stroke: exit ? "var(--c-positive)" : "var(--c-line-strong)", "stroke-width": exit ? 2 : 1.5 }));
-      svg.appendChild(S.biText("فيه عنصر تالي؟", "another item in " + RANGE + "?", { x: V.cardX + 20, y: V.exitY + V.cardH * 0.33, "font-size": V.fCard, "font-weight": 700, fill: "var(--c-ink-3)" }));
+      svg.appendChild(S.biText("فيه عنصر تالي؟", "another item in " + RANGE + "?", { x: V.cardX + 20, y: V.exitY + V.questDy, "font-size": V.fCard, "font-weight": 700, fill: "var(--c-ink-3)" }));
       /* in Arabic the line reads right to left, so the arrow points left or it
          reads "exit → no". */
-      svg.appendChild(S.text(exit ? L("لأ ← اخرج", "no → exit") : L("أيوه ← كمّل", "yes → next"), { x: V.cardX + 20, y: V.exitY + V.cardH * 0.78, "font-size": V.fVerdict, "font-weight": 900, fill: exit ? "var(--c-positive)" : "var(--c-ink)", "font-family": api.lang === "ar" ? "var(--font-ui)" : "var(--font-mono)" }));
+      svg.appendChild(S.text(exit ? L("لأ ← اخرج", "no → exit") : L("أيوه ← كمّل", "yes → next"), { x: V.cardX + 20, y: V.exitY + V.verdictDy, "font-size": V.fVerdict, "font-weight": 900, fill: exit ? "var(--c-positive)" : "var(--c-ink)", "font-family": api.lang === "ar" ? "var(--font-ui)" : "var(--font-mono)" }));
 
       /* the dashed arrow is the "yes, next" edge; once the loop has exited it
          would say "go round again", so it leaves the ring instead. */
