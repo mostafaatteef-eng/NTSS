@@ -2598,6 +2598,159 @@ SPECS["ai-updates"] = dict(
 )
 
 
+SPECS["ai-feedback"] = dict(
+    objectives=[
+        ("Rank by impact, not by count",
+         "96 crashes outrank 84 design notes because a crash blocks the task, not "
+         "because there are more of them."),
+        ("Collect without collecting secrets",
+         "An id and what happened is enough to act on; the message content usually is "
+         "not, and it is the part that turns feedback into a data problem."),
+        ("Close the loop with the reporter",
+         "A number that improved while the complaint repeats is a measurement of the "
+         "wrong thing."),
+    ],
+    s1=dict(
+        body=["Classify each note by severity, impact, frequency and risk, then rank on "
+              "impact times frequency. A crash that blocks the task outranks a colour "
+              "that annoys a thousand people.",
+              "Collect without collecting secrets: an id and what happened is enough. The "
+              "message content usually is not, and holding it turns a feedback list into "
+              "a data-protection problem."],
+        chips=["impact", "frequency", "risk"],
+        strip="frequency alone does not set priority",
+        note="A thousand annoyances do not outrank one blocked task.",
+        panel="240 notes, by kind",
+        fig={"k": "split", "args": {
+            "parts": [("crashes", 96, "ink"), ("design", 84, "ok"), ("slow", 60, "caution")],
+            "total": 240, "unit": " notes", "label": "the same 240 notes",
+            "note_text": "The scene's own 96, 84 and 60, drawn at their own share of 240."}},
+    ),
+    ex1=dict(
+        title="How the list gets its order",
+        intro=["The count says how many people hit it. The impact says what it cost them. "
+               "The order comes from both, and the count alone gives the wrong list."],
+        rows=[["kind", "count", "what it costs the user", "rank"],
+              ["crash", "96", "the task stops", "1"],
+              ["slow page", "60", "the task drags", "2"],
+              ["design note", "84", "the task looks off", "3"]],
+        cols=_cols(1.5, 1.1, 2.3, 0.9),
+        foot="84 notes rank below 60: the count is the smallest part of the order. Only "
+             "the counts come from the lesson; the order comes from the rubric.",
+        note="Illustrative: the ranking is the method, not a measured priority list.",
+        panel="the order, not the count",
+        fig={"k": "steps", "args": {
+            "steps": [("classify", "by kind and severity"),
+                      ("score impact", "stops, drags, looks off"),
+                      ("weight by count", "how many hit it"),
+                      ("rank", "the top of the list is next")],
+            "gate": 2,
+            "note_text": "Impact decides the order; frequency moves it, it does not set "
+                         "it."}},
+    ),
+    mistake=dict(
+        title="The list sorted by its loudest number",
+        body=["A list sorted by count is a list of the most common complaint, not the most "
+              "costly one. The 96 crashes and the 84 design notes land next to each other, "
+              "and the crash that stops a checkout looks like a cosmetic ticket.",
+              "Sort by what the note cost the user first, then by how many people hit it. "
+              "The count breaks ties; it does not set the order."],
+        chips=[("sorted by count", "caution"), ("sorted by impact", "ok")],
+        side=["The list is long.", "The order is wrong."],
+        panel="what the count can and cannot say",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["240 notes, one list", "sorted by count"],
+            "cause": "The order is a count.",
+            "check": "the check: score impact, then weight by count",
+            "note_text": "A common complaint and a costly one are not the same note."}},
+    ),
+    s2=dict(
+        body=["Measure the rating before and after the change over the same sample, so the "
+              "comparison is between two readings of the same people rather than two "
+              "different groups.",
+              "A fix that moves the average by less than the spread of the ratings has not "
+              "shown anything yet. Ask the people who reported it: a number that improved "
+              "while the complaint repeats is measuring the wrong thing."],
+        chips=["same sample", "two readings", "ask again"],
+        note="A move smaller than the spread is noise with a direction.",
+        panel="the loop that closes",
+        fig={"k": "steps", "args": {
+            "steps": [("measure", "the rating before the fix"),
+                      ("fix one thing", "the same sample, again"),
+                      ("measure again", "same people, same scale"),
+                      ("ask the reporter", "did the complaint stop")],
+            "gate": 3,
+            "note_text": "The reporter's answer is the last measurement, not the rating."}},
+    ),
+    ex2=dict(
+        title="Two readings of the same sample",
+        intro=["Before and after are two readings of one group, and the spread is what "
+               "decides whether the move is real."],
+        rows=[["step", "what stays fixed", "what you compare"],
+              ["sample", "the same people", "before and after"],
+              ["scale", "the same scale", "two means"],
+              ["spread", "the same spread", "the move"],
+              ["reporter", "the reporter", "did it stop"]],
+        cols=_cols(1.5, 2.2, 2.0),
+        foot="A move smaller than the spread is noise. The reporter's answer is the "
+             "measurement the rating cannot give you.",
+        note="Illustrative: the steps are the method, not a measured result.",
+        panel="what the two readings say",
+        fig={"k": "signals", "args": {
+            "rows": [("before", "mean", "one reading", "ink"),
+                     ("after", "mean", "the same sample", "ok"),
+                     ("spread", "wider", "than the move", "caution")],
+            "note_text": "If the spread is wider than the move, nothing has been shown."}},
+    ),
+    q=dict(
+        text="240 notes arrived: 96 crashes, 84 design notes and 60 slow pages. What share "
+             "of the notes are crashes, and if 25% of the crashes are duplicates, how many "
+             "distinct crashes are there?",
+        hint="96 ÷ 240 = 0.40. 96 × 0.75 = 72.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["96 ÷ 240", ""],
+                   ["96 × 0.75", ""], ["96 + 84 + 60", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="40%",
+        headline="of the 240 notes are crashes: 96 of them, and 72 once the duplicates "
+                 "are removed.",
+        body=["96 ÷ 240 = 0.40, so four notes in ten are crashes, and 96 + 84 + 60 = 240 "
+              "confirms the three kinds account for the whole list.",
+              "96 × 0.75 = 72 distinct crashes. The 24 duplicates are the same fault "
+              "reported twice, and counting them twice moves the list without adding a "
+              "single user."],
+        fig={"k": "bars", "args": {
+            "rows": [["crashes", 96, "ink"], ["design notes", 84, "ok"],
+                     ["slow pages", 60, "caution"]],
+            "vmax": 100, "unit": "", "caption": "notes in the list",
+            "note_text": "The scene's own 96, 84 and 60, on one scale."}},
+    ),
+    summary=[
+        ("Count is not priority.",
+         "96 crashes outrank 84 design notes because a crash blocks the task, not "
+         "because there are more of them."),
+        ("Measure the same sample twice.",
+         "A move smaller than the spread of the ratings has not shown anything yet."),
+        ("Ask the person who reported it.",
+         "A number that improved while the complaint repeats is measuring the wrong "
+         "thing."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["240 notes", "the lesson's own split: 96 + 84 + 60"],
+              ["96, 84, 60", "the crashes, design notes and slow pages the scene reports"],
+              ["25% duplicates", "the question's own premise, not a measured share"],
+              ["72 and 40%", "96 × 0.75, and 96 ÷ 240"]],
+        note="Sources: Nielsen Norman Group — Severity Ratings for Usability Problems, "
+             "nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/.",
+    ),
+)
+
+
 def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
