@@ -41,8 +41,17 @@
     const g = el("g", null);
     /* direction stays ltr so a label always grows rightwards from x in both languages;
        bidi still shapes and orders the Arabic run correctly inside the element. */
-    g.appendChild(text(ar, Object.assign({ "data-lang": "ar", direction: "ltr" }, attrs || {})));
-    g.appendChild(text(en, Object.assign({ "data-lang": "en", direction: "ltr" }, attrs || {})));
+    const a = text(ar, Object.assign({ "data-lang": "ar", direction: "ltr" }, attrs || {}));
+    const e = text(en, Object.assign({ "data-lang": "en", direction: "ltr" }, attrs || {}));
+    /* the language pass that hides one of the two runs after the page loads does
+       not run again when a sim redraws itself, so every label a slider moved
+       printed both languages on top of each other. The hidden run is set here,
+       where the node is made; the page's language pass still overrides it. */
+    const lang = (document.documentElement.getAttribute("lang") || "ar").slice(0, 2);
+    if (lang === "ar") e.setAttribute("display", "none");
+    else a.setAttribute("display", "none");
+    g.appendChild(a);
+    g.appendChild(e);
     return g;
   }
 

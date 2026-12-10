@@ -80,7 +80,7 @@
     hourly: [
       { clause: "SELECT * FROM hourly", spec: { from: "hourly" }, label: "كل ساعات اليوم", labelEn: "every hour of the day", schema: ["hour", "requests", "p95_ms"] },
       { clause: "ORDER BY requests DESC", spec: { from: "hourly", orderBy: { field: "requests", dir: "desc" } }, label: "الساعة الأزحم الأول", labelEn: "the busiest hour first", schema: ["hour", "requests", "p95_ms"] },
-      { clause: "WHERE requests >= 1000", spec: { from: "hourly", where: { field: "requests", op: ">=", value: 1000 } }, label: "الساعات اللي فوق 1000 طلب", labelEn: "hours above 1000 requests", schema: ["hour", "requests", "p95_ms"] },
+      { clause: "WHERE requests >= 1000", spec: { from: "hourly", where: { field: "requests", op: ">=", value: 1000 } }, label: "الساعات اللي 1000 طلب أو أكتر", labelEn: "hours at 1000 requests or more", schema: ["hour", "requests", "p95_ms"] },
       { clause: "ORDER BY p95_ms DESC", spec: { from: "hourly", orderBy: { field: "p95_ms", dir: "desc" } }, label: "أبطأ الساعات الأول", labelEn: "the slowest hours first", schema: ["hour", "requests", "p95_ms"] },
     ],
   };
@@ -109,6 +109,13 @@
     note.className = "vl-note";
     root.append(chips, query, grid, note);
     host.appendChild(root);
+    /* design/components.css caps .vl-table--sm at --fs-2xs, which lands on 11px
+       at a 320px host: exactly the floor, with no margin. The sim raises its own
+       tables one step instead of touching the shared stylesheet. */
+    root.classList.add("vl-sql-tbl");
+    const sizeFix = document.createElement("style");
+    sizeFix.textContent = ".vl-sql-tbl .vl-table--sm,.vl-sql-tbl .vl-table--sm td,.vl-sql-tbl .vl-table--sm th,.vl-sql-tbl .vl-table--sm caption,.vl-sql-tbl .vl-note,.vl-sql-tbl small,.vl-sql-tbl p{font-size:12px}";
+    root.appendChild(sizeFix);
     if (window.matchMedia("(max-width:720px)").matches) grid.style.gridTemplateColumns = "1fr";
 
     function chip(label, value) {
@@ -126,15 +133,24 @@
       const o = opts || {};
       const wrap = document.createElement("div");
       wrap.className = "vl-table-wrap";
+      /* an RTL page scrolls an overflowing box from the right, which hides the
+         first column; the table and its scroll box both run left to right */
+      wrap.setAttribute("dir", "ltr");
       const t = document.createElement("table");
       t.className = "vl-table vl-table--sm";
       t.setAttribute("dir", "ltr");
+      if (o.compact) { t.style.fontSize = "11px"; t.style.setProperty("--cell-pad", "4px"); }
       const cap = document.createElement("caption");
       cap.textContent = caption;
       t.appendChild(cap);
       const thead = document.createElement("thead");
       const htr = document.createElement("tr");
-      schema.forEach((c) => { const th = document.createElement("th"); th.textContent = c; htr.appendChild(th); });
+      schema.forEach((c) => {
+        const th = document.createElement("th");
+        th.textContent = c;
+        if (o.computed && /†/.test(c)) { th.style.fontStyle = "italic"; th.style.opacity = ".85"; }
+        htr.appendChild(th);
+      });
       thead.appendChild(htr); t.appendChild(thead);
       const tb = document.createElement("tbody");
       rows.forEach((r) => {
@@ -196,13 +212,55 @@
       label.className = "vl-eyebrow";
       label.textContent = "result";
       res.appendChild(label);
-      res.appendChild(table(st.clause, schema, out.rows.map((r) => {
-        const o = {}; schema.forEach((c) => { o[c] = r[c]; }); return o;
-      }), { join: mode === "students" && k >= 2 }));
+      /* the monitoring lesson's last step: the same hours come out in the same
+         order under either sort, so show both ranks side by side instead of
+         asking the student to remember the previous table */
+      const rankStep = mode === "hourly" && k === 3;
+      const byReq = [...TABLES.hourly.rows].sort((x, y) => y.requests - x.requests);
+      const byP95 = [...TABLES.hourly.rows].sort((x, y) => y.p95_ms - x.p95_ms);
+      const rankReq = new Map(byReq.map((r, i) => [r.hour, i + 1]));
+      const rankP95 = new Map(byP95.map((r, i) => [r.hour, i + 1]));
+      /* below 360 the two rank columns cannot fit beside the data, and they are
+         the payload of the step, so they merge into one cell there. The dagger
+         says the ranks are the panel's own count over these rows, not the
+         output of the clause printed above them. */
+      const mergeRanks = rankStep && window.matchMedia("(max-width: 360px)").matches;
+      const schemaOut = !rankStep ? schema
+        : mergeRanks ? schema.concat(["ranks †"])
+        : schema.concat(["rank_req †", "rank_p95 †"]);
+      res.appendChild(table(st.clause, schemaOut, out.rows.map((r) => {
+        const o = {}; schema.forEach((c) => { o[c] = r[c]; });
+        if (rankStep) {
+          const a = rankReq.get(r.hour), b = rankP95.get(r.hour);
+          if (mergeRanks) o["ranks †"] = a + " · " + b;
+          else { o["rank_req †"] = a; o["rank_p95 †"] = b; }
+        }
+        return o;
+      }), { join: mode === "students" && k >= 2, compact: rankStep, computed: rankStep }));
       const cnt = document.createElement("p");
       cnt.className = "vl-note";
       cnt.textContent = out.rows.length + " " + (out.rows.length === 1 ? "row" : "rows");
       res.appendChild(cnt);
+      if (rankStep) {
+        const src = document.createElement("p");
+        src.className = "vl-note";
+        src.style.opacity = ".8";
+        src.textContent = L("الأعمدة المعلّمة بـ † محسوبة في اللوحة على نفس الصفوف، مش ناتج الجملة المعروضة.",
+          "Columns marked † are the panel's own count over these rows, not output of the clause shown.");
+        res.appendChild(src);
+        const top5r = byReq.slice(0, 5).map((r) => r.hour);
+        const top5p = byP95.slice(0, 5).map((r) => r.hour);
+        const same = top5r.join(",") === top5p.join(",");
+        const find = document.createElement("p");
+        find.className = "vl-note";
+        find.style.fontWeight = "700";
+        find.textContent = same
+          ? L("أعلى 5 ساعات هي نفس الساعات وبنفس الترتيب في العمودين: " + top5r.join("، ") + ". الترتيبين بيتّفقوا، وده ارتباط: بيقولك فين تبص، مش إيه اللي سبب إيه.",
+              "The top five hours are the same hours in the same order under both columns: " + top5r.join(", ") + ". The two sorts agree, and that is a correlation: it says where to look, not what caused what.")
+          : L("الترتيبين اختلفوا في أول 5 ساعات: " + top5r.join("، ") + " مقابل " + top5p.join("، ") + ".",
+              "The two sorts disagree in the top five: " + top5r.join(", ") + " against " + top5p.join(", ") + ".");
+        res.appendChild(find);
+      }
 
       note.textContent = mode === "hourly"
         ? L(

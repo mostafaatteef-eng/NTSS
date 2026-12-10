@@ -31,8 +31,8 @@
           diagram: "functions",
           title: { en: "Inputs in, one value out", ar: "مدخلات تدخل، قيمة واحدة تخرج" },
           caption: {
-            en: "add(3, 4) returns 7 every time — the same inputs always give the same output.",
-            ar: "add(3, 4) بترجع 7 في كل مرة — نفس المدخلات بتدي نفس المخرجات دايمًا.",
+            en: "⁦add(3, 4)⁩ returns 7 every time — the same inputs always give the same output.",
+            ar: "⁦add(3, 4)⁩ بترجع 7 في كل مرة — نفس المدخلات بتدي نفس المخرجات دايمًا.",
           },
           body: [
             { en: "The parameters a and b are names bound inside the call. The caller's variables are not changed by the function.", ar: "المعاملات a و b أسماء مربوطة جوه النداء. متغيرات اللي بينادي مش بتتغير بسبب الدالة." },
@@ -78,8 +78,8 @@
           diagram: "functions",
           title: { en: "A library is a set of tested functions", ar: "المكتبة مجموعة دوال متجرّبة" },
           caption: {
-            en: "math.sqrt(9) is a function someone else wrote, tested and documented.",
-            ar: "math.sqrt(9) دالة حد تاني كتبها واختبرها ووثّقها.",
+            en: "⁦math.sqrt(9)⁩ is a function someone else wrote, tested and documented.",
+            ar: "⁦math.sqrt(9)⁩ دالة حد تاني كتبها واختبرها ووثّقها.",
           },
           body: [
             { en: "Using a library means trusting its contract, not its source. Read what it promises for edge cases before you rely on it.", ar: "استخدام مكتبة معناه إنك تثق في عقدها مش في كودها. اقرا هي بتوعد بإيه في الحالات الطرفية قبل ما تعتمد عليها." },
@@ -220,7 +220,7 @@
           title: { en: "36 outcomes, 6 of them make 7", ar: "36 نتيجة، 6 منهم بيعملوا 7" },
           caption: {
             en: "P(sum = 7) = 6/36 = 1/6 ≈ 0.167, because the 36 outcomes are equally likely.",
-            ar: "P(المجموع = 7) = 6/36 = 1/6 ≈ 0.167، لأن الـ36 نتيجة متساوية الاحتمال.",
+            ar: "⁦P(المجموع = 7) = 6/36 = 1/6 ≈ 0.167⁩، لأن الـ36 نتيجة متساوية الاحتمال.",
           },
           body: [
             { en: "The counting argument only works when the outcomes are equally likely. Loaded dice break the ratio, not the arithmetic.", ar: "حساب الاحتمال بالعدّ بيشتغل بس لما النواتج متساوية. الزهر المحمّل بيكسر النسبة مش الحساب." },
@@ -266,8 +266,8 @@
           diagram: "math-operations",
           title: { en: "The relation is the content", ar: "العلاقة هي المحتوى" },
           caption: {
-            en: "=2*A1+1 is a relation, not the number 7: the cell shows the result of the relation.",
-            ar: "=2*A1+1 علاقة مش الرقم 7: الخلية بتعرض نتيجة العلاقة.",
+            en: "⁦=2*A1+1⁩ is a relation, not the number 7: the cell shows the result of the relation.",
+            ar: "⁦=2*A1+1⁩ علاقة مش الرقم 7: الخلية بتعرض نتيجة العلاقة.",
           },
           body: [
             { en: "Typing 7 destroys the relation. The next time the input changes, the cell stays wrong silently.", ar: "كتابة 7 بتمسح العلاقة. أول ما المدخل يتغير، الخلية تفضل غلط في صمت." },
@@ -313,8 +313,8 @@
           diagram: "derivative-tangent",
           title: { en: "The slope points uphill", ar: "الميل بيشاور ناحية الطلوع" },
           caption: {
-            en: "At x = 3 the curve f(x) = x²/4 has slope 1.5, so the way down is the negative direction.",
-            ar: "عند x = 3 المنحنى f(x) = x²/4 ميله 1.5، فالطريق لتحت هو الاتجاه السالب.",
+            en: "At x = 3 the curve ⁦f(x) = x²/4⁩ has slope 1.5, so the way down is the negative direction.",
+            ar: "عند x = 3 المنحنى ⁦f(x) = x²/4⁩ ميله 1.5، فالطريق لتحت هو الاتجاه السالب.",
           },
           body: [
             { en: "Each step moves the weight against the slope: w ← w − lr · f'(w). The sign is the whole algorithm.", ar: "كل خطوة بتتحرك عكس الميل: w ← w − lr · f'(w). الإشارة هي الخوارزمية كلها." },

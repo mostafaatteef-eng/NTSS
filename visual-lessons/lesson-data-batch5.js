@@ -174,8 +174,8 @@
           diagram: "annotation-transform",
           title: { en: "Half the size, half the coordinates", ar: "نص الحجم ونص الإحداثيات" },
           caption: {
-            en: "640×480 becomes 320×240, so a box at 120,80 with size 160,120 becomes 60,40 with size 80,60.",
-            ar: "من 640×480 لـ 320×240، فمربع عند 120,80 بحجم 160,120 بيبقى 60,40 بحجم 80,60.",
+            en: "⁦640×480⁩ becomes ⁦320×240⁩, so a box at 120,80 with size 160,120 becomes 60,40 with size 80,60.",
+            ar: "من ⁦640×480⁩ لـ ⁦320×240⁩، فمربع عند 120,80 بحجم 160,120 بيبقى 60,40 بحجم 80,60.",
           },
           body: [
             { en: "Resize multiplies both coordinates and size by the same ratio, and the box keeps its place on the object.", ar: "التحجيم بيضرب الإحداثيات والحجم في نفس النسبة، والمربع بيفضل في مكانه على العنصر." },

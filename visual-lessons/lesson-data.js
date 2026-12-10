@@ -51,7 +51,7 @@ window.VL_LESSONS = {
             ar: "حرّك القيمة وشوف البرنامج بينفّذ أنهي مسار فعلًا.",
           },
           body: [
-            { en: "The condition score >= 50 is either true or false. There is no third option and no partial run of both branches.", ar: "الشرط score >= 50 إما صح أو غلط. مفيش احتمال تالت ومفيش تنفيذ نصفي للفرعين." },
+            { en: "The condition ⁦score >= 50⁩ is either true or false. There is no third option and no partial run of both branches.", ar: "الشرط ⁦score >= 50⁩ إما صح أو غلط. مفيش احتمال تالت ومفيش تنفيذ نصفي للفرعين." },
             { en: "Change the value: at 49 the fail branch runs, at 50 the pass branch runs. The boundary belongs to the true side.", ar: "غيّر القيمة: عند 49 بيتنفّذ مسار fail، وعند 50 بيتنفّذ مسار pass. الحد نفسه داخل في جانب الصح." },
           ],
           keyline: { en: "A boundary value is the most useful test case for any condition.", ar: "قيمة الحد هي أهم حالة اختبار لأي شرط." },
@@ -62,11 +62,11 @@ window.VL_LESSONS = {
           sim: "loops",
           title: { en: "A loop repeats, then exits", ar: "الحلقة بتكرّر وبعدين بتقفل" },
           caption: {
-            en: "Four iterations of for i in range(1, 5), one at a time.",
-            ar: "أربع دورات لـ for i in range(1, 5)، واحدة واحدة.",
+            en: "Four iterations of ⁦for i in range(1, 5)⁩, one at a time.",
+            ar: "أربع دورات لـ ⁦for i in range(1, 5)⁩، واحدة واحدة.",
           },
           body: [
-            { en: "range(1, 5) produces 1, 2, 3, 4. The stop value 5 is never produced, so the loop runs four times.", ar: "range(1, 5) بينتج 1، 2، 3، 4. قيمة التوقف 5 مش بتظهر، فالحلقة بتلف أربع مرات." },
+            { en: "⁦range(1, 5)⁩ produces 1, 2, 3, 4. The stop value 5 is never produced, so the loop runs four times.", ar: "⁦range(1, 5)⁩ بينتج 1، 2، 3، 4. قيمة التوقف 5 مش بتظهر، فالحلقة بتلف أربع مرات." },
             { en: "total starts at 0 and each iteration adds the current i: 1, then 3, then 6, then 10.", ar: "total بيبدأ من 0 وكل دورة بتضيف i الحالية: 1 ثم 3 ثم 6 ثم 10." },
             { en: "The loop stops when the range has no next item — not because a counter reached a magic number.", ar: "الحلقة بتقف لما الـ range يخلص عناصره، مش لما عدّاد يوصل لرقم سحري." },
           ],
@@ -82,7 +82,7 @@ window.VL_LESSONS = {
             ar: "المدخلات بتدخل، قيمة واحدة بتخرج، ونفس المدخلات بتدي نفس المخرجات دايمًا.",
           },
           body: [
-            { en: "add(3, 4) returns 7 every time. That repeatability is what makes a function testable.", ar: "add(3, 4) بترجع 7 في كل مرة. التكرار ده هو اللي بيخلي الدالة قابلة للاختبار." },
+            { en: "⁦add(3, 4)⁩ returns 7 every time. That repeatability is what makes a function testable.", ar: "⁦add(3, 4)⁩ بترجع 7 في كل مرة. التكرار ده هو اللي بيخلي الدالة قابلة للاختبار." },
             { en: "A function that prints instead of returning is harder to test: the result is not a value you can check.", ar: "الدالة اللي بتطبع بدل ما ترجع أصعب في الاختبار: الناتج مش قيمة تقدر تتحقق منها." },
           ],
           keyline: { en: "Return a value, then test the value. Printing is for people, returning is for the program.", ar: "رجّع قيمة واختبر القيمة. الطباعة للناس، والإرجاع للبرنامج." },
@@ -288,8 +288,8 @@ window.VL_LESSONS = {
           },
           body: [
             { en: "a + b is the diagonal of the parallelogram built on a and b.", ar: "a + b هو قطر متوازي الأضلاع المبني على a و b." },
-            { en: "The projection of a on b has length (a·b)/|b|. That is exactly what the dot product measures.", ar: "مسقط a على b طوله (a·b)/|b|. وده بالظبط اللي الضرب النقطي بيقيسه." },
-            { en: "The angle comes from cos θ = (a·b)/(|a||b|). When either vector is zero the angle is undefined, and the panel says so instead of printing 0°.", ar: "الزاوية من cos θ = (a·b)/(|a||b|). لو أي متجه صفر فالزاوية غير معرّفة، واللوحة بتقول كده بدل ما تطبع 0°." },
+            { en: "The projection of a on b has length (a·b)/|b|. That is exactly what the dot product measures.", ar: "مسقط a على b طوله ⁦(a·b)/|b|⁩. وده بالظبط اللي الضرب النقطي بيقيسه." },
+            { en: "The angle comes from ⁦cos θ = (a·b)/(|a||b|)⁩. When either vector is zero the angle is undefined, and the panel says so instead of printing 0°.", ar: "الزاوية من ⁦cos θ = (a·b)/(|a||b|)⁩. لو أي متجه صفر فالزاوية غير معرّفة، واللوحة بتقول كده بدل ما تطبع ⁦0°⁩." },
           ],
           keyline: { en: "Keep the formula next to the drawing; the drawing alone can hide a sign error.", ar: "خلي الصيغة جنب الرسم؛ الرسم لوحده بيخفي غلطة إشارة." },
           source: "Dot product, <span dir=\"ltr\">en.wikipedia.org/wiki/Dot_product</span>",
@@ -299,13 +299,13 @@ window.VL_LESSONS = {
           sim: "gradient",
           title: { en: "The learning rate decides the ending", ar: "معدل التعلّم بيحدد النهاية" },
           caption: {
-            en: "f(w) = (w − 3)², gradient 2(w − 3), update w ← w − lr · gradient.",
-            ar: "f(w) = (w − 3)²، والميل 2(w − 3)، والتحديث w ← w − lr × الميل.",
+            en: "⁦f(w) = (w − 3)²⁩, gradient 2(w − 3), update w ← w − lr · gradient.",
+            ar: "⁦f(w) = (w − 3)²⁩، والميل 2(w − 3)، والتحديث w ← w − lr × الميل.",
           },
           body: [
             { en: "Each step moves against the slope. The size of the move is the learning rate times the slope.", ar: "كل خطوة بتتحرك عكس الميل. وحجم الحركة = معدل التعلّم × الميل." },
             { en: "Small rates arrive slowly. A rate of 1.0 bounces between two points forever. Above 1.0 the steps grow and the method diverges.", ar: "المعدلات الصغيرة بتوصل ببطء. المعدل 1.0 بيتنطط بين نقطتين للأبد. وفوق 1.0 الخطوات بتكبر والطريقة بتباعد." },
-            { en: "For this quadratic the exact rule is 0 < lr < 1, because the update multiplies the error by (1 − 2·lr).", ar: "بالنسبة للمنحنى التربيعي ده القاعدة بالظبط 0 < lr < 1، لأن التحديث بيضرب الخطأ في (1 − 2×lr)." },
+            { en: "For this quadratic the exact rule is ⁦0 < lr < 1⁩, because the update multiplies the error by (1 − 2·lr).", ar: "بالنسبة للمنحنى التربيعي ده القاعدة بالظبط ⁦0 < lr < 1⁩، لأن التحديث بيضرب الخطأ في ⁦(1 − 2×lr)⁩." },
           ],
           keyline: { en: "Overshoot is not a bug in the code; it is the arithmetic of a rate that is too large.", ar: "التجاوز مش عطل في الكود؛ هو حساب معدل كبير زيادة." },
           source: "Gradient descent, <span dir=\"ltr\">en.wikipedia.org/wiki/Gradient_descent</span>",
@@ -315,8 +315,8 @@ window.VL_LESSONS = {
           custom: "math-rates",
           title: { en: "The same curve, five rates", ar: "نفس المنحنى، خمس معدلات" },
           caption: {
-            en: "After 24 steps on f(w) = (w − 3)², starting from w = −2.",
-            ar: "بعد 24 خطوة على f(w) = (w − 3)²، بداية من w = −2.",
+            en: "After 24 steps on ⁦f(w) = (w − 3)²⁩, starting from w = −2.",
+            ar: "بعد 24 خطوة على ⁦f(w) = (w − 3)²⁩، بداية من w = −2.",
           },
           body: [
             { en: "These numbers are the real output of the same update rule the visual runs, not a hand-written table.", ar: "الأرقام دي مخرجات حقيقية لنفس قاعدة التحديث اللي الرسم بيشغّلها، مش جدول مكتوب بإيد." },

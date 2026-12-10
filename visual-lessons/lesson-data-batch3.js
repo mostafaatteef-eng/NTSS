@@ -459,7 +459,7 @@
           },
           body: [
             { en: "The result of a grouped query has one row per group; any column in SELECT must be in GROUP BY or inside an aggregate.", ar: "نتيجة الاستعلام المجمّع فيها صف لكل مجموعة، وأي عمود في SELECT لازم يكون في GROUP BY أو جوه دالة تجميع." },
-            { en: "Count rows with COUNT(*) and distinct values with COUNT(DISTINCT col): they answer different questions.", ar: "عدّ الصفوف بـCOUNT(*) والقيم المختلفة بـCOUNT(DISTINCT col): بترد على سؤالين مختلفين." },
+            { en: "Count rows with ⁦COUNT(*)⁩ and distinct values with ⁦COUNT(DISTINCT col)⁩: they answer different questions.", ar: "عدّ الصفوف بـ⁦COUNT(*)⁩ والقيم المختلفة بـ⁦COUNT(DISTINCT col)⁩: بترد على سؤالين مختلفين." },
           ],
           keyline: { en: "Say whether you are counting rows or counting values.", ar: "قول بتعدّ صفوف ولا بتعدّ قيم." },
           source: "PostgreSQL Documentation — SELECT, <span dir=\"ltr\">postgresql.org/docs/current/sql-select.html</span>",
