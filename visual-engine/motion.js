@@ -85,9 +85,9 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "vl-chip";
-      /* 40px targets: at 262px the row fits because the gaps and the counter
-         shrank, not because the buttons did. */
-      b.style.cssText = "font-size:12px;min-height:40px;padding:8px " + (compact ? "8px" : "12px") + ";min-width:40px";
+      /* 44px targets, the same as .vl-chip: the row fits because the gaps and
+         the counter shrank, not because the buttons did. */
+      b.style.cssText = "font-size:12px;min-height:44px;padding:8px " + (compact ? "8px" : "12px") + ";min-width:44px";
       b.dataset.key = key;
       b.setAttribute("aria-label", L(lang, key));
       b.title = L(lang, key);
@@ -177,8 +177,13 @@
       return true;
     }
 
+    /* A hidden tab stops the advance; coming back resumes the same playback
+       once. The timer is cleared before play() starts a new one, so returning
+       can never leave two timers advancing the same scene. */
+    let wasPlaying = false;
     function onVisibility() {
-      if (document.hidden) pause();
+      if (document.hidden) { wasPlaying = playing; pause(); return; }
+      if (wasPlaying) { wasPlaying = false; play(); }
     }
     document.addEventListener("visibilitychange", onVisibility);
 

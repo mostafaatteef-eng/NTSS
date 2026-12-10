@@ -15,6 +15,7 @@
     sim: null,
     clock: null,
     playing: false,
+    resume: false,
   };
   const $ = (s, r) => (r || document).querySelector(s);
 
@@ -454,13 +455,23 @@
     if (state.lessonId) renderLesson(); else renderGallery();
     applyLang();
     /* a hidden tab or a student who left the page must not keep animating:
-       the shell's clock and the sim's own animation both stop here. */
+       the shell's clock and the sim's own animation both stop here. What was
+       playing is remembered so coming back resumes the same motion once,
+       instead of starting a second loop on top of the first. */
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) return;
-      stopPlay(); stopClock();
-      if (state.sim && typeof state.sim.pause === "function") state.sim.pause();
+      if (document.hidden) {
+        state.resume = !!(state.playing || (state.clock && state.clock.running));
+        stopPlay(); stopClock();
+        if (state.sim && typeof state.sim.pause === "function") state.sim.pause();
+        return;
+      }
+      if (!state.resume) return;
+      state.resume = false;
+      const play = $("#sim-play");
+      if (play) play.click();
     });
     window.addEventListener("pagehide", () => {
+      state.resume = false;
       stopPlay(); stopClock();
       if (state.sim && typeof state.sim.pause === "function") state.sim.pause();
     });
