@@ -1106,6 +1106,58 @@ def fig_markers(sl, px, py, pw, ph, values=None, mean=None, median=None,
 FIGURES["markers"] = fig_markers
 
 
+def fig_signals(sl, px, py, pw, ph, rows=None, note_text=None):
+    """Three numbers, each with the question it answers about the same request."""
+    rows = rows or []
+    x0 = px + Inches(0.45)
+    y = py + Inches(0.95)
+    for i, (label, value, question, kind) in enumerate(rows):
+        yy = y + Inches(0.98) * i
+        col = KIND_COL.get(kind, KIND_COL["ink"])[0]
+        mono_label(sl, x0, yy, Inches(1.9), label, size=9.5, color=col)
+        text(sl, x0, yy + Inches(0.24), Inches(1.9), Inches(0.46), [value],
+             size=21, color=col, bold=True, font=MONO)
+        text(sl, x0 + Inches(2.0), yy + Inches(0.16), Inches(2.5), Inches(0.62),
+             [question], size=12, color=INK_2, spacing=1.3)
+        if i < len(rows) - 1:
+            rect(sl, x0, yy + Inches(0.82), pw - Inches(0.9), Inches(0.01),
+                 fill=LINE)
+    if note_text:
+        note(sl, px, py, pw, ph, [note_text])
+
+
+FIGURES["signals"] = fig_signals
+
+
+def fig_symptom_cause(sl, px, py, pw, ph, symptom=None, cause=None, check=None,
+                      note_text=None):
+    """The numbers you can see, the cause they point to, and the check between."""
+    symptom = symptom or []
+    x0 = px + Inches(0.42)
+    w1 = Inches(1.95)
+    y = py + Inches(1.0)
+    frame(sl, x0, y, w1, Inches(2.0), label="the symptom")
+    for i, line in enumerate(symptom):
+        mono_label(sl, x0 + Inches(0.16), y + Inches(0.48) + Inches(0.42) * i,
+                   w1 - Inches(0.3), line, size=10, color=INK, bold=True)
+    arrow(sl, x0 + w1 + Inches(0.18), y + Inches(0.8), Inches(0.45), Inches(0.28))
+    x1 = x0 + w1 + Inches(0.8)
+    w2 = pw - (x1 - px) - Inches(0.42)
+    frame(sl, x1, y, w2, Inches(2.0), label="the cause")
+    text(sl, x1 + Inches(0.18), y + Inches(0.55), w2 - Inches(0.36),
+         Inches(1.2), [cause], size=15, color=INK, bold=True, spacing=1.3)
+    if check:
+        rect(sl, x0, y + Inches(2.3), pw - Inches(0.84), Inches(0.66),
+             fill=TURQ_100, line=TEAL, radius=0.06)
+        text(sl, x0 + Inches(0.2), y + Inches(2.46), pw - Inches(1.24),
+             Inches(0.4), [check], size=12, color=TEAL_900, bold=True)
+    if note_text:
+        note(sl, px, py, pw, ph, [note_text])
+
+
+FIGURES["symptom_cause"] = fig_symptom_cause
+
+
 A_BOX = (58, 76, 150, 110)          # annotator A, in the lesson figure's units
 B_BOX = (66, 80, 150, 110)          # annotator B
 
@@ -1766,6 +1818,166 @@ SPECS["stats-intro"] = dict(
               ["0.33 and 0.17", "the question's own sample sizes"]],
         note="Sources: OpenStax Introductory Statistics 2e, ch. 2 (Descriptive "
              "statistics); NIST/SEMATECH e-Handbook of Statistical Methods, §1.1.",
+    ),
+)
+
+
+SPECS["ai-metrics"] = dict(
+    objectives=[
+        ("Read p95 as the slow tail",
+         "Say what p95 means: 95% of requests were faster than 320 ms, and the "
+         "slowest 5% were not."),
+        ("Compare a number to its baseline",
+         "Judge a metric against what you measured while the system was healthy, "
+         "not against a number you liked."),
+        ("Tell a symptom from a cause",
+         "Use an alert as a symptom, and name the check that turns it into a cause."),
+    ],
+    s1=dict(
+        body=["Three numbers describe the same request differently. A p95 latency of "
+              "320 ms says how the slow end of traffic is served, an error rate of "
+              "1.8% says how often a request fails, and CPU at 62% says how hard the "
+              "machine is working.",
+              "p95 means 95% of requests were faster than 320 ms, so it describes the "
+              "slow tail better than an average does. Compare each number with a "
+              "baseline you measured while the system was healthy."],
+        chips=["p95 latency", "error rate", "cpu"],
+        strip="a threshold without a baseline is a guess with a colour",
+        note="One request appears in all three numbers, and each one answers a "
+             "different question about it.",
+        panel="three numbers, three questions",
+        fig={"k": "signals", "args": {
+            "rows": [("p95 latency", "320 ms",
+                      "how slow is the slowest 5% of requests?", "ink"),
+                     ("error rate", "1.8%",
+                      "how often does a request fail?", "caution"),
+                     ("cpu", "62%",
+                      "how hard is the machine working?", "ok")],
+            "note_text": "All three numbers are the lesson's own scene."}},
+    ),
+    ex1=dict(
+        title="The same 1,000 requests, counted three ways",
+        intro=["p95 at 320 ms means 5% of requests were slower than that, and an error "
+               "rate of 1.8% means 18 in a thousand failed. Both counts come from the "
+               "two numbers on the last slide."],
+        rows=[["count", "working", "result"],
+              ["requests", "the run", "1,000"],
+              ["failed", "1.8% × 1,000", "18"],
+              ["slower than p95", "5% × 1,000", "50"],
+              ["inside p95", "1,000 − 18 − 50", "932"]],
+        cols=_cols(1.5, 2.4, 1.4),
+        foot="The slow tail is nearly three times the failure group: 50 requests "
+             "against 18.",
+        note="Illustrative: 1,000 requests is a round run chosen to make the two "
+             "shares countable. The shares are the lesson's 1.8%, and the 5% that p95 "
+             "implies.",
+        panel="two groups inside one run",
+        fig={"k": "bars", "args": {
+            "rows": [["failed", 18, "caution"], ["slower than p95", 50, "ink"]],
+            "vmax": 60, "unit": "", "caption": "requests out of 1,000",
+            "note_text": "Both bars count requests in the same 1,000-request run."}},
+    ),
+    mistake=dict(
+        title="Alerting on the model's accuracy alone",
+        body=["Accuracy answers one question about one answer. It says nothing about "
+              "how fast the page loads, how often a request fails, or whether the "
+              "machine is near its limit.",
+              "The number a team alerts on is the number it will fix. Alert only on "
+              "the model's score and the slow tail keeps growing while the board stays "
+              "green."],
+        chips=[("model accuracy only", "caution"), ("user-facing signals", "ok")],
+        side=["A green board,", "a slow page."],
+        panel="threshold and baseline",
+        fig={"k": "bars", "args": {
+            "rows": [["baseline p95", 320, "ok"],
+                     ["threshold picked", 400, "caution"]],
+            "vmax": 450, "unit": "", "caption": "latency in ms",
+            "note_text": "Illustrative: 400 ms is a threshold someone picked; 320 ms is "
+                         "the p95 the lesson reports."}},
+    ),
+    s2=dict(
+        body=["The three numbers are symptoms: a page that got slow, requests that "
+              "started failing, a machine working harder. A symptom is what a user "
+              "feels or a metric shows; a cause is the thing that would have to change "
+              "for it to stop.",
+              "An alert says a threshold was crossed. It does not say why, and treating "
+              "an alert as a diagnosis is how the wrong thing gets fixed while the real "
+              "cause stays in place."],
+        chips=["symptom", "the check", "cause"],
+        note="Monitor the promise the user was given, not only the model.",
+        panel="symptom, check, cause",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["p95 320 ms", "errors 1.8%", "cpu 62%"],
+            "cause": "Memory is leaking.",
+            "check": "the check: does memory fall back after a restart?",
+            "note_text": "The three numbers move together because one cause sits under "
+                         "all of them."}},
+    ),
+    ex2=dict(
+        title="From the symptom to the check that settles it",
+        intro=["Each symptom rules a few causes in and leaves the rest out. The check "
+               "is the smallest test that removes one of them."],
+        rows=[["symptom", "rules in", "the check"],
+              ["p95 320 ms", "slow dependency", "time one request"],
+              ["errors 1.8%", "timeouts", "read error codes"],
+              ["cpu 62%", "not the limit", "watch memory"]],
+        cols=_cols(1.6, 2.0, 2.1),
+        foot="CPU at 62% leaves headroom, so the slow tail is not the machine running "
+             "out of work: memory grows until requests wait.",
+        note="Illustrative: these are the first three checks, not a fixed list.",
+        panel="what the checks leave standing",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["cpu has headroom", "errors are timeouts"],
+            "cause": "Memory grows until requests wait.",
+            "check": "restart, then watch p95: it falls, then climbs again",
+            "note_text": "A cause that survives the checks is the one to fix."}},
+    ),
+    q=dict(
+        text="A run serves 2,500 requests with an error rate of 1.8% and a p95 latency "
+             "of 320 ms. How many requests failed, how many were slower than p95, and "
+             "which group is bigger?",
+        hint="1.8% of 2,500 = 45. 5% of 2,500 = 125.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["failed: 1.8% × 2,500", ""],
+                   ["slower: 5% × 2,500", ""], ["the bigger group", ""],
+                   ["125 ÷ 45", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="45",
+        headline="failed, and 125 were slower than p95: the slow tail is nearly three "
+                 "times the failure group.",
+        body=["1.8% of 2,500 is 45 and 5% of 2,500 is 125, so 125 ÷ 45 is about 2.8. "
+              "The group a user feels as slow is the bigger of the two.",
+              "Neither number says why. An alert reports that a threshold was crossed, "
+              "and the cause still needs its own check."],
+        fig={"k": "bars", "args": {
+            "rows": [["failed", 45, "caution"], ["slower than p95", 125, "ink"]],
+            "vmax": 150, "unit": "", "caption": "requests out of 2,500",
+            "note_text": "Both bars count the question's own 2,500 requests."}},
+    ),
+    summary=[
+        ("p95 describes the tail, not the average.",
+         "95% of requests were faster than 320 ms, so the slow end of traffic is what "
+         "you size capacity and alerts around."),
+        ("A number means something only next to its baseline.",
+         "320 ms is good or bad only against what you measured while the system was "
+         "healthy."),
+        ("An alert is a symptom, and a symptom needs a check.",
+         "1.8% errors and 62% CPU say a threshold was crossed. The check is what turns "
+         "that into a cause."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["320 ms, 1.8%, 62%", "the lesson's own scene one"],
+              ["18, 50 and 932", "1.8% and the 5% behind p95, out of 1,000 requests"],
+              ["1,000 requests", "an illustrative run, chosen to make the shares countable"],
+              ["400 ms", "an illustrative threshold, not a measurement"],
+              ["2,500, 45 and 125", "the question's own run"]],
+        note="Sources: Google SRE Book — Monitoring Distributed Systems, "
+             "sre.google/sre-book/monitoring-distributed-systems/.",
     ),
 )
 
