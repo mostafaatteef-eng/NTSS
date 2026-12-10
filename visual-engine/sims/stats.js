@@ -55,65 +55,68 @@
     twoOut.textContent = L("مفتوح", "on");
     shiftF.style.display = "";
 
+    /* Two canvases: the wide one keeps the full axis and sets every label at 18
+       units; the compact one thins the ticks to four and lets the plot run
+       taller, which is what makes 16 units fit at 262px. */
+    const VARIANTS = {
+      wide: { W: 720, H: 340, padL: 64, padR: 24, axisY: 250, tick: 4, f: 18, dot: 9, stack: 26 },
+      compact: { W: 340, H: 420, padL: 44, padR: 14, axisY: 300, tick: 8, f: 16, dot: 7, stack: 20 },
+    };
+    let mode = host.clientWidth > 0 && host.clientWidth < 380;
+
     function draw() {
+      const compact = host.clientWidth > 0 && host.clientWidth < 380;
+      mode = compact;
+      const V = compact ? VARIANTS.compact : VARIANTS.wide;
+      const W = V.W, H = V.H, F = V.f;
       const data = POOL.slice(0, Math.max(0, n - 1)).concat([outlier]);
       const m = M.mean(data), med = M.median(data), mo = M.mode(data), s = M.sd(data);
       const svg = S.svg({ viewBox: `0 0 ${W} ${H}`, label: "dot plot with mean and median" });
       svg.classList.add("vl-figure");
-      const padL = 48, padR = 24, axisY = 220, xMax = 26;
+      const padL = V.padL, padR = V.padR, axisY = V.axisY, xMax = 26;
       const X = (v) => padL + (v / xMax) * (W - padL - padR);
+      const mono = "var(--font-mono)", face = api.lang === "ar" ? "var(--font-ui)" : mono;
 
-      /* grid + axis */
-      for (let v = 0; v <= xMax; v += 2) {
-        svg.appendChild(S.line(X(v), 40, X(v), axisY, { stroke: "var(--v-grid)", "stroke-width": 1 }));
-        svg.appendChild(S.text(String(v), { x: X(v), y: axisY + 20, "text-anchor": "middle", "font-size": 12, fill: "var(--v-axis)", "font-family": "var(--font-mono)" }));
+      for (let v = 0; v <= xMax; v += V.tick) {
+        svg.appendChild(S.line(X(v), axisY - 180, X(v), axisY, { stroke: "var(--v-grid)", "stroke-width": 1 }));
+        svg.appendChild(S.text(String(v), { x: X(v), y: axisY + F + 8, "text-anchor": "middle", "font-size": F, fill: "var(--v-axis)", "font-family": mono }));
       }
       svg.appendChild(S.line(padL, axisY, W - padR, axisY, { stroke: "var(--v-axis)", "stroke-width": 1.5 }));
 
-      /* dots stacked. With the second reading on, the before sample sits in an
-         upper band and the after sample in the lower one, same x axis, so the
-         two averages are read off one scale. */
       const after = two ? data.map((v) => Math.max(0, Math.min(xMax, v + shift))) : null;
       const dots = (vals, baseY, hollow) => {
         const st = {};
         vals.forEach((v) => {
           st[v] = (st[v] || 0) + 1;
-          const y = baseY - (st[v] - 1) * 24;
-          svg.appendChild(S.circle(X(v), y, hollow ? 7 : 9, hollow
+          const y = baseY - (st[v] - 1) * V.stack;
+          svg.appendChild(S.circle(X(v), y, hollow ? V.dot - 1 : V.dot, hollow
             ? { fill: "var(--c-surface)", stroke: "var(--v-2)", "stroke-width": 2 }
             : { fill: "var(--c-turquoise)", stroke: "#fff", "stroke-width": 2 }));
         });
       };
-      const baseA = two ? axisY - 108 : axisY - 12;
+      const baseA = two ? axisY - 110 : axisY - 14;
       dots(data, baseA, false);
       if (after) {
         dots(after, axisY - 12, true);
-        svg.appendChild(S.text(L("قبل", "before"), { x: 8, y: baseA + 4, "font-size": 11, fill: "var(--c-ink-3)" }));
-        svg.appendChild(S.text(L("بعد", "after"), { x: 8, y: axisY - 8, "font-size": 11, fill: "var(--v-2)" }));
+        svg.appendChild(S.text(L("قبل", "before"), { x: 6, y: baseA + 6, "font-size": F, fill: "var(--c-ink-3)", "font-family": face }));
+        svg.appendChild(S.text(L("بعد", "after"), { x: 6, y: axisY - 6, "font-size": F, fill: "var(--v-2)", "font-family": face }));
         const mB = M.mean(after);
         svg.appendChild(S.line(X(mB), axisY - 100, X(mB), axisY, { stroke: "var(--v-2)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
         svg.appendChild(S.circle(X(mB), axisY, 6, { fill: "var(--v-2)", stroke: "#fff", "stroke-width": 2 }));
-        svg.appendChild(S.text(L("بعد · المتوسط " + M.round(mB, 2), "after · mean " + M.round(mB, 2)), { x: W - 24, y: 50, "text-anchor": "end", "font-size": 11, "font-weight": 800, fill: "var(--v-2)" }));
+        svg.appendChild(S.text(L("بعد · المتوسط " + M.round(mB, 2), "after · mean " + M.round(mB, 2)), { x: W - padR, y: 56, "text-anchor": "end", "font-size": F, "font-weight": 800, fill: "var(--v-2)", "font-family": face }));
       }
 
-      /* mean as a balance triangle under the axis */
-      /* a marker on the axis for each mean, in its own colour, so neither mean
-         is an unexplained shape: the words and values are in the legend */
       svg.appendChild(S.circle(X(m), axisY, 6, { fill: "var(--c-teal)", stroke: "#fff", "stroke-width": 2 }));
-      svg.appendChild(S.line(X(m), 46, X(m), axisY + 24, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
-      /* every marker carries its own value and, with two readings on, the word
-         that says which sample it belongs to */
+      svg.appendChild(S.line(X(m), axisY - 174, X(m), axisY + 24, { stroke: "var(--c-teal)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
       if (two) {
-        svg.appendChild(S.text(L("قبل · المتوسط " + M.round(m, 2), "before · mean " + M.round(m, 2)), { x: W - 24, y: 34, "text-anchor": "end", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
+        svg.appendChild(S.text(L("قبل · المتوسط " + M.round(m, 2), "before · mean " + M.round(m, 2)), { x: W - padR, y: 32, "text-anchor": "end", "font-size": F, "font-weight": 800, fill: "var(--c-teal)", "font-family": face }));
       } else {
-        svg.appendChild(S.text(L("المتوسط " + M.round(m, 2), "mean " + M.round(m, 2)), { x: X(m), y: 34, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-teal)" }));
+        svg.appendChild(S.text(L("المتوسط " + M.round(m, 2), "mean " + M.round(m, 2)), { x: Math.min(Math.max(X(m), 60), W - 60), y: 32, "text-anchor": "middle", "font-size": F, "font-weight": 800, fill: "var(--c-teal)", "font-family": face }));
       }
-      /* median: a diamond on the axis, its value in the label, and a leader
-         joining the two so the label can never be read against the mean */
-      svg.appendChild(S.line(X(med), 52, X(med), axisY, { stroke: "var(--c-gold-600)", "stroke-width": 2, "stroke-dasharray": "2 4" }));
+      svg.appendChild(S.line(X(med), axisY - 168, X(med), axisY, { stroke: "var(--c-gold-600)", "stroke-width": 2, "stroke-dasharray": "2 4" }));
       svg.appendChild(S.path(`M${X(med)},${axisY - 8} l8,8 -8,8 -8,-8 z`, { fill: "var(--c-gold-600)" }));
-      svg.appendChild(S.line(X(med), axisY + 8, X(med), axisY + 48, { stroke: "var(--c-gold-600)", "stroke-width": 1, "stroke-dasharray": "2 3", opacity: .8 }));
-      svg.appendChild(S.text(L("الوسيط " + med, "median " + med), { x: X(med), y: axisY + 60, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--c-gold-600)" }));
+      svg.appendChild(S.line(X(med), axisY + 8, X(med), axisY + F + 34, { stroke: "var(--c-gold-600)", "stroke-width": 1, "stroke-dasharray": "2 3", opacity: .8 }));
+      svg.appendChild(S.text(L("الوسيط " + med, "median " + med), { x: Math.min(Math.max(X(med), 70), W - 70), y: axisY + F + 46, "text-anchor": "middle", "font-size": F, "font-weight": 800, fill: "var(--c-gold-600)", "font-family": face }));
 
       figWrap.innerHTML = ""; figWrap.appendChild(svg);
 
@@ -124,7 +127,6 @@
       add(L("الوسيط", "median"), med);
       add(L("المنوال", "mode"), mo === null ? L("لا يوجد", "none") : mo);
       add(L("الانحراف المعياري", "SD (n−1)"), M.round(s, 2));
-      /* how far one item drags the mean: (x − m)/(n − 1) toward the new mean */
       add(L("ميل عنصر واحد", "one item's pull"), M.round((outlier - m) / data.length, 2));
       let verdict = null;
       if (after) {
@@ -154,8 +156,13 @@
           : "The value " + outlier + " pulled the mean to " + M.round(m, 2) + " while the median stayed at " + med + ". The mean follows outliers; the median resists them. On a sample of " + data.length + ", one item moves the mean by " + M.round((outlier - m) / data.length, 2) + "."
       );
     }
+    const ro = new ResizeObserver(() => {
+      const now = host.clientWidth > 0 && host.clientWidth < 380;
+      if (now !== mode) draw();
+    });
+    ro.observe(host);
     draw();
-    return { start() {}, pause() {}, reset() { outlier = 7; n = 5; two = true; shift = 1; input.value = 7; outv.textContent = 7; nIn.value = "5"; nOut.textContent = "5"; twoBtn.setAttribute("aria-pressed", "true"); twoOut.textContent = L("مفتوح", "on"); shiftF.style.display = ""; shiftIn.value = "1"; shiftOut.textContent = "+1"; draw(); }, destroy() { figWrap.innerHTML = ""; } };
+    return { start() {}, pause() {}, reset() { outlier = 7; n = 5; two = true; shift = 1; input.value = 7; outv.textContent = 7; nIn.value = "5"; nOut.textContent = "5"; twoBtn.setAttribute("aria-pressed", "true"); twoOut.textContent = L("مفتوح", "on"); shiftF.style.display = ""; shiftIn.value = "1"; shiftOut.textContent = "+1"; draw(); }, destroy() { ro.disconnect(); figWrap.innerHTML = ""; } };
   });
 
   /* ---------- 2. one-sample z-test ---------- */

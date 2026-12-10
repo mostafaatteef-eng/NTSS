@@ -14,7 +14,9 @@
  *   BASE=http://127.0.0.1:8080 node scripts/check-sim-text.cjs
  *   BASE=... node scripts/check-sim-text.cjs --only er,factory
  */
-const { chromium } = require("playwright");
+/* resolved from an absolute path on purpose: a node_modules symlink inside the
+   repo would be a broken link in every other clone */
+const { chromium } = require(process.env.PLAYWRIGHT || "/tmp/ntss-probe/node_modules/playwright");
 
 const BASE = process.env.BASE || "http://127.0.0.1:8080";
 const FLOOR = 11;
@@ -53,7 +55,20 @@ const scenes = only ? SIMS.filter((s) => only.includes(s[2])) : SIMS;
         await page.waitForTimeout(250);
         const r = await page.evaluate(() => {
           const svg = document.querySelector(".vl-figure");
-          if (!svg) return null;
+          if (!svg) {
+            /* sims that draw an HTML table instead of an SVG: measure the
+               computed font-size of every text-bearing cell, not nothing */
+            const host = document.querySelector(".vl-sim, .vl-stage__canvas, main");
+            if (!host) return null;
+            const out = [];
+            host.querySelectorAll("td, th, caption, small, b, p, label").forEach((n) => {
+              if (!n.textContent.trim()) return;
+              const box = n.getBoundingClientRect();
+              if (!box.width || !box.height) return;
+              out.push({ px: Math.round(parseFloat(getComputedStyle(n).fontSize) * 100) / 100, units: 0, text: n.textContent.trim().slice(0, 34), visible: true });
+            });
+            return out.length ? { host: Math.round(host.getBoundingClientRect().width), vb: 0, texts: out } : null;
+          }
           const host = svg.parentElement;
           const out = [];
           svg.querySelectorAll("text").forEach((t) => {
