@@ -187,6 +187,7 @@
         {
           id: "rotate",
           sim: "vectors",
+          diagram: "rotation-box-growth",
           title: { en: "Rotation is not a resize", ar: "الدوران مش تحجيم" },
           caption: {
             en: "A rotation moves each corner around the centre, and an axis-aligned box around a tilted object has to grow to still contain it.",

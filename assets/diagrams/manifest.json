@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 40,
+  "count": 41,
   "diagrams": [
     {
       "id": "computer-systems",
@@ -667,6 +667,26 @@
         {
           "ar": "صنّف بحسب الأثر والتكرار والجهد: التعطل المتكرر قبل أي تغيير تجميلي.",
           "en": "Classify by impact, frequency and effort: a repeated crash comes before a cosmetic change."
+        }
+      ]
+    },
+    {
+      "id": "rotation-box-growth",
+      "file": "assets/diagrams/rotation-box-growth.svg",
+      "mobileFile": "assets/diagrams/rotation-box-growth.mobile.svg",
+      "mobileViewBox": "0 0 300 320",
+      "titleAr": "الدوران مش تحجيم",
+      "titleEn": "Rotation is not a resize",
+      "domain": "ai",
+      "viewBox": "0 0 560 300",
+      "notes": [
+        {
+          "ar": "الركنة بتلف على دايرة، فالضلع مش بيقصر.",
+          "en": "The corner travels on a circle, so the side cannot get shorter."
+        },
+        {
+          "ar": "الصندوق بيكبر لـ2.04 ضعف عند 45° وبيرجع 1.00 عند 90°.",
+          "en": "The box grows to 2.04× at 45° and is back to 1.00× at 90°."
         }
       ]
     }

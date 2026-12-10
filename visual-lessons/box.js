@@ -45,5 +45,6 @@
     "backup-restore": "640/262|300/400|1",
     "update-testing": "640/258|300/470|1",
     "feedback-loop": "640/288|300/330|1",
+    "rotation-box-growth": "560/300|300/320|2",
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -847,6 +847,49 @@ ${NOTE("صنّف بحسب الأثر والتكرار والجهد: التعطل
 `;
 })(), 640, 288);
 
+/* ---------------- 41. rotation is not a resize ----------------
+ * A rotation keeps every side the same length, but the axis-aligned box that has
+ * to contain the tilted rectangle grows: (W|cos|+H|sin|)(W|sin|+H|cos|) / (W*H).
+ * For a 4:3 box that is 2.04 at 45 degrees and 1.00 again at 90, and the curve is
+ * sampled every 5 degrees from the formula rather than drawn by eye. */
+{
+  const BW = 160, BH = 120, A0 = BW * BH;
+  const ratio = (deg) => {
+    const t = (deg * Math.PI) / 180;
+    const c = Math.abs(Math.cos(t)), sn = Math.abs(Math.sin(t));
+    return ((BW * c + BH * sn) * (BW * sn + BH * c)) / A0;
+  };
+  const X = (d) => 40 + (d / 360) * 480;
+  const Y = (r) => 240 - ((r - 1) / 1.05) * 200;
+  const curve = [];
+  for (let d = 0; d <= 360; d += 5) curve.push(X(d).toFixed(1) + "," + Y(ratio(d)).toFixed(1));
+  const peak = ratio(45);
+  /* a 4:3 rectangle turned by the angle, with the box that has to contain it */
+  const mini = (d, lx, ly, box) => {
+    const cx = X(d), cy = Y(ratio(d));
+    const t = (d * Math.PI) / 180;
+    const bw = box * Math.abs(Math.cos(t)) + box * 0.75 * Math.abs(Math.sin(t));
+    const bh = box * Math.abs(Math.sin(t)) + box * 0.75 * Math.abs(Math.cos(t));
+    return `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(cy - bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="none" stroke="${C.gold600}" stroke-width="1" stroke-dasharray="3 2"/>` +
+      `<rect x="${(cx - box / 2).toFixed(1)}" y="${(cy - box * 0.375).toFixed(1)}" width="${box}" height="${(box * 0.75).toFixed(1)}" fill="${C.white}" stroke="${C.teal}" stroke-width="1.2" transform="rotate(${-d} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>` +
+      T(lx, ly, "θ=" + d, { s: 11, mono: true, c: C.ink3 });
+  };
+  fig("rotation-box-growth", "الدوران مش تحجيم", "Rotation is not a resize", "ai", `
+${R(40, 40, 480, 200, { fill: C.white, stroke: C.line, rx: 10 })}
+${[1.5, 2.0].map((r) => LINE(40, Y(r).toFixed(1), 520, Y(r).toFixed(1), { stroke: C.line, sw: 1, dash: "4 4" }) + T(34, Y(r).toFixed(1), r.toFixed(1), { a: "end", s: 11, mono: true, c: C.ink3 })).join("")}
+${LINE(40, 240, 520, 240, { stroke: C.gold600, sw: 1.5, dash: "6 4" })}
+${T(34, 240, "1.0", { a: "end", s: 11, mono: true, c: C.ink3 })}
+${[0, 90, 180, 270, 360].map((d) => T(X(d), 258, String(d), { a: "middle", s: 11, mono: true, c: C.ink3 })).join("")}
+<polyline points="${curve.join(" ")}" fill="none" stroke="${C.teal}" stroke-width="3" stroke-linejoin="round"/>
+${mini(0, 54, 226, 18)}${mini(45, 174, 68, 18)}${mini(90, 174, 226, 18)}${mini(135, 294, 68, 18)}
+${BI(280, 284, "الزاوية θ", "angle θ", { s: 12, c: C.ink3 })}
+${BI(40, 24, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 12, c: C.ink3 })}
+${BI(516, 232, "لو الدوران كان تحجيم", "if rotation were a resize", { a: "end", s: 11.5, c: C.ink3 })}
+${NOTE("الركنة بتلف على دايرة، فالضلع مش بيقصر.", "The corner travels on a circle, so the side cannot get shorter.")}
+${NOTE("الصندوق بيكبر لـ" + peak.toFixed(2) + " ضعف عند 45° وبيرجع 1.00 عند 90°.", "The box grows to " + peak.toFixed(2) + "× at 45° and is back to 1.00× at 90°.")}
+`, 560, 300);
+}
+
 const MOBILE = {
   "hypothesis-test": { h: 272, body: (() => {
     const pdf = (z) => Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI);
@@ -1502,6 +1545,41 @@ ${BI(150, 412, "فشل أي اختبار = وقف النشر", "any failing test
         T(96 + w + 8, y + 23, String(v), { s: 13, mono: true, w: 800, c: C.ink });
     }).join("") + `
 ${BI(150, 276, "المجموع 240 ملاحظة", "240 notes in total", { s: 13, c: C.ink3 })}
+`;
+  })() },
+  "rotation-box-growth": { h: 320, body: (() => {
+    const BW = 160, BH = 120, A0 = BW * BH;
+    const ratio = (deg) => {
+      const t = (deg * Math.PI) / 180;
+      const c = Math.abs(Math.cos(t)), sn = Math.abs(Math.sin(t));
+      return ((BW * c + BH * sn) * (BW * sn + BH * c)) / A0;
+    };
+    const X = (d) => 34 + (d / 360) * 252;
+    const Y = (r) => 196 - ((r - 1) / 1.05) * 156;
+    const curve = [];
+    for (let d = 0; d <= 360; d += 5) curve.push(X(d).toFixed(1) + "," + Y(ratio(d)).toFixed(1));
+    const peak = ratio(45);
+    const mini = (d, lx, ly, box) => {
+      const cx = X(d), cy = Y(ratio(d));
+      const t = (d * Math.PI) / 180;
+      const bw = box * Math.abs(Math.cos(t)) + box * 0.75 * Math.abs(Math.sin(t));
+      const bh = box * Math.abs(Math.sin(t)) + box * 0.75 * Math.abs(Math.cos(t));
+      return `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(cy - bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="none" stroke="${C.gold600}" stroke-width="1" stroke-dasharray="3 2"/>` +
+        `<rect x="${(cx - box / 2).toFixed(1)}" y="${(cy - box * 0.375).toFixed(1)}" width="${box}" height="${(box * 0.75).toFixed(1)}" fill="${C.white}" stroke="${C.teal}" stroke-width="1.2" transform="rotate(${-d} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>` +
+        T(lx, ly, "θ=" + d, { s: 13, mono: true, c: C.ink3 });
+    };
+    return `
+${R(34, 40, 252, 156, { fill: C.white, stroke: C.line, rx: 10 })}
+${[1.5, 2.0].map((r) => LINE(34, Y(r).toFixed(1), 286, Y(r).toFixed(1), { stroke: C.line, sw: 1, dash: "4 4" }) + T(28, Y(r).toFixed(1), r.toFixed(1), { a: "end", s: 13, mono: true, c: C.ink3 })).join("")}
+${LINE(34, 196, 286, 196, { stroke: C.gold600, sw: 1.5, dash: "6 4" })}
+${T(28, 196, "1.0", { a: "end", s: 13, mono: true, c: C.ink3 })}
+${[0, 90, 180, 270, 360].map((d) => T(X(d), 216, String(d), { a: "middle", s: 13, mono: true, c: C.ink3 })).join("")}
+<polyline points="${curve.join(" ")}" fill="none" stroke="${C.teal}" stroke-width="3" stroke-linejoin="round"/>
+${mini(45, 74, 66, 14)}${mini(135, 137, 66, 14)}
+${BI(160, 240, "الزاوية θ", "angle θ", { s: 13, c: C.ink3 })}
+${BI(34, 26, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 13, c: C.ink3 })}
+${BI(286, 188, "لو الدوران كان تحجيم", "if rotation were a resize", { a: "end", s: 13, c: C.ink3 })}
+${BI(160, 272, "θ=0 وθ=90 عند 1.00× · θ=45 وθ=135 عند " + peak.toFixed(2) + "×", "θ=0 and θ=90 at 1.00× · θ=45 and θ=135 at " + peak.toFixed(2) + "×", { s: 13, c: C.ink3 })}
 `;
   })() },
 };
