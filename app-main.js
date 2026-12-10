@@ -249,6 +249,7 @@ function exitPractice(){
 let namedLessonContext=null;
 function registerNamedLesson(subject,g,u,i,title,lessonMode){
  namedLessonContext={subject,grade:g,unit:u,index:i,title:String(title?.title||title||"Lesson"),mode:lessonMode};
+ resumeDecision=null;
 }
 function namedLessonKey(d){return [d.subject,d.grade,d.unit,d.index].join(":")}
 const PRACTICE_ENGINES={ai:"EBDAA_PRACTICE",da:"EBDAA_DATA_ANALYSIS_PRACTICE",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",be:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
@@ -265,13 +266,47 @@ function discardSavedLesson(){
  practiceEngineFor(d.subject)?.clearCheckpoint?.();
  render();
 }
-function resumeBanner(){
- const d=namedLessonContext;if(!d||d.mode!==mode)return "";
- const savedAttempt=savedLessonAttempt(d);if(!savedAttempt)return "";
+let resumeDecision=null;
+function practiceViewActive(){
+ if(mode==="learn")return step===4;
+ if(mode==="advancedLab")return advancedStep===4;
+ return ["mathPractice","physicsPractice","englishPractice","businessPractice","economicsPractice","civicsPractice","socialPractice","arabicPractice","germanPractice","dataAnalysisPractice"].includes(mode);
+}
+function resumeCardPending(){
+ if(resumeDecision)return null;
+ const d=namedLessonContext;if(!d||d.mode!==mode)return null;
+ if(!practiceViewActive())return null;
+ const savedAttempt=savedLessonAttempt(d);if(!savedAttempt)return null;
+ let answered=0;try{answered=savedAttempt.engine.progress?.().answered||0}catch(_){answered=0}
+ return answered>0?null:savedAttempt;
+}
+function resumeCardView(){
+ const savedAttempt=resumeCardPending();if(!savedAttempt)return "";
+ const d=namedLessonContext,attempt=savedAttempt.attempt;
  const ar=window.EBDA_I18N?window.EBDA_I18N.current()==="ar":false;
- const answered=savedAttempt.attempt.answered||0;
- const name=savedAttempt.attempt.name;
- return '<section class="practice-focus__resume" aria-label="'+(ar?"محاولة محفوظة":"Saved lesson attempt")+'" dir="'+(ar?"rtl":"ltr")+'"><p>'+(ar?"عندك محاولة محفوظة في الدرس ده على الجهاز":"You have a saved attempt for this lesson on this device")+(name?(ar?" باسم «"+esc(name)+"»":" under the name \""+esc(name)+"\""):"")+(answered>0?(ar?"، وأُجيب على "+answered+" من 50 سؤالًا.":" with "+answered+" of 50 questions answered."):".")+'</p><div class="actions"><button class="btn teal" '+window.NTSS_EVENTS.bind("click",function(event){resumeNamedLesson()},"resumeNamedLesson")+'>'+(ar?"استئناف المحاولة المحفوظة":"Resume saved attempt")+'</button> <button class="btn light" '+window.NTSS_EVENTS.bind("click",function(event){discardSavedLesson()},"discardSavedLesson")+'>'+(ar?"بدء محاولة جديدة":"Start a new attempt")+'</button></div><p class="practice-focus__resume-note">'+(ar?"الاستئناف يعيد تقدمك المحفوظ في هذا الدرس. بدء محاولة جديدة يمسح التقدم المحفوظ في هذا الدرس.":"Resuming restores your saved progress for this lesson. Starting a new attempt erases the saved progress for this lesson.")+'</p></section>';
+ const answered=attempt.answered||0,name=String(attempt.name||"");
+ return '<section class="practice-focus" aria-label="'+(ar?"محاولة محفوظة":"Saved lesson attempt")+'"><div class="practice-focus__content"><div class="ebda-resume-card" role="region" aria-labelledby="ebda-resume-title">'
+  +'<div class="ebda-resume-card__symbol" aria-hidden="true">↺</div>'
+  +'<h1 id="ebda-resume-title">'+(ar?"كمّل محاولتك":"Pick up where you left off")+'</h1>'
+  +'<p class="ebda-resume-card__lesson">'+esc(d.title)+'</p>'
+  +(name?'<p class="ebda-resume-card__name">'+(ar?"الاسم المحفوظ: ":"Saved name: ")+esc(name)+'</p>':'')
+  +'<p>'+(answered>0?(ar?"عندك محاولة محفوظة على هذا الجهاز، أُجيب فيها على "+answered+" من 50 سؤالًا.":"You have a saved attempt on this device with "+answered+" of 50 questions answered."):(ar?"عندك محاولة محفوظة على هذا الجهاز.":"You have a saved attempt on this device."))+'</p>'
+  +'<div class="ebda-resume-card__actions"><button class="btn teal" '+window.NTSS_EVENTS.bind("click",function(event){resumeSavedAttempt()},"resumeSavedAttempt")+'>'+(ar?"استئناف المحاولة المحفوظة":"Resume saved attempt")+'</button><button class="btn light" '+window.NTSS_EVENTS.bind("click",function(event){startFreshAttempt()},"startFreshAttempt")+'>'+(ar?"بدء محاولة جديدة":"Start a new attempt")+'</button></div>'
+  +'<p class="ebda-resume-card__note">'+(ar?"الاستئناف يعيد تقدمك المحفوظ في هذا الدرس. بدء محاولة جديدة يمسح التقدم المحفوظ في هذا الدرس. كل شيء يبقى على جهازك فقط.":"Resuming restores your saved progress for this lesson. Starting a new attempt erases the saved progress for this lesson. Everything stays on this device only.")+'</p>'
+  +'</div></div></section>';
+}
+function resumeSavedAttempt(){
+ const d=namedLessonContext;if(!d)return;
+ const savedAttempt=savedLessonAttempt(d);if(!savedAttempt)return;
+ resumeDecision="resumed";
+ if(!savedAttempt.engine.resumeCheckpoint())resumeDecision=null;
+ render();
+}
+function startFreshAttempt(){
+ const d=namedLessonContext;if(!d)return;
+ practiceEngineFor(d.subject)?.clearCheckpoint?.();
+ resumeDecision="new";
+ render();
 }
 function focusPractice(){
  if(lessonCodeLabActive)return integratedLessonLab();
@@ -361,7 +396,7 @@ function render(){
  const activeId=document.activeElement&&document.activeElement.id;
 
  app.dir=mode==="teacherReview"?"ltr":(window.EBDA_I18N.current()==="ar"?"rtl":"ltr");
- app.innerHTML=resumeBanner()+(mode==="subjectLoading"||mode==="teacherLoading"?'<section class="practice-focus"><div class="practice-focus__content" role="status"><h2>'+t("loading_lesson")+'</h2><p>'+t("loading_preparing")+'</p></div></section>':mode==="advancedLoading"?'<section class="practice-focus" aria-label="'+t("loading_lab")+'"><div class="practice-focus__content" role="status"><h2>'+t("loading_lab")+'</h2><p>'+t("loading_lab_preparing")+'</p></div></section>':mode==="teacherReview"?teacherView():mode==="dataAnalysisPractice"?window.EBDAA_DATA_ANALYSIS_PRACTICE.render():mode==="economicsPractice"?window.EBDAA_ECONOMICS_PRACTICE.render():mode==="civicsPractice"?window.EBDAA_CIVICS_PRACTICE.render():mode==="socialPractice"?window.EBDAA_SOCIAL_STUDIES_PRACTICE.render():mode==="businessPractice"?window.EBDAA_BUSINESS_PRACTICE.render():mode==="physicsPractice"?window.EBDAA_PHYSICS_PRACTICE.render():mode==="codeLab"?window.EBDAA_CODE_LABS.render():mode==="germanPractice"?window.EBDAA_GERMAN_PRACTICE.render():mode==="arabicPractice"?window.EBDAA_ARABIC_PRACTICE.render():mode==="englishPractice"?window.EBDAA_ENGLISH_PRACTICE.render():mode==="mathPractice"?window.EBDAA_MATH_PRACTICE.render():focused?focusPractice():mode==="home"?home():mode==="browse"?browse():mode==="subject"?subjectUnits():mode==="unitPreview"?previewUnit():mode==="advancedLab"?advancedLab():mode==="learn"?learn():about());
+ app.innerHTML=resumeCardView()||(mode==="subjectLoading"||mode==="teacherLoading"?'<section class="practice-focus"><div class="practice-focus__content" role="status"><h2>'+t("loading_lesson")+'</h2><p>'+t("loading_preparing")+'</p></div></section>':mode==="advancedLoading"?'<section class="practice-focus" aria-label="'+t("loading_lab")+'"><div class="practice-focus__content" role="status"><h2>'+t("loading_lab")+'</h2><p>'+t("loading_lab_preparing")+'</p></div></section>':mode==="teacherReview"?teacherView():mode==="dataAnalysisPractice"?window.EBDAA_DATA_ANALYSIS_PRACTICE.render():mode==="economicsPractice"?window.EBDAA_ECONOMICS_PRACTICE.render():mode==="civicsPractice"?window.EBDAA_CIVICS_PRACTICE.render():mode==="socialPractice"?window.EBDAA_SOCIAL_STUDIES_PRACTICE.render():mode==="businessPractice"?window.EBDAA_BUSINESS_PRACTICE.render():mode==="physicsPractice"?window.EBDAA_PHYSICS_PRACTICE.render():mode==="codeLab"?window.EBDAA_CODE_LABS.render():mode==="germanPractice"?window.EBDAA_GERMAN_PRACTICE.render():mode==="arabicPractice"?window.EBDAA_ARABIC_PRACTICE.render():mode==="englishPractice"?window.EBDAA_ENGLISH_PRACTICE.render():mode==="mathPractice"?window.EBDAA_MATH_PRACTICE.render():focused?focusPractice():mode==="home"?home():mode==="browse"?browse():mode==="subject"?subjectUnits():mode==="unitPreview"?previewUnit():mode==="advancedLab"?advancedLab():mode==="learn"?learn():about());
  if(focused)app.insertAdjacentHTML("afterbegin",window.NTSS_UI.toolbar());
  window.NTSS_UI.localize(app);
  window.NTSS_QUEST_PATH?.render(app,mode);
