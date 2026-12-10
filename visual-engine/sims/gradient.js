@@ -115,6 +115,9 @@
         ctb.appendChild(tr);
       });
       ct.appendChild(ctb);
+      /* the stylesheet upper-cases th, which turns f(w) into F(W) and w into W —
+         a different symbol in a maths scene. Keep the maths as written. */
+      ct.querySelectorAll("th").forEach((th) => { th.style.textTransform = "none"; });
       const cw = document.createElement("div");
       cw.className = "vl-table-wrap";
       cw.appendChild(ct);
