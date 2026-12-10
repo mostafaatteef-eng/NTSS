@@ -2440,6 +2440,164 @@ SPECS["ai-backup"] = dict(
 )
 
 
+SPECS["ai-updates"] = dict(
+    objectives=[
+        ("Run the old tests before the new release",
+         "42 of 42 regression tests pass in staging: a regression test catches the old "
+         "behaviour breaking, not the new feature working."),
+        ("Send a small share to the new version",
+         "A canary gives 10% of real traffic to v2.4 while v2.3 serves the rest, so a "
+         "fault costs a tenth of the users."),
+        ("Keep a rollback you have actually run",
+         "v2.3 one command away is a way back only if that command has been run once "
+         "and the database can still be read by the old version."),
+    ],
+    s1=dict(
+        body=["A regression test is a test that already passed: it is there to catch the "
+              "old behaviour breaking, not the new feature working. All 42 of them pass "
+              "in staging before the release leaves the building.",
+              "Then a canary sends 10% of real traffic to v2.4 while v2.3 serves the "
+              "other 90%, and v2.3 stays one command away. If the metrics stay flat on "
+              "that tenth, the change gets the rest."],
+        chips=["staging", "canary", "rollback"],
+        strip="a rollback you never ran is a plan, not a way back",
+        note="Ten percent of real traffic is the smallest honest test of a release.",
+        panel="four steps, in order",
+        fig={"k": "steps", "args": {
+            "steps": [("tests", "42 of 42 in staging"),
+                      ("canary", "10% of real traffic"),
+                      ("watch", "the metrics stay flat"),
+                      ("full or back", "v2.3 in one command")],
+            "gate": 1,
+            "note_text": "The canary is the step that tests the release, not the code."}},
+    ),
+    ex1=dict(
+        title="Four steps before the whole site moves",
+        intro=["Each step answers a different question, and each one is cheap to undo. "
+               "The tests count, the canary measures, the rollback waits."],
+        rows=[["step", "what it proves", "this release"],
+              ["42 tests", "old still works", "42 of 42 pass"],
+              ["staging", "the code runs", "before traffic"],
+              ["canary", "real traffic ok", "10% on v2.4"],
+              ["rollback", "a way back exists", "one command"]],
+        cols=_cols(1.4, 2.3, 1.9),
+        foot="42 of 42 is a count you can quote. The 10% is a share of live traffic, and "
+             "that is the part the tests cannot tell you.",
+        note="Illustrative: the 42 tests and the 10% canary are the lesson's own release; "
+             "the order of the steps is the method.",
+        panel="where this release's traffic goes",
+        fig={"k": "split", "args": {
+            "parts": [("v2.4 canary", 10, "ink"), ("v2.3", 90, "ok")],
+            "total": 100, "unit": "%", "label": "share of traffic",
+            "note_text": "The scene's own 10% canary against the 90% still on v2.3."}},
+    ),
+    mistake=dict(
+        title="A rollback nobody has run",
+        body=["A rollback is a second release, and an untested one. The command may have "
+              "changed, the old version may not read a schema the new one wrote, and "
+              "nobody finds that out until the night it is needed.",
+              "Run the rollback once on purpose, in staging, before you need it in "
+              "anger: the database side is the part that turns a rollback into a second "
+              "outage."],
+        chips=[("a documented rollback", "caution"), ("a rollback that ran", "ok")],
+        side=["The plan is written.", "Nobody ran it."],
+        panel="what the plan can and cannot say",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["v2.3 one command away", "never run"],
+            "cause": "Unknown until it runs.",
+            "check": "the check: run the rollback in staging, then read the data",
+            "note_text": "A way back you have not walked is a direction, not a road."}},
+    ),
+    s2=dict(
+        body=["The update runs on a copy of the data first, and the row counts in and out "
+              "tell you whether it lost anything. Test against data that looks like "
+              "production: a staging database with ten rows passes tests that fail on a "
+              "million.",
+              "Check the database side of a rollback too. A schema change the old "
+              "version cannot read turns the rollback into a second outage, which is why "
+              "the change is made in two steps that both versions can live with."],
+        chips=["a copy", "the counts", "the old version"],
+        note="Staging with fake data tests the code, not the change.",
+        panel="what the copy gives you",
+        fig={"k": "signals", "args": {
+            "rows": [("a copy", "safety", "what the update will touch", "ink"),
+                     ("rows in", "counted", "how much it read", "ok"),
+                     ("rows out", "compared", "did it lose anything", "caution")],
+            "note_text": "The counts are the evidence; a copy that ran is not."}},
+    ),
+    ex2=dict(
+        title="The update on a copy, step by step",
+        intro=["The update is a change to data, so it gets the same treatment as a "
+               "release: run it somewhere safe, count what came out, then decide."],
+        rows=[["step", "what you run it on", "what you count"],
+              ["copy", "a copy of the data", "rows before"],
+              ["update", "the copy only", "rows after"],
+              ["compare", "the two counts", "difference"],
+              ["roll back", "the schema", "still reads"]],
+        cols=_cols(1.5, 2.3, 1.9),
+        foot="A difference of zero is the pass. The old version reading the new schema is "
+             "the second pass.",
+        note="Illustrative: the steps are the method, not a measured result.",
+        panel="the data loop",
+        fig={"k": "steps", "args": {
+            "steps": [("copy the data", "never run it on production first"),
+                      ("run the update", "on the copy only"),
+                      ("count in and out", "the difference is the answer"),
+                      ("roll the schema back", "the old version still reads it")],
+            "gate": 2,
+            "note_text": "A count that matches is the only evidence the update kept the "
+                         "data."}},
+    ),
+    q=dict(
+        text="All 42 regression tests pass and the canary takes 10% of traffic. If the "
+             "site serves 12,000 requests an hour, how many requests reach v2.4, and how "
+             "many tests failed?",
+        hint="12,000 × 10% = 1,200. 42 − 42 = 0.",
+        work_title="work it out here",
+        work_rows=[["step", "your answer"], ["12,000 × 0.10", ""],
+                   ["42 − 42", ""], ["who sees v2.3", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="Work it out before the next slide.",
+    ),
+    ans=dict(
+        bignum="10%",
+        headline="of the traffic reaches v2.4: 1,200 requests an hour, and 0 of the 42 "
+                 "tests failed.",
+        body=["12,000 × 0.10 = 1,200 requests reach the new version, so 10,800 stay on "
+              "v2.3: a fault now costs a tenth of the traffic, not all of it.",
+              "42 of 42 passing means nothing failed in staging, and staging is the part "
+              "that cannot tell you how real traffic behaves."],
+        fig={"k": "bars", "args": {
+            "rows": [["on v2.4", 1200, "ink"], ["on v2.3", 10800, "ok"]],
+            "vmax": 12000, "unit": "", "caption": "requests in the hour",
+            "note_text": "The question's own 12,000 requests, split by the scene's 10% "
+                         "canary."}},
+    ),
+    summary=[
+        ("A rollback you never ran is a plan.",
+         "v2.3 one command away is a way back only if that command has been run once, "
+         "including the database side."),
+        ("42 of 42 is a count, 10% is a share.",
+         "The tests prove the old behaviour still holds. The canary proves the release "
+         "survives real traffic."),
+        ("Run the update on a copy first.",
+         "The row counts in and out are the evidence that nothing was lost. Fake data "
+         "tests the code, not the change."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["42 of 42 tests", "the lesson's own staging run"],
+              ["10% canary", "the share of traffic the scene sends to v2.4"],
+              ["12,000 requests", "the question's own premise, not a measured hour"],
+              ["1,200 and 10,800", "12,000 × 0.10, and 12,000 − 1,200"]],
+        note="Sources: Google SRE Workbook — Canarying Releases, "
+             "sre.google/workbook/canarying-releases/; Martin Fowler — Parallel Change, "
+             "martinfowler.com/bliki/ParallelChange.html.",
+    ),
+)
+
+
 def build(lesson, spec, out):
     scenes = lesson["scenes"]
     prs = Presentation()
