@@ -883,8 +883,8 @@ ${[0, 90, 180, 270, 360].map((d) => T(X(d), 258, String(d), { a: "middle", s: 11
 <polyline points="${curve.join(" ")}" fill="none" stroke="${C.teal}" stroke-width="3" stroke-linejoin="round"/>
 ${mini(0, 54, 226, 18)}${mini(45, 174, 68, 18)}${mini(90, 174, 226, 18)}${mini(135, 294, 68, 18)}
 ${BI(280, 284, "الزاوية θ", "angle θ", { s: 12, c: C.ink3 })}
-${BI(40, 24, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 12, c: C.ink3 })}
-${BI(516, 232, "لو الدوران كان تحجيم", "if rotation were a resize", { a: "end", s: 11.5, c: C.ink3 })}
+${BI(150, 22, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 12, c: C.ink3 })}
+${BI(430, 232, "لو الدوران كان تحجيم", "if rotation were a resize", { s: 11.5, c: C.ink3 })}
 ${NOTE("الركنة بتلف على دايرة، فالضلع مش بيقصر.", "The corner travels on a circle, so the side cannot get shorter.")}
 ${NOTE("الصندوق بيكبر لـ" + peak.toFixed(2) + " ضعف عند 45° وبيرجع 1.00 عند 90°.", "The box grows to " + peak.toFixed(2) + "× at 45° and is back to 1.00× at 90°.")}
 `, 560, 300);
@@ -1555,7 +1555,7 @@ ${BI(150, 276, "المجموع 240 ملاحظة", "240 notes in total", { s: 13,
       return ((BW * c + BH * sn) * (BW * sn + BH * c)) / A0;
     };
     const X = (d) => 34 + (d / 360) * 252;
-    const Y = (r) => 196 - ((r - 1) / 1.05) * 156;
+    const Y = (r) => 190 - ((r - 1) / 1.05) * 154;
     const curve = [];
     for (let d = 0; d <= 360; d += 5) curve.push(X(d).toFixed(1) + "," + Y(ratio(d)).toFixed(1));
     const peak = ratio(45);
@@ -1569,17 +1569,19 @@ ${BI(150, 276, "المجموع 240 ملاحظة", "240 notes in total", { s: 13,
         T(lx, ly, "θ=" + d, { s: 13, mono: true, c: C.ink3 });
     };
     return `
-${R(34, 40, 252, 156, { fill: C.white, stroke: C.line, rx: 10 })}
+${R(34, 36, 252, 154, { fill: C.white, stroke: C.line, rx: 10 })}
 ${[1.5, 2.0].map((r) => LINE(34, Y(r).toFixed(1), 286, Y(r).toFixed(1), { stroke: C.line, sw: 1, dash: "4 4" }) + T(28, Y(r).toFixed(1), r.toFixed(1), { a: "end", s: 13, mono: true, c: C.ink3 })).join("")}
-${LINE(34, 196, 286, 196, { stroke: C.gold600, sw: 1.5, dash: "6 4" })}
-${T(28, 196, "1.0", { a: "end", s: 13, mono: true, c: C.ink3 })}
-${[0, 90, 180, 270, 360].map((d) => T(X(d), 216, String(d), { a: "middle", s: 13, mono: true, c: C.ink3 })).join("")}
+${LINE(34, 190, 286, 190, { stroke: C.gold600, sw: 1.5, dash: "6 4" })}
+${T(28, 190, "1.0", { a: "end", s: 13, mono: true, c: C.ink3 })}
+${[0, 90, 180, 270, 360].map((d, i) => T(X(d), 208, String(d), { a: i === 0 ? "start" : i === 4 ? "end" : "middle", s: 13, mono: true, c: C.ink3 })).join("")}
 <polyline points="${curve.join(" ")}" fill="none" stroke="${C.teal}" stroke-width="3" stroke-linejoin="round"/>
-${mini(45, 74, 66, 14)}${mini(135, 137, 66, 14)}
-${BI(160, 240, "الزاوية θ", "angle θ", { s: 13, c: C.ink3 })}
-${BI(34, 26, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 13, c: C.ink3 })}
-${BI(286, 188, "لو الدوران كان تحجيم", "if rotation were a resize", { a: "end", s: 13, c: C.ink3 })}
-${BI(160, 272, "θ=0 وθ=90 عند 1.00× · θ=45 وθ=135 عند " + peak.toFixed(2) + "×", "θ=0 and θ=90 at 1.00× · θ=45 and θ=135 at " + peak.toFixed(2) + "×", { s: 13, c: C.ink3 })}
+${mini(45, 74, 62, 14)}${mini(135, 137, 62, 14)}
+${BI(160, 232, "الزاوية θ", "angle θ", { s: 13, c: C.ink3 })}
+${BI(160, 22, "مساحة الصندوق ÷ الأصلية", "box area ÷ original", { s: 13, c: C.ink3 })}
+${LINE(44, 252, 66, 252, { stroke: C.gold600, sw: 1.5, dash: "6 4" })}
+${BI(172, 256, "لو الدوران كان تحجيم", "if rotation were a resize", { s: 13, c: C.ink3 })}
+${BI(160, 282, "θ=0 وθ=90 عند 1.00×", "θ=0 and θ=90 at 1.00×", { s: 13, c: C.ink3 })}
+${BI(160, 302, "θ=45 وθ=135 عند " + peak.toFixed(2) + "×", "θ=45 and θ=135 at " + peak.toFixed(2) + "×", { s: 13, c: C.ink3 })}
 `;
   })() },
 };
