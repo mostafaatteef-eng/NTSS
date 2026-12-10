@@ -102,9 +102,12 @@
         layer.appendChild(S.line(20, oy + i * unit, W - 20, oy + i * unit, { stroke: i === 0 ? "var(--v-axis)" : "var(--v-grid)", "stroke-width": i === 0 ? 1.5 : 1 }));
       }
       /* The grid is a unit grid; say so, or the squares are decoration. */
-      /* Arabic runs right-to-left from the anchor, so it starts at the right
-         edge; anchored at x=16 it would run off the left of the frame. */
-      layer.appendChild(S.text(L("كل مربع = 1", "each square = 1"), { x: api.lang === "ar" ? W - 16 : 16, y: H - 14, "font-size": fs(13), fill: "var(--c-ink-3)", "font-family": "var(--font-ui)" }));
+      /* Arabic runs right-to-left, so its "start" is the right edge: anchored
+         with start at x=16 it ran off the left of the frame, and anchored at
+         the right edge it landed under the corner stamp. "end" puts the left
+         edge of the run on x=16 for Arabic, the same place "start" puts it for
+         English. */
+      layer.appendChild(S.text(L("كل مربع = 1", "each square = 1"), { x: 16, y: H - 14, "text-anchor": api.lang === "ar" ? "end" : "start", "font-size": fs(13), fill: "var(--c-ink-3)", "font-family": "var(--font-ui)" }));
       const P = (v) => [ox + v[0] * unit, oy - v[1] * unit];
       const drawVec = (v, color, label, dash) => {
         const [x, y] = P(v);
