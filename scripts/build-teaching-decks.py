@@ -4376,6 +4376,157 @@ SPECS["modules"] = dict(
 )
 
 
+SPECS["data-risk"] = dict(
+    objectives=[
+        ("Two numbers, both decisions",
+         "RPO is how much data you may lose and RTO is how long you may be down. "
+         "Neither is a feature of the software."),
+        ("The schedule sets the RPO",
+         "A nightly backup means up to 24 hours of work can vanish, so a smaller "
+         "RPO means a different schedule."),
+        ("A restore proves the RTO",
+         "A backup nobody restored is a hope. Restore on a schedule and time the "
+         "restore, or RTO is a guess."),
+    ],
+    s1=dict(
+        body=["A full backup plus the daily changes since it gives one restore "
+              "point. The gap between that point and the incident is the data you "
+              "lose: with nightly backups, up to 24 hours of work.",
+              "RPO is chosen by the backup schedule. RTO is the other number, and "
+              "only a timed restore proves it."],
+        chips=["RPO", "RTO", "restore"],
+        chip_size=10, chip_w=1.35,
+        note="RPO is chosen by the schedule; RTO is proven by a timed restore.",
+        panel="where the restore point is",
+        fig={"k": "steps", "args": {
+            "steps": [("the full backup", "the restore point"),
+                      ("daily changes", "kept since then"),
+                      ("the incident", "the gap is what you lose")],
+            "gate": 2,
+            "note_text": "The gap is the RPO you chose."}},
+    ),
+    ex1=dict(
+        title="The two numbers side by side",
+        intro=["Both are decisions, and each one has a different owner and a "
+               "different proof. Mixing them up is how a plan passes review and "
+               "fails in a real incident."],
+        rows=[["", "RPO", "RTO"],
+              ["question", "how much you may lose", "how long you are down"],
+              ["set by", "the backup schedule", "the recovery plan"],
+              ["proof", "check the restore point", "time a real restore"]],
+        cols=_cols(1.2, 2.25, 2.25),
+        body_font=BODY,
+        foot="If a smaller RPO is needed, the schedule changes. If a smaller RTO "
+             "is needed, the recovery changes.",
+        panel="what each number decides",
+        fig={"k": "signals", "args": {
+            "rows": [("recovery point", "RPO", "data you may lose", "ink"),
+                     ("recovery time", "RTO", "time you are down", "ok")],
+            "note_text": "One number per question."}},
+    ),
+    mistake=dict(
+        title="A backup nobody restored",
+        body=["The log says the backup ran, so the plan is marked green. Nobody "
+              "has restored it, so nobody knows whether the restore works or how "
+              "long it takes.",
+              "RTO is then a guess. Restore on a schedule and time the restore, "
+              "and the guess becomes a number."],
+        chips=[("never restored", "caution"), ("timed restore", "ok")],
+        side=["RTO is a guess.", "RTO is a number."],
+        panel="what each one gives you",
+        fig={"k": "symptom_cause", "args": {
+            "symptom": ["the backup ran", "and nobody restored it"],
+            "cause": "A backup is a hope until a restore is timed.",
+            "check": "the check: restore, then time it",
+            "note_text": "Silence is not success; a timed restore is."}},
+    ),
+    s2=dict(
+        body=["Rows in, rows out, rows rejected: three counts are the whole health "
+              "check. When they stop adding up the pipeline is losing data even "
+              "while it reports success.",
+              "Keep the rejected rows with their reason. They are the cheapest way "
+              "to find the source that went bad."],
+        strip="in = out + rejected",
+        note="Silence is not success. A count is.",
+        panel="the three counts",
+        fig={"k": "steps", "args": {
+            "steps": [("rows in", "what arrived"),
+                      ("rows out", "what was written"),
+                      ("rows rejected", "what was dropped, with a reason")],
+            "gate": 2,
+            "note_text": "The three counts must add up."}},
+    ),
+    ex2=dict(
+        title="Read the counts, not the green tick",
+        intro=["An example run, with illustrative counts: 1,000 in, 990 written, "
+               "10 rejected. The three numbers add up, which is the point."],
+        rows=[["count", "what it tells you"],
+              ["rows in", "1,000 arrived (illustrative)"],
+              ["rows out", "990 written (illustrative)"],
+              ["rows rejected", "10 dropped (illustrative)"]],
+        cols=_cols(1.7, 3.5),
+        foot="1,000 = 990 + 10 by construction. The counts are illustrative; the "
+             "check itself is not.",
+        panel="does it add up",
+        fig={"k": "signals", "args": {
+            "rows": [("the three sums", "adds up", "the run is whole", "ok"),
+                     ("counts drift", "losing", "yet says success", "caution"),
+                     ("no counts", "silence", "not a success", "caution")],
+            "note_text": "Silence is not success. A count is."}},
+    ),
+    q=dict(
+        text="You take a nightly backup, and the incident happens 24 hours after "
+             "the last one. How much data may you lose, what is that number "
+             "called, and what would you change to make it smaller?",
+        hint="Start from the gap between the restore point and the incident, then "
+             "name the number and the thing that sets it.",
+        work_title="work it out here",
+        work_rows=[["what to work out", "your answer"],
+                   ["hours since the backup", ""],
+                   ["the data you may lose", ""],
+                   ["its name", ""],
+                   ["what you change", ""],
+                   ["what you must then prove", ""]],
+        work_cols=_cols(2.4, 1.4),
+        foot="24 hours comes from the lesson's own caption.",
+    ),
+    ans=dict(
+        bignum="24 h",
+        panel="what the number is called",
+        headline="RPO = 24 hours: the most you may lose, set by the schedule.",
+        body=["With a nightly backup the restore point is up to 24 hours old, so up "
+              "to 24 hours of work can vanish. A smaller RPO means a more frequent "
+              "schedule, not a better apology.",
+              "The other number is RTO: how long you may be down, proven by a "
+              "timed restore rather than by a green log."],
+        fig={"k": "signals", "args": {
+            "rows": [("backup ran", "green", "not a restore", "caution"),
+                     ("restore timed", "proven", "that is RTO", "ok")],
+            "note_text": "RTO is proven, not assumed."}},
+    ),
+    summary=[
+        ("RPO and RTO are decisions.",
+         "RPO is how much data you may lose; RTO is how long you may be down. "
+         "Neither is a feature you buy."),
+        ("The schedule sets the RPO.",
+         "Nightly backups mean up to 24 hours can vanish, so a smaller RPO means a "
+         "more frequent schedule."),
+        ("Counts, not silence.",
+         "Rows in, rows out and rows rejected must add up, and a backup only counts "
+         "once a timed restore has proven it."),
+    ],
+    source=dict(
+        title="Where these numbers come from",
+        rows=[["Number", "Where it comes from"],
+              ["24 hours", "the caption of the lesson's first scene"],
+              ["RPO / RTO", "the lesson's subtitle and first keyline"],
+              ["1,000 / 990 / 10", "illustrative counts, labelled on the slide"]],
+        note="Sources: NIST SP 800-34 Rev. 1, Contingency planning guide; "
+             "Kleppmann, Designing Data-Intensive Applications, ch. 10.",
+    ),
+)
+
+
 SPECS["errors"] = dict(
     objectives=[
         ("Catch the type you can handle",
@@ -5194,7 +5345,8 @@ def build(lesson, spec, out):
     para(sl, Inches(1.85), e1["intro"], size=15, h=Inches(1.1), spacing=1.3)
     rows = e1["rows"]
     rh = Inches(0.36) if len(rows) > 6 else Inches(0.42)
-    table(sl, M, Inches(2.95), COL_W, rows, e1["cols"], size=13, row_h=rh)
+    table(sl, M, Inches(2.95), COL_W, rows, e1["cols"], size=13, row_h=rh,
+          body_font=e1.get("body_font"))
     small_note(sl, Inches(2.95) + rh * len(rows) + Inches(0.16), e1["foot"],
                size=13)
     panel_box(sl, e1["panel"], e1["fig"])
@@ -5244,7 +5396,8 @@ def build(lesson, spec, out):
     para(sl, Inches(1.85), e2['intro'], size=15, h=Inches(1.1), spacing=1.3)
     rows = e2['rows']
     rh = Inches(0.36) if len(rows) > 6 else Inches(0.42)
-    table(sl, M, Inches(3.0), COL_W, rows, e2['cols'], size=13, row_h=rh)
+    table(sl, M, Inches(3.0), COL_W, rows, e2['cols'], size=13, row_h=rh,
+          body_font=e2.get('body_font'))
     small_note(sl, Inches(3.0) + rh * len(rows) + Inches(0.16), e2['foot'],
                size=12.5)
     if e2.get('note'):
