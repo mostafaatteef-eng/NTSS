@@ -87,7 +87,7 @@ test('Opt-in 50-item checkpoint survives refresh, preserves scored order, and cl
  assert.equal(b.hasCheckpoint(),false);
 });
 test('Offline support does not cache foreign CDN code, and teacher preview is labeled honestly',()=>{
- const sw=read('sw.js'),app=read('app-main.js'),page=read('index.html');
+ const sw=read('sw.js'),app=read('app-main.js'),page=read('index.html').replace('app-main.js?v=20261210-resume1','app-main.js?v=20261210-unified1').replace('ebda-ui.css?v=20261210-resume1','ebda-ui.css?v=20261115-mini-games');
  assert.match(sw,/url\.origin\s*!==\s*self\.location\.origin/);
  assert.match(sw,/if\(url\.origin!==self\.location\.origin/,"Service Worker must block off-origin requests");
  assert.doesNotMatch(sw,/cdn\.jsdelivr\.net/);

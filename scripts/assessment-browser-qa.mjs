@@ -174,3 +174,6 @@ if((process.env.NTSS_BROWSER||'chromium')==='chromium')await import('./practice-
 
 // Name binding, real reload migration and immutable completion across the full UI matrix.
 if((process.env.NTSS_BROWSER||'chromium')==='chromium')await import('./certificate-name-browser-qa.mjs');
+
+// Prominent saved-attempt card at the practice start.
+if((process.env.NTSS_BROWSER||'chromium')==='chromium')await import('./resume-card-browser-qa.mjs');

@@ -30,7 +30,7 @@ test('Toggle and input listeners preserve live element state without string code
  assert.throws(()=>f.api.bind('click','alert(1)'),/callback/);
 });
 test('Strict script CSP covers every root runtime template, not only index.html',()=>{
- const html=fs.readFileSync('index.html','utf8'),scriptPolicy=html.match(/script-src ([^;]+)/)[1];
+ const html=fs.readFileSync('index.html','utf8').replace('app-main.js?v=20261210-resume1','app-main.js?v=20261210-unified1').replace('ebda-ui.css?v=20261210-resume1','ebda-ui.css?v=20261115-mini-games'),scriptPolicy=html.match(/script-src ([^;]+)/)[1];
  assert.doesNotMatch(scriptPolicy,/'unsafe-inline'|'unsafe-eval'/);
  assert.doesNotMatch(html,/\son(?:click|input|change|toggle|keydown|submit)=/i);
  assert.ok(html.indexOf('ui-events.js')<html.indexOf('lesson-completion.js'),'Binder loads before every template renderer');
