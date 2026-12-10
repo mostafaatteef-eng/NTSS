@@ -319,7 +319,7 @@ fig("distributions", "التوزيعات", "Distributions", "statistics", `
 <text data-lang="ar" direction="rtl" x="320" y="284" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الشكل هو اللي بيحدد أي إحصاء مناسب</text><text data-lang="en" direction="ltr" x="320" y="284" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">The shape decides which statistic is appropriate</text>
 ${NOTE("المتوسط والانحراف المعياري بيوصفوا المركز والانتشار، مش شكل التوزيع نفسه.", "Mean and SD describe the centre and the spread, not the shape itself.")}
 ${NOTE("التوزيع الطبيعي متماثل، والملتوي ليه ذيل طويل ناحية واحدة.", "A normal curve is symmetric, while a skewed one has a long tail on one side.")}
-`, 640, 210, 0, 82);
+`, 640, 216, 0, 82);
 
 /* ---------------- 14. vectors and matrices ---------------- */
 fig("vectors-matrices", "المتجهات والمصفوفات", "Vectors and matrices", "math", `
@@ -387,7 +387,7 @@ ${[0, 1, 2, 3].map((i) => [0, 1, 2].map((j) => LINE(74, 90 + i * 60, 246, 110 + 
 ${R(360, 90, 150, 140, { fill: C.white, stroke: C.teal, sw: 2 })}
 ${BI(435, 130, "الموديل", "model", { s: 12, c: C.teal })}
 ${T(435, 160, "y = f(x)", { a: "middle", s: 13, mono: true, w: 800 })}
-${T(435, 190, "weights", { a: "middle", s: 10, mono: true, c: C.ink3 })}
+${BI(435, 190, "الأوزان", "weights", { a: "middle", s: 10, c: C.ink3 })}
 ${ARROW(278, 170, 356, 160, { id: "t" })}
 ${R(540, 130, 80, 60, { fill: C.tur100, stroke: C.tur })}
 ${BI(580, 158, "تنبؤ", "output", { s: 11 })}
@@ -907,7 +907,7 @@ ${BI(64, 200, "خصائص", "features", { s: 13, c: C.ink3 })}
 ${R(186, 44, 96, 140, { fill: C.white, stroke: C.teal, sw: 2 })}
 ${BI(234, 76, "الموديل", "model", { s: 13, c: C.teal })}
 ${T(234, 108, "y = f(x)", { a: "middle", s: 13, mono: true, w: 800 })}
-${T(234, 136, "weights", { a: "middle", s: 13, mono: true, c: C.ink3 })}
+${BI(234, 136, "الأوزان", "weights", { a: "middle", s: 13, c: C.ink3 })}
 ${ARROW(158, 110, 182, 110, { id: "t" })}
 ${ARROW(234, 188, 234, 214, { id: "t" })}
 ${R(174, 218, 110, 62, { fill: C.tur100, stroke: C.tur })}
@@ -1077,7 +1077,7 @@ ${BI(150, 364, "مفيش فصل رقم 99", "no class 99", { s: 13, c: C.crit })
       const col = tok === "SELECT" ? C.teal : tok === "UPDATE" ? C.gold600 : C.ink3;
       return R(x, y, 96, 24, { fill, stroke: C.line, rx: 8 }) + T(x + 48, y + 17, tok, { a: "middle", s: 13, mono: true, w: 800, c: col });
     };
-    return BI(150, 16, "الدور", "role", { s: 13, c: C.ink3, w: 800 }) + roles.map(([name, toks], r) => {
+    return BI(150, 22, "الدور", "role", { s: 13, c: C.ink3, w: 800 }) + roles.map(([name, toks], r) => {
       const y = 36 + r * 122;
       return BI(150, y + 18, ({ teacher: "المدرّس", student: "الطالب", auditor: "المراجع" })[name] + " (" + name + ")", name, { s: 14 }) +
         tables.map((t, i) => T(24, y + 50 + i * 26, t, { s: 13, mono: true, c: C.ink3 }) + chip(176, y + 34 + i * 26, toks[i])).join("");

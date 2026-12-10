@@ -8,7 +8,7 @@
 <rect x="360" y="90" width="150" height="140" rx="12" fill="#FFFFFF" stroke="#116B65" stroke-width="2"/>
 <text data-lang="ar" direction="rtl" x="435" y="130" font-size="12" font-weight="700" fill="#116B65" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الموديل</text><text data-lang="en" direction="ltr" x="435" y="130" font-size="12" font-weight="700" fill="#116B65" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">model</text>
 <text x="435" y="160" direction="ltr" font-size="13" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">y = f(x)</text>
-<text x="435" y="190" direction="ltr" font-size="10" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">weights</text>
+<text data-lang="ar" direction="rtl" x="435" y="190" font-size="10" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الأوزان</text><text data-lang="en" direction="ltr" x="435" y="190" font-size="10" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">weights</text>
 <path d="M278,170 Q317,165 356,160" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
 <rect x="540" y="130" width="80" height="60" rx="12" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
 <text data-lang="ar" direction="rtl" x="580" y="158" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">تنبؤ</text><text data-lang="en" direction="ltr" x="580" y="158" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">output</text>

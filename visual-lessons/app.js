@@ -71,15 +71,24 @@
     applyLang();
   }
 
-  const MOBILE_DIAGRAMS = new Set(["data-pipelines","distributions","hypothesis-test","vectors-matrices"]);
+  /* Which figures have a 300-unit variant is the manifest's business, not a
+     list kept here by hand: a hand list silently went stale and left 36 mobile
+     files on disk that no page ever asked for. */
+  const MANIFEST_URL = "../assets/diagrams/manifest.json";
+  const mobileIds = fetch(MANIFEST_URL)
+    .then((r) => (r.ok ? r.json() : { diagrams: [] }))
+    .then((m) => new Set((m.diagrams || []).filter((d) => d.mobileFile).map((d) => d.id)))
+    .catch(() => new Set());
   /* ---------- diagrams ---------- */
   async function loadDiagram(host, id) {
     try {
       /* narrow screens get the 300-unit variant: same figure, larger text */
       const narrow = window.matchMedia("(max-width: 720px)").matches;
-      /* only four figures ship a 300-unit variant; asking for the others
-         burned a 404 on every mobile page load */
-      let res = narrow && MOBILE_DIAGRAMS.has(id) ? await fetch("../assets/diagrams/" + id + ".mobile.svg") : null;
+      /* a figure the manifest gives a mobileFile is fetched as that file on a
+         narrow screen; anything else keeps the desktop drawing */
+      const withMobile = await mobileIds;
+      let res = narrow && withMobile.has(id) ? await fetch("../assets/diagrams/" + id + ".mobile.svg") : null;
+      const wanted = res ? id + ".mobile.svg" : id + ".svg";
       if (!res || !res.ok) res = await fetch("../assets/diagrams/" + id + ".svg");
       if (!res.ok) throw new Error(res.status);
       const text = await res.text();
@@ -88,6 +97,9 @@
       svg.removeAttribute("width");
       svg.removeAttribute("height");
       svg.classList.add("vl-figure");
+      /* which file actually rendered: a page-level check reads this instead of
+         trusting that the variant it expected is the one on screen */
+      svg.setAttribute("data-file", wanted);
       /* the drawing keeps numbers and short labels; the sentence that explains
          it lives in the page so it stays readable when the figure shrinks */
       /* notes travel as JSON so each one stays its own paragraph: XML

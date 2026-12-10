@@ -212,6 +212,19 @@ ok("every lesson scene resolves to a real diagram or sim", problems.length === 0
 ok("56 lessons in total", ALL.lessons.length === 56, ALL.lessons.length);
 ok("51 curriculum keys, none repeated", seenKeys.size === 51, seenKeys.size);
 
+/* ---------- all 54 curriculum keys are accounted for ---------- */
+/* A key is either built as a visual lesson or one of the three reference
+ * lessons that predate the visual track. A key that is neither is a lesson a
+ * student can reach with nothing behind it. */
+{
+  const src = fs.readFileSync(path.join(__dirname, "..", "ai-explain.js"), "utf8");
+  const explainKeys = [...src.matchAll(/^window\.NTSS_EXPLAIN|"([0-9]+:[0-9]+:[0-9]+)":\{/g)].filter((m) => m[1]).map((m) => m[1]);
+  const REFERENCE = new Set(["1:0:1", "2:1:2", "2:1:5"]);
+  const orphans = [...new Set(explainKeys)].filter((k) => !seenKeys.has(k) && !REFERENCE.has(k));
+  ok("54 curriculum keys in ai-explain.js", new Set(explainKeys).size === 54, new Set(explainKeys).size);
+  ok("every curriculum key is a built lesson or one of the three reference lessons", orphans.length === 0, orphans.join(", "));
+}
+
 /* ---------- the generator is the only source of a diagram ---------- */
 /* A hand-edited SVG drifts the moment anyone runs the build again, and the next
  * person has no way to tell which of the two is the real figure. So the build
