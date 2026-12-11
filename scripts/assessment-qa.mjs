@@ -38,7 +38,9 @@ assert.equal(lessons,116);
 assert.ok(read("practice-workshop.js").includes("saveCheckpoint()}"),"Automatic progress save");
 assert.ok(read("practice-workshop.js").includes("codeDrafts"),"Draft resume");
 assert.ok(read("mistake-review.js").includes('x.question!==q.question'),"Different recovery prompt");
-assert.ok(read("index.html").includes("assessment-enhancements.js"),"Assessment loaded");
+assert.ok(read("index.html").includes("lazy-features.js"),"Lazy loader present");
+assert.ok(read("lazy-features.js").includes("assessment-enhancements.js"),"Assessment module is loaded on demand");
+assert.ok(read("lazy-features.js").includes("ensureLesson"),"Lesson stack loader present");
 // Full assessment state-machine regression: saved draft, scored progress, all 50 questions and a named certificate.
 {
  const memory=new Map(),local={

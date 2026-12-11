@@ -9,7 +9,13 @@ assert.match(html,/\.subject-page-title\{[^}]*overflow-wrap:anywhere/,"Long subj
 assert.match(html,/font-size:clamp\(28px,3\.45vw,49px\)/,"Subject heading must have a bounded type scale");
 
 const scriptTags=[...html.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/gi)].map(m=>m[0]);
-assert.ok(scriptTags.length>=30,"Core application scripts should still be linked");
+assert.ok(scriptTags.length>=10,"Core application scripts should still be linked");
+for(const core of ["ui-events.js","i18n.js","lazy-features.js","app-main.js"])assert.ok(scriptTags.some(t=>t.includes(core)),"Core script must stay linked: "+core);
+const lazySource=readFileSync("lazy-features.js","utf8");
+for(const heavy of ["question-factory.js","practice-workshop.js","unified-practice.js","session-guides.js","applied-missions.js","question-bank-audit.js","ai-explain.js"]){
+ assert.ok(!scriptTags.some(t=>t.includes(heavy)),"Heavy module must not load with the landing page: "+heavy);
+ assert.ok(lazySource.includes(heavy),"Heavy module must be in the lazy list: "+heavy);
+}
 assert.ok(scriptTags.every(tag=>/\bdefer\b/.test(tag)),"All classic app scripts should be deferred, not parser blocking");
 assert.ok(!scriptTags.some(tag=>/\basync\b/.test(tag)),"Async would break ordered module dependencies");
 const lazyModules=["case-labs.js","scenario-labs.js","visual-playground.js","code-challenges.js","concept-visualizer.js","theory-studio.js","lab-studio.js"];

@@ -31,6 +31,7 @@ window.NTSS_LAZY=(function(){
   "physics-stem":["physics-curriculum.js?v=20261116","physics-special-sims.js?v=20261116-1","physics-visual-lab.js?v=20261116"]
  };
  const explainFiles=["ai-explain.js?v=20261209-explain1"];
+ const lessonFiles=["question-factory.js","assessment-enhancements.js","mistake-review.js","applied-missions.js","context-mini-games.js","gamified-questions.js","learning-journey.js","practice-workshop.js","mastery-engine.js","practical-rubrics.js","lesson-puzzles.js","quest-path.js","learning-concepts.js","learning-support.js","unified-practice.js","session-guides.js","missions-data.js","performance-map.js","lab-specialists.js","numeric-challenges.js","experiments.js","challenge.js","advanced-labs.js","coding-labs.js","microgames.js"];
  const auditFiles=["question-bank-audit.js?v=20261210-lazy1"];
  const ready=new Set(),loading=new Map();
  let pending=null;
@@ -70,9 +71,11 @@ window.NTSS_LAZY=(function(){
   const files=[...new Set(Object.values(curriculumFiles).flat())];
   return Promise.all(files.filter(file=>!ready.has(file)).map(request)).then(()=>undefined);
  }
+ function ensureLesson(){return Promise.all(lessonFiles.filter(file=>!ready.has(file)).map(request)).then(()=>undefined)}
+ function isLessonReady(){return lessonFiles.every(file=>ready.has(file))}
  function ensureAudit(){return Promise.all(auditFiles.filter(file=>!ready.has(file)).map(request)).then(()=>undefined)}
  function isAuditReady(){return auditFiles.every(file=>ready.has(file))}
  function ensureExplain(){return Promise.all(explainFiles.filter(file=>!ready.has(file)).map(request)).then(()=>undefined)}
  function isExplainReady(){return explainFiles.every(file=>ready.has(file))}
- return {ensureStudio,ensureAudit,isAuditReady,ensureExplain,isExplainReady,isReady:()=>studioFiles.every(file=>ready.has(file)),ensureSubject,isSubjectReady,ensureCurriculum,isCurriculumReady,ensureAllCurricula,subjectFiles:{...subjectFiles},files:studioFiles.slice()};
+ return {ensureStudio,ensureLesson,isLessonReady,ensureAudit,isAuditReady,ensureExplain,isExplainReady,isReady:()=>studioFiles.every(file=>ready.has(file)),ensureSubject,isSubjectReady,ensureCurriculum,isCurriculumReady,ensureAllCurricula,subjectFiles:{...subjectFiles},files:studioFiles.slice()};
 })();

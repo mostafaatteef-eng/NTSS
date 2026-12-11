@@ -102,9 +102,32 @@ desktop but **not** on the throttled profile: 3.9 s on Fast 3G with a 4× slower
 is the honest gap left in this phase, and it is why the remaining CSS and `app-main.js`
 weight matters.
 
+## Step three: the lesson stack loads on demand
+
+The assessment and practice modules (question factory, practice workshop, unified practice,
+mastery, mistake review, applied missions, session guides, gamified questions, mini games,
+labs, puzzles and the rest) no longer load with the landing page. They download the first
+time a lesson opens, behind the same loading card the subject modules already used.
+
+| Profile | Requests | Transferred | LCP | CLS | Lesson opens |
+|---|---:|---:|---:|---:|---:|
+| mobile | 27 | 370 KB | 300 ms | 0.023 | 238 ms |
+| desktop | 27 | 370 KB | 160-300 ms | 0.054 | 256 ms |
+| slow (Fast 3G, 4x CPU) | 27 | 370 KB | 2336 ms | 0.023 | 494 ms |
+
+Against the original baseline: requests 54 -> 27, transfer 967 -> 370 KB (-62%),
+JavaScript 782 -> 173 KB, LCP 392 -> 300 ms on mobile and 3884 -> 2336 ms on the throttled
+profile (now inside the 2.5 s target), CLS 0.21 -> 0.023.
+
+A click-through of all nine subject screens (AI, data analysis, mathematics, English,
+Arabic, civics, German, business English, physics) opens a lesson with content in 104-211 ms
+and zero page errors.
+
 ## Not measured yet
 
 - Simulation performance (physics sliders, SQL/Python labs).
+- A 26-file deferred stack means the first lesson open waits for those downloads; the
+  measured cost on the throttled profile is 494 ms, and the loading card covers it.
 - Field INP and real school-device memory (no real-user data).
 - Desktop viewport and a throttled mobile profile (CPU 4× slow, Fast 3G).
 - Lighthouse scores (Lighthouse is not installed in this environment).
