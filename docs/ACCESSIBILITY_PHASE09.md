@@ -44,6 +44,12 @@ a lesson (a stepper button, the answer input, a reset button).
 | Focus outline on Tab | solid 3px plus a shadow, on every stop tested |
 | Text below WCAG AA contrast | 0 among elements a script can judge |
 
+## Switching language inside a lesson
+
+Opened a lesson in English, pressed the language toggle, and measured again: the student
+stays in the same lesson (`Idea` becomes `الفكرة`), the document flips from `lang="en" dir="ltr"`
+to `lang="ar" dir="rtl"`, the DOM keeps the same 244 nodes and no page error appears.
+
 ## Not covered by these scripts
 
 - A screen-reader pass, captions and transcript review, and a manual keyboard walk-through.
@@ -51,4 +57,5 @@ a lesson (a stepper button, the answer input, a reset button).
   guessing, so the hero text and the gradient headline still need an eye.
 - Reduced motion: the stylesheet carries a `prefers-reduced-motion` block, but whether every
   animation honours it was not verified per scene.
-- Language switching mid-lesson (that the student keeps the lesson, scene and attempt).
+- That the attempt itself (answers, current question) survives the language switch; only the
+  lesson screen was verified.
