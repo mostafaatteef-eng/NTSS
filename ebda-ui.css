@@ -23,7 +23,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 }
 .top .logo img{height:42px!important;max-width:120px!important;object-fit:contain}
 .top .logo b{color:var(--ink);font-size:18px!important;letter-spacing:-.5px}
-.top .logo small{font-size:9px;color:var(--muted);letter-spacing:.8px}
+.top .logo small{font-size:11px;color:var(--muted);letter-spacing:.8px}
 .nav{justify-content:flex-end;gap:6px}
 .nav button{
   border:1px solid transparent;border-radius:999px;padding:10px 18px;
@@ -872,3 +872,6 @@ html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"
 .ebda-resume-card__actions .btn{min-height:48px}
 .ebda-resume-card__note{font-size:12px;color:var(--muted);margin:0}
 @media(max-width:520px){.ebda-resume-card__actions{flex-direction:column}.ebda-resume-card__actions .btn{width:100%}}
+/* Phase 09: the hero preview is a fixed-width card; without min-width:0 the grid
+   column refuses to shrink and the page scrolls sideways on tablets. */
+@media(max-width:930px){.hero{grid-template-columns:1fr;min-width:0}.hero-art{min-width:0;overflow:hidden}.hero-preview{width:min(100%,310px);max-width:100%}}
