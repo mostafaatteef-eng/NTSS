@@ -1,0 +1,48 @@
+/* EBDA Visual Lessons — page-level styles (tokens + components do the rest). */
+@font-face{font-family:"Cairo Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");ascent-override:130.3%;descent-override:57.1%;line-gap-override:0%;size-adjust:98%}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:200 1000;font-display:swap;src:url("../fonts/cairo-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:200 1000;font-display:swap;src:url("../fonts/cairo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
+body.vl{background:var(--c-surface-2)}
+.vl-lesson{padding-top:clamp(var(--sp-5),2vw,var(--sp-7))}
+.vl-brand__badge{font-size:var(--fs-2xs);font-weight:var(--fw-black);letter-spacing:var(--ls-eyebrow);color:var(--c-teal);background:var(--c-turquoise-100);border-radius:var(--r-pill);padding:4px 10px}
+
+/* gallery hero */
+.vl-hero{padding:clamp(var(--sp-6),4vw,var(--sp-10)) 0 var(--sp-6)}
+.vl-hero h1{max-width:22ch}
+.vl-hero p{max-width:64ch;color:var(--c-ink-3);margin-top:var(--sp-3);font-size:var(--fs-body-lg)}
+.vl-hero__meta{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-4)}
+
+/* diagram inside a stage */
+.vl-stage__canvas .diagram{width:100%;height:auto;max-height:min(60vh,520px)}
+.vl-stage__canvas .diagram text{font-family:var(--font-ui)}
+
+/* A flow drawn right-to-left is correct in Arabic, where reading starts at the
+   right. English reads the other way, so the group is mirrored back for that
+   mode: the geometry flips and each text run flips around its own centre, so
+   the glyphs stay upright and in order. */
+html[lang="en"] .diagram g.flow-rtl{transform:scaleX(-1);transform-box:view-box;transform-origin:50% 50%}
+html[lang="en"] .diagram g.flow-rtl text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+
+/* tile art crops the diagram to its top-left region for a thumbnail */
+
+
+/* custom scenes fill the stage */
+.vl-stage__canvas > div{width:100%}
+@media (max-width:720px){
+  .vl-stage{min-height:0}
+  /* A 340px floor on a phone left the diagram floating in dead space;
+     the canvas now hugs whatever the scene draws. */
+  .vl-stage__canvas{padding:var(--sp-3);min-height:0}
+  .vl-title{font-size:clamp(1.7rem,7vw,2.2rem)}
+  .vl-nav{position:sticky;bottom:0;background:var(--c-surface-2);padding-bottom:var(--sp-3)}
+}
+
+/* A figure shrunk to a 260px phone column turns 10px labels into 4px ones.
+   Below 720px the figure keeps a readable size and the stage scrolls instead,
+   so the page itself never gets wider than the screen. */
+.vl-source,.vl-source span{overflow-wrap:anywhere}
+
+/* a figure note is page text, not drawing text: it stays readable at any width */
+.vl-figure__note{margin-top:var(--sp-3);color:var(--c-ink-3);font-size:var(--fs-sm);line-height:1.7;max-width:60ch}
+@media (max-width:720px){ .vl-nav{position:static} }

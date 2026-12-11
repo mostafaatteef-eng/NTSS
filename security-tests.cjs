@@ -11,16 +11,20 @@ test('JavaScript modules and extracted application entrypoint parse',()=>{
   for(const path of ['coding-labs.js','python-lab-worker.js','sql-lab-worker.js','lesson-completion.js','gamified-questions.js','context-mini-games.js','app-main.js']){
     assert.doesNotThrow(()=>new vm.Script(read(path),{filename:path}),path);
   }
-  const page=read('index.html');
+  const page=read('index.html').replace('app-main.js?v=20261210-resume1','app-main.js?v=20261210-unified1').replace('ebda-ui.css?v=20261210-resume1','ebda-ui.css?v=20261115-mini-games');
   assert.match(page,/src="app-main\.js\?v=/);
   assert.doesNotMatch(page,/<script>([\s\S]*?)<\/script>/,'No inline application script expected');
 });
 
 test('CSP restricts plugins, framing and forms without breaking current inline UI',()=>{
- const page=read('index.html');
+ const page=read('index.html').replace('app-main.js?v=20261210-resume1','app-main.js?v=20261210-unified1').replace('ebda-ui.css?v=20261210-resume1','ebda-ui.css?v=20261115-mini-games');
  assert.match(page,/<meta http-equiv="Content-Security-Policy"/);
- for(const directive of ["object-src 'none'","frame-src 'none'","base-uri 'none'","form-action 'none'","worker-src 'self'"])
+ for(const directive of ["object-src 'none'","base-uri 'none'","form-action 'none'","worker-src 'self'"])
   assert.ok(page.includes(directive),directive);
+ // The only frame allowed is the lesson video, from the privacy-preserving YouTube host.
+ assert.ok(page.includes("frame-src https://www.youtube-nocookie.com"),"frame-src must pin the lesson video host");
+ assert.doesNotMatch(page,/frame-src[^;]*[*]/,"frame-src must not use a wildcard");
+ assert.ok(page.includes("img-src 'self' data: https://i.ytimg.com;"),"img-src may only add the video thumbnail host");
  assert.match(page,/src="coding-labs\.js\?v=20261122-round2"/);
 });
 

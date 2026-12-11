@@ -758,9 +758,10 @@ body.practice-focus-active{background:#f8faf9}
 @media(prefers-reduced-motion:reduce){.puzzle-meter i{transition:none}}
 
 /* EBDA fixes branch: bundled Cairo font for Arabic UI + completion badges */
-@font-face{font-family:"Cairo";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/cairo-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}
-@font-face{font-family:"Cairo";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/cairo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
-html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,html[lang="ar"] textarea{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif}
+@font-face{font-family:"Cairo Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");ascent-override:130.3%;descent-override:57.1%;line-gap-override:0%;size-adjust:98%}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:200 1000;font-display:swap;src:url("fonts/cairo-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:200 1000;font-display:swap;src:url("fonts/cairo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,html[lang="ar"] textarea{font-family:"Cairo","Cairo Fallback","Segoe UI",Tahoma,Arial,sans-serif}
 .progress-badge{display:inline-block;margin-inline-start:8px;padding:2px 9px;border-radius:999px;background:#d5f2e8;color:#0f7f78;font-size:12px;font-weight:800}
 .practice-hud__xp,.practice-hud__streak{background:#fff3c4;color:#6b5300;border-color:#eadf9e}
 #lang-toggle{border:2px solid var(--teal,#1ca29a);background:#fff;color:#0f7f78;border-radius:999px;padding:8px 14px;font-weight:800;min-height:44px}
@@ -771,3 +772,103 @@ html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"
 .practice-language-bar .btn{min-height:44px;padding:8px 18px}
 .practice-focus__counter bdi,.ntss-quest-position{unicode-bidi:isolate;direction:ltr}
 .practice-focus .practice-question[dir=auto],.practice-focus .choice span[dir=auto]{unicode-bidi:plaintext;text-align:start}
+
+/* Lesson explanation — the merged EBDA AI Academy content now opens every lesson,
+   before the experiment and the 50 questions. Lessons still in production show the
+   same block with an "under preparation" notice instead of an empty box. */
+.explain-card,.explain-video{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  padding:clamp(16px,3vw,26px);margin:0 0 16px;box-shadow:var(--shadow);
+}
+.explain-card h2{font-size:clamp(19px,2.4vw,24px);margin:6px 0 10px}
+.explain-card h3{font-size:16px;margin:18px 0 6px;color:var(--teald)}
+.explain-lead{font-size:17px;line-height:1.95;margin:0 0 14px}
+.explain-how{color:#33474f;line-height:1.9;margin:0}
+.explain-steps{display:grid;gap:6px}
+.explain-steps p{margin:0;line-height:1.7}
+.explain-points{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.explain-points li{position:relative;padding-inline-start:22px;color:#33474f;line-height:1.75;font-size:16px}
+.explain-points li::before{content:"";position:absolute;inset-inline-start:6px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent,#0f7b6c)}
+@media (max-width:640px){.explain-points li{font-size:15.5px;line-height:1.7}}
+.explain-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 8px}
+.explain-chip{background:var(--cream);border:1px solid #f0e2bd;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:650;color:#6b5a20}
+.explain-arrow{color:var(--muted);font-size:13px}
+.explain-example{margin:16px 0 0;border-inline-start:3px solid var(--teal);background:#f4fbfa;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8}
+.explain-example small{display:block;color:var(--teald);font-weight:700;letter-spacing:.6px;font-size:11px;margin-bottom:4px;text-transform:uppercase}
+.explain-think{margin:14px 0 0;border:1px dashed #cfdcd8;border-radius:12px;padding:10px 14px}
+.explain-think summary{cursor:pointer;font-weight:650}
+.explain-think p{margin:8px 0 0;color:#33474f;line-height:1.8}
+.explain-video .eyebrow{margin-bottom:8px}
+/* Visual explanations: concept figure, worked-example table and chart. Drawn from
+   data as HTML plus inline SVG, so labels stay sharp and wrap on a phone. */
+.vz{margin:14px 0 0;padding:0}
+.vz-concept{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fbfdfc}
+.vz-figure-title{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--teald)}
+.vz-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.vz-step{flex:1 1 128px;min-width:118px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:grid;gap:2px;box-shadow:0 2px 8px rgb(23 46 45 / 3%)}
+.vz-step b{font-size:14.5px;color:var(--teald)}
+.vz-step small{font-size:12px;color:var(--muted)}
+.vz-num{width:18px;height:18px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:700}
+.vz-arrow{align-self:center;color:var(--stone);font-size:15px}
+.vz-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.vz-option{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:2px}
+.vz-option b{font-size:14px;color:var(--teald)}
+.vz-option small{font-size:12px;color:var(--muted)}
+.vz-layers{display:grid;gap:6px}
+.vz-layer{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
+.vz-caption,.vz figcaption{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.vz-table-wrap{overflow-x:auto;margin:0 0 10px}
+.vz-table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:10px;overflow:hidden}
+.vz-table th,.vz-table td{padding:7px 10px;text-align:start;border-bottom:1px solid var(--line)}
+.vz-table thead th{background:#eef6f4;color:var(--teald);font-size:12.5px;letter-spacing:.4px;text-transform:uppercase}
+.vz-table tbody th{font-weight:600;color:#33474f}
+.vz-table tbody tr:last-child th,.vz-table tbody tr:last-child td{border-bottom:0}
+.vz-chart svg{width:100%;height:auto;display:block;max-height:240px;direction:ltr}
+.vz-grid{stroke:#e3eae7;stroke-width:1}
+.vz-axis{fill:#596a72;font-size:9.5px}
+.vz-value{fill:#116962;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}
+.vz-bar{fill:#168b83;opacity:.92}
+.vz-line{fill:none;stroke:#168b83;stroke-width:2.4;stroke-linejoin:round}
+.vz-dot{fill:#fff;stroke:#168b83;stroke-width:2}
+.vz-highlight{stroke:#b98600;stroke-width:1.6;stroke-dasharray:5 4}
+.vz-highlight-label{fill:#8a6400;font-size:9.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:2.4px;stroke-linejoin:round}
+.vz-axis-title{fill:#596a72;font-size:9px;font-weight:600}
+.vz-note{margin:10px 0 0;font-size:14px;line-height:1.75;color:#33474f;background:#fff8e9;border-radius:10px;padding:9px 11px}
+@media (max-width:640px){
+ .vz-flow{gap:5px}
+ .vz-step{flex:1 1 100%;min-width:0;grid-template-columns:20px 1fr;align-items:center;column-gap:8px}
+ .vz-step small{grid-column:2}
+ .vz-arrow{display:none}
+ .vz-table{font-size:13.5px}
+}
+
+.explain-poster{position:relative;display:block;width:100%;border:0;padding:0;background:#0e2a28;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:16/9}
+.explain-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.explain-play{position:absolute;inset:0}
+.explain-play::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgb(255 255 255 / 88%);box-shadow:0 6px 18px rgb(0 0 0 / 22%)}
+.explain-play::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-44%,-50%);border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #116962}
+.explain-duration{position:absolute;inset-inline-end:10px;bottom:10px;background:rgb(0 0 0 / 72%);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:650}
+.explain-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block}
+.explain-video.is-soon,.explain-card--soon{border-style:dashed;background:#fbfdfc}
+.explain-soon-title{margin:0 0 4px;font-weight:700;color:#6b5a20}
+.explain-soon-note{margin:0;color:var(--muted);font-size:14px;line-height:1.85}
+@media (max-width:600px){
+  .explain-lead{font-size:16px}
+  .explain-play::before{width:52px;height:52px}
+  .explain-play::after{border-width:9px 0 9px 15px}
+}
+.explain-think-answer{color:#33474f}
+.explain-think small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+
+/* Prominent saved-attempt card: shown where the practice starts when a valid
+   on-device checkpoint exists, so returning students see their progress and
+   choose to resume or start over instead of hunting a small link on Q1. */
+.ebda-resume-card{max-width:720px;margin:clamp(16px,4vw,40px) auto;background:#fff;border:2px solid var(--teal);border-radius:22px;padding:clamp(22px,4vw,34px);box-shadow:0 18px 50px #0f65601a;text-align:center;box-sizing:border-box}
+.ebda-resume-card__symbol{width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:#e5faf3;color:var(--teald);display:grid;place-items:center;font-size:26px;font-weight:900}
+.ebda-resume-card h1{font-size:clamp(24px,3.4vw,34px);letter-spacing:-1px;margin:6px 0 8px}
+.ebda-resume-card__lesson{font-weight:800;color:var(--teald);margin:0 0 10px}
+.ebda-resume-card__name{display:inline-block;background:#eef7f4;color:#0f6560;border-radius:999px;padding:7px 16px;font-weight:800;margin:0 0 10px}
+.ebda-resume-card__actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 12px}
+.ebda-resume-card__actions .btn{min-height:48px}
+.ebda-resume-card__note{font-size:12px;color:var(--muted);margin:0}
+@media(max-width:520px){.ebda-resume-card__actions{flex-direction:column}.ebda-resume-card__actions .btn{width:100%}}

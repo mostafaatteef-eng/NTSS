@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img" aria-label="Operations and relations" class="diagram diagram--math-operations" data-concept="math-operations" data-notes="[{&quot;ar&quot;:&quot;الرسم بيوضّح العلاقة، لكن الحساب هو اللي بيحدد القيمة بالظبط.&quot;,&quot;en&quot;:&quot;The drawing shows the relation; the calculation fixes the exact value.&quot;}]">
+<title>العمليات والعلاقات · Operations and relations</title>
+<rect x="20" y="14" width="260" height="70" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<text x="150" y="44" direction="ltr" font-size="15" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">y = 2x + 1</text>
+<text data-lang="ar" direction="rtl" x="150" y="68" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">علاقة خطية</text><text data-lang="en" direction="ltr" x="150" y="68" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">a linear relation</text>
+<rect x="20" y="92" width="260" height="70" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<text x="150" y="122" direction="ltr" font-size="15" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">x² + 1 = 0</text>
+<text data-lang="ar" direction="rtl" x="150" y="146" font-size="13" font-weight="700" fill="#B4372F" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">مفيش حل حقيقي</text><text data-lang="en" direction="ltr" x="150" y="146" font-size="13" font-weight="700" fill="#B4372F" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">no real solution</text>
+<rect x="20" y="170" width="260" height="70" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<text x="150" y="200" direction="ltr" font-size="15" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">f'(x)</text>
+<text data-lang="ar" direction="rtl" x="150" y="224" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">معدل التغير</text><text data-lang="en" direction="ltr" x="150" y="224" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">rate of change</text>
+<line x1="34" y1="352" x2="288" y2="352" stroke="#DDE7E3" stroke-width="1.5"/><line x1="34" y1="352" x2="34" y2="256" stroke="#DDE7E3" stroke-width="1.5"/>
+<path d="M40,352 C80,352 100,300 160,300 C220,300 250,330 284,330" fill="none" stroke="#1CA29A" stroke-width="3"/>
+<circle cx="160" cy="300" r="6" fill="#D9B800" stroke="#FFFFFF" stroke-width="2"/>
+<text x="160" y="282" font-size="13" font-weight="800" fill="#D9B800" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">القمة: الميل = 0</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 424" role="img" aria-label="Class and object" class="diagram diagram--oop" data-concept="oop" data-notes="[{&quot;ar&quot;:&quot;الكلاس مش كائن: هو الوصف اللي بيتعمل منه الكائنات.&quot;,&quot;en&quot;:&quot;A class is not an object: it is the description objects are made from.&quot;}]">
+<title>الكلاس والكائن · Class and object</title>
+<defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker></defs>
+<rect x="20" y="14" width="260" height="122" rx="12" fill="#FFFFFF" stroke="#116B65" stroke-width="2"/>
+<text x="34" y="42" direction="ltr" font-size="13" font-weight="800" fill="#116B65" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">class Student</text>
+<line x1="20" y1="54" x2="280" y2="54" stroke="#DDE7E3" stroke-width="1.5"/>
+<text x="34" y="80" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">name</text><text x="34" y="104" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">grade</text><text x="34" y="128" direction="ltr" font-size="13" font-weight="700" fill="#5B7572" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">promote()</text>
+<rect x="186" y="22" width="80" height="22" rx="11" fill="#FFD700" stroke="#D9B800" stroke-width="1"/>
+<text data-lang="ar" direction="rtl" x="226" y="38" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">قالب</text><text data-lang="en" direction="ltr" x="226" y="38" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">blueprint</text>
+<path d="M150,138 Q150,155 150,172" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
+<rect x="20" y="176" width="260" height="92" rx="12" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
+<text x="34" y="202" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">mona = Student()</text>
+<text x="34" y="228" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">name: Mona</text>
+<text x="34" y="252" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">grade: 1</text>
+<rect x="20" y="282" width="260" height="92" rx="12" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
+<text x="34" y="308" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ali = Student()</text>
+<text x="34" y="334" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">name: Ali</text>
+<text x="34" y="358" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">grade: 2</text>
+<text data-lang="ar" direction="rtl" x="150" y="400" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">كل كائن ليه قيمه المستقلة</text><text data-lang="en" direction="ltr" x="150" y="400" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">each object has its own values</text>
+</svg>

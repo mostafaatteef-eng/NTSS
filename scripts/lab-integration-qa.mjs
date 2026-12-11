@@ -31,9 +31,7 @@ try{
    assert.equal(await p.evaluate(()=>mode),'subject');
    await p.evaluate(()=>chooseGradeUnit(0));
    if(g>1)await p.evaluate(()=>openAdvancedSession(0));
-   await p.waitForSelector('#ebda-lesson-student-name');
-   await p.locator('#ebda-lesson-student-name').fill(lang==='ar'?'طالب اختبار':'QA Student');
-   await p.locator('.ebda-name-gate form button').click();
+   assert.equal(await p.locator('.ebda-name-gate').count(),0,'Lesson opens without a name gate');
    await p.waitForSelector('.lesson-steps');
    // Visit a nondefault stage, preserving checked-answer state and score.
    await p.evaluate(g=>{if(g===1){restoreStage(1);answer=2;checked=true;hint=true}else{goAdvancedStep(1)}render()},g);

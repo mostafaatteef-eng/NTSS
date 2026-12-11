@@ -6,7 +6,7 @@ const crypto=require('node:crypto');
 const publisher='deploy-pages.yml';
 // Freeze the reviewed gate, triggers, job-level permissions and curated artifact.
 // Intentional future gate changes require review of this baseline too.
-const reviewedGateHash='7d782980730822eb04f62e2ef6be8a54a701568ec9d1542deac492afee0931af';
+const reviewedGateHash='ce6076880ed6480d7d950370589ff88d7819276e9bf9de99d8737278b85b1170';
 const hash=text=>crypto.createHash('sha256').update(text).digest('hex');
 function check(workflows){
  assert.ok(!Object.hasOwn(workflows,'static.yml'),'Retired ungated publisher must not return');

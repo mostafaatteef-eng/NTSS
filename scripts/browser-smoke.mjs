@@ -17,12 +17,20 @@ await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
 const address=server.address(),url="http://127.0.0.1:"+address.port+"/";
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 {
- // Arabic RTL is the default student UI; assert it before forcing English for the copy checks below.
- const arPage=await browser.newPage({viewport:{width:1440,height:900}});
+ // English is the default student UI, and Arabic stays available behind the header
+ // language switch: both are asserted here before the English copy checks below.
+ const defaultPage=await browser.newPage({viewport:{width:1440,height:900}});
+ await defaultPage.goto(url,{waitUntil:"load"});await defaultPage.waitForSelector("#app");
+ if(await defaultPage.evaluate(()=>document.documentElement.dir)!=="ltr")throw Error("English LTR is not the default student UI");
+ if(!await defaultPage.evaluate(()=>document.documentElement.lang==="en"))throw Error("English document language missing");
+ await defaultPage.close();
+ const arContext=await browser.newContext({viewport:{width:1440,height:900}});
+ await arContext.addInitScript(()=>{try{localStorage.setItem("ebda-lang","ar")}catch(_){}});
+ const arPage=await arContext.newPage();
  await arPage.goto(url,{waitUntil:"load"});await arPage.waitForSelector("#app");
- if(await arPage.evaluate(()=>document.documentElement.dir)!=="rtl")throw Error("Arabic RTL is not the default student UI");
+ if(await arPage.evaluate(()=>document.documentElement.dir)!=="rtl")throw Error("Arabic RTL is not available behind the language switch");
  if(!await arPage.evaluate(()=>document.documentElement.lang==="ar"))throw Error("Arabic document language missing");
- await arPage.close();
+ await arPage.close();await arContext.close();
 }
 const enContext=await browser.newContext({viewport:{width:1440,height:900}});
 await enContext.addInitScript(()=>{try{localStorage.setItem("ebda-lang","en")}catch(_){}});
@@ -50,7 +58,10 @@ try{
  await page.getByRole("button",{name:/View session index/i}).first().click();
  await page.getByRole("button",{name:/HANDS-ON LAB/i}).first().click();
  const fillGate=async()=>{if(await page.locator("#ebda-lesson-student-name").count()){await page.locator("#ebda-lesson-student-name").fill("QA Student");await page.getByRole("button",{name:/Start lesson/i}).click();}};
+ const lessonStages=page.locator(".lesson-steps .lesson-step");
+ await page.locator("#ebda-lesson-student-name").or(lessonStages.first()).first().waitFor({state:"visible"});
  await fillGate();
+ await lessonStages.first().waitFor({state:"visible"});
  if(await page.locator(".lab-module").count())throw Error("Old multi-accordion layout remains");
  if(await page.locator(".lesson-steps .lesson-step").count()!==5)throw Error("Five learning stages missing");
  if(!await page.locator(".side-list button").count())throw Error("Lesson sidebar missing");
@@ -111,8 +122,10 @@ try{
  await page.evaluate(()=>window.EBDAA_PRACTICE.restart());
  // Restart intentionally clears the original attempt identity. Enter the new
  // attempt through its real name gate before looking for question controls.
- await page.locator('#ebda-lesson-student-name').fill('QA Student');
- await page.getByRole('button',{name:/Start lesson/i}).click();
+ if(await page.locator('#ebda-lesson-student-name').count()){
+  await page.locator('#ebda-lesson-student-name').fill('QA Student');
+  await page.getByRole('button',{name:/Start lesson/i}).click();
+ }
  const current=await page.evaluate(()=>window.EBDAA_PRACTICE.questionOrder());
  if(prior.length!==50||new Set(prior).size!==50||prior.join("|")===current.join("|"))throw Error("New attempt did not reshuffle its 50 unique questions");
  const q=await page.evaluate(()=>window.EBDAA_PRACTICE.currentQuestion());

@@ -150,7 +150,7 @@ function advancedLab(){
  const next=n===3&&!window.EBDAA_STUDIO.isChecked()?'<span class="muted" style="font-size:12px">'+t("check_to_continue")+'</span>':("<button class=\"btn teal\" "+window.NTSS_EVENTS.bind("click",function(event){goAdvancedStep((n+1))},"goAdvancedStep")+">"+(n===3?t("start_practice"):t("continue_btn"))+"</button>");
  return ("<div class=\"unit-strip\"><button "+window.NTSS_EVENTS.bind("click",function(event){nav("unitPreview")},"nav")+">"+(t("all_lessons_unit"))+"</button><span class=\"pill\">"+(t("year_word"))+" "+(grade)+" · "+(t("unit_word"))+" "+(year2Unit+1)+"</span></div><div class=\"topmeta\"><span class=\"eyebrow\">"+(esc(u.title))+"</span><span class=\"pill\">"+(t("lesson_word"))+" "+(advancedSession+1)+" / "+(sessions.length)+"</span></div><div class=\"lesson-layout\"><nav class=\"side-list\" aria-label=\""+(t("lessons_in_unit"))+"\">"+(sessions.map((title,i)=>("<button class=\""+(advancedSession===i?'active':'')+"\" "+(advancedSession===i?'aria-current="step"':'')+" "+window.NTSS_EVENTS.bind("click",function(event){openAdvancedSession((i))},"openAdvancedSession")+"><span class=\"stepnum\">"+(i+1)+"</span><span>"+(esc(title))+"</span>"+(progressBadge("ai",grade,year2Unit,i))+"</button>")).join(""))+"</nav><section class=\"stage\"><nav class=\"lesson-steps\" aria-label=\""+(t("stages_aria"))+"\">"+(stages.map((name,i)=>'<span class="lesson-step '+(i===n?'current':i<n?'done':'')+'"><span class="lesson-step__num">'+(i<n?'\u2713':(i+1))+'</span>'+esc(name)+'</span>').join(''))+"</nav>"+(n<4?("<div class=\"lesson-shortcut\"><button class=\"lesson-jump\" "+window.NTSS_EVENTS.bind("click",function(event){jumpAdvancedPractice()},"jumpAdvancedPractice")+">"+(t("go_practice"))+"</button></div>"):'')+(lessonLabEntry())+(content)+"<div class=\"stepfooter\"><button class=\"btn light\" "+(window.NTSS_EVENTS.bind("click",function(){if(n===0)nav("unitPreview");else goAdvancedStep(n-1)}))+">"+(n===0?t("all_lessons"):t("back_btn"))+"</button><div class=\"stage-next\">"+(next)+"</div></div></section></div>");
 }
-function sourceFor(s){if(s.unit===1)return "First Term Teacher Guide, pp. 5–8 (session map)";if(s.unit===2)return "First Term Teacher Guide, pp. 38–41 (session map)";if(s.unit===3)return "First Term Teacher Guide, pp. 74–76 (session map)";const pages={4:[6,16,27,37,45,55],5:[62,74,85,94,105,113],6:[117,128,139,147,159,169,176]};const part=Number(s.id.split("-")[1])-1;return "Second Term Student Book, p. "+pages[s.unit][part]+" (session starting page); Second Term Teacher Guide for teaching and assessment";}function lab(s){return window.EBDAA_MICRO_RENDER(s)+(window.EBDAA_ADVANCED_LAB(s,labValue)||window.EBDAA_LAB_RENDER(s,labValue))}function setLab(v){labValue=Number(v);render()}function learn(){
+function sourceFor(s){if(s.unit===1)return "First Term Teacher Guide, pp. 5–8 (session map)";if(s.unit===2)return "First Term Teacher Guide, pp. 38–41 (session map)";if(s.unit===3)return "First Term Teacher Guide, pp. 74–76 (session map)";const pages={4:[6,16,27,37,45,55],5:[62,74,85,94,105,113],6:[117,128,139,147,159,169,176]};const part=Number(s.id.split("-")[1])-1;return "Second Term Student Book, p. "+pages[s.unit][part]+" (session starting page); Second Term Teacher Guide for teaching and assessment";}function lab(s){return window.EBDAA_MICRO_RENDER(s)+(window.EBDAA_ADVANCED_LAB(s,labValue)||window.EBDAA_LAB_RENDER(s,labValue))}function setLab(v){labValue=Number(v);render()}function explainPanel(g,u,i){return window.NTSS_EXPLAIN_PANEL?window.NTSS_EXPLAIN_PANEL.render(g,u,i):""}function learn(){
  if(lessonCodeLabActive)return integratedLessonLab();
  let sessions=D.sessions.filter(s=>s.unit===unit),s=current();
  if(!s)return browse();
@@ -159,7 +159,7 @@ function sourceFor(s){if(s.unit===1)return "First Term Teacher Guide, pp. 5–8 
  const lessonIndex=sessions.findIndex(x=>x.id===s.id);
  let main='';
  if(step===0){
-  main='<div class="eyebrow">'+t("stage1_eyebrow")+'</div><h2>'+t("stage1_title")+'</h2><p>'+esc(s.title)+'</p><div class="interactive"><p><b>'+esc(s.question)+'</b></p><div class="choices">'+s.options.map((v,i)=>("<button class=\"choice "+(answer===i?'chosen ':'')+(checked&&i===s.answer?'correct':'')+(checked&&answer===i&&i!==s.answer?'wrong':'')+"\" "+window.NTSS_EVENTS.bind("click",function(event){chooseAnswer((i))},"chooseAnswer")+">"+(String.fromCharCode(65+i))+". "+(esc(v))+"</button>")).join('')+'</div>'+(checked?'<div class="feedback '+(answer===s.answer?'':'error')+'"><b>'+(answer===s.answer?t("stage1_right"):t("stage1_wrong"))+'</b><p>'+esc(s.explanation)+'</p></div>':'')+'</div>';
+  main=explainPanel(1,unit-1,lessonIndex)+'<div class="eyebrow">'+t("stage1_eyebrow")+'</div><h2>'+t("stage1_title")+'</h2><p>'+esc(s.title)+'</p><div class="interactive"><p><b>'+esc(s.question)+'</b></p><div class="choices">'+s.options.map((v,i)=>("<button class=\"choice "+(answer===i?'chosen ':'')+(checked&&i===s.answer?'correct':'')+(checked&&answer===i&&i!==s.answer?'wrong':'')+"\" "+window.NTSS_EVENTS.bind("click",function(event){chooseAnswer((i))},"chooseAnswer")+">"+(String.fromCharCode(65+i))+". "+(esc(v))+"</button>")).join('')+'</div>'+(checked?'<div class="feedback '+(answer===s.answer?'':'error')+'"><b>'+(answer===s.answer?t("stage1_right"):t("stage1_wrong"))+'</b><p>'+esc(s.explanation)+'</p></div>':'')+'</div>';
  }else if(step===1){
   main='<div class="eyebrow">'+t("stage2_eyebrow")+'</div><h2>'+t("stage2_title")+'</h2><p>'+t("stage2_lead")+'</p>'+lab(s)+window.EBDA_VISUALIZER.panel(1,s.unit-1,lessonIndex);
  }else if(step===2){
@@ -170,7 +170,7 @@ function sourceFor(s){if(s.unit===1)return "First Term Teacher Guide, pp. 5–8 
   const challenge=currentChallenge();
   main='<div class="eyebrow">'+t("stage4_eyebrow")+'</div><h2>'+t("stage4_title")+'</h2><p>'+t("stage4_lead")+'</p><div class="interactive"><p><b>'+esc(challenge.question)+'</b></p><div class="choices">'+challenge.options.map((v,i)=>("<button class=\"choice "+(answer===i?'chosen ':'')+(checked&&i===challenge.answer?'correct':'')+(checked&&answer===i&&i!==challenge.answer?'wrong':'')+"\" "+window.NTSS_EVENTS.bind("click",function(event){chooseAnswer((i))},"chooseAnswer")+">"+(esc(v))+"</button>")).join('')+'</div>'+(checked?'<div class="feedback '+(answer===challenge.answer?'':'error')+'">'+esc(challenge.explanation)+'</div>':'')+'</div>';
  }
- return ("<div class=\"topmeta\"><span class=\"eyebrow\">"+(t("unit_word"))+" "+(unit)+" / "+(esc(D.names[unit-1]))+"</span><span class=\"pill\">"+(t("concept_word"))+" "+(lessonIndex+1)+" / "+(sessions.length)+"</span></div><div class=\"lesson-layout\"><div class=\"side-list\">"+(sessions.map((x,i)=>("<button class=\""+(x.id===selectedId?'active':'')+"\" "+window.NTSS_EVENTS.bind("click",function(event){choose((x.id))},"choose")+"><span class=\"stepnum\">"+(i+1)+"</span><span>"+(esc(x.title))+"</span>"+(progressBadge("ai",1,unit-1,i))+"</button>")).join(''))+"</div><section class=\"stage\"><nav class=\"lesson-steps\" aria-label=\""+(t("stages_aria"))+"\">"+(stages.map((name,i)=>'<span class="lesson-step '+(i===step?'current':i<step?'done':'')+'"><span class="lesson-step__num">'+(i<step?'\u2713':(i+1))+'</span>'+esc(name)+'</span>').join(''))+"</nav>"+(step<4?("<div class=\"lesson-shortcut\"><button class=\"lesson-jump\" "+window.NTSS_EVENTS.bind("click",function(event){jumpToPractice()},"jumpToPractice")+">"+(t("go_practice"))+"</button></div>"):'')+(lessonLabEntry())+(main)+(hint?'<div class="hint"><b>'+t("hint_label")+'</b> '+esc(step===1?'Change the input and compare two outcomes. Explain the pattern you observe.':step===2?'Connect the model to the lesson title. Which variable is changing?':'Eliminate choices that conflict with the definition. Use the experiment before choosing.')+'</div>':'')+"<div class=\"stepfooter\"><button class=\"btn light\" "+window.NTSS_EVENTS.bind("click",function(event){back()},"back")+">"+(t("back_btn"))+"</button><div style=\"display:flex;gap:8px\">"+(step===0||step===3?(!checked?("<button class=\"btn teal\" "+(answer===null?'disabled':'')+" "+window.NTSS_EVENTS.bind("click",function(event){verify()},"verify")+">"+(t("check_btn"))+"</button>"):("<button class=\"btn teal\" "+window.NTSS_EVENTS.bind("click",function(event){next()},"next")+">"+(t("continue_btn"))+"</button>")):("<button class=\"btn teal\" "+window.NTSS_EVENTS.bind("click",function(event){next()},"next")+">"+(t("continue_btn"))+"</button>"))+"</div></div>"+(step===4?'':("<button class=\"btn light\" "+window.NTSS_EVENTS.bind("click",function(event){hint=true;render()})+">"+(t("hint_btn"))+"</button>"))+"<div class=\"source\">"+(t("source_line"))+" "+(esc(sourceFor(s)))+". "+(t("source_extra"))+"</div></section></div>");
+ const lessonActions=(step<4?("<div class=\"lesson-shortcut\"><button class=\"lesson-jump\" "+window.NTSS_EVENTS.bind("click",function(event){jumpToPractice()},"jumpToPractice")+">"+(t("go_practice"))+"</button></div>"):'')+(lessonLabEntry());return ("<div class=\"topmeta\"><span class=\"eyebrow\">"+(t("unit_word"))+" "+(unit)+" / "+(esc(D.names[unit-1]))+"</span><span class=\"pill\">"+(t("concept_word"))+" "+(lessonIndex+1)+" / "+(sessions.length)+"</span></div><div class=\"lesson-layout\"><div class=\"side-list\">"+(sessions.map((x,i)=>("<button class=\""+(x.id===selectedId?'active':'')+"\" "+window.NTSS_EVENTS.bind("click",function(event){choose((x.id))},"choose")+"><span class=\"stepnum\">"+(i+1)+"</span><span>"+(esc(x.title))+"</span>"+(progressBadge("ai",1,unit-1,i))+"</button>")).join(''))+"</div><section class=\"stage\"><nav class=\"lesson-steps\" aria-label=\""+(t("stages_aria"))+"\">"+(stages.map((name,i)=>'<span class="lesson-step '+(i===step?'current':i<step?'done':'')+'"><span class="lesson-step__num">'+(i<step?'\u2713':(i+1))+'</span>'+esc(name)+'</span>').join(''))+"</nav>"+(step===0?'':lessonActions)+(main)+(step===0?lessonActions:'')+(hint?'<div class="hint"><b>'+t("hint_label")+'</b> '+esc(step===1?'Change the input and compare two outcomes. Explain the pattern you observe.':step===2?'Connect the model to the lesson title. Which variable is changing?':'Eliminate choices that conflict with the definition. Use the experiment before choosing.')+'</div>':'')+"<div class=\"stepfooter\"><button class=\"btn light\" "+window.NTSS_EVENTS.bind("click",function(event){back()},"back")+">"+(t("back_btn"))+"</button><div style=\"display:flex;gap:8px\">"+(step===0||step===3?(!checked?("<button class=\"btn teal\" "+(answer===null?'disabled':'')+" "+window.NTSS_EVENTS.bind("click",function(event){verify()},"verify")+">"+(t("check_btn"))+"</button>"):("<button class=\"btn teal\" "+window.NTSS_EVENTS.bind("click",function(event){next()},"next")+">"+(t("continue_btn"))+"</button>")):("<button class=\"btn teal\" "+window.NTSS_EVENTS.bind("click",function(event){next()},"next")+">"+(t("continue_btn"))+"</button>"))+"</div></div>"+(step===4?'':("<button class=\"btn light\" "+window.NTSS_EVENTS.bind("click",function(event){hint=true;render()})+">"+(t("hint_btn"))+"</button>"))+"<div class=\"source\">"+(t("source_line"))+" "+(esc(sourceFor(s)))+". "+(t("source_extra"))+"</div></section></div>");
 }
 function germanUnits(){return catalogUnits("de")}
 function germanChooseUnit(i){year2Unit=i;nav("unitPreview")}
@@ -249,32 +249,64 @@ function exitPractice(){
 let namedLessonContext=null;
 function registerNamedLesson(subject,g,u,i,title,lessonMode){
  namedLessonContext={subject,grade:g,unit:u,index:i,title:String(title?.title||title||"Lesson"),mode:lessonMode};
+ resumeDecision=null;
 }
 function namedLessonKey(d){return [d.subject,d.grade,d.unit,d.index].join(":")}
-function namedLessonGate(d){
- const ar=window.EBDA_I18N?window.EBDA_I18N.current()==="ar":["ar","social","civics","economics"].includes(d.subject);
- const exitTarget=d.mode==="learn"?"subject":"unitPreview";
- return ("<section class=\"practice-focus\" aria-label=\"Student name before lesson\" dir=\""+(ar?"rtl":"ltr")+"\"><header class=\"practice-focus__header\"><button class=\"practice-focus__exit\" "+window.NTSS_EVENTS.bind("click",function(event){nav((exitTarget))},"nav")+">"+(ar?"العودة للدروس":"← Back to lessons")+"</button></header><div class=\"practice-focus__content\"><div class=\"ebda-name-gate\"><div class=\"ebda-name-gate__symbol\">✦</div><h1>"+(ar?"أهلًا بك في الدرس":"Welcome to your lesson")+"</h1><p class=\"ebda-name-gate__lesson\">"+(esc(d.title))+"</p><p>"+(ar?"اكتب اسمك كما تريد ظهوره على شهادة إتمام الدرس.":"Enter your name as you want it printed on your certificate.")+"</p><form "+window.NTSS_EVENTS.bind("submit",function(event){submitNamedLesson();return false},"submitNamedLesson")+"><label for=\"ebda-lesson-student-name\">"+(ar?"اسم الطالب بالكامل":"Student full name")+"</label><input id=\"ebda-lesson-student-name\" type=\"text\" dir=\"auto\" minlength=\"3\" maxlength=\"80\" autocomplete=\"off\" required placeholder=\""+(ar?"اسم الطالب":"Your full name")+"\" aria-describedby=\"ebda-name-error ebda-name-privacy\"><p id=\"ebda-name-error\" class=\"ebda-name-gate__error\" role=\"alert\"></p><button class=\"btn teal\" type=\"submit\">"+(ar?"ابدأ الدرس":"Start lesson →")+"</button></form><p id=\"ebda-name-privacy\" class=\"ebda-name-gate__privacy\">"+(ar?"الاسم والتقدم يُحفظان على هذا الجهاز فقط لمدة تصل إلى 7 أيام للاستكمال، دون إرسالهما إلى خادم. الاستئناف يعيد الاسم الأصلي للمحاولة.":"Name and progress are saved only on this device for up to 7 days. Resuming restores the original name. Nothing is sent to a server.")+"</p></div></div></section>");
-}
-function submitNamedLesson(){
+const PRACTICE_ENGINES={ai:"EBDAA_PRACTICE",da:"EBDAA_DATA_ANALYSIS_PRACTICE",math:"EBDAA_MATH_PRACTICE",en:"EBDAA_ENGLISH_PRACTICE",ar:"EBDAA_ARABIC_PRACTICE",de:"EBDAA_GERMAN_PRACTICE",physics:"EBDAA_PHYSICS_PRACTICE",be:"EBDAA_BUSINESS_PRACTICE",economics:"EBDAA_ECONOMICS_PRACTICE",civics:"EBDAA_CIVICS_PRACTICE",social:"EBDAA_SOCIAL_STUDIES_PRACTICE"};
+function practiceEngineFor(subject){return window[PRACTICE_ENGINES[subject]]||null}
+function savedLessonAttempt(d){if(!d)return null;const engine=practiceEngineFor(d.subject);const attempt=engine?.checkpointSummary?.();return attempt&&attempt.session===[d.grade,d.unit,d.index].join("-")?{engine,attempt}:null}
+function resumeNamedLesson(){
  const d=namedLessonContext;if(!d||d.mode!==mode)return;
- const field=document.getElementById("ebda-lesson-student-name");
- const name=String(field?.value||"").replace(/[\u0000-\u001f]/g,"").trim().replace(/\s+/g," ").slice(0,80);
- if(name.length<3){const error=document.getElementById("ebda-name-error");if(error)error.textContent=window.NTSS_UI.pair("Enter at least three characters.","اكتب ثلاثة أحرف على الأقل.");field?.focus();return}
- window.EBDA_COMPLETION.setName(namedLessonKey(d),name);
- window.EBDA_COMPLETION.open(namedLessonKey(d));
+ const savedAttempt=savedLessonAttempt(d);
+ if(savedAttempt&&savedAttempt.engine.resumeCheckpoint()){window.EBDA_COMPLETION.open(namedLessonKey(d));return}
+ render();
 }
-function startNamedPractice(g,u,i){
- const k=["ai",g,u,i].join(":");
- const field=document.getElementById("ebda-lesson-student-name");
- const name=String(field?.value||"").replace(/[\u0000-\u001f]/g,"").trim().replace(/\s+/g," ");
- if(name.length<3){
-  const status=document.getElementById("ebda-name-error");
-  if(status)status.textContent="Please enter your full name (at least 3 characters).";
-  field?.focus();return;
- }
- window.EBDA_COMPLETION.setName(k,name);
- window.EBDA_COMPLETION.open(k);
+function discardSavedLesson(){
+ const d=namedLessonContext;if(!d)return;
+ practiceEngineFor(d.subject)?.clearCheckpoint?.();
+ render();
+}
+let resumeDecision=null;
+function practiceViewActive(){
+ if(mode==="learn")return step===4;
+ if(mode==="advancedLab")return advancedStep===4;
+ return ["mathPractice","physicsPractice","englishPractice","businessPractice","economicsPractice","civicsPractice","socialPractice","arabicPractice","germanPractice","dataAnalysisPractice"].includes(mode);
+}
+function resumeCardPending(){
+ if(resumeDecision)return null;
+ const d=namedLessonContext;if(!d||d.mode!==mode)return null;
+ if(!practiceViewActive())return null;
+ const savedAttempt=savedLessonAttempt(d);if(!savedAttempt)return null;
+ let answered=0;try{answered=savedAttempt.engine.progress?.().answered||0}catch(_){answered=0}
+ return answered>0?null:savedAttempt;
+}
+function resumeCardView(){
+ const savedAttempt=resumeCardPending();if(!savedAttempt)return "";
+ const d=namedLessonContext,attempt=savedAttempt.attempt;
+ const ar=window.EBDA_I18N?window.EBDA_I18N.current()==="ar":false;
+ const answered=attempt.answered||0,name=String(attempt.name||"");
+ return '<section class="practice-focus" aria-label="'+(ar?"محاولة محفوظة":"Saved lesson attempt")+'"><div class="practice-focus__content"><div class="ebda-resume-card" role="region" aria-labelledby="ebda-resume-title">'
+  +'<div class="ebda-resume-card__symbol" aria-hidden="true">↺</div>'
+  +'<h1 id="ebda-resume-title">'+(ar?"كمّل محاولتك":"Pick up where you left off")+'</h1>'
+  +'<p class="ebda-resume-card__lesson">'+esc(d.title)+'</p>'
+  +(name?'<p class="ebda-resume-card__name">'+(ar?"الاسم المحفوظ: ":"Saved name: ")+esc(name)+'</p>':'')
+  +'<p>'+(answered>0?(ar?"عندك محاولة محفوظة على هذا الجهاز، أُجيب فيها على "+answered+" من 50 سؤالًا.":"You have a saved attempt on this device with "+answered+" of 50 questions answered."):(ar?"عندك محاولة محفوظة على هذا الجهاز.":"You have a saved attempt on this device."))+'</p>'
+  +'<div class="ebda-resume-card__actions"><button class="btn teal" '+window.NTSS_EVENTS.bind("click",function(event){resumeSavedAttempt()},"resumeSavedAttempt")+'>'+(ar?"استئناف المحاولة المحفوظة":"Resume saved attempt")+'</button><button class="btn light" '+window.NTSS_EVENTS.bind("click",function(event){startFreshAttempt()},"startFreshAttempt")+'>'+(ar?"بدء محاولة جديدة":"Start a new attempt")+'</button></div>'
+  +'<p class="ebda-resume-card__note">'+(ar?"الاستئناف يعيد تقدمك المحفوظ في هذا الدرس. بدء محاولة جديدة يمسح التقدم المحفوظ في هذا الدرس. كل شيء يبقى على جهازك فقط.":"Resuming restores your saved progress for this lesson. Starting a new attempt erases the saved progress for this lesson. Everything stays on this device only.")+'</p>'
+  +'</div></div></section>';
+}
+function resumeSavedAttempt(){
+ const d=namedLessonContext;if(!d)return;
+ const savedAttempt=savedLessonAttempt(d);if(!savedAttempt)return;
+ resumeDecision="resumed";
+ if(!savedAttempt.engine.resumeCheckpoint())resumeDecision=null;
+ render();
+}
+function startFreshAttempt(){
+ const d=namedLessonContext;if(!d)return;
+ practiceEngineFor(d.subject)?.clearCheckpoint?.();
+ resumeDecision="new";
+ render();
 }
 function focusPractice(){
  if(lessonCodeLabActive)return integratedLessonLab();
@@ -287,10 +319,6 @@ function focusPractice(){
   name=window.EBDAA_GRADES.grades[g-1].subjects[0].units[u].sessions[i];
  }
  const studentKey=["ai",g,u,i].join(":");
- if(!window.EBDA_COMPLETION.getName(studentKey).trim()){
-  if(namedLessonContext&&namedLessonContext.mode===mode)return namedLessonGate(namedLessonContext);
-  return ("<section class=\"practice-focus\" aria-label=\"Student name before lesson\"><header class=\"practice-focus__header\"><div class=\"practice-focus__header-row\"><button class=\"practice-focus__exit\" "+window.NTSS_EVENTS.bind("click",function(event){exitPractice()},"exitPractice")+">← All lessons</button><span class=\"practice-focus__year\">YEAR "+(g)+" · WELCOME</span></div></header><div class=\"practice-focus__content\"><div class=\"ebda-name-gate\"><div class=\"ebda-name-gate__symbol\" aria-hidden=\"true\">✦</div><span class=\"eyebrow\">BEFORE YOU BEGIN</span><h1>Welcome to your lesson</h1><p class=\"ebda-name-gate__lesson\">"+(esc(name))+"</p><p>Enter your name as you want it printed on your completion certificate.</p><form "+window.NTSS_EVENTS.bind("submit",function(event){startNamedPractice((g),(u),(i));return false},"startNamedPractice")+"><label for=\"ebda-lesson-student-name\">Student full name</label><input id=\"ebda-lesson-student-name\" name=\"studentName\" type=\"text\" dir=\"auto\" minlength=\"3\" maxlength=\"80\" autocomplete=\"off\" required placeholder=\"Your full name\" aria-describedby=\"ebda-name-privacy ebda-name-error\"><p id=\"ebda-name-error\" role=\"alert\" class=\"ebda-name-gate__error\"></p><button class=\"btn teal\" type=\"submit\">Start lesson →</button></form><p id=\"ebda-name-privacy\" class=\"ebda-name-gate__privacy\">Name and progress are saved only on this device for up to 7 days. Resuming restores the original name. Nothing is sent to a server.</p></div></div></section>");
- }
  const content=window.EBDAA_PRACTICE.panel(g,u,i);
  const progress=window.EBDAA_PRACTICE.progress();
  const percent=Math.round(100*progress.answered/progress.total);
@@ -322,18 +350,59 @@ function teacherView(){
  let report;try{report=a.audit(tq.subject,tq.grade,tq.unit,tq.lesson)}catch(err){return '<section class="ntss-teacher"><p>'+e(err.message)+'</p>'+sub+grd+unitSelect+lessonSelect+'</section>'}
  return ("<section class=\"ntss-teacher\"><button class=\"btn light\" "+window.NTSS_EVENTS.bind("click",function(event){nav('home')},"nav")+">← Back</button><h1>Teacher Mode · Question Bank Review</h1><p><b>Public preview, not an authenticated teacher account.</b> Review judgments are local until exported and checked by the academic team. Automated warnings do not confirm scientific accuracy.</p><div class=\"ntss-teacher-filters\">"+(sub)+(grd)+(unitSelect)+(lessonSelect)+"</div><div class=\"ntss-teacher-summary\"><b>"+(report.count)+" questions</b><span>"+(report.issues)+" structural warnings</span><button class=\"btn teal\" "+window.NTSS_EVENTS.bind("click",function(event){NTSS_BANK_AUDIT.exportReport(tq.subject,tq.grade,tq.unit,tq.lesson)},"NTSS_BANK_AUDIT.exportReport")+">Export review JSON</button></div><div class=\"ntss-teacher-items\">"+(report.items.map(q=>("<article class=\"ntss-teacher-item\"><b>Question "+(q.index+1)+"</b><p>"+(e(q.prompt))+"</p><p><b>Answer key:</b> "+(e(q.answer))+"</p>"+(q.options.length?'<p><b>Options:</b> '+q.options.map((v,j)=>(j+1)+') '+e(v)).join(' · ')+'</p>':'')+(q.explanation?'<p><b>Explanation:</b> '+e(q.explanation)+'</p>':'')+(q.sourceStatus?'<p><b>Source status:</b> '+e(q.sourceStatus)+'</p>':'')+"<p class=\""+(q.issues.length?"ntss-teacher-warning":"muted")+"\">"+(e(q.issues.join(" · ")||"No structural warning — teacher review still required"))+"</p><label>Review note<textarea id=\"teacher-review-note-"+(q.index)+"\" rows=\"2\" "+window.NTSS_EVENTS.bind("input",function(event){teacherNote((q.index),this.value)},"teacherNote")+">"+(e(q.review.comment))+"</textarea></label><div class=\"actions\"><button class=\"btn light\" "+window.NTSS_EVENTS.bind("click",function(event){teacherMark((q.index),'revise')},"teacherMark")+">Revise</button><button class=\"btn teal\" "+window.NTSS_EVENTS.bind("click",function(event){teacherMark((q.index),'approved')},"teacherMark")+">Reviewed locally</button><small>"+(e(q.review.status))+"</small></div></article>")).join(""))+"</div></section>");
 }
+/* Shared student navigation across all eleven subjects. The original subject engines
+   remain responsible for scientific content, questions and progress. */
+function unifiedLessonChrome(){
+ const d=namedLessonContext;
+ if(!d||d.mode!==mode||lessonCodeLabActive||mode==="codeLab")return;
+ const ar=window.EBDA_I18N.current()==="ar",tr=(a,e)=>ar?a:e;
+ const ai=d.subject==="ai",n=ai?(mode==="learn"?step:advancedStep):4;
+ const currentPhase=ai?(n===0?"learn":n<3?"apply":"assess"):"assess";
+ const shell=document.createElement("section");
+ shell.className="ntss-unified-lesson";shell.setAttribute("aria-label",tr("مسار الدرس","Lesson pathway"));
+ const head=document.createElement("div");head.className="ntss-unified-heading";
+ const backButton=document.createElement("button");backButton.type="button";backButton.className="ntss-unified-back";backButton.textContent=tr("العودة للدروس ←","← Back to lessons");backButton.addEventListener("click",()=>nav(d.mode==="learn"?"subject":"unitPreview"));
+ const meta=document.createElement("div");meta.className="ntss-unified-meta";meta.textContent=window.NTSS_UI.year(d.grade)+" · "+window.NTSS_UI.subject(d.subject)+" · "+tr("الدرس ","Lesson ")+(d.index+1);
+ const title=document.createElement("p");title.className="ntss-unified-title";title.dir="auto";title.textContent=d.title;head.append(backButton,meta,title);
+ const rail=document.createElement("div");rail.className="ntss-unified-rail";
+ const steps=[["learn",tr("تعلّم","Learn")],["apply",tr("طبّق","Apply")],["assess",tr("اختبر نفسك","Check your understanding")]];
+ for(const [i,[key,label]] of steps.entries()){
+  const b=document.createElement("button");b.type="button";b.className="ntss-unified-phase";b.dataset.phase=key;
+  const num=document.createElement("span");num.className="ntss-unified-number";num.textContent=String(i+1).padStart(2,"0");const txt=document.createElement("span");txt.textContent=label;b.append(num,txt);
+  if(key===currentPhase)b.setAttribute("aria-current","step");
+  if(ai){b.addEventListener("click",()=>{const target=key==="learn"?0:key==="apply"?1:4;if(mode==="learn"){if(target===4)jumpToPractice();else{rememberStage();restoreStage(target);render()}}else{if(target===4)jumpAdvancedPractice();else goAdvancedStep(target)}})}
+  else if(key==="assess"){b.addEventListener("click",()=>app.querySelector(".practice-focus__content")?.scrollIntoView({block:"start",behavior:"instant"}));}
+  else{b.addEventListener("click",()=>showUnifiedSubjectPanel(key));}
+  rail.append(b);
+ }
+ shell.append(head,rail);app.prepend(shell);
+ if(!ai){
+  const panel=document.createElement("section");panel.className="ntss-unified-support";panel.hidden=true;panel.setAttribute("aria-live","polite");shell.after(panel);
+  function showUnifiedSubjectPanel(phase){
+   panel.replaceChildren();panel.hidden=false;rail.querySelectorAll("button").forEach(b=>{if(b.dataset.phase===phase)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+   const h=document.createElement("h2");h.textContent=phase==="learn"?tr("استكشف مفهوم الدرس","Explore the lesson concept"):tr("تطبيق المفهوم","Apply the concept");panel.append(h);
+   const kind=window.NTSS_CONCEPTS?.type?.(mode,d.title);
+   if(kind){window.NTSS_CONCEPTS.attach(panel,mode,d.title);const detail=panel.querySelector("details");if(detail)detail.open=true;}
+   else{const p=document.createElement("p");p.textContent=tr("لا يتوفر شرح بصري مستقل لهذا الدرس بعد. راجع المصدر الدراسي، ثم استخدم التدريب المتاح.","A standalone visual explanation is not available for this lesson yet. Review the course source, then use the available practice.");panel.append(p);}
+   const note=document.createElement("small");note.textContent=tr("هذه أداة إثرائية عند توفرها، وليست تغطية كاملة للمنهج.","Where available, this is a supplementary model, not complete curriculum coverage.");panel.append(note);
+   const close=document.createElement("button");close.className="btn teal";close.type="button";close.textContent=tr("العودة للتدريب","Return to practice");close.addEventListener("click",()=>{panel.hidden=true;rail.querySelectorAll("button").forEach(b=>{if(b.dataset.phase==="assess")b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});app.querySelector(".practice-focus__content")?.scrollIntoView({block:"start"})});panel.append(close);window.NTSS_EVENTS.mount(panel);panel.scrollIntoView({block:"nearest"});
+  }
+ }
+}
+
 function render(){
  const focused=practiceActive()||mode==="codeLab"||mode==="mathPractice"||mode==="physicsPractice"||mode==="englishPractice"||mode==="businessPractice"||mode==="economicsPractice"||mode==="civicsPractice"||mode==="socialPractice"||mode==="arabicPractice"||mode==="germanPractice"||mode==="dataAnalysisPractice";
  if(document.body?.classList)document.body.classList.toggle("practice-focus-active",focused);
  const activeId=document.activeElement&&document.activeElement.id;
 
  app.dir=mode==="teacherReview"?"ltr":(window.EBDA_I18N.current()==="ar"?"rtl":"ltr");
- app.innerHTML=mode==="subjectLoading"||mode==="teacherLoading"?'<section class="practice-focus"><div class="practice-focus__content" role="status"><h2>'+t("loading_lesson")+'</h2><p>'+t("loading_preparing")+'</p></div></section>':namedLessonContext&&namedLessonContext.mode===mode&&!window.EBDA_COMPLETION.getName(namedLessonKey(namedLessonContext)).trim()?namedLessonGate(namedLessonContext):mode==="advancedLoading"?'<section class="practice-focus" aria-label="'+t("loading_lab")+'"><div class="practice-focus__content" role="status"><h2>'+t("loading_lab")+'</h2><p>'+t("loading_lab_preparing")+'</p></div></section>':mode==="teacherReview"?teacherView():mode==="dataAnalysisPractice"?window.EBDAA_DATA_ANALYSIS_PRACTICE.render():mode==="economicsPractice"?window.EBDAA_ECONOMICS_PRACTICE.render():mode==="civicsPractice"?window.EBDAA_CIVICS_PRACTICE.render():mode==="socialPractice"?window.EBDAA_SOCIAL_STUDIES_PRACTICE.render():mode==="businessPractice"?window.EBDAA_BUSINESS_PRACTICE.render():mode==="physicsPractice"?window.EBDAA_PHYSICS_PRACTICE.render():mode==="codeLab"?window.EBDAA_CODE_LABS.render():mode==="germanPractice"?window.EBDAA_GERMAN_PRACTICE.render():mode==="arabicPractice"?window.EBDAA_ARABIC_PRACTICE.render():mode==="englishPractice"?window.EBDAA_ENGLISH_PRACTICE.render():mode==="mathPractice"?window.EBDAA_MATH_PRACTICE.render():focused?focusPractice():mode==="home"?home():mode==="browse"?browse():mode==="subject"?subjectUnits():mode==="unitPreview"?previewUnit():mode==="advancedLab"?advancedLab():mode==="learn"?learn():about();
+ app.innerHTML=resumeCardView()||(mode==="subjectLoading"||mode==="teacherLoading"?'<section class="practice-focus"><div class="practice-focus__content" role="status"><h2>'+t("loading_lesson")+'</h2><p>'+t("loading_preparing")+'</p></div></section>':mode==="advancedLoading"?'<section class="practice-focus" aria-label="'+t("loading_lab")+'"><div class="practice-focus__content" role="status"><h2>'+t("loading_lab")+'</h2><p>'+t("loading_lab_preparing")+'</p></div></section>':mode==="teacherReview"?teacherView():mode==="dataAnalysisPractice"?window.EBDAA_DATA_ANALYSIS_PRACTICE.render():mode==="economicsPractice"?window.EBDAA_ECONOMICS_PRACTICE.render():mode==="civicsPractice"?window.EBDAA_CIVICS_PRACTICE.render():mode==="socialPractice"?window.EBDAA_SOCIAL_STUDIES_PRACTICE.render():mode==="businessPractice"?window.EBDAA_BUSINESS_PRACTICE.render():mode==="physicsPractice"?window.EBDAA_PHYSICS_PRACTICE.render():mode==="codeLab"?window.EBDAA_CODE_LABS.render():mode==="germanPractice"?window.EBDAA_GERMAN_PRACTICE.render():mode==="arabicPractice"?window.EBDAA_ARABIC_PRACTICE.render():mode==="englishPractice"?window.EBDAA_ENGLISH_PRACTICE.render():mode==="mathPractice"?window.EBDAA_MATH_PRACTICE.render():focused?focusPractice():mode==="home"?home():mode==="browse"?browse():mode==="subject"?subjectUnits():mode==="unitPreview"?previewUnit():mode==="advancedLab"?advancedLab():mode==="learn"?learn():about());
  if(focused)app.insertAdjacentHTML("afterbegin",window.NTSS_UI.toolbar());
  window.NTSS_UI.localize(app);
  window.NTSS_QUEST_PATH?.render(app,mode);
  if(activeId){const el=document.getElementById(activeId);if(el)el.focus({preventScroll:true})}
  window.NTSS_LEARNING?.decorate(app,mode);
+ unifiedLessonChrome();
 }
 window.EBDA_APP_RENDER=render;
 const SUBJECT_ENGINES={dataAnalysisPractice:"EBDAA_DATA_ANALYSIS_PRACTICE",mathPractice:"EBDAA_MATH_PRACTICE",physicsPractice:"EBDAA_PHYSICS_PRACTICE",englishPractice:"EBDAA_ENGLISH_PRACTICE",arabicPractice:"EBDAA_ARABIC_PRACTICE",germanPractice:"EBDAA_GERMAN_PRACTICE",civicsPractice:"EBDAA_CIVICS_PRACTICE",economicsPractice:"EBDAA_ECONOMICS_PRACTICE",socialPractice:"EBDAA_SOCIAL_STUDIES_PRACTICE",businessPractice:"EBDAA_BUSINESS_PRACTICE"};

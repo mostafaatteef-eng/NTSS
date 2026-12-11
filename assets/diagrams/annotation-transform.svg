@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" role="img" aria-label="Transformation and label consistency" class="diagram diagram--annotation-transform" data-concept="annotation-transform" data-notes="[{&quot;ar&quot;:&quot;غيّر الحجم أو الصيغة واضرب كل إحداثي في نفس النسبة، وبعدها اتأكد إن المربع لسه جوّه الصورة.&quot;,&quot;en&quot;:&quot;Resize or reformat, multiply every coordinate by the same ratio, then check the box still sits inside the image.&quot;}]">
+<title>تحويل البيانات واتساق الوسوم · Transformation and label consistency</title>
+<defs><marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1CA29A"/></marker></defs>
+<text x="135" y="44" direction="ltr" font-size="12" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">640 × 480</text>
+<rect x="40" y="56" width="190" height="150" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<circle cx="99.375" cy="99.75" r="15" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.4"/>
+<rect x="75.625" y="81" width="47.5" height="37.5" rx="12" fill="none" stroke="#1CA29A" stroke-width="2.2"/>
+<text x="135" y="232" direction="ltr" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">bbox [120, 80, 160, 120]</text>
+<text x="377" y="44" direction="ltr" font-size="12" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">320 × 240</text>
+<rect x="330" y="56" width="95" height="75" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<circle cx="359.7" cy="77.875" r="7.5" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.4"/>
+<rect x="347.82" y="68.5" width="23.759999999999998" height="18.75" rx="12" fill="none" stroke="#1CA29A" stroke-width="2.2"/>
+<text x="377" y="157" direction="ltr" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">bbox [60, 40, 80, 60]</text>
+<path d="M242,130 Q282,130 322,130" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
+<text x="282" y="118" direction="ltr" font-size="12" font-weight="800" fill="#1CA29A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">× 0.5</text>
+<rect x="330" y="186" width="270" height="46" rx="10" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
+<text data-lang="ar" direction="rtl" x="465" y="214" font-size="13" font-weight="700" fill="#116B65" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">داخل الحدود</text><text data-lang="en" direction="ltr" x="465" y="214" font-size="13" font-weight="700" fill="#116B65" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">inside bounds</text>
+</svg>

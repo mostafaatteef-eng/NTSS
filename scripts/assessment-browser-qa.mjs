@@ -108,11 +108,8 @@ try{
  await subjectPage.goto(url,{waitUntil:"load"});
  for(const [open,grade] of subjectChecks){
   await subjectPage.evaluate(([fn,g])=>{window.chooseGrade(g);window[fn](0)},[open,grade]);
-  await subjectPage.locator("#ebda-lesson-student-name").waitFor({timeout:20000});
-  assert.ok(await subjectPage.locator(".ebda-name-gate").count(),open+" requires name gate");
-  await subjectPage.locator("#ebda-lesson-student-name").fill("QA Student");
-  await subjectPage.getByRole("button",{name:/Start lesson|ابدأ الدرس/i}).click();
-  await subjectPage.locator("#ebda-lesson-student-name").waitFor({state:"detached",timeout:15000});
+  await subjectPage.locator(".practice-focus").first().waitFor({timeout:20000});
+  assert.equal(await subjectPage.locator("#ebda-lesson-student-name").count(),0,open+" opens the lesson without asking for a name");
   assert.ok(await subjectPage.locator(".practice-focus").count(),open+" opens student lesson");
  }
  await subjectPage.close();
@@ -177,3 +174,6 @@ if((process.env.NTSS_BROWSER||'chromium')==='chromium')await import('./practice-
 
 // Name binding, real reload migration and immutable completion across the full UI matrix.
 if((process.env.NTSS_BROWSER||'chromium')==='chromium')await import('./certificate-name-browser-qa.mjs');
+
+// Prominent saved-attempt card at the practice start.
+if((process.env.NTSS_BROWSER||'chromium')==='chromium')await import('./resume-card-browser-qa.mjs');

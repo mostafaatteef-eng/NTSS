@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Vectors and matrices" class="diagram diagram--vectors-matrices" data-concept="vectors-matrices" data-notes="[{&quot;ar&quot;:&quot;المحدد بيقول المساحة اتكبّرت قد إيه.&quot;,&quot;en&quot;:&quot;The determinant scales area.&quot;},{&quot;ar&quot;:&quot;الضرب النقطي بيقيس التوافق في الاتجاه.&quot;,&quot;en&quot;:&quot;The dot product measures alignment of direction.&quot;}]">
+<title>المتجهات والمصفوفات · Vectors and matrices</title>
+<line x1="60" y1="220" x2="320" y2="220" stroke="#DDE7E3" stroke-width="1.5"/><line x1="190" y1="300" x2="190" y2="60" stroke="#DDE7E3" stroke-width="1.5"/>
+<path d="M190,220 Q240,180 290,140" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
+<text x="296" y="134" direction="ltr" font-size="11" font-weight="700" fill="#116B65" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">a = (2, 1)</text>
+<path d="M190,220 Q160,170 130,120" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-g)"/>
+<text x="96" y="112" direction="ltr" font-size="11" font-weight="700" fill="#D9B800" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">b = (−1, 2)</text>
+<line x1="290" y1="140" x2="130" y2="120" stroke="#DDE7E3" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text data-lang="ar" direction="rtl" x="210" y="320" font-size="10" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">a·b = 0 يعني المتجهين عموديين</text><text data-lang="en" direction="ltr" x="210" y="320" font-size="10" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">a·b = 0 means the vectors are perpendicular</text>
+<rect x="360" y="70" width="240" height="220" rx="12" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
+<text x="480" y="100" direction="ltr" font-size="12" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">A = [ 2  1 ]</text>
+<text x="480" y="124" direction="ltr" font-size="12" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">    [ 0  3 ]</text>
+<text x="480" y="160" direction="ltr" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">det(A) = 6</text>
+<text data-lang="ar" direction="rtl" x="480" y="186" font-size="11" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المساحة ×6</text><text data-lang="en" direction="ltr" x="480" y="186" font-size="11" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">area ×6</text>
+<text data-lang="ar" direction="rtl" x="480" y="230" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المصفوفة بتحوّل المستوى</text><text data-lang="en" direction="ltr" x="480" y="230" font-size="11" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">a matrix transforms the plane</text>
+</svg>

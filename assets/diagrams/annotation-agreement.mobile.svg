@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 366" role="img" aria-label="Agreement between annotators" class="diagram diagram--annotation-agreement" data-concept="annotation-agreement" data-notes="[{&quot;ar&quot;:&quot;نفس القواعد المكتوبة لكل المراجعين هي اللي بتخلي الأرقام دي معنى.&quot;,&quot;en&quot;:&quot;The same written guidelines for every annotator are what make these numbers mean something.&quot;}]">
+<title>اتفاق المراجعين · Agreement between annotators</title>
+<rect x="20" y="26" width="220" height="140" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<rect x="50" y="40" width="160" height="110" rx="12" fill="none" stroke="#1CA29A" stroke-width="2.4"/>
+<rect x="58" y="44" width="160" height="110" rx="12" fill="none" stroke="#D9B800" stroke-width="2.4" stroke-dasharray="6 4"/>
+<rect x="24" y="182" width="122" height="34" rx="8" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
+<line x1="32" y1="199" x2="48" y2="199" stroke="#1CA29A" stroke-width="2.6" stroke-linecap="round"/>
+<text data-lang="ar" direction="rtl" x="94" y="204" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المراجع أ</text><text data-lang="en" direction="ltr" x="94" y="204" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">annotator A</text>
+<rect x="154" y="182" width="122" height="34" rx="8" fill="#FFEAAF" stroke="#D9B800" stroke-width="1.5"/>
+<line x1="162" y1="199" x2="178" y2="199" stroke="#D9B800" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+<text data-lang="ar" direction="rtl" x="224" y="204" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">المراجع ب</text><text data-lang="en" direction="ltr" x="224" y="204" font-size="13" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">annotator B</text>
+<text data-lang="ar" direction="rtl" x="150" y="254" font-size="16" font-weight="800" fill="#116B65" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">IoU = 0.84</text><text data-lang="en" direction="ltr" x="150" y="254" font-size="16" font-weight="800" fill="#116B65" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">IoU = 0.84</text>
+<text data-lang="ar" direction="rtl" x="150" y="284" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الحد الأدنى</text><text data-lang="en" direction="ltr" x="150" y="284" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">the floor</text>
+<text x="150" y="310" direction="ltr" font-size="13" font-weight="800" fill="#1B8A5A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">IoU ≥ 0.80</text>
+<text data-lang="ar" direction="rtl" x="150" y="336" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">أقل من كده يتراجع</text><text data-lang="en" direction="ltr" x="150" y="336" font-size="13" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">below that, recheck</text>
+</svg>

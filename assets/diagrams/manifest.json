@@ -1,0 +1,694 @@
+{
+  "version": 1,
+  "count": 41,
+  "diagrams": [
+    {
+      "id": "computer-systems",
+      "file": "assets/diagrams/computer-systems.svg",
+      "mobileFile": "assets/diagrams/computer-systems.mobile.svg",
+      "mobileViewBox": "0 0 300 396",
+      "titleAr": "مراحل تشغيل الحاسب",
+      "titleEn": "How a computer runs a task",
+      "domain": "fundamentals",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "البيانات بتمشي في اتجاه واحد: إدخال ← معالجة ← تخزين ← إخراج.",
+          "en": "Data moves one way: input → processing → storage → output."
+        },
+        {
+          "ar": "الرام مساحة شغل بتفضى لما الكهربا تقطع، والتخزين بيفضل.",
+          "en": "RAM is a workspace that clears on power off; storage keeps what must survive."
+        }
+      ]
+    },
+    {
+      "id": "derivative-tangent",
+      "file": "assets/diagrams/derivative-tangent.svg",
+      "mobileFile": "assets/diagrams/derivative-tangent.mobile.svg",
+      "mobileViewBox": "0 0 300 316",
+      "titleAr": "المشتقة والمماس",
+      "titleEn": "The derivative as a tangent slope",
+      "domain": "math",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "المماس بيلمس المنحنى عند نقطة واحدة، وميله هو المشتقة عند النقطة دي.",
+          "en": "The tangent touches the curve at one point, and its slope is the derivative there."
+        }
+      ]
+    },
+    {
+      "id": "cpu-memory",
+      "file": "assets/diagrams/cpu-memory.svg",
+      "mobileFile": "assets/diagrams/cpu-memory.mobile.svg",
+      "mobileViewBox": "0 0 300 416",
+      "titleAr": "المعالج والذاكرة",
+      "titleEn": "CPU and memory",
+      "domain": "fundamentals",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "البيانات بتتحرك من التخزين للذاكرة للمعالج.",
+          "en": "Data moves storage → memory → CPU."
+        }
+      ]
+    },
+    {
+      "id": "data-flow",
+      "file": "assets/diagrams/data-flow.svg",
+      "mobileFile": "assets/diagrams/data-flow.mobile.svg",
+      "mobileViewBox": "0 0 300 340",
+      "titleAr": "رحلة البيانات",
+      "titleEn": "The data journey",
+      "domain": "data",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "لو خطوة فشلت، الخطأ بيكمل لآخر السلسلة.",
+          "en": "If one step fails, the error travels to the end."
+        }
+      ]
+    },
+    {
+      "id": "binary-representation",
+      "file": "assets/diagrams/binary-representation.svg",
+      "mobileFile": "assets/diagrams/binary-representation.mobile.svg",
+      "mobileViewBox": "0 0 300 222",
+      "titleAr": "تمثيل الأرقام بالبت",
+      "titleEn": "Binary representation",
+      "domain": "fundamentals",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "الخانات اللي عليها 1 بس هي اللي بتتحسب.",
+          "en": "Only the places holding 1 count."
+        },
+        {
+          "ar": "128 + 32 + 16 + 4 = 180.",
+          "en": "128 + 32 + 16 + 4 = 180."
+        },
+        {
+          "ar": "8 بت = بايت واحد، والبايت بيشيل 256 قيمة مختلفة (0 إلى 255).",
+          "en": "8 bits = 1 byte, and a byte holds 256 different values (0–255)."
+        }
+      ]
+    },
+    {
+      "id": "variables-memory",
+      "file": "assets/diagrams/variables-memory.svg",
+      "mobileFile": "assets/diagrams/variables-memory.mobile.svg",
+      "mobileViewBox": "0 0 300 204",
+      "titleAr": "المتغيرات والذاكرة",
+      "titleEn": "Variables and memory",
+      "domain": "programming",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "بعد ⁦x = x + 1⁩ الاسم اتحرك لكائن جديد، ومش بيتعدّل في مكانه.",
+          "en": "After x = x + 1 the name moved to a new object; nothing was edited in place."
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "file": "assets/diagrams/functions.svg",
+      "mobileFile": "assets/diagrams/functions.mobile.svg",
+      "mobileViewBox": "0 0 300 306",
+      "titleAr": "الدالة كآلة",
+      "titleEn": "A function as a machine",
+      "domain": "programming",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "نفس المدخلات بترجع نفس المخرجات، وده اللي بيخليها قابلة للاختبار.",
+          "en": "Same inputs return the same output, which is what makes it testable."
+        }
+      ]
+    },
+    {
+      "id": "conditionals",
+      "file": "assets/diagrams/conditionals.svg",
+      "mobileFile": "assets/diagrams/conditionals.mobile.svg",
+      "mobileViewBox": "0 0 300 320",
+      "titleAr": "الشرط",
+      "titleEn": "A conditional",
+      "domain": "programming",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "مسار واحد بس بيتنفّذ، ومفيش تنفيذ جزئي للاتنين.",
+          "en": "Exactly one branch runs, never a bit of both."
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "file": "assets/diagrams/loops.svg",
+      "mobileFile": "assets/diagrams/loops.mobile.svg",
+      "mobileViewBox": "0 0 300 396",
+      "titleAr": "الحلقة",
+      "titleEn": "A loop",
+      "domain": "programming",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "الحلقة بتعيد نفس الخطوات على عناصر مختلفة.",
+          "en": "A loop repeats the same steps over different items."
+        }
+      ]
+    },
+    {
+      "id": "oop",
+      "file": "assets/diagrams/oop.svg",
+      "mobileFile": "assets/diagrams/oop.mobile.svg",
+      "mobileViewBox": "0 0 300 424",
+      "titleAr": "الكلاس والكائن",
+      "titleEn": "Class and object",
+      "domain": "programming",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "الكلاس مش كائن: هو الوصف اللي بيتعمل منه الكائنات.",
+          "en": "A class is not an object: it is the description objects are made from."
+        }
+      ]
+    },
+    {
+      "id": "data-structures",
+      "file": "assets/diagrams/data-structures.svg",
+      "mobileFile": "assets/diagrams/data-structures.mobile.svg",
+      "mobileViewBox": "0 0 300 392",
+      "titleAr": "تركيب البيانات",
+      "titleEn": "Data structures",
+      "domain": "programming",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "كل تركيب بيحل مشكلة مختلفة: وصول سريع، أو ترتيب، أو بحث.",
+          "en": "Each structure solves a different problem: fast access, ordering, or search."
+        }
+      ]
+    },
+    {
+      "id": "math-operations",
+      "file": "assets/diagrams/math-operations.svg",
+      "mobileFile": "assets/diagrams/math-operations.mobile.svg",
+      "mobileViewBox": "0 0 300 372",
+      "titleAr": "العمليات والعلاقات",
+      "titleEn": "Operations and relations",
+      "domain": "math",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "الرسم بيوضّح العلاقة، لكن الحساب هو اللي بيحدد القيمة بالظبط.",
+          "en": "The drawing shows the relation; the calculation fixes the exact value."
+        }
+      ]
+    },
+    {
+      "id": "sql-query",
+      "file": "assets/diagrams/sql-query.svg",
+      "mobileFile": "assets/diagrams/sql-query.mobile.svg",
+      "mobileViewBox": "0 0 300 392",
+      "titleAr": "تشريح الاستعلام",
+      "titleEn": "Anatomy of a query",
+      "domain": "databases",
+      "viewBox": "0 0 640 232",
+      "notes": [
+        {
+          "ar": "الرقم جنب كل سطر هو ترتيب التنفيذ، مش ترتيب الكتابة.",
+          "en": "The number beside each line is its execution step, not where it is written."
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "file": "assets/diagrams/probability.svg",
+      "mobileFile": "assets/diagrams/probability.mobile.svg",
+      "mobileViewBox": "0 0 300 412",
+      "titleAr": "الاحتمال",
+      "titleEn": "Probability",
+      "domain": "statistics",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "الاحتمال النظري ≠ نتيجة تجربة واحدة.",
+          "en": "Theoretical probability ≠ the result of one experiment."
+        }
+      ]
+    },
+    {
+      "id": "distributions",
+      "file": "assets/diagrams/distributions.svg",
+      "mobileFile": "assets/diagrams/distributions.mobile.svg",
+      "mobileViewBox": "0 0 300 372",
+      "titleAr": "التوزيعات",
+      "titleEn": "Distributions",
+      "domain": "statistics",
+      "viewBox": "0 82 640 216",
+      "notes": [
+        {
+          "ar": "المتوسط والانحراف المعياري بيوصفوا المركز والانتشار، مش شكل التوزيع نفسه.",
+          "en": "Mean and SD describe the centre and the spread, not the shape itself."
+        },
+        {
+          "ar": "التوزيع الطبيعي متماثل، والملتوي ليه ذيل طويل ناحية واحدة.",
+          "en": "A normal curve is symmetric, while a skewed one has a long tail on one side."
+        }
+      ]
+    },
+    {
+      "id": "vectors-matrices",
+      "file": "assets/diagrams/vectors-matrices.svg",
+      "mobileFile": "assets/diagrams/vectors-matrices.mobile.svg",
+      "mobileViewBox": "0 0 300 320",
+      "titleAr": "المتجهات والمصفوفات",
+      "titleEn": "Vectors and matrices",
+      "domain": "math",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "المحدد بيقول المساحة اتكبّرت قد إيه.",
+          "en": "The determinant scales area."
+        },
+        {
+          "ar": "الضرب النقطي بيقيس التوافق في الاتجاه.",
+          "en": "The dot product measures alignment of direction."
+        }
+      ]
+    },
+    {
+      "id": "database-relationships",
+      "file": "assets/diagrams/database-relationships.svg",
+      "mobileFile": "assets/diagrams/database-relationships.mobile.svg",
+      "mobileViewBox": "0 0 300 380",
+      "titleAr": "العلاقات بين الجداول",
+      "titleEn": "Table relationships",
+      "domain": "databases",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "المفتاح الخارجي هو اللي بيخلّي العلاقة موجودة فعلًا.",
+          "en": "The foreign key is what makes the relationship real."
+        },
+        {
+          "ar": "من غير مفتاح خارجي، السطر في STUDENTS مش عارف هو تابع لأي فصل.",
+          "en": "Without the foreign key a student row cannot say which class it belongs to."
+        }
+      ]
+    },
+    {
+      "id": "data-pipelines",
+      "file": "assets/diagrams/data-pipelines.svg",
+      "mobileFile": "assets/diagrams/data-pipelines.mobile.svg",
+      "mobileViewBox": "0 0 300 444",
+      "titleAr": "خط أنابيب البيانات",
+      "titleEn": "A data pipeline",
+      "domain": "data",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "الأنابيب بتشتغل على دفعات أو على تدفق مستمر.",
+          "en": "Pipelines run in batches or as a stream."
+        }
+      ]
+    },
+    {
+      "id": "ai-models",
+      "file": "assets/diagrams/ai-models.svg",
+      "mobileFile": "assets/diagrams/ai-models.mobile.svg",
+      "mobileViewBox": "0 0 300 300",
+      "titleAr": "الموديل",
+      "titleEn": "A model",
+      "domain": "ai",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "الموديل بيتعلم من أمثلة، والدقة بتتقاس على بيانات ما شافهاش.",
+          "en": "A model learns from examples, and accuracy is measured on data it never saw."
+        },
+        {
+          "ar": "الوزن الغلط في التدريب بيبان كخطأ في التنبؤ.",
+          "en": "A wrong weight in training shows up as a wrong prediction."
+        }
+      ]
+    },
+    {
+      "id": "data-annotation",
+      "file": "assets/diagrams/data-annotation.svg",
+      "mobileFile": "assets/diagrams/data-annotation.mobile.svg",
+      "mobileViewBox": "0 0 300 488",
+      "titleAr": "وسم البيانات",
+      "titleEn": "Data annotation",
+      "domain": "ai",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "المراجعة باتفاق المراجعين هي اللي بتكشف الوسم الغلط.",
+          "en": "Inter-annotator agreement is what exposes bad labels."
+        }
+      ]
+    },
+    {
+      "id": "industrial-sensors",
+      "file": "assets/diagrams/industrial-sensors.svg",
+      "mobileFile": "assets/diagrams/industrial-sensors.mobile.svg",
+      "mobileViewBox": "0 0 300 430",
+      "titleAr": "الحساسات في المصنع",
+      "titleEn": "Sensors on the line",
+      "domain": "ai",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "الصيانة التنبؤية بتستخدم اتجاه القراءات مع الوقت.",
+          "en": "Predictive maintenance uses the trend over time."
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring",
+      "file": "assets/diagrams/ai-monitoring.svg",
+      "mobileFile": "assets/diagrams/ai-monitoring.mobile.svg",
+      "mobileViewBox": "0 0 300 366",
+      "titleAr": "مراقبة نظام الذكاء الاصطناعي",
+      "titleEn": "Monitoring an AI system",
+      "domain": "ai",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "المراقبة بتحتاج عتبة وتنبيه ومراجعة بشرية.",
+          "en": "Monitoring needs a threshold, an alert and a human review."
+        }
+      ]
+    },
+    {
+      "id": "server-infrastructure",
+      "file": "assets/diagrams/server-infrastructure.svg",
+      "mobileFile": "assets/diagrams/server-infrastructure.mobile.svg",
+      "mobileViewBox": "0 0 300 442",
+      "titleAr": "بنية الخدمة",
+      "titleEn": "Service architecture",
+      "domain": "ai",
+      "viewBox": "0 0 640 400",
+      "notes": [
+        {
+          "ar": "كل طبقة ليها نقطة فشل واحدة على الأقل.",
+          "en": "Every layer has at least one single point of failure."
+        }
+      ]
+    },
+    {
+      "id": "backup-recovery",
+      "file": "assets/diagrams/backup-recovery.svg",
+      "mobileFile": "assets/diagrams/backup-recovery.mobile.svg",
+      "mobileViewBox": "0 0 300 444",
+      "titleAr": "النسخ الاحتياطي والاسترجاع",
+      "titleEn": "Backup and recovery",
+      "domain": "data",
+      "viewBox": "0 0 640 240",
+      "notes": [
+        {
+          "ar": "النسخة اللي متجرّبتش استرجاع مش نسخة.",
+          "en": "A backup that was never restored is not a backup."
+        }
+      ]
+    },
+    {
+      "id": "db-grants",
+      "file": "assets/diagrams/db-grants.svg",
+      "mobileFile": "assets/diagrams/db-grants.mobile.svg",
+      "mobileViewBox": "0 0 300 408",
+      "titleAr": "مين يقدر يلمس أنهي جدول",
+      "titleEn": "Who may touch which table",
+      "domain": "databases",
+      "viewBox": "0 0 640 290",
+      "notes": [
+        {
+          "ar": "أقل صلاحية: كل دور ياخد اللي محتاجه بس.",
+          "en": "Least privilege: each role gets only what it needs."
+        }
+      ]
+    },
+    {
+      "id": "db-health",
+      "file": "assets/diagrams/db-health.svg",
+      "mobileFile": "assets/diagrams/db-health.mobile.svg",
+      "mobileViewBox": "0 0 300 286",
+      "titleAr": "قراءة واحدة مش حادثة",
+      "titleEn": "One reading is not an incident",
+      "domain": "databases",
+      "viewBox": "0 0 640 308",
+      "notes": [
+        {
+          "ar": "تنبيه على العتبة مع الوقت، مش قراءة واحدة فوق الخط.",
+          "en": "Alert on the threshold held over time, not one sample above the line."
+        }
+      ]
+    },
+    {
+      "id": "hypothesis-test",
+      "file": "assets/diagrams/hypothesis-test.svg",
+      "mobileFile": "assets/diagrams/hypothesis-test.mobile.svg",
+      "mobileViewBox": "0 0 300 272",
+      "titleAr": "قيمة p على المنحنى",
+      "titleEn": "The p-value on the curve",
+      "domain": "statistics",
+      "viewBox": "0 0 640 322",
+      "notes": [
+        {
+          "ar": "p أصغر من α يعني النتيجة بعيدة عن الفرض الصفري.",
+          "en": "A p below alpha means the result sits far from the null."
+        }
+      ]
+    },
+    {
+      "id": "scatter-fit",
+      "file": "assets/diagrams/scatter-fit.svg",
+      "mobileFile": "assets/diagrams/scatter-fit.mobile.svg",
+      "mobileViewBox": "0 0 300 292",
+      "titleAr": "الخط اللي بيوصف النقط",
+      "titleEn": "The line through the points",
+      "domain": "statistics",
+      "viewBox": "0 0 640 300",
+      "notes": [
+        {
+          "ar": "الخط بيوصف الاتجاه، ومش دليل إن x هو السبب.",
+          "en": "The line describes the trend; it does not show that x causes y."
+        }
+      ]
+    },
+    {
+      "id": "sampling-bias",
+      "file": "assets/diagrams/sampling-bias.svg",
+      "mobileFile": "assets/diagrams/sampling-bias.mobile.svg",
+      "mobileViewBox": "0 0 300 372",
+      "titleAr": "اللي برّه الإطار مش في العينة",
+      "titleEn": "What the frame misses never enters the sample",
+      "domain": "data",
+      "viewBox": "0 0 640 290",
+      "notes": [
+        {
+          "ar": "نفس السؤال بإجابتين، والفرق هو اللي الإطار سابه بره.",
+          "en": "The same question, two answers: the gap is what the frame left out."
+        }
+      ]
+    },
+    {
+      "id": "annotation-types",
+      "file": "assets/diagrams/annotation-types.svg",
+      "mobileFile": "assets/diagrams/annotation-types.mobile.svg",
+      "mobileViewBox": "0 0 300 430",
+      "titleAr": "أنواع الوسم",
+      "titleEn": "Kinds of label",
+      "domain": "ai",
+      "viewBox": "0 0 640 420",
+      "notes": [
+        {
+          "ar": "التصنيف بيدي فئة للعنصر كله، والمربع بيضيف مكانه، والكيانات بتعلّم أجزاء جوه الجملة.",
+          "en": "A class labels the whole item, a box adds where it is, and entity tags mark parts inside a sentence."
+        }
+      ]
+    },
+    {
+      "id": "annotation-tool",
+      "file": "assets/diagrams/annotation-tool.svg",
+      "mobileFile": "assets/diagrams/annotation-tool.mobile.svg",
+      "mobileViewBox": "0 0 300 640",
+      "titleAr": "أداة التوسيم",
+      "titleEn": "Inside an annotation tool",
+      "domain": "ai",
+      "viewBox": "0 0 640 230",
+      "notes": [
+        {
+          "ar": "المربع الواسع بيدخّل الخلفية جوه العنصر، والفئة المكتوبة بإيد بتقسّم الفئة الواحدة لاتنين.",
+          "en": "A loose box teaches background as part of the item, and a hand-typed class splits one class into two."
+        }
+      ]
+    },
+    {
+      "id": "annotation-agreement",
+      "file": "assets/diagrams/annotation-agreement.svg",
+      "mobileFile": "assets/diagrams/annotation-agreement.mobile.svg",
+      "mobileViewBox": "0 0 300 366",
+      "titleAr": "اتفاق المراجعين",
+      "titleEn": "Agreement between annotators",
+      "domain": "ai",
+      "viewBox": "0 0 640 272",
+      "notes": [
+        {
+          "ar": "نفس القواعد المكتوبة لكل المراجعين هي اللي بتخلي الأرقام دي معنى.",
+          "en": "The same written guidelines for every annotator are what make these numbers mean something."
+        }
+      ]
+    },
+    {
+      "id": "annotation-transform",
+      "file": "assets/diagrams/annotation-transform.svg",
+      "mobileFile": "assets/diagrams/annotation-transform.mobile.svg",
+      "mobileViewBox": "0 0 300 478",
+      "titleAr": "تحويل البيانات واتساق الوسوم",
+      "titleEn": "Transformation and label consistency",
+      "domain": "ai",
+      "viewBox": "0 0 640 262",
+      "notes": [
+        {
+          "ar": "غيّر الحجم أو الصيغة واضرب كل إحداثي في نفس النسبة، وبعدها اتأكد إن المربع لسه جوّه الصورة.",
+          "en": "Resize or reformat, multiply every coordinate by the same ratio, then check the box still sits inside the image."
+        }
+      ]
+    },
+    {
+      "id": "annotation-project",
+      "file": "assets/diagrams/annotation-project.svg",
+      "mobileFile": "assets/diagrams/annotation-project.mobile.svg",
+      "mobileViewBox": "0 0 300 400",
+      "titleAr": "مشروعات توسيم البيانات",
+      "titleEn": "Annotation projects",
+      "domain": "ai",
+      "viewBox": "0 0 640 248",
+      "notes": [
+        {
+          "ar": "ابدأ بمشروع تجريبي صغير، احسم الحالات الملتبسة، وبعدها وسّع.",
+          "en": "Run a small pilot first, settle the ambiguous cases, then scale up."
+        }
+      ]
+    },
+    {
+      "id": "ai-metrics",
+      "file": "assets/diagrams/ai-metrics.svg",
+      "mobileFile": "assets/diagrams/ai-metrics.mobile.svg",
+      "mobileViewBox": "0 0 300 430",
+      "titleAr": "مؤشرات أنظمة الذكاء الاصطناعي",
+      "titleEn": "AI system metrics",
+      "domain": "ai",
+      "viewBox": "0 0 640 288",
+      "notes": [
+        {
+          "ar": "دقة النموذج لوحدها مش وصف لصحة النظام: راقب الزمن والأخطاء والموارد كمان.",
+          "en": "Model accuracy alone does not describe system health: watch latency, errors and resources too."
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-tools",
+      "file": "assets/diagrams/ai-monitoring-tools.svg",
+      "mobileFile": "assets/diagrams/ai-monitoring-tools.mobile.svg",
+      "mobileViewBox": "0 0 300 412",
+      "titleAr": "أدوات مراقبة الأداء",
+      "titleEn": "Performance monitoring tools",
+      "domain": "ai",
+      "viewBox": "0 0 640 262",
+      "notes": [
+        {
+          "ar": "الإنذار دليل على عَرَض، مش بالضرورة على السبب.",
+          "en": "An alert is evidence of a symptom, not necessarily of the cause."
+        }
+      ]
+    },
+    {
+      "id": "user-activity",
+      "file": "assets/diagrams/user-activity.svg",
+      "mobileFile": "assets/diagrams/user-activity.mobile.svg",
+      "mobileViewBox": "0 0 300 400",
+      "titleAr": "نشاط المستخدم وصحة قواعد البيانات",
+      "titleEn": "User activity and database health",
+      "domain": "ai",
+      "viewBox": "0 0 640 340",
+      "notes": [
+        {
+          "ar": "الطلبات بترتفع مع الساعة، لكن الارتفاع المتزامن مش دليل على السببية.",
+          "en": "Requests rise with the hour, but a rise happening at the same time is not proof of cause."
+        }
+      ]
+    },
+    {
+      "id": "backup-restore",
+      "file": "assets/diagrams/backup-restore.svg",
+      "mobileFile": "assets/diagrams/backup-restore.mobile.svg",
+      "mobileViewBox": "0 0 300 400",
+      "titleAr": "النسخ الاحتياطي والاستعادة",
+      "titleEn": "Backup, restore and verify",
+      "domain": "data",
+      "viewBox": "0 0 640 262",
+      "notes": [
+        {
+          "ar": "اختبر الاستعادة في بيئة منفصلة، وقيس زمن الاستعلام قبل التحسين وبعده.",
+          "en": "Test restoration in a separate environment, and measure query time before and after tuning."
+        }
+      ]
+    },
+    {
+      "id": "update-testing",
+      "file": "assets/diagrams/update-testing.svg",
+      "mobileFile": "assets/diagrams/update-testing.mobile.svg",
+      "mobileViewBox": "0 0 300 470",
+      "titleAr": "تحديث الأنظمة والاختبار",
+      "titleEn": "System updates and testing",
+      "domain": "data",
+      "viewBox": "0 0 640 258",
+      "notes": [
+        {
+          "ar": "الرجوع الآمن بيتوقف على توافق قاعدة البيانات مع الإصدار القديم، مش على الكود بس.",
+          "en": "A safe rollback depends on the database staying compatible with the old version, not on the code alone."
+        }
+      ]
+    },
+    {
+      "id": "feedback-loop",
+      "file": "assets/diagrams/feedback-loop.svg",
+      "mobileFile": "assets/diagrams/feedback-loop.mobile.svg",
+      "mobileViewBox": "0 0 300 330",
+      "titleAr": "ملاحظات المستخدمين",
+      "titleEn": "User feedback",
+      "domain": "ai",
+      "viewBox": "0 0 640 288",
+      "notes": [
+        {
+          "ar": "صنّف بحسب الأثر والتكرار والجهد: التعطل المتكرر قبل أي تغيير تجميلي.",
+          "en": "Classify by impact, frequency and effort: a repeated crash comes before a cosmetic change."
+        }
+      ]
+    },
+    {
+      "id": "rotation-box-growth",
+      "file": "assets/diagrams/rotation-box-growth.svg",
+      "mobileFile": "assets/diagrams/rotation-box-growth.mobile.svg",
+      "mobileViewBox": "0 0 300 320",
+      "titleAr": "الدوران مش تحجيم",
+      "titleEn": "Rotation is not a resize",
+      "domain": "ai",
+      "viewBox": "0 0 560 300",
+      "notes": [
+        {
+          "ar": "الركنة بتلف على دايرة، فالضلع مش بيقصر.",
+          "en": "The corner travels on a circle, so the side cannot get shorter."
+        },
+        {
+          "ar": "الصندوق بيكبر لـ2.04 ضعف عند 45° وبيرجع 1.00 عند 90°.",
+          "en": "The box grows to 2.04× at 45° and is back to 1.00× at 90°."
+        }
+      ]
+    }
+  ]
+}

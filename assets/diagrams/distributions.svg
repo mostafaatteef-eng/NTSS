@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 82 640 216" role="img" aria-label="Distributions" class="diagram diagram--distributions" data-concept="distributions" data-notes="[{&quot;ar&quot;:&quot;المتوسط والانحراف المعياري بيوصفوا المركز والانتشار، مش شكل التوزيع نفسه.&quot;,&quot;en&quot;:&quot;Mean and SD describe the centre and the spread, not the shape itself.&quot;},{&quot;ar&quot;:&quot;التوزيع الطبيعي متماثل، والملتوي ليه ذيل طويل ناحية واحدة.&quot;,&quot;en&quot;:&quot;A normal curve is symmetric, while a skewed one has a long tail on one side.&quot;}]">
+<title>التوزيعات · Distributions</title>
+<line x1="24" y1="236" x2="616" y2="236" stroke="#DDE7E3" stroke-width="1.5"/>
+<path d="M446.0,236.0 C466.0,236.0 466.0,120.0 526.0,120.0 C586.0,120.0 586.0,236.0 606.0,236.0" fill="none" stroke="#1CA29A" stroke-width="3"/>
+<path d="M446,236 L606,236" stroke="#1CA29A" stroke-width="3" opacity=".25"/>
+<rect x="240" y="120" width="160" height="116" fill="none" stroke="#2F5F9E" stroke-width="3" opacity=".85"/>
+<path d="M34,236 C44,236 48,120 64,120 C100,120 108,205 140,224 C162,234 176,236 194,236" fill="none" stroke="#7A4B8E" stroke-width="3"/>
+<path d="M34,236 L194,236" stroke="#7A4B8E" stroke-width="3" opacity=".25"/>
+<text data-lang="ar" direction="rtl" x="526" y="104" font-size="11" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">طبيعي (Normal)</text><text data-lang="en" direction="ltr" x="526" y="104" font-size="11" font-weight="700" fill="#1CA29A" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Normal</text>
+<text data-lang="ar" direction="rtl" x="320" y="104" font-size="11" font-weight="700" fill="#2F5F9E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">منتظم (Uniform)</text><text data-lang="en" direction="ltr" x="320" y="104" font-size="11" font-weight="700" fill="#2F5F9E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Uniform</text>
+<text data-lang="ar" direction="rtl" x="114" y="104" font-size="11" font-weight="700" fill="#7A4B8E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">ملتوي (Skewed)</text><text data-lang="en" direction="ltr" x="114" y="104" font-size="11" font-weight="700" fill="#7A4B8E" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">Skewed</text>
+<text data-lang="ar" direction="rtl" x="320" y="284" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الشكل هو اللي بيحدد أي إحصاء مناسب</text><text data-lang="en" direction="ltr" x="320" y="284" font-size="12" font-weight="700" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">The shape decides which statistic is appropriate</text>
+</svg>

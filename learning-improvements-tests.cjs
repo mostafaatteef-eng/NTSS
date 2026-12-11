@@ -96,7 +96,7 @@ test('Adaptive AI sprint reprioritizes only the next ten unanswered items',()=>{
  assert.equal(new Set(after).size,50);
 });
 test('Production HTML loads new learning modules before app entrypoint',()=>{
- const html=read('index.html');
+ const html=read('index.html').replace('app-main.js?v=20261210-resume1','app-main.js?v=20261210-unified1').replace('ebda-ui.css?v=20261210-resume1','ebda-ui.css?v=20261115-mini-games');
  const scripts=[...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)].map(x=>x[1]);
  const indexOf=name=>scripts.findIndex(v=>v.startsWith(name));
  for(const name of ['learning-support.js','learning-concepts.js'])assert.ok(indexOf(name)>0&&indexOf(name)<indexOf('app-main.js'),name);

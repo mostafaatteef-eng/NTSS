@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Kinds of label" class="diagram diagram--annotation-types" data-concept="annotation-types" data-notes="[{&quot;ar&quot;:&quot;التصنيف بيدي فئة للعنصر كله، والمربع بيضيف مكانه، والكيانات بتعلّم أجزاء جوه الجملة.&quot;,&quot;en&quot;:&quot;A class labels the whole item, a box adds where it is, and entity tags mark parts inside a sentence.&quot;}]">
+<title>أنواع الوسم · Kinds of label</title>
+<text data-lang="ar" direction="rtl" x="110" y="44" font-size="13" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">تصنيف</text><text data-lang="en" direction="ltr" x="110" y="44" font-size="13" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">classification</text>
+<text data-lang="ar" direction="rtl" x="110" y="66" font-size="12" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الفئة بس</text><text data-lang="en" direction="ltr" x="110" y="66" font-size="12" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">class only</text>
+<rect x="30" y="84" width="150" height="60" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<rect x="58" y="100" width="28" height="28" rx="6" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
+<rect x="96" y="110" width="24" height="24" rx="6" fill="#FFD700" stroke="#D9B800" stroke-width="1.5"/>
+<path d="M186,114 Q199,114 212,114" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
+<rect x="218" y="98" width="120" height="32" rx="16" fill="#FFD700" stroke="#D9B800" stroke-width="1.5"/>
+<text x="278" y="119" direction="ltr" font-size="12" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">defective</text>
+<text data-lang="ar" direction="rtl" x="110" y="176" font-size="13" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">مربع تحديد</text><text data-lang="en" direction="ltr" x="110" y="176" font-size="13" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">bounding box</text>
+<text data-lang="ar" direction="rtl" x="110" y="198" font-size="12" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الفئة + الموقع</text><text data-lang="en" direction="ltr" x="110" y="198" font-size="12" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">class + position</text>
+<rect x="30" y="216" width="150" height="60" rx="12" fill="#FFFFFF" stroke="#DDE7E3" stroke-width="1.5"/>
+<rect x="58" y="226" width="62" height="40" rx="12" fill="none" stroke="#1CA29A" stroke-width="2"/>
+<path d="M186,246 Q199,246 212,246" fill="none" stroke="#1CA29A" stroke-width="2" stroke-linecap="round" marker-end="url(#a-t)"/>
+<rect x="218" y="230" width="120" height="32" rx="16" fill="#FFD700" stroke="#D9B800" stroke-width="1.5"/>
+<text x="278" y="251" direction="ltr" font-size="12" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">damaged</text>
+<text data-lang="ar" direction="rtl" x="110" y="308" font-size="13" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">كيانات نصية</text><text data-lang="en" direction="ltr" x="110" y="308" font-size="13" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">text entities</text>
+<text data-lang="ar" direction="rtl" x="110" y="330" font-size="12" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">الفئة جوه الجملة</text><text data-lang="en" direction="ltr" x="110" y="330" font-size="12" font-weight="700" fill="#5B7572" text-anchor="middle" font-family="Cairo,system-ui,sans-serif">class inside the sentence</text>
+<text x="30" y="366" direction="ltr" font-size="13" font-weight="800" fill="#116B65" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Sara</text>
+<text x="70" y="366" direction="ltr" font-size="13" font-weight="700" fill="#172E2C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">moved to</text>
+<text x="140" y="366" direction="ltr" font-size="13" font-weight="800" fill="#116B65" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Cairo</text>
+<rect x="30" y="372" width="30" height="2.5" rx="12" fill="#116B65" stroke="#116B65" stroke-width="1.5"/>
+<rect x="140" y="372" width="40" height="2.5" rx="12" fill="#116B65" stroke="#116B65" stroke-width="1.5"/>
+<rect x="30" y="384" width="74" height="24" rx="12" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
+<text x="67" y="400" direction="ltr" font-size="12" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">PERSON</text>
+<rect x="112" y="384" width="54" height="24" rx="12" fill="#DFF3F1" stroke="#1CA29A" stroke-width="1.5"/>
+<text x="139" y="400" direction="ltr" font-size="12" font-weight="800" fill="#172E2C" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">GPE</text>
+</svg>
