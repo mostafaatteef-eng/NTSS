@@ -81,6 +81,15 @@ try {
       }
     }
   }
+  for (const grade of win.EBDAA_GRADES.grades) {
+    const units = grade.id === 1 ? win.EBDAA_DATA.names.map((t, u) => ({ title: t, sessions: win.EBDAA_DATA.sessions.filter((x) => x.unit === u + 1) })) : grade.subjects[0].units;
+    for (const [u, unit] of units.entries()) for (let i = 0; i < unit.sessions.length; i++) {
+      const qs = win.EBDAA_QUESTION_FACTORY.all(grade.id, u, i);
+      const skills = new Set(qs.map((q) => q.focus).filter((x) => x !== undefined));
+      const scenes = new Set(qs.map((q) => q.mode || 'choice'));
+      rows.push(['ai', grade.id, u, i, unit.sessions[i].title || '', 'not measured', scenes.size, qs.length, skills.size, 'practice', 'Not Evaluated', 'Not Evaluated']);
+    }
+  }
   done.push([write('LESSON_QUALITY_REPORT.csv', csv(rows)), 'per-lesson measurable criteria; accuracy and clarity marked Not Evaluated']);
 } catch (e) { done.push(['LESSON_QUALITY_REPORT.csv', 'FAILED: ' + e.message]); }
 

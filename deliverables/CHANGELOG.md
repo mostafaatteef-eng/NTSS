@@ -2,6 +2,7 @@
 
 Recent commits on this branch, newest first.
 
+- f1146cd Correct the executive dashboard: fourteen suites, none failing
 - 22db16c Phases 13-14: deployment gates and the 22 deliverables
 - 2f62931 Phase 12: evidence-based quality score, unmeasured dimensions marked Not Evaluated
 - 5eeaadc Phase 11: one QA runner over fourteen suites
@@ -41,4 +42,3 @@ Recent commits on this branch, newest first.
 - a2527ca preprocessing and algorithms decks: stage counts, the mean against the median, a base case and the cost of a structure
 - cf08e2a every answer card names its own figure; the crop figure keeps its outline and labels clear of its lines
 - 238303c Merge pull request #48 from mostafaatteef-eng/fix/resume-card-and-certificate-qa
-- 71b5f14 Restore the prominent saved-attempt card and align the certificate QA with the current UI
