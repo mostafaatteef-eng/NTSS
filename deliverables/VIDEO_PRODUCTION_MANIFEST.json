@@ -1,0 +1,386 @@
+{
+ "source": "mostafaatteef-eng/NTSS-AI",
+ "built": "2026-12-09",
+ "records": 54,
+ "videos": 0,
+ "lessons": [
+  {
+   "key": "1:0:0",
+   "code": "G01-U1-L01",
+   "titleEn": "Computer systems",
+   "titleAr": "أنظمة الحاسب",
+   "hasVideo": false
+  },
+  {
+   "key": "1:0:1",
+   "code": "G01-U1-L02",
+   "titleEn": "Python basics and flow control",
+   "titleAr": "أساسيات بايثون والتحكم في التدفق",
+   "hasVideo": false
+  },
+  {
+   "key": "1:0:2",
+   "code": "G01-U1-L03",
+   "titleEn": "Functions and debugging",
+   "titleAr": "الدوال وتصحيح الأخطاء",
+   "hasVideo": false
+  },
+  {
+   "key": "1:0:3",
+   "code": "G01-U1-L04",
+   "titleEn": "Python libraries and modules",
+   "titleAr": "مكتبات ووحدات بايثون",
+   "hasVideo": false
+  },
+  {
+   "key": "1:0:4",
+   "code": "G01-U1-L05",
+   "titleEn": "Data building blocks",
+   "titleAr": "لبنات البيانات الأساسية",
+   "hasVideo": false
+  },
+  {
+   "key": "1:0:5",
+   "code": "G01-U1-L06",
+   "titleEn": "Managing data and risks",
+   "titleAr": "إدارة البيانات والمخاطر",
+   "hasVideo": false
+  },
+  {
+   "key": "1:0:6",
+   "code": "G01-U1-L07",
+   "titleEn": "OOP fundamentals",
+   "titleAr": "أساسيات البرمجة كائنية التوجه",
+   "hasVideo": false
+  },
+  {
+   "key": "1:0:7",
+   "code": "G01-U1-L08",
+   "titleEn": "OOP principles",
+   "titleAr": "مبادئ البرمجة كائنية التوجه",
+   "hasVideo": false
+  },
+  {
+   "key": "1:0:8",
+   "code": "G01-U1-L09",
+   "titleEn": "Project development",
+   "titleAr": "تطوير المشروعات",
+   "hasVideo": false
+  },
+  {
+   "key": "1:1:0",
+   "code": "G01-U2-L01",
+   "titleEn": "Probability and statistics",
+   "titleAr": "الاحتمالات والإحصاء",
+   "hasVideo": false
+  },
+  {
+   "key": "1:1:1",
+   "code": "G01-U2-L02",
+   "titleEn": "Excel basics",
+   "titleAr": "أساسيات إكسل",
+   "hasVideo": false
+  },
+  {
+   "key": "1:1:2",
+   "code": "G01-U2-L03",
+   "titleEn": "Logic and set theory",
+   "titleAr": "المنطق ونظرية المجموعات",
+   "hasVideo": false
+  },
+  {
+   "key": "1:1:3",
+   "code": "G01-U2-L04",
+   "titleEn": "Linear algebra",
+   "titleAr": "الجبر الخطي",
+   "hasVideo": false
+  },
+  {
+   "key": "1:1:4",
+   "code": "G01-U2-L05",
+   "titleEn": "Calculus for AI",
+   "titleAr": "التفاضل والتكامل للذكاء الاصطناعي",
+   "hasVideo": false
+  },
+  {
+   "key": "1:1:5",
+   "code": "G01-U2-L06",
+   "titleEn": "Gradient descent",
+   "titleAr": "الانحدار التدريجي",
+   "hasVideo": false
+  },
+  {
+   "key": "1:2:0",
+   "code": "G01-U3-L01",
+   "titleEn": "Excel visualization",
+   "titleAr": "تصوير البيانات باستخدام إكسل",
+   "hasVideo": false
+  },
+  {
+   "key": "1:2:1",
+   "code": "G01-U3-L02",
+   "titleEn": "Advanced visualization",
+   "titleAr": "التصوير المتقدم للبيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "1:2:2",
+   "code": "G01-U3-L03",
+   "titleEn": "Python data storytelling",
+   "titleAr": "سرد القصص بالبيانات باستخدام بايثون",
+   "hasVideo": false
+  },
+  {
+   "key": "2:0:0",
+   "code": "G02-U4-L01",
+   "titleEn": "Python scripting",
+   "titleAr": "البرمجة النصية ببايثون",
+   "hasVideo": false
+  },
+  {
+   "key": "2:0:1",
+   "code": "G02-U4-L02",
+   "titleEn": "File manipulation",
+   "titleAr": "معالجة الملفات",
+   "hasVideo": false
+  },
+  {
+   "key": "2:0:2",
+   "code": "G02-U4-L03",
+   "titleEn": "Regular expressions",
+   "titleAr": "التعبيرات النمطية",
+   "hasVideo": false
+  },
+  {
+   "key": "2:0:3",
+   "code": "G02-U4-L04",
+   "titleEn": "Data preprocessing",
+   "titleAr": "المعالجة المسبقة للبيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "2:0:4",
+   "code": "G02-U4-L05",
+   "titleEn": "Modularization recursion sorting",
+   "titleAr": "تقسيم البرامج والاستدعاء الذاتي والفرز",
+   "hasVideo": false
+  },
+  {
+   "key": "2:0:5",
+   "code": "G02-U4-L06",
+   "titleEn": "Error handling",
+   "titleAr": "معالجة الأخطاء",
+   "hasVideo": false
+  },
+  {
+   "key": "2:1:0",
+   "code": "G02-U5-L01",
+   "titleEn": "Data modeling",
+   "titleAr": "نمذجة البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "2:1:1",
+   "code": "G02-U5-L02",
+   "titleEn": "Normalization",
+   "titleAr": "تطبيع قواعد البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "2:1:2",
+   "code": "G02-U5-L03",
+   "titleEn": "Database schemas",
+   "titleAr": "مخططات قواعد البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "2:1:3",
+   "code": "G02-U5-L04",
+   "titleEn": "Database keys",
+   "titleAr": "مفاتيح قواعد البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "2:1:4",
+   "code": "G02-U5-L05",
+   "titleEn": "Advanced normalization",
+   "titleAr": "التطبيع المتقدم",
+   "hasVideo": false
+  },
+  {
+   "key": "2:1:5",
+   "code": "G02-U5-L06",
+   "titleEn": "Practical SQL",
+   "titleAr": "لغة SQL عمليًا",
+   "hasVideo": false
+  },
+  {
+   "key": "2:2:0",
+   "code": "G02-U6-L01",
+   "titleEn": "Advanced database design",
+   "titleAr": "التصميم المتقدم لقواعد البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "2:2:1",
+   "code": "G02-U6-L02",
+   "titleEn": "Indexing and denormalization",
+   "titleAr": "الفهارس وإلغاء التطبيع",
+   "hasVideo": false
+  },
+  {
+   "key": "2:2:2",
+   "code": "G02-U6-L03",
+   "titleEn": "Advanced SQL",
+   "titleAr": "لغة SQL المتقدمة",
+   "hasVideo": false
+  },
+  {
+   "key": "2:2:3",
+   "code": "G02-U6-L04",
+   "titleEn": "Views and triggers",
+   "titleAr": "العروض والمشغلات",
+   "hasVideo": false
+  },
+  {
+   "key": "2:2:4",
+   "code": "G02-U6-L05",
+   "titleEn": "Database security",
+   "titleAr": "أمان قواعد البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "2:2:5",
+   "code": "G02-U6-L06",
+   "titleEn": "Monitoring and management",
+   "titleAr": "مراقبة وإدارة قواعد البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "3:0:0",
+   "code": "G03-U7-L01",
+   "titleEn": "Descriptive and inferential statistics",
+   "titleAr": "الإحصاء الوصفي والاستدلالي",
+   "hasVideo": false
+  },
+  {
+   "key": "3:0:1",
+   "code": "G03-U7-L02",
+   "titleEn": "Probability distributions",
+   "titleAr": "التوزيعات الاحتمالية",
+   "hasVideo": false
+  },
+  {
+   "key": "3:0:2",
+   "code": "G03-U7-L03",
+   "titleEn": "Hypothesis testing",
+   "titleAr": "اختبار الفرضيات",
+   "hasVideo": false
+  },
+  {
+   "key": "3:0:3",
+   "code": "G03-U7-L04",
+   "titleEn": "ANOVA correlation regression",
+   "titleAr": "تحليل التباين والارتباط والانحدار",
+   "hasVideo": false
+  },
+  {
+   "key": "3:0:4",
+   "code": "G03-U7-L05",
+   "titleEn": "Nonparametric multivariate Bayesian",
+   "titleAr": "الاختبارات اللامعلمية والتحليل متعدد المتغيرات والاستدلال البايزي",
+   "hasVideo": false
+  },
+  {
+   "key": "3:0:5",
+   "code": "G03-U7-L06",
+   "titleEn": "Statistical case studies",
+   "titleAr": "دراسات حالة للتحليل الإحصائي",
+   "hasVideo": false
+  },
+  {
+   "key": "3:1:0",
+   "code": "G03-U8-L01",
+   "titleEn": "Data sourcing",
+   "titleAr": "مصادر البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "3:1:1",
+   "code": "G03-U8-L02",
+   "titleEn": "Data annotation",
+   "titleAr": "توسيم البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "3:1:2",
+   "code": "G03-U8-L03",
+   "titleEn": "Annotation tools",
+   "titleAr": "أدوات توسيم البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "3:1:3",
+   "code": "G03-U8-L04",
+   "titleEn": "Annotation quality",
+   "titleAr": "جودة توسيم البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "3:1:4",
+   "code": "G03-U8-L05",
+   "titleEn": "Transformation and consistency",
+   "titleAr": "تحويل البيانات واتساق الوسوم",
+   "hasVideo": false
+  },
+  {
+   "key": "3:1:5",
+   "code": "G03-U8-L06",
+   "titleEn": "Annotation projects",
+   "titleAr": "مشروعات توسيم البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "3:2:0",
+   "code": "G03-U9-L01",
+   "titleEn": "AI system metrics",
+   "titleAr": "مؤشرات أنظمة الذكاء الاصطناعي",
+   "hasVideo": false
+  },
+  {
+   "key": "3:2:1",
+   "code": "G03-U9-L02",
+   "titleEn": "Performance monitoring tools",
+   "titleAr": "أدوات مراقبة الأداء",
+   "hasVideo": false
+  },
+  {
+   "key": "3:2:2",
+   "code": "G03-U9-L03",
+   "titleEn": "User activity and database health",
+   "titleAr": "نشاط المستخدم وصحة قواعد البيانات",
+   "hasVideo": false
+  },
+  {
+   "key": "3:2:3",
+   "code": "G03-U9-L04",
+   "titleEn": "Backup restoration and optimization",
+   "titleAr": "النسخ الاحتياطي والاستعادة والتحسين",
+   "hasVideo": false
+  },
+  {
+   "key": "3:2:4",
+   "code": "G03-U9-L05",
+   "titleEn": "System updates testing verification",
+   "titleAr": "تحديث الأنظمة والاختبار والتحقق",
+   "hasVideo": false
+  },
+  {
+   "key": "3:2:5",
+   "code": "G03-U9-L06",
+   "titleEn": "User feedback",
+   "titleAr": "ملاحظات المستخدمين",
+   "hasVideo": false
+  }
+ ]
+}

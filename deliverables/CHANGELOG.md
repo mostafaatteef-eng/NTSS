@@ -1,0 +1,44 @@
+# Changelog
+
+Recent commits on this branch, newest first.
+
+- 2f62931 Phase 12: evidence-based quality score, unmeasured dimensions marked Not Evaluated
+- 5eeaadc Phase 11: one QA runner over fourteen suites
+- a152d1e Phase 10: security and resilience checks
+- ea612f4 Phase 09: input target size and the audit reports AA separately
+- b4ad667 Phase 09: verify the language switch keeps the student in the lesson
+- de450ee Phase 09: responsive and accessibility audits, two layout fixes
+- b236b92 Phase 08: the lesson stack loads on demand
+- e52c35b Phase 08: profile runs (mobile, desktop, throttled) and a full-height reserve
+- ccbd20c Phase 08: measure lesson rendering in the baseline
+- b7acda6 Phase 08: teacher review engine loads on demand
+- 217d669 Phase 08: performance baseline, lazy explanation data, layout stability
+- 18155a9 Phase 07: question-bank audit and report
+- 549fc09 Merge ntss-phase06-interactivity @ 64a86a5: the sim scenes answer to their controls and keep their navigation
+- 64a86a5 Interactivity audit: the sims answer to their controls, and a scene no longer dies before its nav is wired
+- 2ffa909 Merge origin/main (PR #48) into main before publishing the video layer
+- 276892e Merge ntss-video-layer @ 771f8f3: teaching-deck builder and the scene player
+- 771f8f3 scene shell: no Play button on a sim that cannot advance
+- 92baa7d scene shell and motion player: motion stops on hide and resumes once on return; player chips are 44px
+- f64c365 scene shell: the step player drives every sim, play/pause label toggles, motion stops when the tab hides; chips are a 44px target
+- 8978fc1 industrial-ai deck on the fifteen-slide path; mathematics mistake cause as delivered
+- 7aa2cc2 mathematics deck on the fifteen-slide path
+- f660f72 databases deck on the fifteen-slide path; statistics medians as one decimal; drop duplicate specs
+- f7e8a3f statistics answer line continues the number instead of opening with so
+- 5f9dd6d programming boundary sentence as delivered; statistics deck on the fifteen-slide path; bars can fix its decimals
+- aa97887 programming deck on the fifteen-slide path; four objectives and four keeps
+- cedbd04 builder: a fifteen-slide path for four-scene lessons
+- ba99833 stats-cases answer line as delivered
+- bd2b28f stats-cases deck: the chain, and the sentence at the end
+- e835d1b stats-regression and stats-nonparametric decks: two spreads, and ranks when the shape refuses
+- d174a29 stats-distributions and stats-hypothesis decks; answer headlines extend their number
+- a81e4a0 db-security and db-monitoring decks; gate row band, bar values inside the card
+- 2902c6d db-keys and db-views decks; bar values stay inside the card
+- 3c23991 indexing and advanced-sql decks: a sorted copy's cost, and which clause sees what
+- 7aeac20 third-normal-form and database-design decks: a column that depends on a column, and keys on the many side
+- 7fa55c3 data-modeling and normalization decks: entities, pair tables, keys, and the price of a join
+- a2527ca preprocessing and algorithms decks: stage counts, the mean against the median, a base case and the cost of a structure
+- cf08e2a every answer card names its own figure; the crop figure keeps its outline and labels clear of its lines
+- 238303c Merge pull request #48 from mostafaatteef-eng/fix/resume-card-and-certificate-qa
+- 71b5f14 Restore the prominent saved-attempt card and align the certificate QA with the current UI
+- 1787e1c scripting card gets its third count; regex answer carries the whole pattern; source names slide 4

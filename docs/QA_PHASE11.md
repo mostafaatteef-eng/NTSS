@@ -39,6 +39,14 @@ changing its values, audio playback, running the code labs end to end in the bro
 visual regression screenshots per scene. The data-level suites prove the banks and answers,
 not the rendered pixels of all 603 lessons.
 
+## CI
+
+`.github/workflows/assessment-qa.yml` runs the structural suites on every push to main and on
+pull requests. Adding `visual-engine-tests`, `security-qa` and `question-bank-qa` to that
+workflow is prepared but not pushed: the repository token in use has no `workflow` scope, so
+GitHub rejects any commit that touches `.github/workflows`. Either a token with that scope or
+a manual edit in the GitHub UI applies it.
+
 ## Honest limits
 
 - No visual regression baseline exists yet, so a styling regression outside the audited screens

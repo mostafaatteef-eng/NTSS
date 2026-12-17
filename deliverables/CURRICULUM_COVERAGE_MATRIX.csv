@@ -1,0 +1,604 @@
+subject,grade,unit_index,unit_title,lesson_index,lesson_title,kind,question_count,templated,authored
+da,1,0,Data Analysis · Source-based lessons,0,Introduction to Statistics and Data Collection,lesson,50,0,50
+da,1,0,Data Analysis · Source-based lessons,1,"Population, Sampling and Research Fundamentals",lesson,50,0,50
+da,1,0,Data Analysis · Source-based lessons,2,Questionnaire Design,lesson,50,0,50
+da,1,0,Data Analysis · Source-based lessons,3,KPIs and SMART Objectives,lesson,50,0,50
+da,1,0,Data Analysis · Source-based lessons,4,Creating an Online Survey,lesson,50,0,50
+da,1,0,Data Analysis · Source-based lessons,5,Fundamentals of Statistical Analysis Using Excel,lesson,50,0,50
+da,2,0,Data Analysis · Source-based lessons,0,Introduction to Statistics and Data Collection,lesson,50,0,50
+da,2,0,Data Analysis · Source-based lessons,1,"Population, Sampling and Research Fundamentals",lesson,50,0,50
+da,2,0,Data Analysis · Source-based lessons,2,Questionnaire Design,lesson,50,0,50
+da,2,0,Data Analysis · Source-based lessons,3,KPIs and SMART Objectives,lesson,50,0,50
+da,2,0,Data Analysis · Source-based lessons,4,Creating an Online Survey,lesson,50,0,50
+da,2,0,Data Analysis · Source-based lessons,5,Fundamentals of Statistical Analysis Using Excel,lesson,50,0,50
+da,3,0,Data Analysis · Grade 3 source lessons,0,Introduction to Statistics and Data Collection,lesson,50,0,50
+da,3,0,Data Analysis · Grade 3 source lessons,1,Questionnaire Design,lesson,50,0,50
+da,3,0,Data Analysis · Grade 3 source lessons,2,KPIs and SMART Objectives,lesson,50,0,50
+da,3,0,Data Analysis · Grade 3 source lessons,3,Creating an Online Survey,lesson,50,0,50
+da,3,0,Data Analysis · Grade 3 source lessons,4,Fundamentals of Statistical Analysis Using Excel,lesson,50,0,50
+math,1,0,Ratio and Similarity,0,,lesson,50,50,0
+math,1,0,Ratio and Similarity,1,,lesson,50,50,0
+math,1,0,Ratio and Similarity,2,,lesson,50,50,0
+math,1,0,Ratio and Similarity,3,,lesson,50,0,50
+math,1,0,Ratio and Similarity,4,,lesson,50,0,50
+math,1,1,Degree and Radian Measure of an Angle,0,,lesson,50,0,50
+math,1,1,Degree and Radian Measure of an Angle,1,,lesson,50,0,50
+math,1,1,Degree and Radian Measure of an Angle,2,,lesson,50,0,50
+math,1,2,Complex Numbers and Quadratic Equations,0,,lesson,50,0,50
+math,1,2,Complex Numbers and Quadratic Equations,1,,lesson,50,0,50
+math,1,2,Complex Numbers and Quadratic Equations,2,,lesson,50,0,50
+math,1,2,Complex Numbers and Quadratic Equations,3,,lesson,50,0,50
+math,2,0,Linear Algebra,0,,lesson,50,0,50
+math,2,0,Linear Algebra,1,,lesson,50,0,50
+math,2,0,Linear Algebra,2,,lesson,50,0,50
+math,2,0,Linear Algebra,3,,lesson,50,0,50
+math,2,0,Linear Algebra,4,,lesson,50,0,50
+math,2,0,Linear Algebra,5,,lesson,50,0,50
+math,2,0,Linear Algebra,6,,lesson,50,0,50
+math,2,0,Linear Algebra,7,,lesson,50,0,50
+math,2,1,Trigonometry,0,,lesson,50,0,50
+math,2,1,Trigonometry,1,,lesson,50,0,50
+math,2,1,Trigonometry,2,,lesson,50,0,50
+math,2,1,Trigonometry,3,,lesson,50,0,50
+math,2,1,Trigonometry,4,,lesson,50,0,50
+math,2,1,Trigonometry,5,,lesson,50,0,50
+math,2,1,Trigonometry,6,,lesson,50,0,50
+math,2,1,Trigonometry,7,,lesson,50,0,50
+math,2,2,Differentiation,0,,lesson,50,0,50
+math,2,2,Differentiation,1,,lesson,50,0,50
+math,2,2,Differentiation,2,,lesson,50,0,50
+math,2,2,Differentiation,3,,lesson,50,0,50
+math,2,2,Differentiation,4,,lesson,50,0,50
+math,2,2,Differentiation,5,,lesson,50,0,50
+math,2,2,Differentiation,6,,lesson,50,0,50
+math,2,2,Differentiation,7,,lesson,50,0,50
+math,2,3,Geometry,0,,lesson,50,0,50
+math,2,3,Geometry,1,,lesson,50,0,50
+math,2,3,Geometry,2,,lesson,50,0,50
+math,2,3,Geometry,3,,lesson,50,0,50
+math,2,3,Geometry,4,,lesson,50,0,50
+math,2,3,Geometry,5,,lesson,50,0,50
+math,2,3,Geometry,6,,lesson,50,0,50
+math,2,3,Geometry,7,,lesson,50,0,50
+math,3,0,Differentiation,0,,lesson,50,0,50
+math,3,0,Differentiation,1,,lesson,50,0,50
+math,3,0,Differentiation,2,,lesson,50,0,50
+math,3,0,Differentiation,3,,lesson,50,0,50
+math,3,0,Differentiation,4,,lesson,50,0,50
+math,3,0,Differentiation,5,,lesson,50,0,50
+math,3,0,Differentiation,6,,lesson,50,0,50
+math,3,0,Differentiation,7,,lesson,50,0,50
+math,3,1,Algebra 2,0,,lesson,50,0,50
+math,3,1,Algebra 2,1,,lesson,50,0,50
+math,3,1,Algebra 2,2,,lesson,50,0,50
+math,3,1,Algebra 2,3,,lesson,50,0,50
+math,3,1,Algebra 2,4,,lesson,50,0,50
+math,3,1,Algebra 2,5,,lesson,50,0,50
+math,3,1,Algebra 2,6,,lesson,50,0,50
+math,3,1,Algebra 2,7,,lesson,50,0,50
+math,3,2,Integration,0,,lesson,50,0,50
+math,3,2,Integration,1,,lesson,50,0,50
+math,3,2,Integration,2,,lesson,50,0,50
+math,3,2,Integration,3,,lesson,50,0,50
+math,3,2,Integration,4,,lesson,50,0,50
+math,3,2,Integration,5,,lesson,50,0,50
+math,3,2,Integration,6,,lesson,50,0,50
+math,3,2,Integration,7,,lesson,50,0,50
+math,3,3,Statistics,0,,lesson,50,0,50
+math,3,3,Statistics,1,,lesson,50,0,50
+math,3,3,Statistics,2,,lesson,50,0,50
+math,3,3,Statistics,3,,lesson,50,0,50
+math,3,3,Statistics,4,,lesson,50,0,50
+math,3,3,Statistics,5,,lesson,50,0,50
+math,3,3,Statistics,6,,lesson,50,0,50
+math,3,3,Statistics,7,,lesson,50,0,50
+en,1,0,The World of Work,0,,lesson,50,0,50
+en,1,0,The World of Work,1,,lesson,50,0,50
+en,1,0,The World of Work,2,,lesson,50,0,50
+en,1,0,The World of Work,3,,lesson,50,0,50
+en,1,1,The Workplace,0,,lesson,50,0,50
+en,1,1,The Workplace,1,,lesson,50,0,50
+en,1,1,The Workplace,2,,lesson,50,0,50
+en,1,1,The Workplace,3,,lesson,50,0,50
+en,1,2,Tools and Equipment,0,,lesson,50,0,50
+en,1,2,Tools and Equipment,1,,lesson,50,0,50
+en,1,2,Tools and Equipment,2,,lesson,50,0,50
+en,1,2,Tools and Equipment,3,,lesson,50,0,50
+en,2,0,Egypt–Africa Cooperation,0,,lesson,50,0,50
+en,2,0,Egypt–Africa Cooperation,1,,lesson,50,0,50
+en,2,0,Egypt–Africa Cooperation,2,,lesson,50,0,50
+en,2,0,Egypt–Africa Cooperation,3,,lesson,50,0,50
+en,2,0,Egypt–Africa Cooperation,4,,lesson,50,0,50
+en,2,1,Startups & Young Entrepreneurs,0,,lesson,50,0,50
+en,2,1,Startups & Young Entrepreneurs,1,,lesson,50,0,50
+en,2,1,Startups & Young Entrepreneurs,2,,lesson,50,0,50
+en,2,1,Startups & Young Entrepreneurs,3,,lesson,50,0,50
+en,2,1,Startups & Young Entrepreneurs,4,,lesson,50,0,50
+en,2,2,Sustainable Development Goals (SDGs),0,,lesson,50,0,50
+en,2,2,Sustainable Development Goals (SDGs),1,,lesson,50,0,50
+en,2,2,Sustainable Development Goals (SDGs),2,,lesson,50,0,50
+en,2,2,Sustainable Development Goals (SDGs),3,,lesson,50,0,50
+en,2,2,Sustainable Development Goals (SDGs),4,,lesson,50,0,50
+en,2,3,Natural Disasters,0,,lesson,50,0,50
+en,2,3,Natural Disasters,1,,lesson,50,0,50
+en,2,3,Natural Disasters,2,,lesson,50,0,50
+en,2,3,Natural Disasters,3,,lesson,50,0,50
+en,2,3,Natural Disasters,4,,lesson,50,0,50
+en,2,4,Media Manipulation,0,,lesson,50,0,50
+en,2,4,Media Manipulation,1,,lesson,50,0,50
+en,2,4,Media Manipulation,2,,lesson,50,0,50
+en,2,4,Media Manipulation,3,,lesson,50,0,50
+en,2,4,Media Manipulation,4,,lesson,50,0,50
+en,2,5,Soft Skills vs. Hard Skills,0,,lesson,50,0,50
+en,2,5,Soft Skills vs. Hard Skills,1,,lesson,50,0,50
+en,2,5,Soft Skills vs. Hard Skills,2,,lesson,50,0,50
+en,2,5,Soft Skills vs. Hard Skills,3,,lesson,50,0,50
+en,2,5,Soft Skills vs. Hard Skills,4,,lesson,50,0,50
+en,2,6,Caring Communities,0,,lesson,50,0,50
+en,2,6,Caring Communities,1,,lesson,50,0,50
+en,2,6,Caring Communities,2,,lesson,50,0,50
+en,2,6,Caring Communities,3,,lesson,50,0,50
+en,2,6,Caring Communities,4,,lesson,50,0,50
+en,2,7,Creating a Better Community,0,,lesson,50,0,50
+en,2,7,Creating a Better Community,1,,lesson,50,0,50
+en,2,7,Creating a Better Community,2,,lesson,50,0,50
+en,2,7,Creating a Better Community,3,,lesson,50,0,50
+en,2,7,Creating a Better Community,4,,lesson,50,0,50
+en,2,8,When Art Speaks,0,,lesson,50,0,50
+en,2,8,When Art Speaks,1,,lesson,50,0,50
+en,2,8,When Art Speaks,2,,lesson,50,0,50
+en,2,8,When Art Speaks,3,,lesson,50,0,50
+en,2,8,When Art Speaks,4,,lesson,50,0,50
+en,2,9,Find Your Passion!,0,,lesson,50,0,50
+en,2,9,Find Your Passion!,1,,lesson,50,0,50
+en,2,9,Find Your Passion!,2,,lesson,50,0,50
+en,2,9,Find Your Passion!,3,,lesson,50,0,50
+en,2,9,Find Your Passion!,4,,lesson,50,0,50
+en,2,10,"Healthy Choices, Healthy Life",0,,lesson,50,0,50
+en,2,10,"Healthy Choices, Healthy Life",1,,lesson,50,0,50
+en,2,10,"Healthy Choices, Healthy Life",2,,lesson,50,0,50
+en,2,10,"Healthy Choices, Healthy Life",3,,lesson,50,0,50
+en,2,10,"Healthy Choices, Healthy Life",4,,lesson,50,0,50
+en,2,11,Time Habits & Punctuality,0,,lesson,50,0,50
+en,2,11,Time Habits & Punctuality,1,,lesson,50,0,50
+en,2,11,Time Habits & Punctuality,2,,lesson,50,0,50
+en,2,11,Time Habits & Punctuality,3,,lesson,50,0,50
+en,2,11,Time Habits & Punctuality,4,,lesson,50,0,50
+en,3,0,Inside the World of Care,0,,lesson,50,0,50
+en,3,0,Inside the World of Care,1,,lesson,50,0,50
+en,3,0,Inside the World of Care,2,,lesson,50,0,50
+en,3,0,Inside the World of Care,3,,lesson,50,0,50
+en,3,0,Inside the World of Care,4,,lesson,50,0,50
+en,3,1,The Power of Machines,0,,lesson,50,0,50
+en,3,1,The Power of Machines,1,,lesson,50,0,50
+en,3,1,The Power of Machines,2,,lesson,50,0,50
+en,3,1,The Power of Machines,3,,lesson,50,0,50
+en,3,1,The Power of Machines,4,,lesson,50,0,50
+en,3,2,"Protect Nature, Protect Future",0,,lesson,50,0,50
+en,3,2,"Protect Nature, Protect Future",1,,lesson,50,0,50
+en,3,2,"Protect Nature, Protect Future",2,,lesson,50,0,50
+en,3,2,"Protect Nature, Protect Future",3,,lesson,50,0,50
+en,3,2,"Protect Nature, Protect Future",4,,lesson,50,0,50
+en,3,3,Marine Life,0,,lesson,50,0,50
+en,3,3,Marine Life,1,,lesson,50,0,50
+en,3,3,Marine Life,2,,lesson,50,0,50
+en,3,3,Marine Life,3,,lesson,50,0,50
+en,3,3,Marine Life,4,,lesson,50,0,50
+en,3,4,From Muscles to Mindset,0,,lesson,50,0,50
+en,3,4,From Muscles to Mindset,1,,lesson,50,0,50
+en,3,4,From Muscles to Mindset,2,,lesson,50,0,50
+en,3,4,From Muscles to Mindset,3,,lesson,50,0,50
+en,3,4,From Muscles to Mindset,4,,lesson,50,0,50
+en,3,5,Let’s Hang Out!,0,,lesson,50,0,50
+en,3,5,Let’s Hang Out!,1,,lesson,50,0,50
+en,3,5,Let’s Hang Out!,2,,lesson,50,0,50
+en,3,5,Let’s Hang Out!,3,,lesson,50,0,50
+en,3,5,Let’s Hang Out!,4,,lesson,50,0,50
+physics,1,0,Physical Measurements,0,,lesson,50,50,0
+physics,1,0,Physical Measurements,1,,lesson,50,0,50
+physics,1,0,Physical Measurements,2,,lesson,50,50,0
+physics,1,0,Physical Measurements,3,,lesson,50,0,50
+physics,1,0,Physical Measurements,4,,lesson,50,0,50
+physics,1,1,Motion,0,,lesson,50,0,50
+physics,1,1,Motion,1,,lesson,50,0,50
+physics,1,1,Motion,2,,lesson,50,0,50
+physics,1,1,Motion,3,,lesson,50,0,50
+physics,1,1,Motion,4,,lesson,50,0,50
+physics,1,1,Motion,5,,lesson,50,0,50
+physics,1,2,Motion and Force,0,,lesson,50,0,50
+physics,1,2,Motion and Force,1,,lesson,50,0,50
+physics,1,2,Motion and Force,2,,lesson,50,0,50
+physics,1,2,Motion and Force,3,,lesson,50,0,50
+physics,1,2,Motion and Force,4,,lesson,50,0,50
+physics,1,3,Waves,0,,lesson,50,0,50
+physics,1,3,Waves,1,,lesson,50,0,50
+physics,1,3,Waves,2,,lesson,50,0,50
+physics,1,3,Waves,3,,lesson,50,50,0
+physics,1,3,Waves,4,,lesson,50,50,0
+physics,1,3,Waves,5,,lesson,50,50,0
+physics,2,0,Force,0,,lesson,50,0,50
+physics,2,0,Force,1,,lesson,50,0,50
+physics,2,0,Force,2,,lesson,50,0,50
+physics,2,0,Force,3,,lesson,50,0,50
+physics,2,0,Force,4,,lesson,50,0,50
+physics,2,1,Heat,0,,lesson,50,0,50
+physics,2,1,Heat,1,,lesson,50,0,50
+physics,2,1,Heat,2,,lesson,50,0,50
+physics,2,1,Heat,3,,lesson,50,0,50
+physics,2,2,Static Electricity,0,,lesson,50,0,50
+physics,2,2,Static Electricity,1,,lesson,50,0,50
+physics,2,2,Static Electricity,2,,lesson,50,0,50
+physics,2,2,Static Electricity,3,,lesson,50,0,50
+physics,2,2,Static Electricity,4,,lesson,50,0,50
+physics,2,3,Dynamic Electricity,0,,lesson,50,0,50
+physics,2,3,Dynamic Electricity,1,,lesson,50,0,50
+physics,2,3,Dynamic Electricity,2,,lesson,50,0,50
+physics,2,3,Dynamic Electricity,3,,lesson,50,0,50
+physics,2,3,Dynamic Electricity,4,,lesson,50,0,50
+physics,3,0,Magnetic Effect of Electric Current,0,,lesson,50,0,50
+physics,3,0,Magnetic Effect of Electric Current,1,,lesson,50,0,50
+physics,3,0,Magnetic Effect of Electric Current,2,,lesson,50,0,50
+physics,3,0,Magnetic Effect of Electric Current,3,,lesson,50,0,50
+physics,3,0,Magnetic Effect of Electric Current,4,,lesson,50,0,50
+physics,3,0,Magnetic Effect of Electric Current,5,,lesson,50,0,50
+physics,3,1,Electromagnetic Induction,0,,lesson,50,0,50
+physics,3,1,Electromagnetic Induction,1,,lesson,50,0,50
+physics,3,1,Electromagnetic Induction,2,,lesson,50,0,50
+physics,3,1,Electromagnetic Induction,3,,lesson,50,0,50
+physics,3,1,Electromagnetic Induction,4,,lesson,50,0,50
+physics,3,2,Modern Physics,0,,lesson,50,0,50
+physics,3,2,Modern Physics,1,,lesson,50,0,50
+physics,3,2,Modern Physics,2,,lesson,50,0,50
+physics,3,2,Modern Physics,3,,lesson,50,0,50
+physics,3,2,Modern Physics,4,,lesson,50,0,50
+physics,3,2,Modern Physics,5,,lesson,50,0,50
+physics,3,3,Modern Electronics,0,,lesson,50,0,50
+physics,3,3,Modern Electronics,1,,lesson,50,0,50
+physics,3,3,Modern Electronics,2,,lesson,50,0,50
+physics,3,3,Modern Electronics,3,,lesson,50,0,50
+physics,3,3,Modern Electronics,4,,lesson,50,0,50
+ar,1,0,القراءة,0,,lesson,50,0,50
+ar,1,0,القراءة,1,,lesson,50,0,50
+ar,1,0,القراءة,2,,lesson,50,0,50
+ar,1,1,الأدب والنصوص,0,,lesson,50,0,50
+ar,1,1,الأدب والنصوص,1,,lesson,50,0,50
+ar,1,1,الأدب والنصوص,2,,lesson,50,0,50
+ar,1,2,القواعد النحوية,0,,lesson,50,0,50
+ar,1,2,القواعد النحوية,1,,lesson,50,0,50
+ar,1,2,القواعد النحوية,2,,lesson,50,0,50
+ar,1,2,القواعد النحوية,3,,lesson,50,0,50
+ar,1,3,قواعد الكتابة,0,,lesson,50,0,50
+ar,1,3,قواعد الكتابة,1,,lesson,50,0,50
+ar,1,4,القراءة,0,,lesson,50,0,50
+ar,1,4,القراءة,1,,lesson,50,0,50
+ar,1,4,القراءة,2,,lesson,50,0,50
+ar,1,5,الأدب والنصوص,0,,lesson,50,0,50
+ar,1,5,الأدب والنصوص,1,,lesson,50,0,50
+ar,1,5,الأدب والنصوص,2,,lesson,50,0,50
+ar,1,6,القواعد النحوية,0,,lesson,50,0,50
+ar,1,6,القواعد النحوية,1,,lesson,50,0,50
+ar,1,6,القواعد النحوية,2,,lesson,50,0,50
+ar,1,6,القواعد النحوية,3,,lesson,50,0,50
+ar,1,6,القواعد النحوية,4,,lesson,50,0,50
+ar,1,7,قواعد الكتابة,0,,lesson,50,0,50
+ar,2,0,القراءة,0,,lesson,50,0,50
+ar,2,0,القراءة,1,,lesson,50,0,50
+ar,2,0,القراءة,2,,lesson,50,0,50
+ar,2,1,الأدب والنصوص,0,,lesson,50,0,50
+ar,2,1,الأدب والنصوص,1,,lesson,50,0,50
+ar,2,1,الأدب والنصوص,2,,lesson,50,0,50
+ar,2,2,القواعد النحوية,0,,lesson,50,0,50
+ar,2,2,القواعد النحوية,1,,lesson,50,0,50
+ar,2,2,القواعد النحوية,2,,lesson,50,0,50
+ar,2,2,القواعد النحوية,3,,lesson,50,0,50
+ar,2,3,قواعد الكتابة,0,,lesson,50,0,50
+ar,2,3,قواعد الكتابة,1,,lesson,50,0,50
+ar,2,4,القراءة,0,,lesson,50,0,50
+ar,2,4,القراءة,1,,lesson,50,0,50
+ar,2,4,القراءة,2,,lesson,50,0,50
+ar,2,5,الأدب والنصوص,0,,lesson,50,0,50
+ar,2,5,الأدب والنصوص,1,,lesson,50,0,50
+ar,2,5,الأدب والنصوص,2,,lesson,50,0,50
+ar,2,6,القواعد النحوية,0,,lesson,50,0,50
+ar,2,6,القواعد النحوية,1,,lesson,50,0,50
+ar,2,6,القواعد النحوية,2,,lesson,50,0,50
+ar,2,7,قواعد الكتابة,0,,lesson,50,0,50
+ar,2,7,قواعد الكتابة,1,,lesson,50,0,50
+ar,3,0,القراءة,0,,lesson,50,0,50
+ar,3,0,القراءة,1,,lesson,50,0,50
+ar,3,0,القراءة,2,,lesson,50,0,50
+ar,3,0,القراءة,3,,lesson,50,0,50
+ar,3,0,القراءة,4,,lesson,50,0,50
+ar,3,0,القراءة,5,,lesson,50,0,50
+ar,3,1,الأدب والنصوص,0,,lesson,50,0,50
+ar,3,1,الأدب والنصوص,1,,lesson,50,0,50
+ar,3,1,الأدب والنصوص,2,,lesson,50,0,50
+ar,3,1,الأدب والنصوص,3,,lesson,50,0,50
+ar,3,1,الأدب والنصوص,4,,lesson,50,0,50
+ar,3,1,الأدب والنصوص,5,,lesson,50,0,50
+ar,3,1,الأدب والنصوص,6,,lesson,50,0,50
+ar,3,2,القواعد النحوية,0,,lesson,50,0,50
+ar,3,2,القواعد النحوية,1,,lesson,50,0,50
+ar,3,2,القواعد النحوية,2,,lesson,50,0,50
+ar,3,2,القواعد النحوية,3,,lesson,50,0,50
+ar,3,2,القواعد النحوية,4,,lesson,50,0,50
+ar,3,3,الأساليب,0,,lesson,50,0,50
+ar,3,3,الأساليب,1,,lesson,50,0,50
+ar,3,3,الأساليب,2,,lesson,50,0,50
+ar,3,3,الأساليب,3,,lesson,50,0,50
+ar,3,4,قواعد الكتابة,0,,lesson,50,0,50
+ar,3,4,قواعد الكتابة,1,,lesson,50,0,50
+ar,3,4,قواعد الكتابة,2,,lesson,50,0,50
+ar,3,4,قواعد الكتابة,3,,lesson,50,0,50
+de,1,0,Kennenlernen,0,,lesson,50,0,50
+de,1,0,Kennenlernen,1,,lesson,50,0,50
+de,1,0,Kennenlernen,2,,lesson,50,0,50
+de,1,1,Familie,0,,lesson,50,0,50
+de,1,1,Familie,1,,lesson,50,0,50
+de,1,1,Familie,2,,lesson,50,0,50
+de,1,2,Schule,0,,lesson,50,0,50
+de,1,2,Schule,1,,lesson,50,0,50
+de,1,2,Schule,2,,lesson,50,0,50
+de,2,0,Ausflug,0,,lesson,50,0,50
+de,2,0,Ausflug,1,,lesson,50,0,50
+de,2,0,Ausflug,2,,lesson,50,0,50
+de,2,1,Freunde,0,,lesson,50,0,50
+de,2,1,Freunde,1,,lesson,50,0,50
+de,2,1,Freunde,2,,lesson,50,0,50
+de,2,2,Einkaufen,0,,lesson,50,0,50
+de,2,2,Einkaufen,1,,lesson,50,0,50
+de,2,2,Einkaufen,2,,lesson,50,0,50
+de,3,0,Tiere,0,,lesson,50,0,50
+de,3,0,Tiere,1,,lesson,50,0,50
+de,3,0,Tiere,2,,lesson,50,0,50
+de,3,1,Ferien und Reisen,0,,lesson,50,0,50
+de,3,1,Ferien und Reisen,1,,lesson,50,0,50
+de,3,1,Ferien und Reisen,2,,lesson,50,0,50
+social,2,0,الملامح الطبيعية لمصر,0,موقع مصر وأهميته,lesson,50,0,50
+social,2,0,الملامح الطبيعية لمصر,1,سطح مصر,lesson,50,0,50
+social,2,0,الملامح الطبيعية لمصر,2,مناخ مصر والأقاليم المناخية,lesson,50,0,50
+social,2,1,نشأة الدولة المصرية وتطورها,0,نشأة الحضارة المصرية القديمة,lesson,50,0,50
+social,2,1,نشأة الدولة المصرية وتطورها,1,عصور ما قبل التاريخ في مصر,lesson,50,0,50
+social,2,1,نشأة الدولة المصرية وتطورها,2,العصور التاريخية في مصر,lesson,50,0,50
+social,3,0,الثروات المعدنية والنقل والطاقة,0,التوزيع الجغرافي للمعادن في مصر,lesson,50,0,50
+social,3,0,الثروات المعدنية والنقل والطاقة,1,الحديد الخام في مصر,lesson,50,0,50
+social,3,0,الثروات المعدنية والنقل والطاقة,2,الفوسفات والمنجنيز,lesson,50,0,50
+social,3,0,الثروات المعدنية والنقل والطاقة,3,الجبس وملح الطعام,lesson,50,0,50
+social,3,0,الثروات المعدنية والنقل والطاقة,4,مصادر الطاقة المتعددة في مصر,lesson,50,0,50
+social,3,0,الثروات المعدنية والنقل والطاقة,5,البترول وتكريره في مصر,lesson,50,0,50
+social,3,0,الثروات المعدنية والنقل والطاقة,6,الغاز الطبيعي في مصر,lesson,50,0,50
+social,3,0,الثروات المعدنية والنقل والطاقة,7,الفحم وتوليد الكهرباء في مصر,lesson,50,0,50
+social,3,0,الثروات المعدنية والنقل والطاقة,8,النقل البري والمائي في مصر,lesson,50,0,50
+social,3,0,الثروات المعدنية والنقل والطاقة,9,النقل الجوي في مصر,lesson,50,0,50
+social,3,1,التطور البشري ومشكلات المجتمع,0,التنمية البشرية والأمن الغذائي,lesson,50,0,50
+social,3,1,التطور البشري ومشكلات المجتمع,1,العطاء العلمي لمصر قديمًا وحديثًا,lesson,50,0,50
+social,3,1,التطور البشري ومشكلات المجتمع,2,المجتمعات العمرانية الجديدة,lesson,50,0,50
+social,3,1,التطور البشري ومشكلات المجتمع,3,الميزان التجاري لمصر,lesson,50,0,50
+social,3,1,التطور البشري ومشكلات المجتمع,4,قناة السويس وأهميتها التجارية,lesson,50,0,50
+social,3,1,التطور البشري ومشكلات المجتمع,5,القناطر والسدود المصرية,lesson,50,0,50
+social,3,1,التطور البشري ومشكلات المجتمع,6,المشكلات البيئية للمجتمع المصري,lesson,50,0,50
+social,3,1,التطور البشري ومشكلات المجتمع,7,مصادر التلوث وأنواعه,lesson,50,0,50
+social,3,1,التطور البشري ومشكلات المجتمع,8,الانفجار السكاني,lesson,50,0,50
+social,3,1,التطور البشري ومشكلات المجتمع,9,البطالة,lesson,50,0,50
+civics,1,0,شخصيتنا المصرية (إرادة – عمل – بناء),0,تأثير الشخصية المصرية في الحضارة الإنسانية,lesson,50,0,50
+civics,1,0,شخصيتنا المصرية (إرادة – عمل – بناء),1,العوامل التي أثرت في تكوين الشخصية المصرية,lesson,50,0,50
+civics,1,0,شخصيتنا المصرية (إرادة – عمل – بناء),2,سمات الشخصية المصرية,lesson,50,0,50
+civics,1,1,المواطنة الصالحة (قيم وسلوكيات),0,الوطن,lesson,50,0,50
+civics,1,1,المواطنة الصالحة (قيم وسلوكيات),1,المواطنة,lesson,50,0,50
+civics,1,1,المواطنة الصالحة (قيم وسلوكيات),2,المواطنة عبر التاريخ,lesson,50,0,50
+civics,1,1,المواطنة الصالحة (قيم وسلوكيات),3,المواطنة في الدستور المصري,lesson,50,0,50
+civics,1,1,المواطنة الصالحة (قيم وسلوكيات),4,أبعاد الهوية المصرية,lesson,50,0,50
+civics,1,1,المواطنة الصالحة (قيم وسلوكيات),5,قيم المواطنة,lesson,50,0,50
+civics,1,2,الشباب وتحقيق التنمية المجتمعية,0,مفهوم الشباب وخصائصه,lesson,50,0,50
+civics,1,2,الشباب وتحقيق التنمية المجتمعية,1,المخاطر المهددة للشباب في المجتمع,lesson,50,0,50
+civics,1,2,الشباب وتحقيق التنمية المجتمعية,2,السياسات الوطنية للشباب,lesson,50,0,50
+civics,1,2,الشباب وتحقيق التنمية المجتمعية,3,مشاركة الشباب في تحقيق التنمية المجتمعية,lesson,50,0,50
+civics,1,2,الشباب وتحقيق التنمية المجتمعية,4,نماذج مشاركة الشباب في المجال الاجتماعي (العمل التطوعي),lesson,50,0,50
+civics,1,3,شخصيات مصرية رائدة وإنجازات عالمية,0,زكي نجيب محمود,lesson,50,0,50
+civics,1,3,شخصيات مصرية رائدة وإنجازات عالمية,1,علي مصطفى مشرفة,lesson,50,0,50
+civics,1,3,شخصيات مصرية رائدة وإنجازات عالمية,2,سميرة موسى,lesson,50,0,50
+economics,3,0,الاقتصاد وسوق العمل,0,مدخل إلى علم الاقتصاد,lesson,50,0,50
+economics,3,0,الاقتصاد وسوق العمل,1,النظم الاقتصادية,lesson,50,0,50
+economics,3,0,الاقتصاد وسوق العمل,2,النظام الرأسمالي,lesson,50,0,50
+economics,3,0,الاقتصاد وسوق العمل,3,النظام الاشتراكي,lesson,50,0,50
+economics,3,0,الاقتصاد وسوق العمل,4,مفاهيم الندرة وتكلفة الفرصة البديلة وأهميتها,lesson,50,0,50
+economics,3,1,النشاط الاقتصادي,0,الهيكل التنظيمي (المبادئ),lesson,50,0,50
+economics,3,1,النشاط الاقتصادي,1,الطلب,lesson,50,0,50
+economics,3,1,النشاط الاقتصادي,2,العرض,lesson,50,0,50
+economics,3,1,النشاط الاقتصادي,3,العلاقة بين العرض والطلب والثمن,lesson,50,0,50
+economics,3,1,النشاط الاقتصادي,4,المنافسة الكاملة والاحتكار,lesson,50,0,50
+economics,3,2,دراسة الجدوى الاقتصادية,0,دراسة الجدوى الاقتصادية وإعداد دراسات الجدوى الاقتصادية للمشروعات الصغيرة,lesson,50,0,50
+economics,3,2,دراسة الجدوى الاقتصادية,1,دراسة الجدوى التفصيلية واستراتيجيات التسويق,lesson,50,0,50
+economics,3,2,دراسة الجدوى الاقتصادية,2,خطوات دراسة الجدوى التسويقية ودراسة الجدوى الفنية للمشروع,lesson,50,0,50
+economics,3,2,دراسة الجدوى الاقتصادية,3,دراسة وتحليل احتياجات المشروع من العدد والآلات والعمالة المباشرة,lesson,50,0,50
+economics,3,2,دراسة الجدوى الاقتصادية,4,دراسة الجدوى التمويلية والاجتماعية للمشروع,lesson,50,0,50
+economics,3,3,المالية العامة والبنوك,0,أهمية المالية العامة وتأثير النظام الاقتصادي عليها,lesson,50,0,50
+economics,3,3,المالية العامة والبنوك,1,النفقات العامة,lesson,50,0,50
+economics,3,3,المالية العامة والبنوك,2,الإيرادات العامة,lesson,50,0,50
+economics,3,3,المالية العامة والبنوك,3,البنوك والبطاقات البنكية,lesson,50,0,50
+economics,3,3,المالية العامة والبنوك,4,الاقتراض وأنواع القروض,lesson,50,0,50
+be,1,0,English Essentials · Building Your Foundation,0,Everyday Words,lesson,50,0,50
+be,1,0,English Essentials · Building Your Foundation,1,Describing Daily Routine,lesson,50,0,50
+be,1,0,English Essentials · Building Your Foundation,2,Describing the Past,lesson,50,0,50
+be,1,0,English Essentials · Building Your Foundation,3,Directions,lesson,50,0,50
+be,1,0,English Essentials · Building Your Foundation,4,Classroom Instructions,lesson,50,0,50
+be,1,1,Foundations of Computer Systems and Programming,0,Introduction to Computer Systems,lesson,50,0,50
+be,1,1,Foundations of Computer Systems and Programming,1,Computer Systems in Detail,lesson,50,0,50
+be,1,1,Foundations of Computer Systems and Programming,2,The Cycle of the CPU,lesson,50,0,50
+be,1,1,Foundations of Computer Systems and Programming,3,Introduction to Computer Programming,lesson,50,0,50
+be,1,1,Foundations of Computer Systems and Programming,4,More about Computer Programming,lesson,50,0,50
+be,1,1,Foundations of Computer Systems and Programming,5,Revision,revision,50,0,50
+be,1,1,Foundations of Computer Systems and Programming,6,Evaluation of Unit’s Project,project,0,0,0
+be,1,1,Foundations of Computer Systems and Programming,7,Exam,exam,50,0,50
+be,1,2,Introduction to Artificial Intelligence (AI),0,The Definition of AI,lesson,50,0,50
+be,1,2,Introduction to Artificial Intelligence (AI),1,Types of AI,lesson,50,0,50
+be,1,2,Introduction to Artificial Intelligence (AI),2,The Techniques of AI,lesson,50,0,50
+be,1,2,Introduction to Artificial Intelligence (AI),3,The Applications of AI,lesson,50,0,50
+be,1,2,Introduction to Artificial Intelligence (AI),4,The Risks of AI,lesson,50,0,50
+be,1,2,Introduction to Artificial Intelligence (AI),5,Revision,revision,50,0,50
+be,1,2,Introduction to Artificial Intelligence (AI),6,Evaluation of Unit’s Project,project,0,0,0
+be,1,2,Introduction to Artificial Intelligence (AI),7,Exam,exam,50,0,50
+be,1,3,Working with Data,0,Do It the Right Way,lesson,50,0,50
+be,1,3,Working with Data,1,Building with a Vision,lesson,50,0,50
+be,1,3,Working with Data,2,Data in Colors,lesson,50,0,50
+be,1,3,Working with Data,3,To Automate or Not to Automate?,lesson,50,0,50
+be,1,3,Working with Data,4,Ahead of the Machines,lesson,50,0,50
+be,1,3,Working with Data,5,Revision,revision,50,0,50
+be,1,3,Working with Data,6,Evaluation of Unit’s Project,project,0,0,0
+be,1,3,Working with Data,7,Exam,exam,50,0,50
+be,1,4,Work Essentials,0,AI Ethics,lesson,50,0,50
+be,1,4,Work Essentials,1,Your Health Matters,lesson,50,0,50
+be,1,4,Work Essentials,2,Getting Ready,lesson,50,0,50
+be,1,4,Work Essentials,3,AI Professionals,lesson,50,0,50
+be,1,4,Work Essentials,4,Can You Fix it?,lesson,50,0,50
+be,1,4,Work Essentials,5,Revision,revision,50,0,50
+be,1,4,Work Essentials,6,Evaluation of Unit’s Project,project,0,0,0
+be,1,4,Work Essentials,7,Exam,exam,50,0,50
+be,2,0,AI and Tech in the Workplace,0,Unveiling the Magic Behind Tech,lesson,50,0,50
+be,2,0,AI and Tech in the Workplace,1,Types of AI in the Workplace,lesson,50,0,50
+be,2,0,AI and Tech in the Workplace,2,Tracking AI Projects,lesson,50,0,50
+be,2,0,AI and Tech in the Workplace,3,Promoting Innovations,lesson,50,0,50
+be,2,0,AI and Tech in the Workplace,4,Effective Online Collaboration Techniques,lesson,50,0,50
+be,2,0,AI and Tech in the Workplace,5,Revision,revision,50,0,50
+be,2,0,AI and Tech in the Workplace,6,Evaluation of Unit’s Project,project,0,0,0
+be,2,0,AI and Tech in the Workplace,7,Exam,exam,50,0,50
+be,2,1,Technical Support and Troubleshooting,0,Decoding User Issues with Precision,lesson,50,0,50
+be,2,1,Technical Support and Troubleshooting,1,Tech Talk Made Easy,lesson,50,0,50
+be,2,1,Technical Support and Troubleshooting,2,Closing the Loop,lesson,50,0,50
+be,2,1,Technical Support and Troubleshooting,3,The Power of User Feedback,lesson,50,0,50
+be,2,1,Technical Support and Troubleshooting,4,Troubleshooting AI Systems Like a Pro,lesson,50,0,50
+be,2,1,Technical Support and Troubleshooting,5,Revision,revision,50,0,50
+be,2,1,Technical Support and Troubleshooting,6,Evaluation of Unit’s Project,project,0,0,0
+be,2,1,Technical Support and Troubleshooting,7,Exam,exam,50,0,50
+be,3,0,Data Management,0,Introduction to Data Management,lesson,50,0,50
+be,3,0,Data Management,1,Data Storage & Organization,lesson,50,0,50
+be,3,0,Data Management,2,Visualizing Data,lesson,50,0,50
+be,3,0,Data Management,3,Data-Driven Decisions,lesson,50,0,50
+be,3,0,Data Management,4,Data Management Ethics,lesson,50,0,50
+be,3,0,Data Management,5,Revision,revision,50,0,50
+be,3,0,Data Management,6,Evaluation of Unit’s Project,project,0,0,0
+be,3,0,Data Management,7,Exam,exam,50,0,50
+be,3,1,Advanced Industry Skills,0,Entrepreneurial Thinking,lesson,50,0,50
+be,3,1,Advanced Industry Skills,1,Project Management,lesson,50,0,50
+be,3,1,Advanced Industry Skills,2,Negotiation and Persuasion,lesson,50,0,50
+be,3,1,Advanced Industry Skills,3,Resilience and Stress Management,lesson,50,0,50
+be,3,1,Advanced Industry Skills,4,Leadership and Mentoring,lesson,50,0,50
+be,3,1,Advanced Industry Skills,5,Revision,revision,50,0,50
+be,3,1,Advanced Industry Skills,6,Evaluation of Unit’s Project,project,0,0,0
+be,3,1,Advanced Industry Skills,7,Exam,exam,50,0,50
+ai,1,0,Introduction to Programming,0,Foundations of Programming and Computer Systems,lesson,50,0,50
+ai,1,0,Introduction to Programming,1,Python Basics and Flow Control,lesson,50,0,50
+ai,1,0,Introduction to Programming,2,Functions and Debugging,lesson,50,0,50
+ai,1,0,Introduction to Programming,3,Python Libraries from Standard to Custom Modules,lesson,50,0,50
+ai,1,0,Introduction to Programming,4,The Building Blocks of Data,lesson,50,0,50
+ai,1,0,Introduction to Programming,5,Managing Data and Risks,lesson,50,0,50
+ai,1,0,Introduction to Programming,6,Object-oriented Programming Fundamentals,lesson,50,0,50
+ai,1,0,Introduction to Programming,7,Object-oriented Programming Principles,lesson,50,0,50
+ai,1,0,Introduction to Programming,8,Project Development,lesson,50,0,50
+ai,1,1,Mathematical Foundations for AI,0,Probability and Statistics for AI Applications,lesson,50,0,50
+ai,1,1,Mathematical Foundations for AI,1,Introduction to EXCEL,lesson,50,0,50
+ai,1,1,Mathematical Foundations for AI,2,Logic and Set Theory,lesson,50,0,50
+ai,1,1,Mathematical Foundations for AI,3,Linear Algebra Simplified,lesson,50,0,50
+ai,1,1,Mathematical Foundations for AI,4,Calculus for AI,lesson,50,0,50
+ai,1,1,Mathematical Foundations for AI,5,Linear Algebra and Gradient Descent Optimization with Python,lesson,50,0,50
+ai,1,1,Mathematical Foundations for AI,6,Assessment,lesson,50,0,50
+ai,1,2,Data Visualization,0,Introduction to Data Visualization with Excel,lesson,50,0,50
+ai,1,2,Data Visualization,1,Exploring Advanced Visualization Tools,lesson,50,0,50
+ai,1,2,Data Visualization,2,Interactive Visualization and Data Storytelling with Python,lesson,50,0,50
+ai,1,2,Data Visualization,3,Evaluation and Assessment,lesson,50,0,50
+ai,1,3,Introduction to AI,0,AI in Data Engineering and Industrial Automation,lesson,50,0,50
+ai,1,3,Introduction to AI,1,Core AI Disciplines,lesson,50,0,50
+ai,1,3,Introduction to AI,2,Understanding and Preparing Datasets,lesson,50,0,50
+ai,1,3,Introduction to AI,3,AI in Action,lesson,50,0,50
+ai,1,3,Introduction to AI,4,Hands-On Machine Learning: Part 1,lesson,50,0,50
+ai,1,3,Introduction to AI,5,Hands-On Machine Learning: Part 2,lesson,50,0,50
+ai,1,4,Machine Learning Fundamentals,0,Foundations of Machine Learning,lesson,50,0,50
+ai,1,4,Machine Learning Fundamentals,1,Supervised Learning Techniques,lesson,50,0,50
+ai,1,4,Machine Learning Fundamentals,2,Unsupervised Learning Techniques,lesson,50,0,50
+ai,1,4,Machine Learning Fundamentals,3,Model Evaluation Techniques,lesson,50,0,50
+ai,1,4,Machine Learning Fundamentals,4,Advanced Topics in Machine Learning,lesson,50,0,50
+ai,1,4,Machine Learning Fundamentals,5,Applying Knowledge to Practice with a Final Project,lesson,50,0,50
+ai,1,5,Foundations of Data Structures and Algorithms for AI,0,Object-Oriented Programming Fundamentals,lesson,50,0,50
+ai,1,5,Foundations of Data Structures and Algorithms for AI,1,Object-Oriented Programming Principles,lesson,50,0,50
+ai,1,5,Foundations of Data Structures and Algorithms for AI,2,Introduction to Algorithms,lesson,50,0,50
+ai,1,5,Foundations of Data Structures and Algorithms for AI,3,Fundamental Data Structures,lesson,50,0,50
+ai,1,5,Foundations of Data Structures and Algorithms for AI,4,Trees and Their Use Cases in AI,lesson,50,0,50
+ai,1,5,Foundations of Data Structures and Algorithms for AI,5,Introduction to Graphs in AI,lesson,50,0,50
+ai,1,5,Foundations of Data Structures and Algorithms for AI,6,Assessment,lesson,50,0,50
+ai,2,0,Programming and Scripting for Automation,0,,lesson,50,0,50
+ai,2,0,Programming and Scripting for Automation,1,,lesson,50,0,50
+ai,2,0,Programming and Scripting for Automation,2,,lesson,50,0,50
+ai,2,0,Programming and Scripting for Automation,3,,lesson,50,0,50
+ai,2,0,Programming and Scripting for Automation,4,,lesson,50,0,50
+ai,2,0,Programming and Scripting for Automation,5,,lesson,50,0,50
+ai,2,1,Data Types and Modeling for AI,0,,lesson,50,0,50
+ai,2,1,Data Types and Modeling for AI,1,,lesson,50,0,50
+ai,2,1,Data Types and Modeling for AI,2,,lesson,50,0,50
+ai,2,1,Data Types and Modeling for AI,3,,lesson,50,0,50
+ai,2,1,Data Types and Modeling for AI,4,,lesson,50,0,50
+ai,2,1,Data Types and Modeling for AI,5,,lesson,50,0,50
+ai,2,1,Data Types and Modeling for AI,6,,lesson,50,0,50
+ai,2,2,Database Design and Management,0,,lesson,50,0,50
+ai,2,2,Database Design and Management,1,,lesson,50,0,50
+ai,2,2,Database Design and Management,2,,lesson,50,0,50
+ai,2,2,Database Design and Management,3,,lesson,50,0,50
+ai,2,2,Database Design and Management,4,,lesson,50,0,50
+ai,2,2,Database Design and Management,5,,lesson,50,0,50
+ai,2,2,Database Design and Management,6,,lesson,50,0,50
+ai,2,3,Data Analysis Techniques,0,,lesson,50,0,50
+ai,2,3,Data Analysis Techniques,1,,lesson,50,0,50
+ai,2,3,Data Analysis Techniques,2,,lesson,50,0,50
+ai,2,3,Data Analysis Techniques,3,,lesson,50,0,50
+ai,2,3,Data Analysis Techniques,4,,lesson,50,0,50
+ai,2,3,Data Analysis Techniques,5,,lesson,50,0,50
+ai,2,3,Data Analysis Techniques,6,,lesson,50,0,50
+ai,2,4,Data Preprocessing Techniques,0,,lesson,50,0,50
+ai,2,4,Data Preprocessing Techniques,1,,lesson,50,0,50
+ai,2,4,Data Preprocessing Techniques,2,,lesson,50,0,50
+ai,2,4,Data Preprocessing Techniques,3,,lesson,50,0,50
+ai,2,4,Data Preprocessing Techniques,4,,lesson,50,0,50
+ai,2,4,Data Preprocessing Techniques,5,,lesson,50,0,50
+ai,2,4,Data Preprocessing Techniques,6,,lesson,50,0,50
+ai,2,5,Machine Learning and Deep Learning Algorithms,0,,lesson,50,0,50
+ai,2,5,Machine Learning and Deep Learning Algorithms,1,,lesson,50,0,50
+ai,2,5,Machine Learning and Deep Learning Algorithms,2,,lesson,50,0,50
+ai,2,5,Machine Learning and Deep Learning Algorithms,3,,lesson,50,0,50
+ai,2,5,Machine Learning and Deep Learning Algorithms,4,,lesson,50,0,50
+ai,2,5,Machine Learning and Deep Learning Algorithms,5,,lesson,50,0,50
+ai,2,5,Machine Learning and Deep Learning Algorithms,6,,lesson,50,0,50
+ai,3,0,Statistical Analysis for Data Science,0,,lesson,50,0,50
+ai,3,0,Statistical Analysis for Data Science,1,,lesson,50,0,50
+ai,3,0,Statistical Analysis for Data Science,2,,lesson,50,0,50
+ai,3,0,Statistical Analysis for Data Science,3,,lesson,50,0,50
+ai,3,0,Statistical Analysis for Data Science,4,,lesson,50,0,50
+ai,3,0,Statistical Analysis for Data Science,5,,lesson,50,0,50
+ai,3,1,Data Annotation and Labeling for AI,0,,lesson,50,0,50
+ai,3,1,Data Annotation and Labeling for AI,1,,lesson,50,0,50
+ai,3,1,Data Annotation and Labeling for AI,2,,lesson,50,0,50
+ai,3,1,Data Annotation and Labeling for AI,3,,lesson,50,0,50
+ai,3,1,Data Annotation and Labeling for AI,4,,lesson,50,0,50
+ai,3,1,Data Annotation and Labeling for AI,5,,lesson,50,0,50
+ai,3,2,AI Application Monitoring and Maintenance,0,,lesson,50,0,50
+ai,3,2,AI Application Monitoring and Maintenance,1,,lesson,50,0,50
+ai,3,2,AI Application Monitoring and Maintenance,2,,lesson,50,0,50
+ai,3,2,AI Application Monitoring and Maintenance,3,,lesson,50,0,50
+ai,3,2,AI Application Monitoring and Maintenance,4,,lesson,50,0,50
+ai,3,2,AI Application Monitoring and Maintenance,5,,lesson,50,0,50
+ai,3,3,Data Management Frameworks for AI,0,,lesson,50,0,50
+ai,3,3,Data Management Frameworks for AI,1,,lesson,50,0,50
+ai,3,3,Data Management Frameworks for AI,2,,lesson,50,0,50
+ai,3,3,Data Management Frameworks for AI,3,,lesson,50,0,50
+ai,3,3,Data Management Frameworks for AI,4,,lesson,50,0,50
+ai,3,3,Data Management Frameworks for AI,5,,lesson,50,0,50
+ai,3,4,"Data Privacy, Security, and Fairness",0,,lesson,50,0,50
+ai,3,4,"Data Privacy, Security, and Fairness",1,,lesson,50,0,50
+ai,3,4,"Data Privacy, Security, and Fairness",2,,lesson,50,0,50
+ai,3,4,"Data Privacy, Security, and Fairness",3,,lesson,50,0,50
+ai,3,4,"Data Privacy, Security, and Fairness",4,,lesson,50,0,50
+ai,3,4,"Data Privacy, Security, and Fairness",5,,lesson,50,0,50
+ai,3,5,Applied Machine Learning and Analytics,0,,lesson,50,0,50
+ai,3,5,Applied Machine Learning and Analytics,1,,lesson,50,0,50
+ai,3,5,Applied Machine Learning and Analytics,2,,lesson,50,0,50
+ai,3,5,Applied Machine Learning and Analytics,3,,lesson,50,0,50
+ai,3,5,Applied Machine Learning and Analytics,4,,lesson,50,0,50
+ai,3,5,Applied Machine Learning and Analytics,5,,lesson,50,0,50

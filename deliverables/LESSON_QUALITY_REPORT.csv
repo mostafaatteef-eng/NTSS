@@ -1,0 +1,488 @@
+subject,grade,unit,lesson,lesson_title,has_explanation,visual_scenes,assessment_items,skill_tags,practical_activity,scientific_accuracy,explanation_clarity
+da,1,0,0,Introduction to Statistics and Data Collection,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,1,0,1,"Population, Sampling and Research Fundamentals",not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,1,0,2,Questionnaire Design,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,1,0,3,KPIs and SMART Objectives,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,1,0,4,Creating an Online Survey,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,1,0,5,Fundamentals of Statistical Analysis Using Excel,not measured,2,50,22,practice,Not Evaluated,Not Evaluated
+da,2,0,0,Introduction to Statistics and Data Collection,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,2,0,1,"Population, Sampling and Research Fundamentals",not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,2,0,2,Questionnaire Design,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,2,0,3,KPIs and SMART Objectives,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,2,0,4,Creating an Online Survey,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,2,0,5,Fundamentals of Statistical Analysis Using Excel,not measured,2,50,22,practice,Not Evaluated,Not Evaluated
+da,3,0,0,Introduction to Statistics and Data Collection,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,3,0,1,Questionnaire Design,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,3,0,2,KPIs and SMART Objectives,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,3,0,3,Creating an Online Survey,not measured,2,50,21,practice,Not Evaluated,Not Evaluated
+da,3,0,4,Fundamentals of Statistical Analysis Using Excel,not measured,2,50,22,practice,Not Evaluated,Not Evaluated
+math,1,0,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,0,1,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,0,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,0,3,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,0,4,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,1,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,1,1,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,1,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,2,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,2,1,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,2,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,1,2,3,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,0,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,0,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,2,0,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,0,3,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,0,4,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,0,5,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,0,6,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,0,7,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,2,1,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,1,1,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,1,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,1,3,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,1,4,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,1,5,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,2,1,6,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,2,1,7,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,2,2,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,2,1,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,2,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,2,3,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,2,4,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,2,5,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,2,6,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,2,7,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,2,3,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,3,1,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,3,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,3,3,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,2,3,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,2,3,5,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,2,3,6,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,2,3,7,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,3,0,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,0,1,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,0,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,0,3,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,0,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,3,0,5,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,3,0,6,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,0,7,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,3,1,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,1,1,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,1,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,1,3,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,1,4,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,1,5,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,1,6,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,1,7,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,3,2,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,2,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,3,2,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,2,3,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,2,4,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,2,5,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,2,6,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,2,7,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+math,3,3,0,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,3,1,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,3,2,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,3,3,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,3,4,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,3,5,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,3,6,,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+math,3,3,7,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,0,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,0,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,0,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,0,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,1,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,1,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,1,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,1,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,2,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,2,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,2,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,1,2,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,0,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,0,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,0,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,0,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,0,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,1,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,1,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,1,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,1,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,1,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,2,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,2,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,2,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,2,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,2,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,3,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,3,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,3,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,3,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,3,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,4,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,4,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,4,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,4,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,4,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,5,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,5,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,5,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,5,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,5,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,6,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,6,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,6,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,6,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,6,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,7,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,7,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,7,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,7,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,7,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,8,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,8,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,8,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,8,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,8,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,9,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,9,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,9,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,9,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,9,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,10,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,10,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,10,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,10,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,10,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,11,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,11,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,11,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,11,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,2,11,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,0,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,0,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,0,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,0,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,0,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,1,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,1,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,1,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,1,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,1,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,2,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,2,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,2,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,2,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,2,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,3,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,3,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,3,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,3,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,3,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,4,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,4,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,4,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,4,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,4,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,5,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,5,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,5,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,5,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+en,3,5,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+physics,1,0,0,,not measured,2,50,5,practice,Not Evaluated,Not Evaluated
+physics,1,0,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,0,2,,not measured,2,50,5,practice,Not Evaluated,Not Evaluated
+physics,1,0,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,0,4,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,1,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,1,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,1,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,1,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,1,4,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,1,5,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,2,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,2,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,2,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,2,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,2,4,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,3,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,3,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,3,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,1,3,3,,not measured,2,50,5,practice,Not Evaluated,Not Evaluated
+physics,1,3,4,,not measured,2,50,5,practice,Not Evaluated,Not Evaluated
+physics,1,3,5,,not measured,2,50,5,practice,Not Evaluated,Not Evaluated
+physics,2,0,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,0,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,0,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,0,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,0,4,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,1,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,1,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,1,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,1,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,2,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,2,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,2,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,2,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,2,4,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,3,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,3,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,3,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,3,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,2,3,4,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,0,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,0,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,0,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,0,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,0,4,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,0,5,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,1,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,1,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,1,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,1,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,1,4,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,2,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,2,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,2,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,2,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,2,4,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,2,5,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,3,0,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,3,1,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,3,2,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,3,3,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+physics,3,3,4,,not measured,3,50,1,practice,Not Evaluated,Not Evaluated
+ar,1,0,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,0,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,0,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,1,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,1,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,1,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,2,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,2,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,2,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,2,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,3,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,3,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,4,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,4,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,4,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,5,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,5,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,5,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,6,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,6,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,6,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,6,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,6,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,1,7,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,0,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,0,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,0,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,1,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,1,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,1,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,2,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,2,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,2,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,2,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,3,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,3,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,4,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,4,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,4,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,5,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,5,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,5,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,6,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,6,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,6,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,7,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,2,7,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,0,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,0,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,0,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,0,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,0,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,0,5,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,1,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,1,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,1,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,1,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,1,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,1,5,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,1,6,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,2,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,2,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,2,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,2,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,2,4,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,3,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,3,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,3,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,3,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,4,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,4,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,4,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+ar,3,4,3,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,1,0,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,1,0,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,1,0,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,1,1,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,1,1,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,1,1,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,1,2,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,1,2,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,1,2,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,2,0,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,2,0,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,2,0,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,2,1,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,2,1,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,2,1,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,2,2,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,2,2,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,2,2,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,3,0,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,3,0,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,3,0,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,3,1,0,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,3,1,1,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+de,3,1,2,,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+social,2,0,0,موقع مصر وأهميته,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,2,0,1,سطح مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,2,0,2,مناخ مصر والأقاليم المناخية,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,2,1,0,نشأة الحضارة المصرية القديمة,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,2,1,1,عصور ما قبل التاريخ في مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,2,1,2,العصور التاريخية في مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,0,0,التوزيع الجغرافي للمعادن في مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,0,1,الحديد الخام في مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,0,2,الفوسفات والمنجنيز,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,0,3,الجبس وملح الطعام,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,0,4,مصادر الطاقة المتعددة في مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,0,5,البترول وتكريره في مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,0,6,الغاز الطبيعي في مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,0,7,الفحم وتوليد الكهرباء في مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,0,8,النقل البري والمائي في مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,0,9,النقل الجوي في مصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,1,0,التنمية البشرية والأمن الغذائي,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,1,1,العطاء العلمي لمصر قديمًا وحديثًا,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,1,2,المجتمعات العمرانية الجديدة,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,1,3,الميزان التجاري لمصر,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,1,4,قناة السويس وأهميتها التجارية,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,1,5,القناطر والسدود المصرية,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,1,6,المشكلات البيئية للمجتمع المصري,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,1,7,مصادر التلوث وأنواعه,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,1,8,الانفجار السكاني,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+social,3,1,9,البطالة,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,0,0,تأثير الشخصية المصرية في الحضارة الإنسانية,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,0,1,العوامل التي أثرت في تكوين الشخصية المصرية,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,0,2,سمات الشخصية المصرية,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,1,0,الوطن,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,1,1,المواطنة,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,1,2,المواطنة عبر التاريخ,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,1,3,المواطنة في الدستور المصري,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,1,4,أبعاد الهوية المصرية,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,1,5,قيم المواطنة,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,2,0,مفهوم الشباب وخصائصه,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,2,1,المخاطر المهددة للشباب في المجتمع,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,2,2,السياسات الوطنية للشباب,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,2,3,مشاركة الشباب في تحقيق التنمية المجتمعية,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,2,4,نماذج مشاركة الشباب في المجال الاجتماعي (العمل التطوعي),not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,3,0,زكي نجيب محمود,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,3,1,علي مصطفى مشرفة,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+civics,1,3,2,سميرة موسى,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,0,0,مدخل إلى علم الاقتصاد,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,0,1,النظم الاقتصادية,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,0,2,النظام الرأسمالي,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,0,3,النظام الاشتراكي,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,0,4,مفاهيم الندرة وتكلفة الفرصة البديلة وأهميتها,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,1,0,الهيكل التنظيمي (المبادئ),not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,1,1,الطلب,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,1,2,العرض,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,1,3,العلاقة بين العرض والطلب والثمن,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,1,4,المنافسة الكاملة والاحتكار,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,2,0,دراسة الجدوى الاقتصادية وإعداد دراسات الجدوى الاقتصادية للمشروعات الصغيرة,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,2,1,دراسة الجدوى التفصيلية واستراتيجيات التسويق,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,2,2,خطوات دراسة الجدوى التسويقية ودراسة الجدوى الفنية للمشروع,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,2,3,دراسة وتحليل احتياجات المشروع من العدد والآلات والعمالة المباشرة,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,2,4,دراسة الجدوى التمويلية والاجتماعية للمشروع,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,3,0,أهمية المالية العامة وتأثير النظام الاقتصادي عليها,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,3,1,النفقات العامة,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,3,2,الإيرادات العامة,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,3,3,البنوك والبطاقات البنكية,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+economics,3,3,4,الاقتراض وأنواع القروض,not measured,2,50,0,practice,Not Evaluated,Not Evaluated
+be,1,0,0,Everyday Words,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,0,1,Describing Daily Routine,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,0,2,Describing the Past,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,0,3,Directions,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,0,4,Classroom Instructions,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,1,0,Introduction to Computer Systems,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,1,1,Computer Systems in Detail,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,1,2,The Cycle of the CPU,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,1,3,Introduction to Computer Programming,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,1,4,More about Computer Programming,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,1,5,Revision,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,1,6,Evaluation of Unit’s Project,not measured,0,0,0,project (teacher reviewed),Not Evaluated,Not Evaluated
+be,1,1,7,Exam,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,2,0,The Definition of AI,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,2,1,Types of AI,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,2,2,The Techniques of AI,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,2,3,The Applications of AI,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,2,4,The Risks of AI,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,2,5,Revision,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,2,6,Evaluation of Unit’s Project,not measured,0,0,0,project (teacher reviewed),Not Evaluated,Not Evaluated
+be,1,2,7,Exam,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,3,0,Do It the Right Way,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,3,1,Building with a Vision,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,3,2,Data in Colors,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,3,3,To Automate or Not to Automate?,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,3,4,Ahead of the Machines,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,3,5,Revision,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,3,6,Evaluation of Unit’s Project,not measured,0,0,0,project (teacher reviewed),Not Evaluated,Not Evaluated
+be,1,3,7,Exam,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,4,0,AI Ethics,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,4,1,Your Health Matters,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,4,2,Getting Ready,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,4,3,AI Professionals,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,4,4,Can You Fix it?,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,4,5,Revision,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,1,4,6,Evaluation of Unit’s Project,not measured,0,0,0,project (teacher reviewed),Not Evaluated,Not Evaluated
+be,1,4,7,Exam,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,0,0,Unveiling the Magic Behind Tech,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,0,1,Types of AI in the Workplace,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,0,2,Tracking AI Projects,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,0,3,Promoting Innovations,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,0,4,Effective Online Collaboration Techniques,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,0,5,Revision,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,0,6,Evaluation of Unit’s Project,not measured,0,0,0,project (teacher reviewed),Not Evaluated,Not Evaluated
+be,2,0,7,Exam,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,1,0,Decoding User Issues with Precision,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,1,1,Tech Talk Made Easy,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,1,2,Closing the Loop,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,1,3,The Power of User Feedback,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,1,4,Troubleshooting AI Systems Like a Pro,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,1,5,Revision,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,2,1,6,Evaluation of Unit’s Project,not measured,0,0,0,project (teacher reviewed),Not Evaluated,Not Evaluated
+be,2,1,7,Exam,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,0,0,Introduction to Data Management,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,0,1,Data Storage & Organization,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,0,2,Visualizing Data,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,0,3,Data-Driven Decisions,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,0,4,Data Management Ethics,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,0,5,Revision,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,0,6,Evaluation of Unit’s Project,not measured,0,0,0,project (teacher reviewed),Not Evaluated,Not Evaluated
+be,3,0,7,Exam,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,1,0,Entrepreneurial Thinking,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,1,1,Project Management,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,1,2,Negotiation and Persuasion,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,1,3,Resilience and Stress Management,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,1,4,Leadership and Mentoring,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,1,5,Revision,not measured,1,50,0,practice,Not Evaluated,Not Evaluated
+be,3,1,6,Evaluation of Unit’s Project,not measured,0,0,0,project (teacher reviewed),Not Evaluated,Not Evaluated
+be,3,1,7,Exam,not measured,1,50,0,practice,Not Evaluated,Not Evaluated

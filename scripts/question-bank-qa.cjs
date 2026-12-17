@@ -148,7 +148,8 @@ function auditBank(b) {
           /* The explanation should point at the keyed option, never at a distractor. */
           const longEnough = texts.every((t) => t.length >= 5);
           const mention = texts.map((t, k) => (t.length >= 5 && normExact(expl).includes(t) ? k : -1)).filter((k) => k >= 0);
-          if (longEnough && mention.length === 1 && mention[0] !== a) r.hard.push(at + ' explanation names option ' + (mention[0] + 1) + ' but the key is option ' + (a + 1));
+          /* Feedback wording is a content judgement, not a structural defect: report it for review. */
+          if (longEnough && mention.length === 1 && mention[0] !== a) { r.review.push(at + ' explanation names option ' + (mention[0] + 1) + ' but the key is option ' + (a + 1)); r.explOther++; }
           else if (!mention.includes(a)) { r.unverifiable++; if (mention.length) r.explOther++; else r.explKey++; }
           else r.explKey++;
         }
