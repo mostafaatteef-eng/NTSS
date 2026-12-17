@@ -29,8 +29,10 @@ Two defects were found and fixed:
    310px card, and without `min-width:0` its grid column refused to shrink.
 2. The logo tagline was set at 9px, under the 11px floor.
 
-Touch targets smaller than 40px remain: 1 on the landing page (the logo link) and 2–3 in
-a lesson (a stepper button, the answer input, a reset button).
+Touch targets: WCAG 2.2 AA asks for 24×24 CSS px. The practice answer box was 16px tall, so
+text inputs now carry a 40px minimum height; after that change no control is below 24px at
+any of the nine widths. Two controls stay below the stricter 40px touch guideline: the logo
+link (33px tall) and a 36px reset button.
 
 ## Accessibility, landing page at 390px
 

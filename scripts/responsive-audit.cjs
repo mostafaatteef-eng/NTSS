@@ -27,16 +27,21 @@ const probe = () => {
     const fs = parseFloat(getComputedStyle(el).fontSize);
     return fs < 11 && el.getBoundingClientRect().height > 0;
   });
-  const targets = [...document.querySelectorAll('button,a[href],input,select,textarea,[role="button"]')].filter((el) => {
+  const interactive = [...document.querySelectorAll('button,a[href],input,select,textarea,[role="button"]')].filter((el) => {
     const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && (r.width < 40 || r.height < 40);
+    return r.width > 0 && r.height > 0;
   });
+  /* WCAG 2.2 AA needs 24x24 CSS px; 40px is the stricter touch guideline. */
+  const aa = interactive.filter((el) => { const r = el.getBoundingClientRect(); return r.width < 24 || r.height < 24; });
+  const targets = interactive.filter((el) => { const r = el.getBoundingClientRect(); return r.width < 40 || r.height < 40; });
   return {
     overflow: document.documentElement.scrollWidth - vw,
     offenders: out,
     smallText: small.length,
     smallTextSample: small.slice(0, 3).map((el) => el.tagName.toLowerCase() + '.' + String(el.className).split(' ')[0] + ':' + (el.textContent || '').trim().slice(0, 18)),
     smallTargets: targets.length,
+    belowAA: aa.length,
+    belowAASample: aa.slice(0, 3).map((el) => (el.textContent || el.id || el.tagName).trim().slice(0, 18)),
     smallTargetSample: targets.slice(0, 3).map((el) => (el.textContent || el.id || el.tagName).trim().slice(0, 18)),
   };
 };
@@ -66,10 +71,10 @@ const probe = () => {
   }
   await browser.close();
   if (process.argv.includes('--json')) { console.log(JSON.stringify(rows, null, 1)); process.exit(0); }
-  console.log('width  | home: overflow small-text small-targets | lesson: overflow small-text small-targets');
+  console.log('width  | home: overflow small-text targets<40/below24 | lesson: overflow small-text targets<40/below24');
   for (const r of rows) {
     const h = r.home, l = r.lesson || {};
-    console.log(String(r.width).padEnd(6) + ' | ' + String(h.overflow).padStart(8) + String(h.smallText).padStart(11) + String(h.smallTargets).padStart(13) + ' | ' + String(l.overflow ?? '-').padStart(15) + String(l.smallText ?? '-').padStart(11) + String(l.smallTargets ?? '-').padStart(13) + (r.errs.length ? '  ERR ' + r.errs[0] : ''));
+    console.log(String(r.width).padEnd(6) + ' | ' + String(h.overflow).padStart(8) + String(h.smallText).padStart(11) + String(h.smallTargets).padStart(13) + '/' + String(h.belowAA).padStart(2) + ' | ' + String(l.overflow ?? '-').padStart(15) + String(l.smallText ?? '-').padStart(11) + String(l.smallTargets ?? '-').padStart(13) + '/' + String(l.belowAA ?? '-').padStart(2) + (r.errs.length ? '  ERR ' + r.errs[0] : ''));
     if (h.offenders.length) console.log('        home offenders: ' + h.offenders.join(' , '));
     if (l && l.offenders && l.offenders.length) console.log('        lesson offenders: ' + l.offenders.join(' , '));
   }
