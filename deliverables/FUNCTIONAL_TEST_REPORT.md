@@ -4,16 +4,16 @@ Produced by `node scripts/qa-run-all.cjs` on this build. Browser suites are adde
 
 ```
 suite                         exit   ms  what
-all-lessons-qa.mjs               0   178  every lesson builds a 50-item assessment
-assessment-qa.mjs                0   134  question contract, layouts, coding, resume
-assessment-grader-qa.mjs         0    32  independent code grading
-data-analysis-qa.mjs             0    94  data-analysis lessons and answers
-certificate-coverage-qa.mjs      0    59  completion and certificate paths
-performance-qa.mjs               0    35  loading architecture
-curriculum-coverage.mjs          0    38  curriculum coverage map
-security-qa.cjs                  0    63  CSP, secrets, workers, storage
-visual-engine-tests.cjs          0   137  visual engine unit tests
-question-bank-qa.cjs             0   684  question bank structure
+all-lessons-qa.mjs               0   199  every lesson builds a 50-item assessment
+assessment-qa.mjs                0   142  question contract, layouts, coding, resume
+assessment-grader-qa.mjs         0    34  independent code grading
+data-analysis-qa.mjs             0   101  data-analysis lessons and answers
+certificate-coverage-qa.mjs      0    62  completion and certificate paths
+performance-qa.mjs               0    32  loading architecture
+curriculum-coverage.mjs          0    41  curriculum coverage map
+security-qa.cjs                  0    61  CSP, secrets, workers, storage
+visual-engine-tests.cjs          0   136  visual engine unit tests
+question-bank-qa.cjs             0   691  question bank structure
 
 10 suites, 0 failing
 ```

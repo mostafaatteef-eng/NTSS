@@ -16,8 +16,9 @@
 | Simulation and lab modules | 12 |
 | Published videos | 0 |
 | Test suites executed | 14 |
-| Suites passing | 13 |
-| Suites reporting a known content item | 1 |
+| Suites passing | 14 |
+| Suites failing | 0 |
+| Content items awaiting a user decision | 1 |
 
 ## What changed in this branch
 
